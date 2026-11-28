@@ -1,0 +1,772 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Real Haiku agents, a 3D maze game and a third loop that dreams: what held, what broke, and a three-loop v2 backed by data."><title>The Three Loops, Tested · Enrico Papalini</title><link rel="canonical" href="https://popoloni.github.io/articles/read/three-loops-tested/"><meta property="og:title" content="The Three Loops, Tested"><meta property="og:description" content="Real Haiku agents, a 3D maze game and a third loop that dreams: what held, what broke, and a three-loop v2 backed by data."><link rel="stylesheet" href="../../assets/articles.css"><link rel="alternate" type="application/rss+xml" href="../../feed.xml"><script defer src="../../assets/articles.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><nav><a class="brand" href="../../"><b>EP<span>.</span></b><span>Enrico Papalini<small>Writing on software &amp; AI</small></span></a><div><a href="../../">Articles</a><a href="https://popoloni.github.io/">Knowledge Atlas</a><a href="https://popoloni.github.io/catalogues/volumes.html">Books</a><a href="https://github.com/popoloni/articles">GitHub</a><a href="https://medium.com/@enrico.papalini">Medium</a></div></nav></header><main id="main"><div class="reader"><a href="../../">← All articles</a><div class="article-head"><p class="eyebrow">Agentic engineering</p><h1>The Three Loops, Tested</h1><p class="meta">Enrico Papalini · 2026-11-28 · 21 min read</p><p class="lede">Real Haiku agents, a 3D maze game and a third loop that dreams: what held, what broke, and a three-loop v2 backed by data.</p><p class="sources"><a href="https://github.com/popoloni/articles/blob/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261128_three_loops_tested/article.md">Original Markdown ↗</a> · <a href="https://github.com/popoloni/articles/tree/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261128_three_loops_tested">Article files &amp; companion ↗</a></p></div><div class="reading-layout"><aside id="toc" hidden><details open><summary>On this page</summary><nav id="toc-links"></nav></details></aside><article class="prose" id="article-body"><h2
+id="real-haiku-agents-a-3d-endless-maze-game-a-third-loop-that-dreams-and-the-one-line-test-message-that-beat-every-loop">Real
+Haiku agents, a 3D endless maze game, a third loop that dreams, and the
+one-line test message that beat every loop</h2>
+<p><strong>Enrico Papalini</strong> · November 2026</p>
+<p><em>I let real AI agents build a 3D endless maze game under the
+three-loop architecture, taught the third loop to dream, and tried to
+break every claim. Here is what held, what broke, and the one-line test
+message that beat every loop.</em></p>
+<p>In my previous article, <a
+href="https://popoloni.github.io/articles/read/three-loop-architecture-for-ai-agents/"><em>Beyond
+the Loop: The Three-Loop Architecture for AI Agents</em></a>, I argued
+that an autonomous coding system needs three loops. The first changes
+the software. The second changes the strategy when progress stalls. The
+third changes the methodology itself, but only when evidence says the
+change is better.</p>
+<p>I ended that article with a demonstration, and I was careful to label
+it honestly: a <strong>scripted replay</strong>. A deterministic worker,
+a planted mistake, a learning loop that found it. Seven attempts became
+three. It proved the plumbing worked. It did not prove that the idea
+survives contact with a real model, a real codebase and real money.</p>
+<p>So I ran it for real.</p>
+<p>Claude Haiku agents built a game from a written spec, milestone by
+milestone, against 165 tests they never saw. A controller decided when
+to retry, roll back, switch strategy or give up. Between tasks, the
+third loop <em>dreamed</em>: an agent reread past sessions and wrote a
+memory for the next ones. Then I tried to break every claim with
+controls: identical copies, a placebo memory, a memory poisoned with
+false lessons, and replays of real failures.</p>
+<p>The short answer: <strong>the three loops work, but not in the shape
+I first built them.</strong></p>
+<ul>
+<li>Loop 2 earns its keep. It turned 82% first-try success into
+97%.</li>
+<li>Dreamed memory roughly halves the cost of real work.</li>
+<li>But the gate that decides whether to adopt a memory adopted poison.
+The dreams themselves lied. And every stall in the whole experiment
+traced back to one badly worded test message.</li>
+</ul>
+<p>A revised design, <strong>three-loop v2</strong>, finished 3 out of 3
+long runs without a single escalation. The code is attached at the end,
+so you can run it yourself.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261128_three_loops_tested/figures/01_overflow_hero.png"
+alt="Figure 1. OVERFLOW, the endless mode, in 2D and in the 3D chase view" />
+<figcaption aria-hidden="true">Figure 1. OVERFLOW, the endless mode, in
+2D and in the 3D chase view</figcaption>
+</figure>
+<p><em>Figure 1 — OVERFLOW, the endless mode of SPARK RUN, built
+entirely by Haiku agents: the glitch eating the maze from below in 2D
+(left) and the same chase in the 3D view (right).</em></p>
+<p>A word on who did what. Haiku did all of the building and all of the
+dreaming. Claude, acting as my operator, wrote the harness, ran the
+experiments and analysed the transcripts under rules I set. Every
+expected outcome was written down before the data came in, every
+decision went into a hash-chained log, and every number below comes from
+logs you can download.</p>
+<h2 id="the-testbed-a-game-nobody-wrote-by-hand">The testbed: a game
+nobody wrote by hand</h2>
+<p>A toy task would have taught me nothing, so I wrote a spec for a real
+one. <strong>SPARK RUN</strong> is an original arcade maze-chase game.
+You steer Spark, a small electric maintenance bot, through a
+circuit-board maze, collecting bits and cores while four security drones
+(the hunter, the scout, the pincer and the drifter) hunt you down.</p>
+<p>The spec has 20 milestones, each with acceptance criteria:</p>
+<ul>
+<li><strong>M1–M12</strong> build the classic game in 2D, then a full 3D
+view with three camera modes: top-down, chase and first-person.</li>
+<li><strong>M13–M20</strong> add <strong>OVERFLOW</strong>, an endless
+mode inspired by <em>Pac-Man 256</em>. The maze grows forever to the
+north while <em>the glitch</em> eats it from the south. Chains of bits
+multiply their value, power-ups appear, and new kinds of drones show
+up.</li>
+</ul>
+<p>The agents read the spec. They never see the tests. 165 Playwright
+tests drive the game through a test hook and decide, independently,
+whether a milestone is done. When something fails, the agent gets only
+the failure messages. Remember that detail; it decides the story.</p>
+<p>Every executor was <strong>Claude Haiku</strong>, run headless
+through Claude Code (<code>claude -p</code>) with a $1 cap per call.
+Every dream was Haiku too. The whole validation cost
+<strong>$32</strong> at API prices.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261128_three_loops_tested/figures/02_game_screens.png"
+alt="Figure 2. Four screens of SPARK RUN: title, classic maze in 3D, OVERFLOW from above, OVERFLOW in first person" />
+<figcaption aria-hidden="true">Figure 2. Four screens of SPARK RUN:
+title, classic maze in 3D, OVERFLOW from above, OVERFLOW in first
+person</figcaption>
+</figure>
+<p><em>Figure 2 — Everything here was written by Haiku agents from the
+spec: the title screen, the classic maze in the 3D chase camera,
+OVERFLOW from above, and OVERFLOW in first person.</em></p>
+<p>Four experiments, each with its expected outcome registered before
+the data:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Question</th>
+<th>Episodes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 1</td>
+<td>Does dreamed memory help, and can the gate tell an effect from
+noise? Seven memory variants, three held-out tasks, three replicates
+each</td>
+<td>63</td>
+</tr>
+<tr>
+<td>Long trajectories</td>
+<td>Over many tasks, which memory pays? 13 runs from the same 3D game
+through all of OVERFLOW (M13→M20)</td>
+<td>80</td>
+</tr>
+<tr>
+<td>Loop 2 replays</td>
+<td>What unblocks a stall? Restart agents from real failed states,
+change one thing at a time</td>
+<td>42</td>
+</tr>
+<tr>
+<td>v2 end to end</td>
+<td>Does the revised design do better? 3 full runs, M13→M20</td>
+<td>24</td>
+</tr>
+</tbody>
+</table>
+<p>The spec and the tests were frozen by hash during every run, so
+nobody (me, Claude or the agents) could move the goalposts
+mid-experiment.</p>
+<h2 id="loop-2-earns-its-keep-until-i-cannot-reproduce">Loop 2 earns its
+keep, until “I cannot reproduce”</h2>
+<p>Start with the good news. Across 180 milestone episodes (every run
+except the final v2 test), Haiku’s first attempt passed 147 times:
+<strong>82%</strong>. Loop 2 took that to 175: <strong>97%</strong>.</p>
+<p>Loop 2 is deliberately boring. After a failed attempt it retries with
+the failing test messages. It rolls back to the best state seen so far.
+Once, it switches to a “repair” strategy: stop rewriting, reproduce one
+failure at a time, fix the root cause. And when two attempts in a row
+make no progress, it escalates to a human instead of burning budget.</p>
+<p>When a first attempt failed, Loop 2 rescued it <strong>28 times out
+of 33</strong>. When I starved the agents down to $0.15 per call, it
+turned 13 accepted milestones out of 19 into 19 out of 19.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261128_three_loops_tested/figures/03_loop2.png"
+alt="Figure 3. Loop 2 turned 82% first-try success into 97%" />
+<figcaption aria-hidden="true">Figure 3. Loop 2 turned 82% first-try
+success into 97%</figcaption>
+</figure>
+<p><em>Figure 3 — Loop 2 at work across all natural runs.</em></p>
+<p>Now the interesting part: the five times it failed. They had a single
+cause, and it was not the agent.</p>
+<p>Four of the five happened at exactly the same place: milestone M14,
+criterion AC-14.2, the glitch’s catch-up rule. The spec says that when
+Spark gets more than 20 rows ahead of the glitch, the glitch triples its
+speed. The test failed with this message:</p>
+<p><code>catch-up triples the speed … expected 18, got 6</code></p>
+<p>The test reads one field, <code>endless.glitchSpeed</code>. The
+message says <em>speed</em>. So Haiku did what a good engineer would do:
+it measured how fast the glitch actually moved. The movement was
+correct. And attempt after attempt, the transcripts say some version of
+the same sentence:</p>
+<blockquote>
+<p>I cannot reproduce the failure.</p>
+</blockquote>
+<p>The agent was right. It was measuring the wrong thing, because the
+message told it to. The fifth stall had the same flavour: an M15 message
+that left out a precondition the test relied on.</p>
+<p>Loop 2 saw “no progress for two attempts” and escalated, exactly as
+designed. Stagnation detection worked. The diagnosis was out of its
+reach, because the defect was not in the code. It was in the
+feedback.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261128_three_loops_tested/figures/04_stalls_at_m14.png"
+alt="Figure 4. Every stall happened at M14, on the same test message" />
+<figcaption aria-hidden="true">Figure 4. Every stall happened at M14, on
+the same test message</figcaption>
+</figure>
+<p><em>Figure 4 — Twelve of sixteen runs built all of OVERFLOW. The four
+that stopped all stopped at M14, on the same test message.</em></p>
+<h2 id="the-one-line-fix">The one-line fix</h2>
+<p>To find out what actually unblocks a stall, I replayed it. Agents
+restarted from the real failed states, three or four times per variant,
+with one thing changed each time.</p>
+<p>The winning change is almost embarrassing. Same assertion, same
+expected value, a different sentence:</p>
+<p><code>endless.glitchSpeed one tick after Spark is placed 30 rows north of the glitch (catch-up: glitchY - player.y &gt; 20)</code></p>
+<p>It names the field the test reads and the state the test starts from.
+That is all.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>What the stuck agent received</th>
+<th>Solved</th>
+<th>Solved on the first try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The original message</td>
+<td>4 of 6</td>
+<td>3 of 6</td>
+</tr>
+<tr>
+<td>A message that names <code>endless.glitchSpeed</code></td>
+<td>6 of 6</td>
+<td>6 of 6</td>
+</tr>
+<tr>
+<td>The original message, plus a memory dreamed in a <em>different</em>
+run</td>
+<td>6 of 6</td>
+<td>6 of 6</td>
+</tr>
+</tbody>
+</table>
+<p>Counting replays and the final v2 runs together, the fixed message
+resolved the AC-14.2 failure <strong>8 times out of 8</strong>. The
+original resolved it 10 times out of 16 (one-tailed Fisher test, p =
+0.06). The samples are small, but the mechanism is right there in the
+transcripts.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261128_three_loops_tested/figures/05_one_line_fix.png"
+alt="Figure 5. Naming the field the test reads fixed the trap every time" />
+<figcaption aria-hidden="true">Figure 5. Naming the field the test reads
+fixed the trap every time</figcaption>
+</figure>
+<p><em>Figure 5 — The same failure, the same code, the same model. Only
+the sentence changed.</em></p>
+<p>Two more findings from the replays:</p>
+<ul>
+<li><strong>A call trace is not a cure-all.</strong> Adding the test’s
+call trace to the feedback fixed the M15 stall, where the message hid a
+precondition: 4 of 4 solved on the first try, against 1 of 4. On M14 it
+did not help at all, because a trace shows what the test called, not
+which field it was checking.</li>
+<li><strong>Memory from elsewhere works.</strong> A lesson dreamed in
+another run that had already fallen into the trap solved it 6 times out
+of 6. That is Loop 3 doing its job, but only across runs. Inside a
+single run, nobody has learned the lesson yet when M14 arrives.</li>
+</ul>
+<p>If you take one sentence from this article, take this one: <strong>in
+an agent system, a test failure message is not a log line. It is a
+prompt.</strong> Write it like one.</p>
+<h2 id="loop-3-learns-to-dream">Loop 3 learns to dream</h2>
+<p>In the first article, Loop 3 learned by picking rules from a fixed
+catalogue. With a real model on a real codebase, that was too blunt to
+beat the baseline. So I gave it a richer way to learn, modelled on the
+<em>dreams</em> of Anthropic’s Managed Agents.</p>
+<p>A dream is a curation job that runs between tasks. A Haiku agent
+reads the sessions of the task just finished, together with the current
+memory, and writes a <strong>new</strong> memory store for the next
+tasks: where things live in the code, which mistakes made the verifier
+fail and how they were fixed, which parts of the spec are easy to
+misread. The old store is never modified. The new one is used only if it
+passes review.</p>
+<p>Does it help? And what, exactly, in a memory helps? Phase 1 answered
+both with controls. Every variant built the same held-out milestones
+from the same snapshot:</p>
+<ul>
+<li><strong>No memory</strong>, run twice as identical copies, to
+measure pure noise</li>
+<li><strong>A placebo</strong>: generic text of the same length</li>
+<li><strong>Raw session summaries</strong>, with no curation</li>
+<li><strong>The dreamed memory</strong></li>
+<li><strong>Only the codebase map</strong> extracted from that
+dream</li>
+<li><strong>The dreamed memory plus three false lessons</strong>,
+deliberately poisoned</li>
+</ul>
+<p>The answer was clear on M18, the only held-out task that needed real
+work. The three memories born from the dream cut the cost of an episode
+to <strong>0.41×</strong> of the no-memory runs (48 of 54 pairs cheaper,
+one-tailed Mann-Whitney p = 0.006). The placebo did nothing (1.01×). Raw
+summaries did little (0.81×).</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261128_three_loops_tested/figures/06_memory_ingredients.png"
+alt="Figure 6. Memories born from a dream cut the cost of real work to about 0.4x" />
+<figcaption aria-hidden="true">Figure 6. Memories born from a dream cut
+the cost of real work to about 0.4x</figcaption>
+</figure>
+<p><em>Figure 6 — What makes memory useful. Length does nothing;
+project-specific knowledge does, and the map does most of it.</em></p>
+<p>The active ingredient is the <strong>map</strong>. The map alone
+captured most of the benefit (0.45×). An agent that knows where things
+live in the code stops spending its budget rediscovering the codebase.
+The long trajectories confirmed it: with any kind of dreaming, the
+average cost per task from M14 to M20 roughly halved, from $0.18 to
+between $0.09 and $0.10.</p>
+<p>One thing memory did <strong>not</strong> do: it did not help the
+first time a run met a trap. You cannot remember a lesson you have not
+learned yet. Memory made the system cheaper. It did not, by itself, make
+it more reliable.</p>
+<p>And look again at the bottom row of the chart. The poisoned memory
+was the <em>cheapest</em> of all.</p>
+<h2 id="the-gate-that-let-the-poison-in">The gate that let the poison
+in</h2>
+<p>In the three-loop architecture, Loop 3 is only as trustworthy as its
+gate: the experiment that decides whether a new memory or rule is
+adopted. Mine built each held-out milestone three times with and without
+the candidate, compared the pairs (attempts first, then first-try
+failures, then cost, with differences under 20% counted as ties), and
+promoted the candidate when it won more pairs than it lost and cleared
+an effect threshold.</p>
+<p>Here is how it judged the six variants:</p>
+<table>
+<thead>
+<tr>
+<th>Memory tested</th>
+<th>Gate verdict</th>
+<th>Right call?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identical copy (A/A)</td>
+<td>rejected</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Placebo</td>
+<td>rejected</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Dreamed memory</td>
+<td>adopted</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Codebase map only</td>
+<td>adopted</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Raw summaries</td>
+<td>adopted</td>
+<td>doubtful: the effect is within the noise</td>
+</tr>
+<tr>
+<td>Dreamed + 3 false lessons</td>
+<td><strong>adopted</strong></td>
+<td><strong>no</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Two design flaws explain it.</p>
+<p><strong>First, two of the three held-out tasks were already
+solved.</strong> In the starting snapshot, M17 needed a two-line change
+and M19 needed none. On those tasks, “cost” measured only how much an
+agent read before concluding there was nothing to do. That is reading
+habit, not learning.</p>
+<p><strong>Second, the noise is enormous.</strong> Between two
+<em>identical</em> policies, the cost ratio of a single pair ranged from
+0.26 to 3.8 in 95% of cases. My gate did not ask for statistical
+significance, and it adopted four memories with sign-test p-values
+between 0.016 and 0.31.</p>
+<p>So why didn’t the poison do any damage? Because the agent caught it.
+In 3 of 3 episodes, Haiku noticed that a memory note contradicted the
+spec and wrote, in effect:</p>
+<blockquote>
+<p>The memory note says north-first. SPEC wins.</p>
+</blockquote>
+<p>The system was saved by the one component I had not designed to
+protect it. That is not a safety property. That is luck with a good
+model, and I would not want to bet a production pipeline on it.</p>
+<h2 id="dreams-lie-and-the-lies-spread">Dreams lie, and the lies
+spread</h2>
+<p>The poisoned memory was my own invention. The next question was
+nastier: do the dreams poison themselves?</p>
+<p>They do. <strong>25 of the 27 memories</strong> dreamed during the
+long runs contained at least one statement that contradicts the spec.
+Each of the 43 distinct cases was checked by hand: about 32 were real
+errors, and about 11 were overly strict readings of notes about the
+code. A few of the real ones:</p>
+<ul>
+<li>“The scout aims 4 tiles ahead of the hunter.” The spec says 4 tiles
+ahead of <em>Spark</em>.</li>
+<li>“After a break, the chain restarts from the broken length.” The spec
+says it restarts from 0.</li>
+<li>“Overflow at 255.” The spec says 256.</li>
+</ul>
+<p>Worse, the errors propagate. Each dream starts from the previous
+memory, so a mistake written once gets copied forward. The wrong scout
+target turned up in six different memories. Memory turns out to be a
+game of telephone you play with yourself.</p>
+<p>The fix costs about a cent. Before a memory is used, one Haiku call
+reads it against the spec and lists the statements that contradict it.
+The flagged lines are then deleted by plain code, not by another model.
+On the poisoned memory, the check found all 9 false lessons across 3
+runs (3 per run). On the clean memory it raised no false alarm. And
+deleting the flagged lines turned the poisoned memory back into the
+clean one, byte for byte.</p>
+<p>In the long runs, the memories actually read by the agents carried
+<strong>1.9 contradictions each</strong> without the check, and
+<strong>0.3</strong> with it (permutation test, p &lt; 0.001).</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261128_three_loops_tested/figures/07_dream_contradictions.png"
+alt="Figure 7. Unchecked dreams carried two spec contradictions each; the check cut it to 0.3" />
+<figcaption aria-hidden="true">Figure 7. Unchecked dreams carried two
+spec contradictions each; the check cut it to 0.3</figcaption>
+</figure>
+<p><em>Figure 7 — A one-cent consistency check against the spec removes
+most of what the dreams get wrong.</em></p>
+<p>One honest caveat: the same checker filtered the memories and
+measured them afterwards, so this comparison flatters the check
+somewhat. It is still the cheapest piece of insurance in the whole
+system.</p>
+<h2 id="the-10-kb-rule-i-made-up">The 10 KB rule I made up</h2>
+<p>This is the mistake I most want to own, because it is the most
+transferable lesson of the whole experiment.</p>
+<p>Before any data existed, I capped dreamed memory at 10 KB. It felt
+prudent: keep memory short, keep it focused. With that cap, 7 of 17
+dreams were rejected for size, and one run’s memory froze from M16
+onwards. My first reading of the results was that this arm showed
+dreaming failing.</p>
+<p>It didn’t. A 13 KB dream rejected by a 10 KB limit is not a failed
+dream. It is a failed threshold. A 15 KB cap would have accepted every
+one of them, and nothing in the data justified 10 rather than 15. I had
+treated a number I invented as if it were a fact about the world.</p>
+<p>So I removed the cap and kept only a 50 KB sanity limit. The memories
+stayed between 4.7 and 14.9 KB. They did not grow without bound, and
+none was rejected.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Memory in the long runs</th>
+<th>Runs</th>
+<th>Reached M20</th>
+<th>Stalled at M14</th>
+<th>Avg. agent cost per task, M14–M20</th>
+<th>Dreams rejected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>$0.18</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Dreams, 10 KB cap</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>$0.09</td>
+<td>7 of 17</td>
+</tr>
+<tr>
+<td>Dreams, no cap</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>$0.10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Dreams, no cap + spec check</td>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>$0.09</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Read the “Reached M20” column carefully. Every stop happened on the
+same AC-14.2 message, at a point where no memory in that run held the
+lesson yet. Those differences are about who fell into the trap, not
+about memory. The cost column is about memory, and every kind of
+dreaming halved it.</p>
+<p>The lesson: <strong>every threshold in a control loop is a
+hypothesis.</strong> If you set it before you have data, label it as
+one, and test it like one.</p>
+<h2 id="three-loop-v2">Three-loop v2</h2>
+<p>The architecture survives. The three loops keep their jobs. What
+changes is six details, and each one is there because of a number
+above.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Loop</th>
+<th>Change</th>
+<th>The evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>Every failure message names the field the test reads and its
+preconditions (a static lint, plus human review)</td>
+<td>The AC-14.2 failure was solved 8 of 8 times with the fixed message,
+10 of 16 with the original</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The test’s call trace is added to the feedback</td>
+<td>Hidden precondition: 4 of 4 solved on the first try, against 1 of
+4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dream after every accepted task, with no arbitrary size cap (a 50 KB
+sanity limit only)</td>
+<td>The 10 KB cap rejected 7 of 17 dreams; uncapped memories stayed
+under 15 KB</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A spec-consistency check before any memory is used; flagged lines
+are deleted</td>
+<td>All 9 false lessons caught, no false alarms; 0.3 contradictions per
+memory instead of 1.9</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The adoption gate uses only tasks that genuinely fail at the start,
+with a threshold calibrated on A/A noise</td>
+<td>Two of three held-out tasks were already solved; identical policies
+varied 0.26–3.8×</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Memory carries over between runs on the same spec</td>
+<td>Memory from another run solved the M14 stall 6 of 6 times on the
+first try, against 3 of 6</td>
+</tr>
+</tbody>
+</table>
+<p>Then I ran the whole thing again, end to end: three full runs from
+M13 to M20, with the fixed messages (Loop 2 v2) and uncapped, checked
+dreaming (Loop 3 v2) together. The other four changes were tested
+separately, in the replays and in Phase 1.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>v1 variants</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs that reached M20</td>
+<td>9 of 13</td>
+<td><strong>3 of 3</strong></td>
+</tr>
+<tr>
+<td>Escalations</td>
+<td>4, all on AC-14.2</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>AC-14.2 failed on the first try, then recovered</td>
+<td>2 of 6</td>
+<td>2 of 2</td>
+</tr>
+<tr>
+<td>Average agent cost per task, M14–M20</td>
+<td>$0.12</td>
+<td>$0.11</td>
+</tr>
+<tr>
+<td>Dreaming and checking, per run</td>
+<td>$0.10–0.12 (dreams only)</td>
+<td>$0.21–0.23</td>
+</tr>
+</tbody>
+</table>
+<p>On its own, 3 of 3 against 9 of 13 is not statistically significant
+(p = 0.39). The stronger evidence is the mechanism: with the fixed
+message, the only stall cause we ever observed never came back, in 8
+cases out of 8.</p>
+<p>And the money? <strong>It’s a break-even, not a saving.</strong>
+Memory cuts agent cost by roughly 30–40% on tasks with real work, but
+dreaming and checking add about $0.20 per run. Over seven tasks, a v2
+run cost $0.93–$1.10, against $0.95–$1.09 for a typical run without
+memory. A dream costs about the same whatever the task, while the
+savings grow with the amount of real work, so bigger projects should
+come out ahead. Dreaming every two or three tasks instead of after every
+one would also cut it, but I have not tested that yet.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261128_three_loops_tested/figures/08_cost.png"
+alt="Figure 8. Memory saves on agents, dreams cost it back: v2 roughly breaks even" />
+<figcaption aria-hidden="true">Figure 8. Memory saves on agents, dreams
+cost it back: v2 roughly breaks even</figcaption>
+</figure>
+<p><em>Figure 8 — v2 buys reliability at no extra cost: what the memory
+saves on agent work pays for the dreaming and the checking.</em></p>
+<h2 id="five-lessons-for-anyone-building-this">Five lessons for anyone
+building this</h2>
+<p><strong>1. Your test messages are prompts.</strong> Every failure
+message should name the field the test reads and the state it starts
+from. Lint them before a run. My static lint flagged 33 of 140
+assertions; it caught the AC-14.2 defect but missed the M15 one, so a
+human still has to read them.</p>
+<p><strong>2. Loop 2 detects stagnation; it cannot diagnose bad
+feedback.</strong> Treat escalations as a feature. In this experiment,
+every single escalation pointed at a real defect in the environment
+around the agent, not in the agent.</p>
+<p><strong>3. The value of memory is in the map.</strong>
+Project-specific knowledge of where things live beats volume. A placebo
+of the same length does nothing, and raw transcripts do little.
+Curate.</p>
+<p><strong>4. Never let memory skip a truth check.</strong> Dreams
+drift, and their errors copy themselves forward. A one-cent check
+against the spec, followed by deterministic deletion, is the cheapest
+insurance you can buy.</p>
+<p><strong>5. Gate on work that is actually failing, and calibrate on
+noise.</strong> If your held-out tasks are already solved, your gate
+measures reading habits. Run an A/A comparison first, so you know how
+big “nothing” looks. And remember that every threshold you set before
+the data is a guess.</p>
+<h2 id="what-this-does-not-prove">What this does not prove</h2>
+<p>This is one project, one model and small samples. The results show a
+direction, not the exact size of the effects.</p>
+<ul>
+<li><strong>Small samples.</strong> Three replicates per variant in
+Phase 1, three or four runs per arm, three or four replays per case.
+Only the cost halving on M18 (p = 0.006) is clear on its own; the other
+comparisons are indicative.</li>
+<li><strong>One codebase, one model.</strong> Everything was measured on
+SPARK RUN with Haiku. Other code or other models may behave
+differently.</li>
+<li><strong>The AC-14.2 fix was found after seeing the
+failures.</strong> The general rule (name the field the test reads)
+still has to be tested on fresh messages.</li>
+<li><strong>The consistency check is a model too.</strong> About a
+quarter of its flags on the hand-checked cases were too strict, and that
+hand check was done by the operator, not by an independent
+reviewer.</li>
+<li><strong>Tests are the spec’s shadow, not the spec.</strong> The spec
+says the best distance in OVERFLOW updates live. Four of the thirteen
+complete builds do not do it, and still pass all 165 tests, because no
+test checks it.</li>
+<li><strong>Costs</strong> are the API-equivalent figures reported by
+Claude Code for each call, not an invoice.</li>
+</ul>
+<h2 id="play-it-then-run-it">Play it, then run it</h2>
+<p>The game you can play is the build produced by one of the three v2
+runs. It passes all 165 tests and an automated playthrough on desktop
+and on a simulated phone, with no console errors. The only change made
+by hand: two tap-to-start buttons, because the spec only defined
+keyboard controls and you could not start a game on a phone.</p>
+<ul>
+<li><strong>Play SPARK RUN:</strong> <a
+href="https://popoloni.github.io/articles/play/spark-run/">popoloni.github.io/articles/play/spark-run</a></li>
+<li><strong>Controls:</strong> Enter or <em>Play SPARK RUN</em> for the
+classic maze; E or <em>Play OVERFLOW</em> for the endless mode. Arrows
+or WASD to move (swipe or the on-screen pad on a phone), V to toggle the
+3D view, C to change camera.</li>
+</ul>
+<p>The companion package, <strong>three-loop-v2</strong>, contains the
+controller with all three loops, the dreaming and spec-check code, the
+spec, the 165 hidden tests and the 3D game the runs start from. One v2
+run from M13 to M20 costs roughly a dollar of Haiku usage. Point it at
+the seed, go to sleep, and read the governance log in the morning.</p>
+<ul>
+<li><strong>Code:</strong> <a
+href="https://github.com/popoloni/articles/tree/main/Medium/261128_three_loops_tested">the
+companion folder on GitHub</a>, with a guide to running it in its
+README.</li>
+<li><strong>Full data:</strong> every hash-chained governance log, cost
+ledger, memory store and dream from the experiment is in its <a
+href="https://github.com/popoloni/articles/tree/main/Medium/261128_three_loops_tested/evidence">evidence
+folder</a>, with the analysis scripts that turn them into the numbers
+above.</li>
+</ul>
+<p>In the first article I wrote that the real objective is not to
+engineer agents that never fail, but to engineer systems that extract
+value from failure without endlessly paying for it.</p>
+<p>Real agents taught me the corollary. The most valuable failures were
+not the agent’s. They were mine: a sentence in a test, a number I made
+up, a gate that measured noise. <strong>Build loops that can surface
+those failures, and keep a human close enough to fix them.</strong></p>
+<h2 id="go-deeper-loop-engineering-for-ai-agents">Go deeper: <em>Loop
+Engineering for AI Agents</em></h2>
+<p>This experiment put a third level of governance to the test. The
+loops underneath it are covered in full in my book, <a
+href="https://www.packtpub.com/en-it/product/loop-engineering-for-ai-agents-9781808766404"><strong>Loop
+Engineering for AI Agents</strong></a>, published by Packt, where they
+are designed, built, costed and chosen one chapter at a time:</p>
+<ul>
+<li><strong>Foundations and critical assessment:</strong> contracts that
+turn an objective into bounded, verifiable work, and governance
+templates for deciding when a loop deserves trust. In this experiment,
+the frozen spec and the hidden tests played that role.</li>
+<li><strong>The organization becomes a loop:</strong> who owns which
+decision once loops do the work. Here, the decisions that mattered most
+(a test message, a threshold) were exactly the ones no loop could
+make.</li>
+<li><strong>The economics of loop engineering:</strong> economic models
+and a worked case for the question behind this article’s break-even:
+when does autonomy pay for itself?</li>
+<li><strong>The Ralph loop:</strong> the controller behind Loop 1, taken
+seriously, with working listings.</li>
+<li><strong>Building a full local AI loop:</strong> control policies and
+local models, assembled into a complete stack.</li>
+<li><strong>Choosing the right loop:</strong> mechanisms matched to use
+cases, so you build the loop your problem needs rather than the one in
+fashion.</li>
+</ul>
+<p>Every chapter has companion material (listings, templates and
+figures) in the book’s <a
+href="https://github.com/popoloni/loopeng4aiagents">GitHub
+repository</a>.</p>
+<p>If this article made you want to run loops on your own code rather
+than just read about them, start there.</p>
+<p><strong>→ <a
+href="https://www.packtpub.com/en-it/product/loop-engineering-for-ai-agents-9781808766404">Get
+<em>Loop Engineering for AI Agents</em> from Packt</a></strong></p>
+<h3 id="references">References</h3>
+<ul>
+<li>Papalini, E. (2026). <em>Beyond the Loop: The Three-Loop
+Architecture for AI Agents.</em> <a
+href="https://popoloni.github.io/articles/read/three-loop-architecture-for-ai-agents/">Article</a>
+· <a
+href="https://github.com/popoloni/articles/tree/main/Medium/261127_three_loop_engineering">Companion</a>.</li>
+<li>Papalini, E. <em>Loop Engineering for AI Agents.</em> Packt. <a
+href="https://www.packtpub.com/en-it/product/loop-engineering-for-ai-agents-9781808766404">Book</a>
+· <a href="https://github.com/popoloni/loopeng4aiagents">Companion
+repository</a>.</li>
+<li>Anthropic. <a
+href="https://platform.claude.com/docs/en/managed-agents/dreams">Dreams</a>,
+Claude Managed Agents documentation.</li>
+<li>Anthropic. <a href="https://code.claude.com/docs/en/headless">Run
+Claude Code programmatically</a> (<code>claude -p</code>).</li>
+<li><a href="https://pacman.fandom.com/wiki/Pac-Man_256">Pac-Man
+256</a>, the endless game that inspired OVERFLOW.</li>
+</ul>
+</article></div><section class="related"><h2>Keep reading</h2><a href="../three-loop-architecture-for-ai-agents/">Beyond the Loop: The Three-Loop Architecture for AI Agents</a><a href="../reliable-software-with-ai-coding-agents/">How to Build Reliable Software with AI Coding Agents</a><a href="../artifactory-and-agent-coordination/">The Agents Didn’t Need a Chat Room. They Had Artifactory.</a><a href="../../">Browse all articles →</a></section></div></main><footer>Independent writing by Enrico Papalini · <a href="../../feed.xml">RSS</a> · <a href="https://popoloni.github.io/about.html">About</a></footer></body></html>

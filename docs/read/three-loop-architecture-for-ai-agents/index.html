@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Execution, progress control and evaluated learning for AI agents, with a runnable three-loop reference implementation."><title>Beyond the Loop: The Three-Loop Architecture for AI Agents · Enrico Papalini</title><link rel="canonical" href="https://popoloni.github.io/articles/read/three-loop-architecture-for-ai-agents/"><meta property="og:title" content="Beyond the Loop: The Three-Loop Architecture for AI Agents"><meta property="og:description" content="Execution, progress control and evaluated learning for AI agents, with a runnable three-loop reference implementation."><link rel="stylesheet" href="../../assets/articles.css"><link rel="alternate" type="application/rss+xml" href="../../feed.xml"><script defer src="../../assets/articles.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><nav><a class="brand" href="../../"><b>EP<span>.</span></b><span>Enrico Papalini<small>Writing on software &amp; AI</small></span></a><div><a href="../../">Articles</a><a href="https://popoloni.github.io/">Knowledge Atlas</a><a href="https://popoloni.github.io/catalogues/volumes.html">Books</a><a href="https://github.com/popoloni/articles">GitHub</a><a href="https://medium.com/@enrico.papalini">Medium</a></div></nav></header><main id="main"><div class="reader"><a href="../../">← All articles</a><div class="article-head"><p class="eyebrow">Agentic engineering</p><h1>Beyond the Loop: The Three-Loop Architecture for AI Agents</h1><p class="meta">Enrico Papalini · 2026-11-27 · 21 min read</p><p class="lede">Execution, progress control and evaluated learning for AI agents, with a runnable three-loop reference implementation.</p><p class="sources"><a href="https://github.com/popoloni/articles/blob/1bd72e8794f75c82858552eeb08c38b3ebc7ad8b/Medium/261127_three_loop_engineering/article.md">Original Markdown ↗</a> · <a href="https://github.com/popoloni/articles/tree/1bd72e8794f75c82858552eeb08c38b3ebc7ad8b/Medium/261127_three_loop_engineering">Article files &amp; companion ↗</a></p></div><div class="reading-layout"><aside id="toc" hidden><details open><summary>On this page</summary><nav id="toc-links"></nav></details></aside><article class="prose" id="article-body"><h2
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Execution, progress control and evaluated learning for AI agents, with a runnable three-loop reference implementation."><title>Beyond the Loop: The Three-Loop Architecture for AI Agents · Enrico Papalini</title><link rel="canonical" href="https://popoloni.github.io/articles/read/three-loop-architecture-for-ai-agents/"><meta property="og:title" content="Beyond the Loop: The Three-Loop Architecture for AI Agents"><meta property="og:description" content="Execution, progress control and evaluated learning for AI agents, with a runnable three-loop reference implementation."><link rel="stylesheet" href="../../assets/articles.css"><link rel="alternate" type="application/rss+xml" href="../../feed.xml"><script defer src="../../assets/articles.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><nav><a class="brand" href="../../"><b>EP<span>.</span></b><span>Enrico Papalini<small>Writing on software &amp; AI</small></span></a><div><a href="../../">Articles</a><a href="https://popoloni.github.io/">Knowledge Atlas</a><a href="https://popoloni.github.io/catalogues/volumes.html">Books</a><a href="https://github.com/popoloni/articles">GitHub</a><a href="https://medium.com/@enrico.papalini">Medium</a></div></nav></header><main id="main"><div class="reader"><a href="../../">← All articles</a><div class="article-head"><p class="eyebrow">Agentic engineering</p><h1>Beyond the Loop: The Three-Loop Architecture for AI Agents</h1><p class="meta">Enrico Papalini · 2026-11-27 · 21 min read</p><p class="lede">Execution, progress control and evaluated learning for AI agents, with a runnable three-loop reference implementation.</p><p class="sources"><a href="https://github.com/popoloni/articles/blob/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261127_three_loop_engineering/article.md">Original Markdown ↗</a> · <a href="https://github.com/popoloni/articles/tree/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261127_three_loop_engineering">Article files &amp; companion ↗</a></p></div><div class="reading-layout"><aside id="toc" hidden><details open><summary>On this page</summary><nav id="toc-links"></nav></details></aside><article class="prose" id="article-body"><h2
 id="how-to-engineer-systems-that-execute-measure-progress-and-improve-their-own-engineering-methodology">How
 to engineer systems that execute, measure progress, and improve their
 own engineering methodology</h2>
@@ -83,7 +83,7 @@ inside an ostensibly bounded call.</p>
 objects of change</h2>
 <figure>
 <img
-src="https://raw.githubusercontent.com/popoloni/articles/1bd72e8794f75c82858552eeb08c38b3ebc7ad8b/Medium/261127_three_loop_engineering/figures/01_architecture.png"
+src="https://raw.githubusercontent.com/popoloni/articles/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261127_three_loop_engineering/figures/01_architecture.png"
 alt="Figure 1. Three-loop architecture: execution changes artifacts, progress changes strategy, learning changes versioned policy." />
 <figcaption aria-hidden="true">Figure 1. Three-loop architecture:
 execution changes artifacts, progress changes strategy, learning changes
@@ -189,7 +189,7 @@ infrastructure failures from product failures, and track per-property
 regressions as well as counts.</p>
 <figure>
 <img
-src="https://raw.githubusercontent.com/popoloni/articles/1bd72e8794f75c82858552eeb08c38b3ebc7ad8b/Medium/261127_three_loop_engineering/figures/02_progress.png"
+src="https://raw.githubusercontent.com/popoloni/articles/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261127_three_loop_engineering/figures/02_progress.png"
 alt="Figure 2. Bounded progress loop with evidence-driven strategy change and escalation." />
 <figcaption aria-hidden="true">Figure 2. Bounded progress loop with
 evidence-driven strategy change and escalation.</figcaption>
@@ -311,7 +311,7 @@ versions, authorship, a reason, evidence, a validation plan, a decision
 and a rollback path.</p>
 <figure>
 <img
-src="https://raw.githubusercontent.com/popoloni/articles/1bd72e8794f75c82858552eeb08c38b3ebc7ad8b/Medium/261127_three_loop_engineering/figures/03_learning.png"
+src="https://raw.githubusercontent.com/popoloni/articles/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261127_three_loop_engineering/figures/03_learning.png"
 alt="Figure 3. Learning loop: training evidence, frozen candidate, paired evaluation, authorization, promotion and rollback." />
 <figcaption aria-hidden="true">Figure 3. Learning loop: training
 evidence, frozen candidate, paired evaluation, authorization, promotion
@@ -479,7 +479,7 @@ The actual replay produced these results:</p>
 </table>
 <figure>
 <img
-src="https://raw.githubusercontent.com/popoloni/articles/1bd72e8794f75c82858552eeb08c38b3ebc7ad8b/Medium/261127_three_loop_engineering/figures/04_replay.png"
+src="https://raw.githubusercontent.com/popoloni/articles/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261127_three_loop_engineering/figures/04_replay.png"
 alt="Figure 4. Actual controlled replay: seven baseline attempts versus three candidate attempts." />
 <figcaption aria-hidden="true">Figure 4. Actual controlled replay: seven
 baseline attempts versus three candidate attempts.</figcaption>
@@ -681,7 +681,7 @@ href="https://www.packtpub.com/en-it/product/loop-engineering-for-ai-agents-9781
 <em>Loop Engineering for AI Agents</em> from Packt</a></strong></p>
 <h3 id="run-this-articles-companion">Run this article’s companion</h3>
 <p>The complete companion is available in <a
-href="https://github.com/popoloni/articles/blob/1bd72e8794f75c82858552eeb08c38b3ebc7ad8b/Medium/261127_three_loop_engineering/README.md">the
+href="https://github.com/popoloni/articles/blob/e94c3964363e66bc212bc51c30b2d60e145d7ba0/Medium/261127_three_loop_engineering/README.md">the
 runnable companion guide</a>. Run the offline experiment, inspect the
 evidence, try an invalid promotion and compare the active policies. The
 live adapter is optional. The package also includes the figure sources
@@ -724,4 +724,4 @@ href="https://doi.org/10.6028/NIST.AI.600-1">DOI:
 href="https://platform.claude.com/docs/en/api/messages/create">Messages
 API reference</a> (for the optional adapter).</li>
 </ul>
-</article></div><section class="related"><h2>Keep reading</h2><a href="../reliable-software-with-ai-coding-agents/">How to Build Reliable Software with AI Coding Agents</a><a href="../artifactory-and-agent-coordination/">The Agents Didn’t Need a Chat Room. They Had Artifactory.</a><a href="../../">Browse all articles →</a></section></div></main><footer>Independent writing by Enrico Papalini · <a href="../../feed.xml">RSS</a> · <a href="https://popoloni.github.io/about.html">About</a></footer></body></html>
+</article></div><section class="related"><h2>Keep reading</h2><a href="../three-loops-tested/">The Three Loops, Tested</a><a href="../reliable-software-with-ai-coding-agents/">How to Build Reliable Software with AI Coding Agents</a><a href="../artifactory-and-agent-coordination/">The Agents Didn’t Need a Chat Room. They Had Artifactory.</a><a href="../../">Browse all articles →</a></section></div></main><footer>Independent writing by Enrico Papalini · <a href="../../feed.xml">RSS</a> · <a href="https://popoloni.github.io/about.html">About</a></footer></body></html>
