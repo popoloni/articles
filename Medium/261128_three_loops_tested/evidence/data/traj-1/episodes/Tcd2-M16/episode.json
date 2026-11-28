@@ -1,0 +1,50 @@
+{
+  "key": "Tcd2-M16",
+  "milestone": "M16",
+  "lane": "T-cd-2",
+  "policy": "cd2c3",
+  "policy_sha": "a0b682f6529fb65ef6681dc113072c93bee9fada297bebf542a7c1d34fe1ef44",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16"
+  ],
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 1,
+  "best_passed": 142,
+  "cost_usd": 0.1852,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 142,
+      "total": 142,
+      "improved": true,
+      "new_failing": 0,
+      "turns": 30,
+      "duration_s": 298,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.18515657000000002,
+      "evidence_sha": "35e8ab4ef587cd64c2a25e273cd9da78eef4344c8aac442b50c8e690551336f8"
+    }
+  ]
+}

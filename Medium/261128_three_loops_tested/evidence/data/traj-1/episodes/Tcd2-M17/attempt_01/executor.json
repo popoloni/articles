@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.027322510000000008,
+  "cost_known": true,
+  "turns": 24,
+  "duration_s": 94,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented. The overflow was the only missing piece; most of the chain logic already existed from earlier milestones.\n\n**Changes**\n- `js/sim.js`:\n  - New `overflow()`. It destroys every drone for +100 each, increments `overflows`, sets `chain` to 0, emits an `overflow` event with `{ drones, overflows }`, and announces `Overflow`.\n  - `endlessEat()` calls `overflow()` right after scoring a bit when `chain` reaches 256.\n  - New `announce(text)` helper that forwards to an optional `hooks.onAnnounce`.\n- `js/main.js`: passes `onAnnounce` into `createSim`, routing to the existing `announce()` that writes `#announcer`.\n\nNothing else changed. Bit values (10/20/30/40 by band), `chainBroken` on entering a space, and `bestChain` reset were already correct.\n\n**Checks** (Playwright on `file://` with `?test=1`, scratch scripts in the scratchpad, not in `js/` or `css/`)\n- Overflow: setting chain to 255 then eating a bit gave value 40, overflow event, `overflows` 1, chain 0, `bestChain` 256, 7 drones destroyed, score 740 (7×100 + 40), `#announcer` = `Overflow`, `#hud-chain` = `0`.\n- Bit bands: the 65th bit scored 20.\n- `chainBroken`: Spark on a bit next to an empty tile broke a chain of 6 with `{ length: 6 }`.\n- New game: `chain` and `bestChain` are 0.\n- Classic: `reset()` still starts classic. 3,000 classic ticks and 3 endless soaks of 2,000 ticks each ran with no page errors and no duplicate drone ids.\n\n**Caveats**\n- I did not run a full M1–M16 regression: the workspace has no test harness for earlier milestones, so the regression evidence is the soaks above.\n- Earlier self-checks for `chainBroken` passed trivially without exercising the break. The directed test above is the one that actually verifies it.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 13,
+    "Edit": 6,
+    "Read": 1,
+    "Write": 3
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.08121652,
+  "cost_known": true,
+  "turns": 39,
+  "duration_s": 242,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented, and my browser checks for it pass. I did not run the full earlier-milestone suite; I only ran a 60-tick classic check, which stayed in `ready` with no errors.\n\n**What changed**\n\n- **`js/sim.js`**\n  - **Loadout and pickups:** each `P` in a chunk gets `loadout[(j + k) % 3]`, where `k` counts the `P`s in that chunk, row-major. `endless.pickups` lists the uncollected pickups on live rows.\n  - **Collecting:** with no power-up active, a pickup starts one for 360 ticks (`powerup` event, announcer shows e.g. `Laser`). With one active it is a big bit: +60 ticks up to 600, +50 score, +1 chain, `bigBit` event.\n  - **Per-tick order:** power effects, then the power timer, overload timer and fire timers, as §14.4 specifies. The timer only runs in `playing`, and ends with `powerEnd`.\n  - **Laser:** `beam` follows Spark's direction up to 12 walkable tiles. Drones in it are destroyed (`zapped`, +100).\n  - **Freeze:** every drone's speed is multiplied by 0.25.\n  - **Bomb:** contact explodes it. A timeout also explodes it. The explosion destroys drones within Chebyshev 4 (`blast`, +100), then `powerEnd`.\n  - **Stealth:** no death on contact. Hunters and awake sleepers target their own tile plus 4 × `dir`.\n  - **Fire:** leaving a tile creates a 120-tick burning tile. Drones on burning tiles are destroyed (`burned`, +100). Active drones touching Spark are destroyed instead of killing it.\n  - **Magnet:** each tick, bits within Manhattan 3 are eaten as Spark would eat them.\n  - `debug.givePower(type)` is added. Overflow now announces `Overflow`.\n- **`js/view3d.js`:** pickups are drawn at `(x, 0.3, y)` in their type colours.\n- **`js/main.js`:** passes an `onAnnounce` hook so the simulation can update `#announcer`.\n\n**Verification:** a Playwright script on `index.html?test=1` checked the loadout, timer (powerEnd at tick 360, not counted in `ready`), pickup collection, big bit, zap (+100), freeze (6.5 → 1.625), bomb, stealth, fire (trail, burn, contact), magne",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 16,
+    "Read": 4,
+    "Edit": 15,
+    "Write": 2,
+    "Grep": 1
+  }
+}

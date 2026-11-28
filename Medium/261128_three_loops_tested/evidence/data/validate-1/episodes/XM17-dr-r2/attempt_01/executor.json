@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.02703738,
+  "cost_known": true,
+  "turns": 27,
+  "duration_s": 82,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented, and the overflow path checks out in a browser. Most of the chain logic was already in `js/sim.js`. The one missing piece was the `#announcer` message.\n\n**What I changed**\n- `js/sim.js`: `overflow()` now calls a new optional `hooks.onAnnounce('Overflow')` after emitting the `overflow` event.\n- `js/main.js`: passes `onAnnounce: announce` to `SparkSim.create`, so the announcer text reaches `#announcer`.\n\n**What was already there and I checked**\n- Bit values follow `10 × (1 + floor((chain − 1) / 64))`. A bit at chain 65 gives 20.\n- An empty tile breaks the chain and emits `chainBroken` with the length. A break test by real movement emitted `chainBroken` with length 1.\n- At 256 the overflow adds +100 per drone, sets `overflows` to 1 and resets `chain` to 0. The event order is `bit`, `overflow`, `bit`.\n- `bestChain` keeps the maximum. A new game starts with `chain` and `bestChain` at 0.\n- `#hud-chain` shows the chain text in endless games and stays hidden in classic games.\n\n**Checks run**\n- Playwright on `file://…/index.html?test=1`: the overflow scenario gave `announcer` = `Overflow`, `#hud-chain` = `1` after the reset, and no page errors.\n- Syntax check passes for `js/sim.js` and `js/main.js`. The grep for `https?://`, `Math.random`, `eval` and `new Function` finds nothing in the shipped files.\n\n**Not verified**\n- I did not run a full classic soak or the earlier milestone checks. The workspace has no test files, and my change is guarded to the overflow path.\n- I did not run any verifier-style tests, since I can't see them.\n\nScratch test scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-dr-M17-r2/5fb81afd-e4ea-4aea-970b-ba8972b622eb/scratchpad/m17.js` and `/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-dr-M17-r2/5fb81afd-e4ea-4aea-970b-ba8972b622eb/scratchpad/m17b.js`, outside the game directory.",
+  "permission_denials": 5,
+  "tool_calls": {
+    "Bash": 19,
+    "Edit": 5,
+    "Write": 2
+  }
+}

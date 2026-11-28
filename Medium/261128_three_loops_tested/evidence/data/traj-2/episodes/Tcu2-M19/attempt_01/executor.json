@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.030083379999999993,
+  "cost_known": true,
+  "turns": 26,
+  "duration_s": 130,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented. All six acceptance criteria pass in my headless Chromium checks over `file://`, with no page errors. I did not run the classic regression suite for earlier milestones beyond checking that Enter still starts the classic game and that classic game-over behaviour is unchanged.\n\n**Changes**\n\n- **`js/sim.js`**\n  - `KeyE` on the title starts an endless game (seed 1, default loadout, phase `ready`).\n  - Best distance is now a game-wide value, `s.bestDistance`. It updates as distance grows, is exposed as `endless.bestDistance`, and carries across games.\n- **`js/main.js`**\n  - Loads `sparkrun.bestDistance` on start-up. Only a plain non-negative integer is accepted; anything else (`abc`, `-5`, `1.5`) is ignored.\n  - Saves the best distance when it changes.\n  - Title overlay shows `OVERFLOW`, a hint to press `E`, and `BEST DISTANCE n` when above 0.\n  - Endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`.\n  - Endless game-over announces `Distance n`. Classic game-over still announces `Game over`.\n  - The overlay cache key now includes the mode and, on game-over, distance and score, so the endless overlay refreshes correctly.\n\n**Checks run**\n\n- Title shows `OVERFLOW`; `KeyE` starts endless; `Enter` starts classic.\n- Endless play in real time: Spark moves north, the glitch moves north, no errors. A 3D view run also advances.\n- Pause freezes the endless game, including the glitch.\n- D-pad and swipe set the steering direction in the endless game.\n- Game-over shows the expected text; `#announcer` reads `Distance 8`; `sparkrun.bestDistance` is stored as `8`.\n- After a reload the title shows `BEST DISTANCE 8`; invalid stored values are ignored; `Enter` returns to the title.\n\nTwo of my first-pass checks failed because my expectations were wrong, not the game. Spark's upward move from the start stops at y=-5 (the wall at y=-6). The glitch moves toward smaller `glitchY`. Both are correct per the spec.\n\nI did not run the 2D/3D play check at the same",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 3,
+    "Edit": 10,
+    "Write": 3
+  }
+}

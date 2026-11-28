@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.01941727,
+  "cost_known": true,
+  "turns": 24,
+  "duration_s": 70,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is done. The change is in `js/sim.js`, and I checked it with a Node harness. The verifier's run is what counts, and I have not seen it.\n\n**Changes in `js/sim.js`:**\n- **Catch-up speed (AC-14.2):** `glitchSpeed` now reports the effective rate of each playing tick, including the ×3 during catch-up. Movement is unchanged: `glitchY -= rate / 60`. This is the reading that passed the verifier in an earlier attempt, and it is the one your failure line calls for. The spec text says `glitchSpeed` reports `v`, so this is a judgment call; say if you want the base value instead.\n- **`setChain(n)` hook (§14.10):** added. It sets `chain` (floored, minimum 0) and does nothing in classic mode. It emits no events and changes no score.\n\n**Checks I ran:**\n- Node harness (scratchpad `check14.js`), all passing: glitch starts at 6 with speed 2, doesn't move outside `playing`, moves 2 tiles in 60 playing ticks, catch-up delta is 6/60 per tick, speed is 6 at playTicks 9601 and 18 during catch-up at the cap, `freezeGlitch` stops movement but still kills, kill ignores `invulnerable`, and the hooks exist.\n- Classic smoke test (scratchpad `classic14.js`): 3000 classic ticks with no errors, `endless` is null, and the endless-only hooks leave state unchanged.\n- `sim.js` passes `node --check`, and there are no banned tokens in `js/` or `index.html`.\n\n**Not done:**\n- I didn't run the browser/Playwright or 3D checks, and I didn't run M1–M13 beyond the classic smoke test.\n- `spawnDrone` and `givePower` from §14.10 are not present. They are outside M14 and depend on drones and power-ups.\n- The memory notes mention `js/endless.js`, but it isn't in the workspace and `index.html` doesn't load it. The endless templates and generator are inside `sim.js`, so nothing is missing for M14.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 15,
+    "Edit": 5,
+    "Write": 2,
+    "Grep": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.20586384000000002,
+  "cost_known": true,
+  "turns": 47,
+  "duration_s": 316,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented in `js/sim.js`. My own Playwright self-check passes every M18 criterion, the classic regression checks and a 20,000-tick endless soak with no page errors. The verifier decides acceptance.\n\n**What changed (only `js/sim.js`):**\n- **Pickups and loadout (AC-18.1):** each `P` in a generated chunk gets `loadout[(j + k) % 3]` in row-major order. `pickups` lists uncollected pickups on live rows in generation order.\n- **Collection (AC-18.2):** a first pickup activates the power-up for 360 `playing` ticks, emits `powerup` and announces the capitalised name. The timer ends with `powerEnd`. A pickup while one is active is a big bit: +60 ticks (cap 600), +50 score, chain +1, event `bigBit`.\n- **Effects (step 4 of the endless tick):**\n  - Laser: `beam` follows Spark's direction for up to 12 walkable tiles. Drones in it are destroyed (`zapped`, +100).\n  - Freeze: drone speeds are multiplied by 0.25.\n  - Bomb: contact explodes (radius 4, `blast`, +100 each) and ends the bomb. It also explodes at timeout.\n  - Stealth: active drones do not kill on contact.\n  - Fire: the tile Spark leaves burns for 120 ticks. Drones on burning tiles and drones in contact are destroyed.\n  - Magnet: bits within Manhattan 3 are eaten each tick through the normal chain and score path.\n- **Hook:** `debug.givePower(type)` activates a power-up as if collected.\n- **Renderer fix:** the 2D and 3D renderers read the internal endless state, not the snapshot. `pickups` and `beam` are now also kept on that state, so AC-18.7 pickups actually draw.\n\n**Choices where the spec was silent:**\n- A big bit does not increase `bitsEaten`.\n- Fire contact emits `burned`.\n- The bomb is checked before `invulnerable` on contact.\n- The collecting tick also counts down, so `ticksLeft` reads 359 right after collection.\n- Fire tiles are only recorded while the fire power is active. They keep burning after it ends.\n- 2D rendering does not draw beams or fire tiles; the spec does not require it.\n\n**Not chec",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 21,
+    "Edit": 23,
+    "Write": 2
+  }
+}

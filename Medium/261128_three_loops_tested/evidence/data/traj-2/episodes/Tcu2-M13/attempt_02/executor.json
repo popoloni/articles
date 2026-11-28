@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.09336478999999998,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 118,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is done in `js/sim.js`: the verifier's `S.debug.clearDrones is not a function` crash is fixed, and the endless-world checks for AC-13.1 to AC-13.7 pass in my own headless Chromium runs. The verifier makes the final call.\n\n**Changes (one file, `js/sim.js`):**\n- **Added `debug.clearDrones()`.** In the endless game it empties the drone list with no events or score. In the classic game it does nothing, so the four classic drones stay as section 6 requires. This is what was crashing AC-13.4, 13.5 and 13.6.\n- **Guarded `debug.eatBits(n)` in the endless game.** It now returns without touching the empty classic tile array, which would otherwise throw a TypeError.\n\nNothing else changed. `index.html`, `css/` and the other `js/` files are untouched, and `SPEC.md` is untouched.\n\n**What I checked (scratch scripts in the scratchpad folder, not in the deliverables):**\n- **AC-13.1:** endless reset gives `gameMode` endless, lives 1, level 1, `bitsRemaining` −1, and all 17 `endless` fields with `topRow` −47 and `viewTop` −22. Classic reset gives `endless: null`. `SparkRun.endless.tileAt` exists.\n- **AC-13.2:** the chunk sequence matches the `mulberry32(seed + 1000)` rule for seeds 1, 2, 7 and 12345.\n- **AC-13.3:** `tileAt` returns template characters on generated rows. It returns `null` for `y > 0`, for `x` outside 0–26, and for ungenerated rows.\n- **AC-13.4:** `topRow > player.y − 40` was false on all 1,500 ticks checked. Generation stopped at three chunks and logged three `chunk` events.\n- **AC-13.5:** Spark starts at (13, −2) facing up, moving at speed 7.5. It stays inside the walls, with no tunnel.\n- **AC-13.6:** bits score 10 each at the start of a chain, with `bit` events carrying `value` and `chain`. A core scores 50 and starts an overload with 360 ticks.\n- **AC-13.7:** the same seed and inputs give identical state, and different seeds diverge. A classic reset after an endless game matches a fresh page except for `highScore`, which keeps the endless score as section 7.11 r",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 7,
+    "Read": 4,
+    "Grep": 1,
+    "Edit": 2,
+    "Write": 4
+  }
+}

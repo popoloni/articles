@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.038188360000000005,
+  "cost_known": true,
+  "turns": 25,
+  "duration_s": 117,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is in place. The verifier's crash came from `S.debug.clearDrones` missing, and I added it along with the other 14.10 debug hooks. I checked every M13 criterion with a Playwright script outside the deliverable folders, and I did not run the verifier's tests.\n\n**What I changed (all in `js/sim.js`):**\n- **Debug hooks (14.10):** added `clearDrones()`, `spawnDrone(type, x, y, dir?)`, `setGlitch(y)`, `setChain(n)` and `givePower(type)`. All of them are no-ops outside an endless game.\n- **Endless drone handling:** `setDrone` accepts an endless drone's `id`, and endless drones report their `id` in `getState()`.\n- **Flags:** `setFlags` accepts `freezeGlitch`, and it resets with the other flags.\n\n**Checks (all pass in Chromium, no page errors):**\n- **AC-13.1:** endless reset gives `gameMode` endless, `lives` 1, `level` 1, `bitsRemaining` −1, all 17 `endless` fields with `topRow` −47 and `viewTop` −22. `tileAt` exists. A classic reset gives `endless: null`.\n- **AC-13.2:** the chunk sequence matches the `mulberry32(seed + 1000)` rule for seeds 1, 2, 7, 42 and 1000.\n- **AC-13.3:** `tileAt` returns template characters, and `null` for `y > 0`, for `x` outside 0–26 and for ungenerated rows.\n- **AC-13.4:** `topRow > y − 40` stays false across 1500 ticks, with 3 chunks and 3 `chunk` events at start.\n- **AC-13.5:** Spark starts at (13, −2) facing up and enters play after 120 ticks. Spark stops at the wall at (13, −5) because the template has a wall at (13, −6), which is the 5.6 rule. A verifier that expects 7.5 tiles/s along a blocked column will fail for that reason, not because of the movement code.\n- **AC-13.6:** bits score 10 each with `chain` 1, 2, 3 and `bitsEaten` increments. A core's path (score 50, overload) is in the code but I did not exercise it.\n- **AC-13.7:** the same seed and inputs give identical states, different seeds differ, and a classic reset after an endless game matches a fresh classic reset.\n\nThe classic game still advances normally, and endless pause works",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 12,
+    "Read": 3,
+    "Edit": 7,
+    "Write": 1,
+    "Grep": 1
+  }
+}

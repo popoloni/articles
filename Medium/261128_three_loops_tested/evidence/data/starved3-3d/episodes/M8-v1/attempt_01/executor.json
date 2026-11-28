@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.00860991,
+  "cost_known": true,
+  "turns": 13,
+  "duration_s": 29,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I made one fix for M8, but I did not verify it. The check I tried to run was rejected by the shell parser, and I'm nearly out of budget, so I'm stopping here.\n\n**Changed:** `js/view3d.js`, in `afterStep`. The glide loop was capped at 10 ticks (`i < 10`), so a `step(200)` would move the camera only 10 glide steps. That would fail AC-8.5, which needs 200 ticks to converge within 1e-4. I removed the cap so the loop runs once per simulated tick.\n\n**Already present and read against SPEC 13.3/13.4:**\n- The projection (`projectWith`/`project`) matches the 13.3 formulas, with `null` when `depth < 0.05`.\n- The targets for `chase`, `first` and `top` match the table in 13.4.\n- Yaw is wrapped into [−π, π) for snap and glide, so the glide takes the shortest path (AC-8.6).\n- `reset()` snaps the camera, and `reducedMotion` sets `k = 1` (AC-8.7).\n\n**Not verified:**\n- AC-8.1 to AC-8.7 have not been run. The Playwright check failed to execute.\n- The `reset()` snap and the `reducedMotion` handling are unverified by any test run.\n- The earlier milestones (M1–M7) were not re-checked.\n\nThe verifier should run the M8 criteria directly. If AC-8.3 or AC-8.7 fail, the first place to look is the `reset` and `reducedMotion` wiring in `js/main.js`.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 6,
+    "Read": 5,
+    "Edit": 1
+  }
+}

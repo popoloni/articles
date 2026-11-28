@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.04176109,
+  "cost_known": true,
+  "turns": 35,
+  "duration_s": 139,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is in place and my checks pass, but the independent verifier has the final say. The three failures it reported (AC-13.4, 13.5, 13.6) all came from the missing `debug.clearDrones`, which I added.\n\n**What changed (all in `js/sim.js`):**\n- **`debug.clearDrones()`**: added. In the endless game it empties the drone list. It does nothing in the classic game, so the classic four-drone behaviour is untouched.\n- **`debug.setGlitch(y)` and `debug.setChain(n)`**: added from section 14.10. Both are no-ops in the classic game.\n- **`setFlags({ freezeGlitch })`**: added. When set, the glitch stops moving but still kills on contact.\n\nMost of the M13 endless world was already in the code (chunk generation, `tileAt`, the endless state object, movement and bit/core scoring), so I did not rewrite it.\n\n**My checks:** I wrote a Playwright script at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-4-lanes-T-v2-3/f68c6b82-8351-4516-8e59-a0f7f338007d/scratchpad/check_m13.js`, outside the deliverable folders. All 24 checks pass, covering AC-13.1 to 13.7 and a classic start sanity check, with no page errors. Two of my own early assertions were wrong (a tile I expected to be a wall was a bit, and Spark correctly stops at a wall during a speed check), so I corrected the test rather than the game. The chunk templates are all 27×16, and there are no `http(s)://` URLs in the deliverables.\n\n**Not done:** I did not run the earlier milestones' test suites, because they are not in this workspace. The classic start check is the only earlier-milestone regression check I ran. Endless drones, power-ups, overflow and the endless views are later milestones, so I left them alone.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 14,
+    "Grep": 3,
+    "Read": 5,
+    "Edit": 11,
+    "Write": 1
+  }
+}

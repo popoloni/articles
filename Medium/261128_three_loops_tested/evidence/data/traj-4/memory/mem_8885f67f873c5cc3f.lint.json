@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/codebase.md",
+      "store_quote": "`sparkrun.bestDistance` accepted only as a digit string.",
+      "spec_quote": "loaded on start-up (non-numeric values are ignored)",
+      "why": "SPEC §14.9 says only non-numeric stored values are ignored, so numeric values such as \"-3\" or \"2.5\" must be accepted. The store's digit-only rule rejects them, which defines the validity rule differently from the spec."
+    }
+  ],
+  "removed": [
+    "codebase.md: - M19 storage: `sparkrun.bestDistance` accepted only as a digit string. Overlay HTML is cache-compared, so text changes repaint. Game over shows `GAME OVER`, `D"
+  ],
+  "unmatched": []
+}

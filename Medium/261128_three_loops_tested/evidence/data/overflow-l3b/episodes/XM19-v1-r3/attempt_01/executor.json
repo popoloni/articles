@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.04978117999999999,
+  "cost_known": true,
+  "turns": 29,
+  "duration_s": 151,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented. My Playwright checks for every M19 criterion pass, and a sample of classic checks from earlier milestones still passes. The verifier's tests decide acceptance, so treat this as my own evidence only.\n\n**What changed**\n\n- **`js/sim.js`**: `KeyE` on the title starts an endless game (seed 1, default loadout, phase `ready`). `Enter`/`Space` still start the classic game.\n- **`js/main.js`**:\n  - Title overlay shows `SPARK RUN`, `OVERFLOW`, the `E` hint, and `BEST DISTANCE n` when it is above 0.\n  - Endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`. Classic game-over is unchanged.\n  - `#announcer` says `Distance n` when an endless game ends.\n  - `sparkrun.bestDistance` is loaded at start-up, saved on change and at game-over. Only whole numbers ≥ 0 are accepted; anything else is ignored.\n  - The overlay cache key now includes game mode and best distance, so the overlay can't show stale content.\n\n**Verification** (scratch scripts live in the session scratchpad, not in the project)\n\n- **M19, all six criteria**: passed. This covers real-time `file://` play in 2D and 3D (`KeyE`, north movement, glitch advancing), pause freezing Spark and the glitch, the d-pad and input steering, the game-over flow, the announcer, persistence across reload, and rejection of invalid stored values.\n- **Earlier milestones**: a sample of classic checks (AC-1.5, 1.7, 2.1, 6.1, 6.7, 6.8, 6.9) passed. I did not run the full suite for M1–M16.\n- No page errors, console errors or external requests were seen.\n\n**Things to know**\n\n- Spark starting at (13,-2) facing up stops at (13,-5). Template S has a wall at (13,-6), so this is correct under 5.6. I changed my checks to match and confirmed that arrows steer at that corridor.\n- This directory is not a git repository, so I did not commit anything.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 14,
+    "Read": 3,
+    "Edit": 9,
+    "Write": 2
+  }
+}

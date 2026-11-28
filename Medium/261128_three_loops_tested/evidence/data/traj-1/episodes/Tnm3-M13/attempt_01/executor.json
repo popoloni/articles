@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.16374050000000004,
+  "cost_known": true,
+  "turns": 36,
+  "duration_s": 219,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is implemented. Every AC-13 check I ran passes, and the classic checks I re-ran still pass with no page errors.\n\n**What changed**\n\n- **`js/endless-templates.js`** (new): the seven chunk templates (`S`, `A`–`F`). I generated this file from SPEC §14.11 with a script rather than retyping them. The script checks each template is 16 rows of 27 characters, and the file contains no `http` URLs.\n- **`js/sim.js`**:\n  - `reset({ mode: 'endless' })` gives `gameMode: 'endless'`, lives 1, level 1, `bitsRemaining` −1, and the endless state with every §14.10 field. Spark starts at (13, −2) facing up, and the mode is `chase` with `modeTicksLeft` −1.\n  - Chunk generation follows §14.2: chunk 0 is `S`, later chunks use `mulberry32(seed + 1000)`, and generation runs after every tick and in `debug.setPlayer`. Each generated chunk logs a `chunk` event.\n  - `tileAt` returns template characters (drone markers become `.`), and `null` for rows `y > 0`, for `x` outside 0–26, and for rows not generated yet or discarded.\n  - Endless play eats bits for 10 × the chain band value, increments `bitsEaten`, and logs `bit` events with `value` and `chain`. Cores score 50 and start a 360-tick overload. Chains break on entering an empty tile.\n  - The classic paths are unchanged except for early branches on `gameMode`. A classic `reset()` after an endless game matches a fresh classic state exactly.\n- **`js/main.js`**: exposes `SparkRun.endless.tileAt`.\n- **`index.html`**: loads `js/endless-templates.js` before `js/sim.js`.\n\n**Checks run.** I used a Playwright harness (outside the project). It covered AC-13.1 to 13.7, `step(3600)` timing, and a classic regression of AC-1.7 and AC-2.1. Everything passed with no page errors. One of my own checks for AC-13.4 was written wrongly and failed, but the underlying condition holds: after 800 ticks, `topRow` is −47 and Spark is at y −5.\n\n**Choices and gaps to know about**\n\n- **Spark stops at (13, −5).** Chunk 0 has a wall at (13, −6), so a 60-tick run north stop",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 2,
+    "Write": 2,
+    "Edit": 22
+  }
+}

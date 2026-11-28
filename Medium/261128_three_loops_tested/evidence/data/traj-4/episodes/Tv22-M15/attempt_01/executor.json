@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.21818970000000001,
+  "cost_known": true,
+  "turns": 41,
+  "duration_s": 291,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "Endless drones are in place in `js/sim.js`, and my own 23-check Playwright script passes, including a 3D render pass with drones and no page errors. I haven't re-run the M13/M14 criteria as a full suite. The verifier decides acceptance.\n\n**What changed (only `js/sim.js`):**\n\n- **Spawning (AC-15.1):** drones spawn from the `H L Z F W` markers as chunks generate, row-major, with increasing `id`s. `drones` stays ordered by id. Added `debug.spawnDrone(type, tileX, tileY, dir?)` (returns the id, or `null` outside endless). `setDrone` accepts a numeric id in endless mode and still takes a name in classic. `clearDrones` is unchanged.\n- **Per-type AI (AC-15.2 to 15.5):**\n  - Hunter: speed 6.5, chases Spark's tile by rule 7.5.\n  - Sleeper: wakes at Manhattan ≤ 6, sleeps again beyond 12.\n  - Lancer: sighted along a clear row or column within 12 tiles, charges at 10 tiles/s, stops at a wall, and is never sighted through walls.\n  - Faller: speed 4, with the down-first side rule.\n  - Sweeper: speed 5, reverses at walls.\n- **Collisions (AC-15.6):** active drones kill with `cause: 'drone'`, `invulnerable` protects, and asleep drones are harmless. A core frightens active drones to speed 4. Caught drones are removed and score 150, 300, 600, then 1200. `droneEaten` carries `id`, `name` and `points`.\n- **Glitch (AC-15.7):** the existing `droneLost` path now destroys real drones. Drones only move onto walkable tiles, so they cannot enter discarded rows.\n- **Other:** `getState().drones` includes `id` for endless drones only.\n\n**Choices I made where the spec was unclear:**\n\n- A sleeper that wakes during an overload becomes `frightened`, not `active`.\n- `P` tiles are now walkable for everyone, following section 14.2's \"may occupy `P`\". This also changes Spark's routes wherever a `P` tile sits in the way.\n- Stealth and lancer sighting are wired in, but no power-ups exist yet, so they never trigger.\n\n**Verification:** my check script covers each AC-15 item plus a classic regression (four dr",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 18,
+    "Read": 2,
+    "Edit": 18,
+    "Write": 2
+  }
+}

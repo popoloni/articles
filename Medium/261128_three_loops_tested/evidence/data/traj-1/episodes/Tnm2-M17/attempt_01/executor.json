@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.035093820000000005,
+  "cost_known": true,
+  "turns": 27,
+  "duration_s": 118,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented in `js/sim.js` and `js/main.js`; I did not touch `SPEC.md`, the HTML or the CSS.\n\nMost of the chain logic was already in the endless code. Two things were missing:\n\n- **Overflow (AC-17.3):** `endlessOverflow` only bumped `overflows` and reset the chain. It now destroys every drone for +100 each, clears them, increments `overflows`, resets `chain` to 0 and emits `overflow`.\n- **Announcement (AC-17.5):** nothing said `Overflow`. I added an optional `onEvent` hook to the simulation's `emit`, and `main.js` announces `Overflow` on an `overflow` event.\n\nVerified with Playwright against `index.html?test=1`:\n- Chain-break fires with the right length: from a chain of 5, Spark eating two bits and stepping onto an empty tile gives `chainBroken` with `length: 7`, and `chain` drops to 0.\n- Overflow at chain 255: eating one more bit gives `overflows` 1, 8 drones removed, score +800 from the drones, `chain` 0, `bestChain` 256, announcer `Overflow`, and `#hud-chain` reads `0`.\n- Bit values, `bestChain` and the new-game reset (`chain` and `bestChain` 0) match the spec.\n- A 3,000-tick random-input endless soak raised no page errors and `bestChain` never decreased.\n- A classic `reset()` gives `gameMode: 'classic'`, `endless: null`, and the chain HUD hidden.\n\nI did not run a regression pass over M1–M16, so those criteria are unchecked beyond the classic-reset smoke test. The scratch test scripts live in the session scratchpad, outside the deliverable folders.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 16,
+    "Read": 2,
+    "Edit": 6,
+    "Write": 2
+  }
+}

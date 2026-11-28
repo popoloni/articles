@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.018952339999999998,
+  "cost_known": true,
+  "turns": 23,
+  "duration_s": 66,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is in place. Most of the chain logic was already in `js/sim.js`, so the only real gap was the `Overflow` announcement.\n\n**Changes**\n- **`js/sim.js`:** `overflow()` now calls a new optional `onAnnounce` hook with `'Overflow'`, after it emits the `overflow` event.\n- **`js/main.js`:** passes its existing `announce` function as `onAnnounce` when creating the sim.\n\n**Checked in headless Chromium over `file://`**\n- **Chain break (AC-17.2):** after a chain of 4, entering an empty tile emits `chainBroken` with `length: 4` and resets `chain` to 0. The next bit starts again at 1.\n- **Overflow (AC-17.3, AC-17.5):** with `chain` at 255, the next bit scores 40 and reaches 256. That emits `overflow`, sets `overflows` to 1 and `chain` back to 0, and sets `#announcer` to `Overflow`. `#hud-chain` shows the new value.\n- **Best chain and reset (AC-17.4):** `bestChain` stayed at 256, and a new endless game starts with `chain` and `bestChain` at 0.\n- **Values (AC-17.1):** the 256th bit scored 40, which matches `10 × (1 + floor((chain − 1) / 64))`.\n- **Errors:** no page errors during these runs.\n\n**Not verified**\n- I did not run a full regression pass over M1–M16 or check the overflow's drone-destruction scoring with live drones. The probe spawned a sleeper but did not check its removal or the +100 per drone.\n\nThe probe script is at `/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-rw-M17-r3/af902afd-db26-46d4-8782-5e36b5ff39bc/scratchpad/m17.js`. It is outside the deliverable folders. No commit was made.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 7,
+    "Grep": 6,
+    "Read": 4,
+    "Edit": 4,
+    "Write": 1
+  }
+}

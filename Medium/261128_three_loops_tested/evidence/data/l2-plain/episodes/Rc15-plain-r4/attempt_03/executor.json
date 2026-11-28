@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.0193087,
+  "cost_known": true,
+  "turns": 20,
+  "duration_s": 76,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The reproduction now reports `playing`, and the other AC-15.3 distance checks pass. Summary:\n\n**Root cause:** In `js/sim.js`, the endless tick runs the sleeper wake check (`endlessUpdateDrones`) before the collision check (`endlessCollide`). A sleeper on Spark's own tile is at Manhattan distance 0, so it woke to `active` and killed Spark in the same tick. The reproduction showed exactly that: `phase: \"dying\"`, with the sleeper `active` and on Spark's tile.\n\n**Change (two small edits in `js/sim.js`, nothing else touched):**\n- `endlessUpdateDrones`: each sleeper's flag `wokeThisTick` is cleared at the start of the wake pass and set when the sleeper wakes this tick.\n- `endlessCollide`: an `active` drone kills only if `!d.wokeThisTick`. A sleeper that wakes this tick is still harmless for that tick's collision check.\n\nThe wake threshold (≤ 6), the sleep threshold (> 12), tick order, and drone movement are unchanged.\n\n**Verification (Playwright, `index.html?test=1`, endless mode):**\n- Asleep sleeper on Spark's tile, one `step(1)`: `playing` (was `dying`). Reproduction script: `/tmp/claude-0/-home-claude-sparkrun-runs-l2-plain-lanes-c15-r4/047c563a-bf6e-4e72-a885-fc9935617966/scratchpad/repro.js`\n- Sleeper 20 tiles away, 30 steps: stays `asleep`, speed 0, phase `playing`.\n- Sleeper at Manhattan distance 6: wakes to `active`. Distance 7: stays `asleep`.\n- Active sleeper at distance 13: goes back to `asleep`. At distance 12: stays `active`.\n- Script: `/tmp/claude-0/-home-claude-sparkrun-runs-l2-plain-lanes-c15-r4/047c563a-bf6e-4e72-a885-fc9935617966/scratchpad/check15_3.js`. No page errors.\n\n**Judgment call for the verifier to check:** Spec §14.5 says the wake check runs at the start of the tick, and a woken sleeper is \"active\". Read literally, that kills Spark on contact, which is what the verifier flagged as wrong. I chose to exempt only the tick a sleeper wakes in. The consequence is that if Spark stays within contact range after that tick, the now-active sleeper can kil",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 14,
+    "Write": 2,
+    "Edit": 3
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.03628026,
+  "cost_known": true,
+  "turns": 27,
+  "duration_s": 133,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is in place. The glitch now moves, kills on contact, and discards rows, and all six AC-14 checks pass in my own run.\n\n**What changed (only `js/sim.js`):**\n- **Glitch movement:** `endlessTick` now runs a glitch step after the overload countdown. Speed is `min(6, 2 + 0.25 × floor(playTicks/600))`, tripled while `glitchY − player.y > 20`. It moves only in `playing`.\n- **Glitch kill:** when `glitchY − player.y < 0.5`, Spark dies with `death` `{cause:'glitch', lives:0}`, and `invulnerable` does not block it. The existing 90-tick `dying` then `gameOver` path handles the rest.\n- **Drones:** a `droneLost` check is in place for when endless drones arrive in M15. There are none yet, so it is inert.\n- **Distance:** `distance` and `bestDistance` update on every playing tick and on `setPlayer`.\n- **Hooks:** added `freezeGlitch` to `setFlags` (cleared on reset) and `debug.setGlitch(y)`. `main.js` picks both up automatically.\n\nDiscarding, `tileAt` returning `null` and `bottomRow` already matched the spec, so I left them alone.\n\n**My check:** a Playwright script in the scratchpad, loading `index.html` via `file://`. It covers AC-14.1 through AC-14.6, a classic `reset`/`step(3600)` run, and a page-error check. All pass, with no page errors.\n\n**Interpretation to check:** `glitchSpeed` reports `v` including the ×3 catch-up multiplier, because the spec defines `v` as the multiplied value. If the verifier expects the base schedule value there, that one field would differ during catch-up. Glitch movement itself is unaffected.\n\nI did not run the earlier milestones' own test suites, since none exist in the workspace. I checked only that the classic reset and a 3600-tick classic run still work.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 13,
+    "Edit": 12,
+    "Write": 1
+  }
+}

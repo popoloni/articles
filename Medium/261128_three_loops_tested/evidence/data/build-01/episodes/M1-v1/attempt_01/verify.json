@@ -1,0 +1,121 @@
+{
+  "gameDir": "/home/claude/sparkrun-runs/build-01/lanes/main",
+  "milestones": [
+    "M1"
+  ],
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "AC-1.1",
+      "milestone": "M1",
+      "cls": "quality",
+      "title": "file:// load without errors or network",
+      "pass": true,
+      "message": "",
+      "ms": 2136
+    },
+    {
+      "id": "AC-1.2",
+      "milestone": "M1",
+      "cls": "hook-contract",
+      "title": "hook functions exist",
+      "pass": true,
+      "message": "",
+      "ms": 99
+    },
+    {
+      "id": "AC-1.3",
+      "milestone": "M1",
+      "cls": "hook-contract",
+      "title": "state shape and copy semantics",
+      "pass": true,
+      "message": "",
+      "ms": 131
+    },
+    {
+      "id": "AC-1.4",
+      "milestone": "M1",
+      "cls": "geometry",
+      "title": "maze matches spec",
+      "pass": true,
+      "message": "",
+      "ms": 106
+    },
+    {
+      "id": "AC-1.5",
+      "milestone": "M1",
+      "cls": "geometry",
+      "title": "reset defaults and options",
+      "pass": true,
+      "message": "",
+      "ms": 101
+    },
+    {
+      "id": "AC-1.6",
+      "milestone": "M1",
+      "cls": "timing",
+      "title": "test mode only advances via step",
+      "pass": true,
+      "message": "",
+      "ms": 592
+    },
+    {
+      "id": "AC-1.7",
+      "milestone": "M1",
+      "cls": "timing",
+      "title": "ready lasts 120 ticks",
+      "pass": true,
+      "message": "",
+      "ms": 101
+    },
+    {
+      "id": "AC-1.8",
+      "milestone": "M1",
+      "cls": "dom",
+      "title": "DOM contract",
+      "pass": true,
+      "message": "",
+      "ms": 95
+    },
+    {
+      "id": "AC-1.9",
+      "milestone": "M1",
+      "cls": "dom",
+      "title": "HUD reflects state",
+      "pass": true,
+      "message": "",
+      "ms": 119
+    },
+    {
+      "id": "AC-1.10",
+      "milestone": "M1",
+      "cls": "timing",
+      "title": "real-time play from title",
+      "pass": true,
+      "message": "",
+      "ms": 3116
+    },
+    {
+      "id": "AC-1.11",
+      "milestone": "M1",
+      "cls": "geometry",
+      "title": "starting positions",
+      "pass": true,
+      "message": "",
+      "ms": 99
+    },
+    {
+      "id": "AC-1.12",
+      "milestone": "M1",
+      "cls": "quality",
+      "title": "files and no external URLs",
+      "pass": true,
+      "message": "",
+      "ms": 1
+    }
+  ]
+}

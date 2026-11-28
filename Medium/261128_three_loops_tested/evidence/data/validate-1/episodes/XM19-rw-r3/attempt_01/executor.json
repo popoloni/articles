@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.021346150000000005,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 84,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented in `js/sim.js` and `js/main.js`. My headless Chromium run over `file://` passed every M19 check I scripted. I didn't run the earlier milestones' suites, so regression is unverified beyond a basic classic start.\n\n**What changed**\n- **`js/sim.js`:** `KeyE` on the title starts an endless game (seed 1, default loadout, phase `ready`). `Enter` still starts the classic game.\n- **`js/main.js`:**\n  - **Title:** shows `OVERFLOW` with the hint `Press E for OVERFLOW (endless)`, and `BEST DISTANCE n` when the best is above 0.\n  - **Game over (endless):** shows `GAME OVER`, `DISTANCE n` and `SCORE n`. `Enter` returns to the title. `#announcer` says `Distance n`.\n  - **Persistence:** `sparkrun.bestDistance` is loaded at start-up. Non-numeric or negative values are ignored. It is written when an endless game enters `gameOver`.\n\n**What I checked** (scratch script in the scratchpad, not in the project)\n- Title shows `OVERFLOW`. `KeyE` starts an endless game in `ready`, then `playing` after the ready countdown.\n- Spark moves north on its own and stops against a wall, as the walls require. The glitch advances.\n- Pause freezes the glitch.\n- `KeyV` switches to 3D during an endless game.\n- A forced glitch contact ends the game in `gameOver` with the endless overlay and `Distance 3`.\n- The best distance survives a reload. Stored `abc` shows no `BEST DISTANCE`.\n- `Enter` from game over returns to the title, and `Enter` from the title starts a classic game.\n- No page or console errors.\n\n**Not checked:** the d-pad and swipe steering in the endless game (they call the same `sim.input` path as the keys), and the 2D view's rendering. Earlier milestones and the classic game were not regression-tested beyond the basic start.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 8,
+    "Grep": 3,
+    "Edit": 6,
+    "Write": 1
+  }
+}

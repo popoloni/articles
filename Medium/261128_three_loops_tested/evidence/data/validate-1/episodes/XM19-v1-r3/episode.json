@@ -1,0 +1,51 @@
+{
+  "key": "XM19-v1-r3",
+  "milestone": "M19",
+  "lane": "x-v1-M19-r3",
+  "policy": "v1",
+  "policy_sha": "471f29555383871dd6ac4a4bae8ecd6823d2540e31fb3afb1f94018ffd7e17fc",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M19"
+  ],
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 1,
+  "best_passed": 148,
+  "cost_usd": 0.0302,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 148,
+      "total": 148,
+      "improved": true,
+      "new_failing": 0,
+      "turns": 27,
+      "duration_s": 110,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.03021308,
+      "evidence_sha": "ffbfc884f434cf10879f2030770cc70a56bc3dae7cf03a0fe29dbe1e58a46a9f"
+    }
+  ]
+}

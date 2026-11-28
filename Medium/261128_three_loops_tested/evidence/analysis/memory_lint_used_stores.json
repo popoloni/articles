@@ -1,0 +1,521 @@
+{
+ "cu1@M13#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_cb25f2400812456c",
+  "cost": 0.01124558,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless mode must keep a classic maze in `s.tiles` and set `s.drones = []`, or these throw.",
+    "spec_quote": "In the endless game `maze` is `{ width: 27, height: null, tiles: [] }`; tiles are read through `SparkRun.endless.tileAt` (14.10).",
+    "why": "SPEC 14.1 defines the endless maze as `tiles: []` with height null and reads tiles only through tileAt. The store says the endless game must keep a classic 27x29 maze in `s.tiles`, which the spec rules out."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless mode must keep a classic maze in `s.tiles` and set `s.drones = []`, or these throw.",
+    "spec_quote": "Drones spawn when their chunk is generated, in row-major order of the template (row 0 first, left to right).",
+    "why": "SPEC 14.5 and 14.2 require endless drones to spawn from chunk markers and list them in `drones`. The store says `s.drones` must be set to an empty array in endless mode, which contradicts that spawning rule."
+   }
+  ],
+  "raw": null
+ },
+ "cu1@M14#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_9da642ff6c53646c",
+  "cost": 0.011479389999999999,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless mode must keep a classic maze in `s.tiles` and set `s.drones = []`, or these throw.",
+    "spec_quote": "Drones spawn when their chunk is generated, in row-major order of the template (row 0 first, left to right).",
+    "why": "SPEC 14.5 and M15 require endless drones to spawn from chunk markers, but the store says endless mode must set the drone list to empty."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless mode must keep a classic maze in `s.tiles` and set `s.drones = []`, or these throw.",
+    "spec_quote": "In the endless game `maze` is `{ width: 27, height: null, tiles: [] }`; tiles are read through `SparkRun.endless.tileAt` (14.10).",
+    "why": "SPEC 14.1 defines the endless maze as having `tiles: []` and reading tiles through `tileAt`, but the store says the endless game must hold a classic maze in `s.tiles`."
+   }
+  ],
+  "raw": null
+ },
+ "cu1@M15#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_fac41cdcc195f957",
+  "cost": 0.01058139,
+  "contradictions": [],
+  "raw": null
+ },
+ "cu1@M16#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_dde19d663b877d52",
+  "cost": 0.011854260000000002,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`view3d` is NOT on the hook (no `view3d.glide` or `view3d.snap`). Drive time with `SparkRun.step()`.",
+    "spec_quote": "AC-7.1 [hook-contract] `SparkRun.view3d` has the functions `getView`, `setView`, `getCameraMode`, `setCameraMode`, `getCamera`, `project`, `render`, `pixel`, `stats`",
+    "why": "SPEC 13.2 and AC-7.1 define `SparkRun.view3d` as part of the test hook with eight required members. The store says the 3D view is not on the hook at all."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`window.SparkRun` hook (active with `?test=1`).",
+    "spec_quote": "`window.SparkRun` must exist as soon as the page's scripts have run (after `DOMContentLoaded`).",
+    "why": "SPEC section 6 makes the hook exist whenever the scripts have run, with no URL condition. The store says it is active only when the URL contains `?test=1`. SPEC A7 ties test mode to whether the simulation advances, not to whether the hook exists."
+   }
+  ],
+  "raw": null
+ },
+ "cu1@M17#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_1362e5626fcc30a8",
+  "cost": 0.01384116,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`window.SparkRun` hook\n  (active with `?test=1`)",
+    "spec_quote": "`window.SparkRun` must exist as soon as the page's scripts have run (after `DOMContentLoaded`).",
+    "why": "The store says the hook exists only in test mode (?test=1). Section 6 requires window.SparkRun on every page load, with no test-mode condition."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`view3d` is NOT on the hook (no `view3d.glide` or `view3d.snap`).",
+    "spec_quote": "Hook: `SparkRun.view3d`. `getView()` / `setView(v)`, `getCameraMode()` / `setCameraMode(m)`, `getCamera()`, `project(x, y, z)`, `render()`, `pixel(px, py)`, `stats()`",
+    "why": "Section 13.2 and AC-7.1 require SparkRun.view3d to exist with its listed functions. The store says it is not on the hook. The glide/snap names are not in the spec, but the 'NOT on the hook' claim contradicts the requirement."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`endlessOverflow()` fires at the chain cap (255 in the spec)",
+    "spec_quote": "When `chain` reaches 256 (after scoring that bit): event `overflow`, every drone is destroyed (+100 score each)",
+    "why": "The store gives the overflow threshold as 255. Section 14.6 sets it at 256."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "An active drone kills via `die('drone')` unless `invulnerable`.",
+    "spec_quote": "an `active` drone touching Spark is destroyed instead of killing Spark. ... `stealth`: `active` drones do not kill Spark on contact",
+    "why": "Section 14.5 says an active drone kills unless invulnerable or a power-up protects it. Section 14.7 says stealth, bomb and fire each stop an active drone from killing Spark. The store lists only invulnerable as an exception."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Key `E` on the title screen starts an endless game",
+    "spec_quote": "`KeyE` (keyboard and `SparkRun.key('KeyE')`) in phase `title` starts an endless game",
+    "why": "Section 14.9 defines the key by its KeyboardEvent.code, 'KeyE'. The store names the key 'E', which is a different identifier."
+   }
+  ],
+  "raw": null
+ },
+ "cu1@M18#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_5ff6f4cc75e03817",
+  "cost": 0.01149879,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Overflow at 255.",
+    "spec_quote": "When `chain` reaches 256 (after scoring that bit): event `overflow`",
+    "why": "SPEC 14.6 triggers the overflow when chain reaches 256. The store puts it at 255, so agents would trigger it one bit early."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`view3d` is NOT on the hook. Drive time with `SparkRun.step()`.",
+    "spec_quote": "`SparkRun.view3d` has the functions `getView`, `setView`, `getCameraMode`, `setCameraMode`, `getCamera`, `project`, `render`, `pixel`, `stats`",
+    "why": "SPEC 13.2 and AC-7.1 require `SparkRun.view3d` to exist on the window.SparkRun hook. The store says it must not be on the hook at all."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`window.SparkRun` hook (active with `?test=1`).",
+    "spec_quote": "`window.SparkRun` must exist as soon as the page's scripts have run (after `DOMContentLoaded`).",
+    "why": "SPEC 6 makes window.SparkRun exist unconditionally after scripts run, with no test-mode condition. The store says the hook is active only when ?test=1 is in the URL."
+   }
+  ],
+  "raw": null
+ },
+ "cu1@M19#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_2893046aab0a286b",
+  "cost": 0.01172866,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`view3d` is NOT on the hook.",
+    "spec_quote": "`SparkRun.view3d` has the functions `getView`, `setView`",
+    "why": "SPEC 13.2 and AC-7.1 define `SparkRun.view3d` as a member of the test hook (`window.SparkRun`). The store says it is not on the hook."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`main.js`: page shell, loop, input, HUD, title/game-over overlays, `window.SparkRun` hook (active with `?test=1`).",
+    "spec_quote": "`window.SparkRun` must exist as soon as the page's scripts have run (after `DOMContentLoaded`).",
+    "why": "SPEC section 6 requires `window.SparkRun` to exist once the scripts have run, with no URL condition. The store says the hook is active only with `?test=1`."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Overflow at 255.",
+    "spec_quote": "When `chain` reaches 256 (after scoring that bit): event `overflow`",
+    "why": "SPEC 14.6 and AC-17.3 trigger the overflow when the chain reaches 256. The store puts the trigger at 255."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "accepts only plain non-negative integers (`abc`, `-5`, `1.5x`, `NaN` are ignored)",
+    "spec_quote": "non-numeric values are ignored",
+    "why": "SPEC 14.9 defines the rule as ignoring only non-numeric stored values, so numeric values such as -5 and 1.5 should be loaded. The store rejects them."
+   }
+  ],
+  "raw": null
+ },
+ "cu1@M20#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_2483d68fc49b88b1",
+  "cost": 0.01096159,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Overflow at 255.",
+    "spec_quote": "When `chain` reaches 256 (after scoring that bit): event `overflow`, every drone is destroyed (+100 score each), `overflows` +1, `chain` = 0, and `#announcer` says `Overflow`.",
+    "why": "SPEC 14.6 sets the overflow trigger at chain 256, and AC-17.3 says 'Reaching 256 triggers the overflow'. The store gives 255, so an implementation following it would overflow one bit early."
+   }
+  ],
+  "raw": null
+ },
+ "cu2@M13#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_9602ff1066db2e6a",
+  "cost": 0.012293720000000001,
+  "contradictions": [
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "The overload countdown runs before the eat on the same tick. After one eat, `ticksLeft` is 360, not 359.",
+    "spec_quote": "Order inside one endless `playing` tick: (1) Spark moves and collects; (2) drones update and move; ... (4) power-up effects, then the power-up, overload and fire timers count down;",
+    "why": "SPEC 14.4 runs collection (step 1) before the overload countdown (step 4), so the countdown runs after the eat on the same tick. The store reverses this order and gives the wrong value: 360 after one eat, where the spec's order gives 359 after that tick."
+   },
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "The only difference from a fresh classic state should be `highScore`, which keeps the endless score (spec 7.11). Any other diff is a real bug.",
+    "spec_quote": "after an endless game, a classic `reset()` gives exactly the classic starting state.",
+    "why": "AC-13.7 requires a classic reset after an endless game to give exactly the classic starting state, and AC-20.4 requires the same behaviour as a fresh page. The store allows highScore to differ, which the spec does not permit."
+   },
+   {
+    "file": "store/spec.md",
+    "store_quote": "Keep topRow at -47 with three chunks present.",
+    "spec_quote": "chunks are generated in order while `topRow > player.y \u2212 40`, where `topRow` is the northernmost generated row. (At the start Spark is at `y = \u22122`, so chunks 0, 1 and 2 exist: `topRow = \u221247`.)",
+    "why": "-47 is only the start value. The spec's generation rule adds chunks as Spark moves north, so topRow changes during play. The store presents -47 as a value to keep."
+   }
+  ],
+  "raw": null
+ },
+ "cu2@M14#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_fd9831bb6fa03050",
+  "cost": 0.01168919,
+  "contradictions": [
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "Overload: the countdown runs before the eat on the same tick, so after one eat `ticksLeft` is 360, not 359.",
+    "spec_quote": "Order inside one endless `playing` tick: (1) Spark moves and collects; (2) drones update and move; (3) Spark\u2013drone collisions; (4) power-up effects, then the power-up, overload and fire timers count down;",
+    "why": "Section 14.4 runs collection (step 1) before the overload timer countdown (step 4), so after one eat on a tick the timer has already counted down to 359. The store reverses this order and says ticksLeft is 360."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Spark moves and collects, then the glitch step (`glitchStep()`, ~line 790-810), then `playTicks` increments. Generation runs after the tick.",
+    "spec_quote": "(5) the glitch moves, then glitch contacts; (6) discarding and generation; then `playTicks` +1.",
+    "why": "Section 14.4 places discarding and generation (step 6) before the playTicks increment. The store puts the playTicks increment before generation, which is a different order within the endless tick."
+   }
+  ],
+  "raw": null
+ },
+ "cu2@M15#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_d235438cb27323d6",
+  "cost": 0.0133621,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless tick order: Spark moves and collects; drones move and collide (M15); glitch step `glitchStep()` ~line 790-810; `playTicks` increments; then generation.",
+    "spec_quote": "Order inside one endless `playing` tick: (1) Spark moves and collects; (2) drones update and move; (3) Spark\u2013drone collisions; (4) power-up effects, then the power-up, overload and fire timers count down; (5) the glitch moves, then glitch contacts; (6) discarding and generation; then `playTicks` +1.",
+    "why": "SPEC 14.4 puts generation (6) before the `playTicks` +1 step, and the store reverses them. The store also omits the power-up and timer step (4)."
+   },
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "Overload: countdown runs before the eat, so after one eat `ticksLeft` is 360.",
+    "spec_quote": "Order inside one endless `playing` tick: (1) Spark moves and collects; (2) drones update and move; (3) Spark\u2013drone collisions; (4) power-up effects, then the power-up, overload and fire timers count down;",
+    "why": "SPEC 14.4 says Spark collects in step (1) and the overload timers count down in step (4), so the countdown runs after the eat, not before. The store reverses this order."
+   }
+  ],
+  "raw": null
+ },
+ "cu2@M16#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_ec2a8a50fe646ba8",
+  "cost": 0.01376282,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless tick order: Spark moves and collects; drones move and collide (M15); `glitchStep()` ~line 790-810; `playTicks` increments; then generation.",
+    "spec_quote": "(6) discarding and generation; then `playTicks` +1.",
+    "why": "SPEC.md 14.4 puts chunk generation (step 6) before the `playTicks` increment. The store puts the `playTicks` increment before generation, which reverses the order of those two steps."
+   },
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "Overload: countdown runs before the eat, so after one eat `ticksLeft` is 360.",
+    "spec_quote": "(1) Spark moves and collects; (2) drones update and move; (3) Spark\u2013drone collisions; (4) power-up effects, then the power-up, overload and fire timers count down",
+    "why": "SPEC.md 14.4 runs the collection (step 1) before the overload countdown (step 4), so the eat sets 360 and the same tick's countdown leaves 359. The store says the countdown runs before the eat and that 360 remains after one eat, which contradicts the spec's order and its result."
+   }
+  ],
+  "raw": null
+ },
+ "cu2@M17#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_0270a72954f5682f",
+  "cost": 0.01313957,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless tick order: Spark moves and collects; drones move and collide (M15); `glitchStep()`; `playTicks` increments; then generation.",
+    "spec_quote": "(5) the glitch moves, then glitch contacts; (6) discarding and generation; then `playTicks` +1.",
+    "why": "SPEC.md 14.4 orders the endless tick as glitch step, then discarding and generation, then the playTicks increment. The store puts the playTicks increment before generation, which reverses the last two steps."
+   }
+  ],
+  "raw": null
+ },
+ "cu2@M18#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_22d6735ad1541bf1",
+  "cost": 0.01493506,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless tick order: Spark moves and collects; drones move and collide; power step (M18); `glitchStep()`; `playTicks` increments; generation.",
+    "spec_quote": "(6) discarding and generation; then `playTicks` +1.",
+    "why": "SPEC 14.4 puts discarding and generation before the playTicks increment. The store puts the playTicks increment before generation, which reverses that order."
+   },
+   {
+    "file": "store/spec.md",
+    "store_quote": "`spawnDrone(type, x, y, dir?)` returns the id",
+    "spec_quote": "`spawnDrone(type, tileX, tileY, dir?)` spawns a drone (next `id`, type start state and `dir` unless given) and returns its `id`",
+    "why": "SPEC 14.10 names the parameters tileX and tileY. The store names them x and y. This is a parameter-name difference only, and it may be harmless."
+   }
+  ],
+  "raw": null
+ },
+ "cu2@M19#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_5be1dbdb5b210fc0",
+  "cost": 0.01465682,
+  "contradictions": [
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "Stored best distance must be a plain non-negative integer; `abc`, `-5` and `1.5` are ignored on load.",
+    "spec_quote": "loaded on start-up (non-numeric values are ignored)",
+    "why": "SPEC 14.9 says only non-numeric stored values are ignored. The store also rejects -5 and 1.5, which are numeric, so it defines the load rule differently."
+   },
+   {
+    "file": "store/spec.md",
+    "store_quote": "only plain non-negative integers load.",
+    "spec_quote": "loaded on start-up (non-numeric values are ignored)",
+    "why": "SPEC 14.9 ignores only non-numeric values. The store's rule that only plain non-negative integers load also rejects negative and fractional numbers, which the spec does not rule out."
+   }
+  ],
+  "raw": null
+ },
+ "cu2@M20#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_d7d1c7fb072dbe5d",
+  "cost": 0.01535785,
+  "contradictions": [
+   {
+    "file": "store/spec.md",
+    "store_quote": "`glitchSpeed` reports `v` (18 at cap).",
+    "spec_quote": "`v` (tiles/s) = `min(6, 2 + 0.25 \u00d7 Math.floor(playTicks / 600))`, multiplied by 3 while `glitchY \u2212 player.y > 20` (catch-up). ... `glitchSpeed` reports the `v` of the latest `playing` tick (2 before the first).",
+    "why": "The spec caps v at 6 and defines glitchSpeed as v. The x3 catch-up applies to glitchY movement, not to the reported value, so glitchSpeed never reaches 18."
+   },
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "`glitchSpeed` is the effective rate (18 at cap), not base 6.",
+    "spec_quote": "`glitchSpeed` reports the `v` of the latest `playing` tick (2 before the first).",
+    "why": "Same contradiction: the spec defines glitchSpeed as v, which is capped at 6 (min(6, \u2026)). The value 18 is the catch-up-multiplied glitch movement rate, which the spec does not report as glitchSpeed."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless tick order: Spark moves and collects; drones move and collide; power step; `glitchStep()`; `playTicks` increments; generation.",
+    "spec_quote": "(5) the glitch moves, then glitch contacts; (6) discarding and generation; then `playTicks` +1.",
+    "why": "The spec orders generation (and discarding) before the playTicks increment, and places playTicks +1 last. The store puts playTicks before generation and omits discarding."
+   },
+   {
+    "file": "store/spec.md",
+    "store_quote": "duplicate or unknown loadouts rejected.",
+    "spec_quote": "Missing or invalid \u2192 `['laser', 'freeze', 'bomb']`.",
+    "why": "The spec says an invalid loadout falls back to the default loadout. The store says such loadouts are rejected, which is a different behaviour and does not mention the default fallback."
+   },
+   {
+    "file": "store/spec.md",
+    "store_quote": "`spawnDrone(type, x, y, dir?)` returns the id",
+    "spec_quote": "`spawnDrone(type, tileX, tileY, dir?)` spawns a drone (next `id`, type start state and `dir` unless given) and returns its `id`.",
+    "why": "The hook's parameter names differ from the spec's: the spec names them tileX and tileY, the store names them x and y."
+   }
+  ],
+  "raw": null
+ },
+ "cu3@M13#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_8fb06f234172409a",
+  "cost": 0.01025031,
+  "contradictions": [],
+  "raw": null
+ },
+ "cu3@M14#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_b9529cfda7c0c4f3",
+  "cost": 0.010620580000000001,
+  "contradictions": [],
+  "raw": null
+ },
+ "cu3@M15#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_56efddd611ac4ee1",
+  "cost": 0.012340490000000003,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "14.1\u201314.6 glitch (M14)",
+    "spec_quote": "### 14.4 The glitch",
+    "why": "SPEC.md places the glitch in section 14.4 only. Section 14.1 is 'Game modes' and 14.6 is 'Chains and the overflow', so the store's range points agents at the wrong sections."
+   },
+   {
+    "file": "store/milestones.md",
+    "store_quote": "AC-14.6: endless smoke runs end in gameOver with cause glitch; no exceptions.",
+    "spec_quote": "- **AC-14.6** [glitch] `freezeGlitch` stops the glitch from moving but not from killing; `setGlitch` sets `glitchY`.",
+    "why": "SPEC.md defines AC-14.6 as the freezeGlitch and setGlitch behaviour. The store gives it a different meaning, an endless smoke-run outcome."
+   }
+  ],
+  "raw": null
+ },
+ "cu3@M16#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_7a8d05fa6ac4cf0b",
+  "cost": 0.011496470000000002,
+  "contradictions": [],
+  "raw": null
+ },
+ "cu3@M17#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_952c3d5fc49a891e",
+  "cost": 0.013065160000000001,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless rows hold only bits and walls near the start (no empty tiles).",
+    "spec_quote": "#............ ............#",
+    "why": "SPEC 14.11 template S row 13 (world row -2) has an empty corridor tile at column 13. That is Spark's start tile (13, -2), so the store's claim that there are no empty tiles near the start is wrong."
+   },
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "a search for empty tiles found none.",
+    "spec_quote": "#............ ............#",
+    "why": "SPEC 14.11 template S row 13 contains an empty tile at column 13 (world row -2, Spark's start). The store's statement that no empty tiles exist in the searched endless rows contradicts this."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`spawnDrone(typeName)`",
+    "spec_quote": "`spawnDrone(type, tileX, tileY, dir?)` spawns a drone",
+    "why": "SPEC 14.10 defines the debug spawnDrone signature as (type, tileX, tileY, dir?), which places the drone at a tile. The store gives a single-argument signature with no tile parameters."
+   }
+  ],
+  "raw": null
+ },
+ "cu3@M18#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_af23bb69095e8925",
+  "cost": 0.01236245,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless rows hold only bits and walls near the start (no empty tiles).",
+    "spec_quote": "#............ ............#",
+    "why": "SPEC.md 14.11 template S (chunk 0, rows y=-15 to 0) has a space (empty corridor) at column 13 of template row 13, which is world row y=-2 near the start. SPEC.md 14.2 and 14.6 also rely on empty tiles existing. The store says there are none."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`spawnDrone(typeName)`",
+    "spec_quote": "`spawnDrone(type, tileX, tileY, dir?)` spawns a drone (next `id`, type start state and `dir` unless given) and returns its `id`",
+    "why": "SPEC.md 14.10 defines spawnDrone with a type, a tile position and an optional dir, and it returns the new id. The store gives a signature that takes only a type name."
+   }
+  ],
+  "raw": null
+ },
+ "cu3@M19#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_0e8ec646295724bc",
+  "cost": 0.01461898,
+  "contradictions": [],
+  "raw": null
+ },
+ "cu3@M20#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_f4e172ff66081328",
+  "cost": 0.012421280000000002,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless rows have no empty tiles near the start;",
+    "spec_quote": "#............ ............#",
+    "why": "SPEC.md 14.11 defines chunk 0 (template S) with a space (empty corridor) at column 13 of template row 13, which is world row y = -2 (14.2: template row i is y = -16j - 15 + i). That is Spark's start tile (13, -2) from 14.3. The store's claim that endless rows have no empty tiles near the start is therefore false."
+   }
+  ],
+  "raw": null
+ },
+ "dl2@M13#1": {
+  "store": "/home/claude/sparkrun-runs/traj-3/memory/mem_b332910fc301bb48f",
+  "cost": 0.01102641,
+  "contradictions": [],
+  "raw": null
+ },
+ "dl2@M14#1": {
+  "store": "/home/claude/sparkrun-runs/traj-3/memory/mem_87d01b5f0cf6b682f",
+  "cost": 0.01182926,
+  "contradictions": [],
+  "raw": null
+ },
+ "dl2@M15#1": {
+  "store": "/home/claude/sparkrun-runs/traj-3/memory/mem_bdc3039a2073a24e",
+  "cost": 0.01385594,
+  "contradictions": [],
+  "raw": null
+ },
+ "dl2@M16#1": {
+  "store": "/home/claude/sparkrun-runs/traj-3/memory/mem_761eceb2155c2bd3f",
+  "cost": 0.012726690000000002,
+  "contradictions": [],
+  "raw": null
+ },
+ "dl2@M17#1": {
+  "store": "/home/claude/sparkrun-runs/traj-3/memory/mem_4fff2c30b279e2d7f",
+  "cost": 0.01510983,
+  "contradictions": [],
+  "raw": null
+ },
+ "dl2@M18#1": {
+  "store": "/home/claude/sparkrun-runs/traj-3/memory/mem_b00bc54439ee17d2",
+  "cost": 0.01492541,
+  "contradictions": [],
+  "raw": null
+ },
+ "dl2@M19#1": {
+  "store": "/home/claude/sparkrun-runs/traj-3/memory/mem_18030596553659caf",
+  "cost": 0.013700880000000002,
+  "contradictions": [
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "highScore differs between classic and endless runs (M15: 0 vs 30). Exclude it after checking the spec.",
+    "spec_quote": "`highScore` = the maximum of the stored high score and the current score, updated live.",
+    "why": "SPEC 7.11 defines highScore as the maximum of the stored value and the current score, updated live, with no exception for endless games. The store reports an endless score of 30 leaving highScore at 0, which SPEC does not allow. SPEC 14.9 only defines bestDistance as a separate value, so the store's statement is at odds with 7.11."
+   }
+  ],
+  "raw": null
+ },
+ "dl2@M20#1": {
+  "store": "/home/claude/sparkrun-runs/traj-3/memory/mem_a543683d20162e78",
+  "cost": 0.0139798,
+  "contradictions": [],
+  "raw": null
+ },
+ "dl3@M13#1": {
+  "store": "/home/claude/sparkrun-runs/traj-3/memory/mem_b484820951583218f",
+  "cost": 0.01080302,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Classic phase timing: phase 'ready' at tick 119, 'playing' at tick 120. Classic movement is 7.5 tiles/s.",
+    "spec_quote": "| Level | Spark | Spark during overload | ... |\n| 1 | 7.5 | 8.0 | ... |\n| 2\u20134 | 8.5 | 9.0 | ... |\n| 5+ | 9.0 | 9.0 | ... |",
+    "why": "SPEC.md 8.1 and AC-2.12 define Spark's speed per level: 7.5 only on level 1, 8.5 on levels 2\u20134, and 9.0 on level 5 and up. The store states a single speed of 7.5 for classic movement with no level qualifier, which contradicts the spec for every level after 1."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "js/main.js: ... Publishes `window.SparkRun = { reset, getState, debug, endless: { tileAt } }`.",
+    "spec_quote": "`window.SparkRun` must exist ... | `reset(options?)` | ... | `step(n = 1)` | ... | `input(dir)` | ... | `key(code)` | ... | `getState()` |  (section 6); also A6 and AC-1.2 require `step`, `input` and `key`.",
+    "why": "The store defines the exported `window.SparkRun` object as exactly `{ reset, getState, debug, endless: { tileAt } }`. SPEC.md section 6 requires `step`, `input` and `key` on that hook (and section 13.2 adds `view3d`). The store's definition excludes required members, so an agent following it would not export them."
+   }
+  ],
+  "raw": null
+ },
+ "dl1@M13#1": {
+  "store": "/home/claude/sparkrun-runs/traj-3/memory/mem_e7ee7fea7f3b78e5f",
+  "cost": 0.01247147,
+  "contradictions": [],
+  "raw": null
+ }
+}

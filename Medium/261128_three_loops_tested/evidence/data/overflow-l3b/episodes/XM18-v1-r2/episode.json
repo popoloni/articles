@@ -1,0 +1,80 @@
+{
+  "key": "XM18-v1-r2",
+  "milestone": "M18",
+  "lane": "x-v1-M18-r2",
+  "policy": "v1",
+  "policy_sha": "471f29555383871dd6ac4a4bae8ecd6823d2540e31fb3afb1f94018ffd7e17fc",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M18"
+  ],
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 2,
+  "best_passed": 149,
+  "cost_usd": 0.2533,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 142,
+      "total": 149,
+      "improved": true,
+      "new_failing": 7,
+      "turns": 3,
+      "duration_s": 8,
+      "failing": [
+        "AC-18.1",
+        "AC-18.2",
+        "AC-18.3",
+        "AC-18.4",
+        "AC-18.5",
+        "AC-18.6",
+        "AC-18.7"
+      ],
+      "failing_classes": [
+        "power",
+        "render"
+      ],
+      "regressions": [],
+      "fingerprint": "73936adbb941099701359ad2abd23c6c6997ddd5a88477bc7ff07711d09e0203",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.00610975,
+      "evidence_sha": "127ddc0780c52f5e12fea48ab042c5ae87854047db58c5bfe840396f8ce6b766"
+    },
+    {
+      "attempt": 2,
+      "strategy": "build",
+      "passed": 149,
+      "total": 149,
+      "improved": true,
+      "new_failing": 0,
+      "turns": 43,
+      "duration_s": 256,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.24722879000000003,
+      "evidence_sha": "5e43579d04f1882dd3373bd8143269705c88305241c8ef87ed3b1f86af7ff9ad"
+    }
+  ]
+}

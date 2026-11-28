@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "cost_usd": 0.04351655,
+  "cost_known": true,
+  "turns": 38,
+  "duration_s": 180,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M20 already passes on my own checks, so I made no changes to the workspace. The verifier has not run, so this is not acceptance.\n\n**Checks run (Node harness for the simulation, Playwright for the browser):**\n- **AC-20.1:** 20,000 endless ticks with random input and invulnerability, with power-ups given via the debug hook and restarts on game over. No errors, score never decreases, `topRow ≤ player.y − 40`, Spark and drones stay on walkable live tiles, and discarded rows return `null`.\n- **AC-20.2:** Two identical 3,000-tick endless runs produce identical state, and two fresh pages produce identical camera and state in 3D.\n- **AC-20.3:** `step(3600)` takes about 24 ms. The 3D `render()` averages about 2.3 ms in a live endless game.\n- **AC-20.4:** After three endless games, a classic game matches a fresh classic game on every field except `highScore`.\n- **AC-20.5:** No `Math.random`, `eval`, `new Function`, or network URLs in `js/`. No stray files in `js/` or `css/`.\n- **Smoke:** A classic game from the title runs cleanly, the chain HUD is hidden in classic, and `KeyE` does nothing mid-game. No page errors.\n\n**Three things the verifier might read differently:**\n- **`highScore` after endless games:** An endless score raises `highScore`, because SPEC §4 defines it as the max of the stored and current score. A fresh page would show 0 instead. If the verifier compares `highScore` strictly for AC-20.4, that check fails. I left the spec behaviour in place.\n- **Glitch and invulnerability:** The glitch kills through invulnerability, as the spec says, so a random-input endless game can end early. My 20k run restarts on game over. If the verifier expects one unbroken 20k-tick game, it will hit a game over first, and I'd need to know how it expects that handled.\n- **Big bits and the chain:** AC-17.2 says pickups neither add to nor break the chain, but §14.7 says a big bit gives `chain +1`. The code follows §14.7, which is the more specific rule.\n\nMy scratch scripts are in `/tmp/",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 12,
+    "Grep": 8,
+    "Read": 7,
+    "Write": 6,
+    "Edit": 3,
+    "Glob": 1
+  }
+}

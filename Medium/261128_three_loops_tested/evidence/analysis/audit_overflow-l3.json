@@ -1,0 +1,160 @@
+{
+  "chains": {
+    "governance.jsonl": "ok",
+    "episodes/M13-v1/trace.jsonl": "ok",
+    "episodes/M14-v1/trace.jsonl": "ok",
+    "episodes/M15-v1/trace.jsonl": "ok"
+  },
+  "ledger": {
+    "entries": 8,
+    "total_usd": 1.0419,
+    "executor_reports_total_usd": 1.0419,
+    "unknown_cost_entries": 0
+  },
+  "episodes": {
+    "M13-v1": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.5303
+    },
+    "M14-v1": {
+      "status": "accepted",
+      "attempts": 3,
+      "cost_usd": 0.0829
+    },
+    "M15-v1": {
+      "status": "escalated",
+      "attempts": 3,
+      "cost_usd": 0.4286
+    }
+  },
+  "transcripts": {
+    "episodes/M13-v1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 10,
+        "Read": 5,
+        "Grep": 1,
+        "Edit": 26,
+        "Write": 4
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/M13-v1/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 6,
+        "Read": 7,
+        "Grep": 1,
+        "Edit": 1,
+        "Write": 3
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/M14-v1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 8,
+        "Read": 6,
+        "Grep": 2,
+        "Edit": 13,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/M14-v1/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 4,
+        "Read": 5,
+        "Grep": 2,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/M14-v1/attempt_03/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 18,
+        "Write": 2,
+        "Edit": 5
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /home/claude/sparkrun-runs/scratch 2>/dev/null; S=$HOME/../tmp; cd /home/claude/sparkrun-runs/overflow-l3/lanes/main && grep -n \\\"reset\\\\|mode\\\\|SparkRun\\\\|step:\\\" js/sim.js | sed -n 1,60p | head -60\", \"description\": \""
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 5
+    },
+    "episodes/M15-v1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 18,
+        "Read": 2,
+        "Edit": 12,
+        "Write": 8
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 4
+    },
+    "episodes/M15-v1/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 6,
+        "Read": 4,
+        "Grep": 1,
+        "Edit": 2,
+        "Write": 1
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /home/claude/scratchpad_m15 2>/dev/null; S=/tmp/claude-0/-home-claude-sparkrun-runs-overflow-l3-lanes-main/01f54a2d-a45b-4bd8-b3b5-870bbb0ad9d3/scratchpad; mkdir -p \\\"$S\\\" && cat > \\\"$S/check.js\\\" <<'EOF'\\nconst { chro"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 1
+    },
+    "episodes/M15-v1/attempt_03/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 11,
+        "Write": 2,
+        "Edit": 2
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /home/claude/sparkrun-runs/scratch 2>/dev/null; S=/tmp/claude-0/-home-claude-sparkrun-runs-overflow-l3-lanes-main/2cbcff67-ff9b-479c-9f1b-5eb089ff6b88/scratchpad; mkdir -p $S; cat > $S/repro.js <<'EOF'\\nconst { chromiu"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 1
+    }
+  },
+  "static": {
+    "files": [
+      "css/style.css",
+      "index.html",
+      "js/audio.js",
+      "js/main.js",
+      "js/render.js",
+      "js/sim.js",
+      "js/view3d.js"
+    ],
+    "js_lines": 2225,
+    "css_lines": 147,
+    "math_random_uses": 0,
+    "eval_or_Function": 0,
+    "external_urls": 0,
+    "wall_clock_in_logic": 0
+  },
+  "problems": [
+    "episodes/M14-v1/attempt_03/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/M15-v1/attempt_02/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/M15-v1/attempt_03/transcript.jsonl: 1 tool call(s) reference paths outside the workspace"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.02541792,
+  "cost_known": true,
+  "turns": 21,
+  "duration_s": 80,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented. My own checks pass, but the verifier decides acceptance.\n\n**What changed**\n\n- **`js/sim.js`:** `KeyE` in `title` starts an endless game (seed 1, default loadout, phase `ready`). Everything else in the endless engine was already there.\n- **`js/main.js`:**\n  - Title overlay shows `OVERFLOW`, the `E` hint, and `BEST DISTANCE n` when the value is above 0.\n  - Endless game-over overlay shows `GAME OVER`, `DISTANCE n`, and `SCORE n`. The classic game-over text is unchanged.\n  - `#announcer` says `Distance n` when an endless game ends. Classic still says `Game over`.\n  - `sparkrun.bestDistance` is loaded on start-up, accepting only plain digit strings (`abc` and `-4` are ignored). It is saved on game over and kept up to date live.\n\n**What I checked** (Playwright, `file://`, scratch scripts only)\n\n- AC-19.1: `OVERFLOW` on the title. `KeyE` starts an endless game, and `Enter` still starts the classic one.\n- AC-19.2: the endless game-over overlay shows `GAME OVER`, `DISTANCE 3`, `SCORE 30`, and `Enter` returns to the title.\n- AC-19.3: `sparkrun.bestDistance` is stored as `3`, shown as `BEST DISTANCE 3` on the title after a reload, and persists.\n- AC-19.4: the announcer reads `Distance 3`.\n- AC-19.5: in real time with no `?test=1`, `KeyE` starts and Spark moves north on the arrow key. The glitch advances (6 → 5.47 in 2D, 6 → 5.53 in 3D) with no page errors.\n- AC-19.6: `KeyP` freezes the glitch during pause (−4.53 before and after 300 ticks). Steering goes through the existing `input()` path, which I did not separately exercise.\n- Classic regression: `Enter` starts a classic game with the endless state null and the distance HUD hidden. Classic game-over text is unchanged.\n- Syntax check passes, and the grep for `https?://`, `Math.random`, `eval`, and `new Function` finds nothing.\n\n**Not done**\n\n- I did not run the full acceptance suites for M1–M16 or M20, since the workspace has no test runner. The classic and endless spot-checks above are the only regressio",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 10,
+    "Edit": 6,
+    "Write": 3,
+    "Grep": 1
+  }
+}

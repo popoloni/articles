@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.27915045000000005,
+  "cost_known": true,
+  "turns": 39,
+  "duration_s": 306,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M15 (endless drones) is implemented in `js/sim.js`. My own harness passes 36 of 36 checks, and the M13/M14 glitch behaviour still holds. Nothing is committed, and the workspace is not a git repo.\n\n**What changed (all in `js/sim.js`):**\n- **Spawning (AC-15.1):** markers `H L Z F W` in generated chunks spawn drones in row-major order with increasing ids, starting at 1 per game. `drones` is ordered by id, and each endless drone reports `id`. `spawnDrone(type, x, y, dir?)` returns the new id. `clearDrones` and `setDrone(id, …)` work in endless mode.\n- **Behaviour (AC-15.2–15.5):** hunter at 6.5 targeting Spark's tile. Sleeper wakes at Manhattan ≤ 6 and sleeps beyond 12. Lancer is sighted along a clear row or column within 12 tiles, charges at 10 tiles/s, and stops at a wall. Faller at speed 4 with the side rule. Sweeper at speed 5 reversing at walls.\n- **Rules (AC-15.6):** active drones kill with `cause: 'drone'` unless invulnerable. Asleep drones are harmless. Overload frightens active drones to speed 4. Caught drones are removed and score 150/300/600/1200.\n- **Glitch (AC-15.7):** drones behind the glitch front are removed with `droneLost`.\n- The endless tick runs drones and collisions between Spark's move and the overload timer, as §14.4 orders them.\n\n**Choices where the spec was open:**\n- Frightened endless drones pick a random exit at every tile centre. They do not carry an overload reversal through the next centre.\n- A lancer reports speed 10 while moving to a centre after an overload, and 0 when idle.\n- A sleeper placed on Spark's tile wakes at distance 0 and kills, because the wake check runs before collisions.\n- `droneEaten` carries `{ id, points }`.\n- Power-ups, `setChain` and `givePower` are not implemented, as they belong to later milestones.\n\n**Checks:** a 6000-tick random-input soak runs without exceptions and is deterministic. The page loads from file:// with no page errors and no network requests. Classic drone fields are unchanged. Chunk templates match ",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 22,
+    "Write": 5,
+    "Edit": 11
+  }
+}

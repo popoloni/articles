@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/pitfalls.md",
+      "store_quote": "`chainBroken.length` = chain before the space + 1, because the bit on the tile before the space counts.",
+      "spec_quote": "When Spark's tile changes to a tile that is a space at that moment, and `chain > 0`: event `chainBroken` `{ length: chain }`, `chain` = 0.",
+      "why": "The spec sets chainBroken.length to the current chain value at the moment Spark enters the space. The store says it should be one more than the chain before the space. The bit on the tile before the space is already counted in chain when eaten, so the store's +1 gives a length that differs from the spec's by one."
+    }
+  ],
+  "removed": [
+    "pitfalls.md: - **Chain counting (M17).** `chainBroken.length` = chain before the space + 1, because the bit on the tile before the space counts. Bit value uses the chain aft"
+  ],
+  "unmatched": []
+}

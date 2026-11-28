@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.044111380000000006,
+  "cost_known": true,
+  "turns": 22,
+  "duration_s": 133,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The endless-mode crash is fixed. `debug.clearDrones` was missing, so `S.debug.clearDrones is not a function` threw in AC-13.4, 13.5 and 13.6. I added it to `js/sim.js` (around line 970). It empties the drone list silently, with no events or score, as section 14.10 specifies.\n\nThat was the only code change. The rest of the endless world (chunks, `tileAt`, movement, chains, the glitch skeleton) was already in place, and I checked it against the spec rather than assuming it was right:\n\n- **Templates and PRNG:** all seven chunk templates match SPEC 14.11 exactly, every row is 27 wide, and the edge columns are walls. The `mulberry32` copy in `sim.js` produces the same sequence as the spec's version.\n- **AC-13.1 to 13.7:** I ran a Playwright script against `file://` in test mode. All checks pass, with no page errors. Specifically:\n  - Endless reset gives `lives` 1, `level` 1, `bitsRemaining` −1, and the full `endless` field set. A classic reset gives `endless: null`.\n  - The chunk sequence matches the `mulberry32(seed + 1000)` rule for five seeds.\n  - `tileAt` returns template characters, and `null` for `y > 0`, for `x` outside 0–26, and for ungenerated rows.\n  - Generation keeps `topRow > y − 40` false on every tick, and never generates more chunks than needed. I checked this while travelling 1,500 tiles north.\n  - Spark starts at (13, −2) facing up, and moves 7.375 tiles over 59 ticks in an open row, which is 7.5 tiles/s. It stops at walls and stays in columns 0–26.\n  - The first bit scores 10 with `chain` 1. A core scores 50 and starts an overload.\n  - The same seed gives identical state, a different seed gives a different world, and a classic reset after an endless game matches a fresh classic start.\n\nOne thing to be aware of: Spark cannot travel far north in a straight line. Column 13 is walled at y = −6, so Spark stops at (13, −5). That is correct under the spec, since chunk 0 is fixed as template S. If the verifier expects 7.5 tiles/s over a 60-tick straight run fr",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 15,
+    "Read": 2,
+    "Write": 3,
+    "Edit": 1
+  }
+}

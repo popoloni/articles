@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.6022344199999999,
+  "cost_known": true,
+  "turns": 94,
+  "duration_s": 1076,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The endless view renders correctly: walls, bits, Spark, drones, power-ups, and the red glitch all look right.\n\n## Summary\n\nThe AC-20.1 timeout came from rendering, not the simulation. Each `SparkRun.step` redraws the 2D canvas, and in endless mode that redraw cost about 5 ms per tick. Twenty thousand ticks therefore took about 100 s, well past the 60 s limit. The simulation itself was cheap (`getState` ≈ 0.01 ms).\n\nAll changes are in `js/render.js`. I did not touch `sim.js`, `main.js`, or the classic walls.\n\n- **Glitch noise:** the per-pixel `ImageData` loop and the pattern fill are replaced by one precomputed noise canvas, blitted once per frame with a shift of `tick mod 16` rows. The noise is still deterministic and red-dominant.\n- **Endless walls:** the per-frame `shadowBlur` stroke is replaced by a `Path2D` of thin rectangles, built when the view moves outside a 48-row window and filled each frame. The glow is gone in endless mode; walls are flat now.\n- **Bits:** all bit squares go into one path with one `fill` instead of a `fillRect` per bit.\n\n**Results (headless Chromium here):**\n- The 20,000-tick endless soak, with random input and invulnerable Spark, finished in 18.7 s, down from about 44 s. It had no invariant violations (Spark and drones on walkable live tiles, `topRow ≤ y − 40`, discarded rows `null`, no score decrease) and no errors. The worst tick was about 0.9 s.\n- The ~0.9 s stalls recur about every 1,000 ticks. A classic game shows the same kind of stall (about 0.4 s), so I think this is environmental rather than endless-specific. I could not fully rule that out.\n- `step(3600)` in endless takes 7 ms (limit 1.5 s). Endless 3D `render()` averages 0.9 ms (limit 60 ms).\n- Same seed and inputs give identical states and cameras (AC-20.2). A classic game after several endless games matches a fresh page (AC-20.4).\n- Spark's centre pixel is `#7dd3fc`, and all sampled glitch pixels are red-dominant (AC-16.1/16.2 still hold).\n- The static literal check (`Math.r",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 53,
+    "Write": 14,
+    "Edit": 23,
+    "Grep": 2,
+    "Read": 1
+  }
+}

@@ -1,0 +1,11 @@
+# Workflow that worked
+
+- **Start with the verdict.** Read the failures, then the relevant code. Fix only what the verdict names when the rest passes. M14 attempt 2 took 16 turns by changing one line.
+- **Attempt-1 passes (M17 147/147, M18 154/154 in 36 turns, M19 160/160 in 43 turns).** Groundwork often already exists. Grep for the missing logic, put game logic in sim.js, and keep page text, storage and announcer wiring in main.js.
+- **Check for partial work first.** Grep e.g. `grep -n "glitch\|endless\|debug\|drone\|hud\|chain\|power\|pickup" js/sim.js js/main.js index.html`. For endless shell work also grep `bestDistance|distance|OVERFLOW|announce`.
+- **Fix the harness before the sim.** Most failures were harness errors: glitch placed to kill at once, one-tick-early expectations, stale positions, hard-coded ids, short waits, off-canvas pixels, null `endless` reads, walls at test positions, reading state right after `key()`, and regexes on joined text. Confirm phase, position, tick count and ids with `getState()` before blaming the sim. Every failing M19 check was a harness bug.
+- **Re-read after scripted edits.** A string-replace patch to a test file left a stray fragment, so re-read the lines after bulk edits.
+- **Harness shape.** Node: load `js/sim.js` in a `vm` context with `window: {}`, then `window.SparkSim.create()`. Page: load `index.html` from file:// in headless Chromium (Playwright) and read `SparkRun.debug`. Keep scripts in the scratchpad.
+- **Tool limits.** Compound bash (`;`, `$(...)`, `cd` chains, `| grep -v ... ; echo`), `sed -i`, and heredocs with quotes needed approval or were refused. Use Edit for source, Write for scratch scripts, Grep for search, then run `node <file>` as one command.
+- **Self-checks that caught real issues:** classic reset vs endless field diff; file:// load with no page errors, hooks as functions, on-screen announcer text (M18 `Magnet`, M19 `OVERFLOW`); random-input soak (M14 20000 ticks, M17 14795 ticks with overflows); determinism check; grep `Math.random` and `https?://` in js/; `node --check` on each js file; chunk templates verified by script.
+- **Re-test classic after shared changes** (movement, bit counts, drones, renderers, HUD, overlay). M19 changed the shared overlay cache, and only the paths it touched were re-checked, so run earlier milestone suites too.

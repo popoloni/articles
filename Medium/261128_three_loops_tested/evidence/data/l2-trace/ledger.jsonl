@@ -1,0 +1,17 @@
+{"episode": "Rc14-trace-r1", "attempt": 1, "cost_usd": 0.023523400000000007, "cost_known": true}
+{"episode": "Rc15-trace-r1", "attempt": 1, "cost_usd": 0.05056769, "cost_known": true}
+{"episode": "Rc13-trace-r1", "attempt": 1, "cost_usd": 0.09891850999999999, "cost_known": true}
+{"episode": "Rc15-trace-r2", "attempt": 1, "cost_usd": 0.020261000000000005, "cost_known": true}
+{"episode": "Rc14-trace-r2", "attempt": 1, "cost_usd": 0.031006570000000004, "cost_known": true}
+{"episode": "Rc13-trace-r2", "attempt": 1, "cost_usd": 0.03201519, "cost_known": true}
+{"episode": "Rc14-trace-r2", "attempt": 2, "cost_usd": 0.03355863, "cost_known": true}
+{"episode": "Rc15-trace-r3", "attempt": 1, "cost_usd": 0.03167389, "cost_known": true}
+{"episode": "Rc14-trace-r3", "attempt": 1, "cost_usd": 0.019703300000000003, "cost_known": true}
+{"episode": "Rc14-trace-r3", "attempt": 2, "cost_usd": 0.024775550000000004, "cost_known": true}
+{"episode": "Rc13-trace-r3", "attempt": 1, "cost_usd": 0.07237922, "cost_known": true}
+{"episode": "Rc14-trace-r3", "attempt": 3, "cost_usd": 0.02082192, "cost_known": true}
+{"episode": "Rc15-trace-r4", "attempt": 1, "cost_usd": 0.02103338, "cost_known": true}
+{"episode": "Rc14-trace-r4", "attempt": 1, "cost_usd": 0.033196039999999996, "cost_known": true}
+{"episode": "Rc14-trace-r4", "attempt": 2, "cost_usd": 0.03229324, "cost_known": true}
+{"episode": "Rc13-trace-r4", "attempt": 1, "cost_usd": 0.03214152000000001, "cost_known": true}
+{"episode": "Rc14-trace-r4", "attempt": 3, "cost_usd": 0.01451736, "cost_known": true}

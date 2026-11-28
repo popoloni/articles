@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/codebase.md",
+      "store_quote": "Only plain non-negative integers are accepted; anything else is ignored.",
+      "spec_quote": "`bestDistance` is stored in `localStorage` under `sparkrun.bestDistance` at the latest when an endless game enters `gameOver`, and loaded on start-up (non-numeric values are ignored).",
+      "why": "SPEC.md 14.9 defines the only rejected stored values as non-numeric ones. The store also rejects numeric values that are negative or non-integer (for example -5 or 12.5), which the spec does not exclude."
+    }
+  ],
+  "removed": [
+    "codebase.md: - Persistence: `sparkrun.bestDistance` (localStorage) is read at start-up. Only plain non-negative integers are accepted; anything else is ignored. Saved when i"
+  ],
+  "unmatched": []
+}

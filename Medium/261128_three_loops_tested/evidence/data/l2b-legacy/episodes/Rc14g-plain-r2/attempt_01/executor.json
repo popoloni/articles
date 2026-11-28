@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.04963131,
+  "cost_known": true,
+  "turns": 38,
+  "duration_s": 187,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I changed the glitch so `glitchSpeed` reports the effective speed, including the catch-up ×3. That matches the verifier's \"expected 18, got 6\" at cap speed. I haven't seen the verifier's tests, so this is my reading of the failure.\n\n**What was wrong:** The movement was already correct. Catch-up at cap speed moved the glitch 18 tiles per 60 ticks in my checks. But `glitchSpeed` reported the base `v` (6) while catch-up was active. The spec defines `v` as the formula \"multiplied by 3 while glitchY − player.y > 20\", so the reported value should be the tripled one.\n\n**Changes in `js/sim.js`:**\n- `glitchStep()` now computes `v` once: base speed, tripled while `glitchY − player.y > 20`. It stores that value in `glitchSpeed` and moves the glitch by `4v` units of 1/240 tile.\n- Removed the line at the top of `playingTick()` that overwrote `glitchSpeed` with the untripled base value.\n\n**Checks:** I wrote scratch checks in the scratchpad directory, outside `js/` and `css/`. All pass for AC-14.1, 14.2, 14.3, 14.4 and 14.6:\n- Start at 6 with speed 2; no movement in `ready` or `paused`; 2 tiles in the first 60 playing ticks.\n- Speed 2.25 after 600 ticks; catch-up at 6 moves 18 tiles per 60 ticks and reports 18.\n- Glitch kills with `invulnerable` on (`cause: 'glitch'`, `dying`, then `gameOver` after 90 ticks).\n- `freezeGlitch` stops movement but not killing; `setGlitch` sets `glitchY`; discarded rows return `null`.\n\nA classic-mode smoke run (2000 ticks) completed without errors. I did not re-run the verifier, and I did not modify SPEC.md.\n\n**Interpretation:** If the verifier instead expects `glitchSpeed` to stay at the untripled `v` during catch-up, this change will fail it. The spec wording supports my reading, but it is ambiguous.",
+  "permission_denials": 5,
+  "tool_calls": {
+    "Bash": 26,
+    "Write": 8,
+    "Edit": 3
+  }
+}

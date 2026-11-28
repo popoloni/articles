@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.04247069000000001,
+  "cost_known": true,
+  "turns": 37,
+  "duration_s": 184,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M20 needed no code changes: every criterion passes on the existing code, and I did not modify any deliverable file. The independent verifier makes the final call.\n\n**What I checked** (with a Playwright harness over `file://` and `?test=1`, in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-cd-2/c64fcee0-e609-4e83-ba71-bf814d388c0a/scratchpad/m20_check.js`):\n\n- **AC-20.1 (soak):** 20,000 endless ticks with random input, invulnerable, and power-ups granted every 150 ticks, over seeds 1–3. Checked every tick: Spark and drones on walkable live tiles, `topRow ≤ player.y − 40`, discarded rows `null`, score never decreasing. No failures, no page errors. With the glitch live, the games end after roughly 400 ticks, so this is about 48 games per seed. With the glitch frozen, one 20,000-tick game passed on seeds 4 and 5.\n- **AC-20.2 (determinism):** same seed and inputs, with power-ups, camera-mode switches and the 3D view, over 3,000 ticks with the glitch frozen. Identical `getState()` and `getCamera()` at every checkpoint.\n- **AC-20.3 (timing):** endless `step(3600)` took about 18 ms. Average 3D `render()` in an endless game took about 1.5 ms. Both are well under the limits.\n- **AC-20.4:** a classic game after four endless games matches a fresh page tick for tick.\n- **AC-20.5 (static):** no `Math.random`, `Date.now`, `performance.now`, timers, `eval`, `new Function`, or external URLs in `index.html` or `js/*.js`.\n\nI also checked that the endless templates match SPEC §14.11 character for character. They do, including the space in template S row 13, which the spec has.\n\n**Not done:** I did not re-run the full M1–M19 suite. I only ran the classic-regression equivalence from AC-20.4.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 20,
+    "Grep": 2,
+    "Read": 1,
+    "Write": 3,
+    "Edit": 10
+  }
+}

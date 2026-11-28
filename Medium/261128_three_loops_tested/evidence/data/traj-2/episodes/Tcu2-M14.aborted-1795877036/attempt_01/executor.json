@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.041923470000000004,
+  "cost_known": true,
+  "turns": 28,
+  "duration_s": 136,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is implemented in `js/sim.js`, and my scratch checks for the M14 criteria pass. The verifier decides acceptance, so treat this as my own check, not a sign-off.\n\n**What changed (all in `js/sim.js`)**\n\n- **Glitch movement (AC-14.1, 14.2):** the glitch starts at 6 with `glitchSpeed` 2 and moves only on `playing` ticks. Its speed is `min(6, 2 + 0.25 × floor(playTicks / 600))`, tripled while `glitchY − player.y > 20`. `glitchSpeed` reports the base speed, not the tripled one.\n- **Contact death (AC-14.3):** when `glitchY − player.y < 0.5` during a `playing` tick, the glitch sets `lives` to 0 and emits `death` with `cause: 'glitch'`. It ignores `invulnerable`, then goes to `dying` and `gameOver` as usual. The `death` event from drones now also carries `cause: 'drone'`.\n- **Discarding (AC-14.4):** `tileAt` returns `null` for rows more than 2 south of the glitch. That rule already existed; `bottomRow` follows it.\n- **`freezeGlitch` and `setGlitch` (AC-14.6):** `freezeGlitch` is a new flag that stops the glitch moving but keeps the contact check. `debug.setGlitch(y)` sets `glitchY` in endless games and is a no-op in classic games.\n\n**Checks run** (Playwright, headless Chromium, scratch scripts in the scratchpad, not in `js/` or `css/`)\n\n- Spark's distance tracking (AC-14.5) reads 3 after a short run, with `bestDistance` matching.\n- Speed reads 2 for the first 600 playing ticks and 2.25 from tick 601.\n- The glitch moves 2 tiles in 60 playing ticks and does not move in `ready` or `paused`.\n- The invulnerable kill, the 90-tick `dying` phase and `gameOver` all work.\n- `freezeGlitch` still kills.\n- A classic 3600-tick run and a 3600-tick endless run with random input raised no page errors.\n\n**Choices and caveats**\n\n- `setGlitch` does not check contact immediately; the next `playing` tick does.\n- Discarding follows the literal 14.2 rule (`y ≤ glitchY + 2`). If `setGlitch` raises the glitch, rows that were discarded come back. Normal play is unaffected.\n- I did not change render",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 14,
+    "Read": 2,
+    "Edit": 6,
+    "Write": 5
+  }
+}

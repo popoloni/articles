@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.27426092,
+  "cost_known": true,
+  "turns": 30,
+  "duration_s": 261,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M15 is implemented. All 19 of my M15 checks pass in headless Chromium with no page errors. I did not run the M1–M14 criteria as a full suite, since the repo has no test suite. I only ran a classic smoke check (start state, `step(3600)`) and a 20,000-tick endless soak, and both were clean.\n\n**What changed (all in `js/sim.js`):**\n- **Spawning (AC-15.1):** each `H/L/Z/F/W` marker in a generated chunk spawns a drone centred on its tile, in row-major order with increasing ids. `spawnDrone`, `clearDrones` and `setDrone(id, …)` work on these drones.\n- **Speeds and targets:** endless speeds are fixed (hunter/sleeper 6.5, lancer 10 when moving, faller 4, sweeper 5, frightened 4). Tunnel and overdrive are bypassed in the endless game, because `bitsRemaining` is −1 there and overdrive would otherwise have applied. Only an active hunter or awake sleeper targets Spark's tile.\n- **AI:** the sleeper wakes at Manhattan distance ≤ 6 and sleeps beyond 12. The lancer charges along a clear row or column within 12 tiles and stops at a wall. The faller and sweeper follow their rules.\n- **Collisions (AC-15.6):** active drones kill with `cause: 'drone'` unless invulnerable. A core now frightens endless drones and reverses them. Caught drones are removed and score 150, 300, 600, 1200, then 1200 for each further catch.\n- **Glitch (AC-15.7):** drones behind the glitch are removed with `droneLost`. Drones cannot enter discarded rows because those tiles are not walkable.\n\n**Choices where the spec was silent or ambiguous:**\n- A sleeper placed on Spark's tile wakes and kills in the same tick, because waking happens before collisions. An asleep drone is only harmless when drones are frozen.\n- A lancer that is not charging but is off a tile centre moves to the next centre at 10 tiles/s.\n- The `droneEaten` event carries `id`, `name` and `points`.\n\n**Not done, as expected for later milestones:** power-ups (M18), the stealth, bomb and fire effects, and the freeze effect on drone speed. Rendering of th",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 11,
+    "Read": 3,
+    "Edit": 12,
+    "Write": 2,
+    "Grep": 1
+  }
+}

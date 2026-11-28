@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.08517659000000001,
+  "cost_known": true,
+  "turns": 22,
+  "duration_s": 151,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The AC-13.7 regression is fixed, and the M19 shell behaves as specified in my checks. I changed only `js/sim.js`.\n\n**Cause of the regression:** after an endless game, a classic `reset()` still differed from a fresh page in two fields. An endless game raised `highScore` (through the shared score-update path), and `getState()` exposed a top-level `bestDistance` that the spec does not define for classic state.\n\n**Changes in `js/sim.js`:**\n- `updateHigh()` returns early in endless games, so endless scores no longer change `highScore`. Classic `reset()` now calls it after the mode is set.\n- The top-level `bestDistance` field is removed from classic `getState()`. The best distance remains in the page's own value (saved to `sparkrun.bestDistance`) and in `endless.bestDistance` during endless games.\n\n**Checks I ran (Playwright, `file://`, scripts in the scratchpad directory):**\n- A classic game after an endless game now matches a fresh page on every field over 40 steps: 0 differences, no page errors. Before the fix it differed in `highScore` and `bestDistance`.\n- Real-time endless play in 2D and 3D: `KeyE` starts it from the title, the glitch advances, Spark moves north, pause freezes Spark and the glitch, the d-pad steers, and there are no page errors.\n- Game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`; the announcer says `Distance n`; `Enter` returns to the title.\n- `sparkrun.bestDistance` is saved, restored after reload, shown on the title as `BEST DISTANCE n`, and invalid stored values (`abc`, `-5`, `1.5`, `1e3`, empty, `0`, `NaN`) are ignored.\n- `Enter` still starts the classic game.\n\n**Judgement call:** the spec does not say whether endless scores should count toward the high score. I chose not to, because AC-13.7 requires a classic game after an endless one to match a fresh page exactly. If the spec author intended endless scores to count, this needs revisiting.\n\n**Not verified:** I did not rerun the full suite for milestones M1–M16. I only checked the",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 4,
+    "Write": 2,
+    "Edit": 5,
+    "Grep": 1
+  }
+}

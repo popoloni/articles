@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.03260806,
+  "cost_known": true,
+  "turns": 23,
+  "duration_s": 117,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 already passes in the current code, so I made no changes to the game files.\n\nI checked all six M14 criteria with a node harness that loads the real `js/endless.js` and `js/sim.js`. All 30 checks pass:\n\n- **AC-14.1:** the glitch starts at 6 with speed 2, stays put in `ready` and `paused`, and moves 2 tiles in 60 playing ticks.\n- **AC-14.2:** speed is 2.25 after 600 playing ticks, capped at 6, and ×3 while the glitch is more than 20 tiles behind Spark.\n- **AC-14.3:** contact gives a `death` event with `cause: 'glitch'`, `lives` 0, and `dying` for 90 ticks, then `gameOver`. This holds with `invulnerable` on.\n- **AC-14.4:** `tileAt` returns null for discarded rows, and `bottomRow` follows `min(0, floor(glitchY + 2))`.\n- **AC-14.5:** `distance` never decreases during a game.\n- **AC-14.6:** `freezeGlitch` stops the glitch but not the kill, and `setGlitch` sets `glitchY`.\n\nOther checks:\n- `node --check` passes on every `js/*.js` file.\n- No `Math.random`, `eval(`, `new Function` or `https?://` in index.html, css or js.\n- A classic game with 3000 ticks of input and five random endless games run to `gameOver` throw no errors.\n\nTest-harness mistakes, not game bugs: my first 14.2 and 14.3 scripts placed the glitch wrong, so Spark died early. The harness is in the scratchpad, at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-2-lanes-T-cu-3/624f42e2-cd2d-49cc-9bba-ac44b4c1818d/scratchpad/m14.js`.\n\nGaps outside M14 that the verifier may hit in later milestones:\n- `sim.debug` has no `spawnDrone` or `givePower`, which spec 14.10 lists.\n- `setDrone` takes a drone name, but spec 14.10 says it takes an `id`.\n- The glitch does not yet destroy drones (`droneLost`), and endless chunks do not spawn drones yet. Both are M15 work.\n- Nothing draws the glitch yet (M16).",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 14,
+    "Write": 3,
+    "Edit": 4,
+    "Grep": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.029068180000000002,
+  "cost_known": true,
+  "turns": 25,
+  "duration_s": 104,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 (Endless shell) is implemented. I checked the shell behaviour with Playwright from `file://`, but did not run a full regression across M1–M16.\n\n**What changed**\n\n- **`js/sim.js`**: `key('KeyE')` in the title phase starts an endless game (seed 1, default loadout, phase `ready`). `Enter` still starts the classic game.\n- **`js/main.js`**:\n  - Title overlay now shows `OVERFLOW`, a hint to press E, and `BEST DISTANCE n` when it is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`. The classic game-over overlay is unchanged.\n  - `#announcer` says `Distance n` when an endless game ends.\n  - `bestDistance` is loaded from `sparkrun.bestDistance` at start-up, accepting only plain non-negative integers, and saved whenever it changes.\n- Pause, d-pad and swipe need no new code; they already work through the existing input path.\n\n**What I checked**\n\n- Title shows `OVERFLOW`; `KeyE` starts an endless game and `Enter` on the title starts the classic one.\n- Real-time endless play from `file://` runs at 60 ticks per second, Spark moves north, and the glitch advances.\n- Pause freezes the glitch.\n- Glitch contact produces `GAME OVER`, `DISTANCE 3`, `SCORE 30`, the announcer `Distance 3`, and the stored best. Enter returns to the title.\n- After a reload the title shows `BEST DISTANCE 3`. An invalid stored value (`abc`) is ignored.\n- The 3D view runs in an endless game with no console errors.\n\n**Choices I made**\n\n- Saving `bestDistance` on every change (not just at game over) is slightly more eager than the spec requires.\n- The title hint reads \"Press E to start the endless game\".",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 13,
+    "Edit": 7,
+    "Write": 4
+  }
+}

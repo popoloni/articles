@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.02266337,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 85,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 (Endless shell) is in place. My Playwright run from `file://` passes every M19 check I wrote, and the static banned-literal grep is clean. I did not re-run the earlier milestones' test suites, since none are in this directory. I only confirmed the classic Enter-to-start and classic game-over paths still behave as before.\n\nChanges:\n\n- **`js/sim.js`**: `KeyE` in the title phase starts an endless game with seed 1, the default loadout, and phase `ready`. Enter and Space still start the classic game.\n- **`js/main.js`**:\n  - **Title overlay** now shows `SPARK RUN`, `ENTER`, `OVERFLOW`, the `E` hint, and `BEST DISTANCE n` when the best is above 0.\n  - **Endless game-over overlay** shows `GAME OVER`, `DISTANCE n` and `SCORE n`. Classic game-over is unchanged.\n  - **`#announcer`** says `Distance n` exactly when an endless game ends.\n  - **`bestDistance`** loads from `sparkrun.bestDistance` on start-up, accepting only plain non-negative integers, and saves when an endless game enters `gameOver`.\n  - **Overlay caching** now compares the rendered HTML, so the title and game-over text refresh correctly.\n\nVerified in the test script (`scratchpad/m19.js`):\n\n- The glitch advances and Spark moves north in the endless game, in both the hook and real-time modes.\n- Pause freezes the glitch.\n- Arrow input steers Spark.\n- Invalid stored values (`abc`, `-5`, `1.5`, `NaN`, empty) are ignored after reload.\n- Switching to 3D keeps the endless game running.\n- No page errors.\n\nMy own mistake in the first test run: the pause check ran on a game where the glitch was already within 0.5 tiles of Spark, so the game was over before the check. I reordered the test to use a fresh game, and the game itself behaved correctly.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 8,
+    "Edit": 8,
+    "Write": 1,
+    "Grep": 1
+  }
+}

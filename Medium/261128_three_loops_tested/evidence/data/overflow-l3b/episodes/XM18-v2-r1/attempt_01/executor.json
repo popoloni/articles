@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.16777432,
+  "cost_known": true,
+  "turns": 41,
+  "duration_s": 283,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented in the endless mode. I checked it with a Playwright script on `index.html?test=1` and a random-input soak; the soak had no page errors and the classic-mode checks held. I did not run the earlier milestones' acceptance suites, and the verifier has the final say.\n\n**What changed**\n\n- **`js/sim.js`**\n  - Chunk generation assigns each `P` the type `loadout[(j + k) % 3]`, with `k` counted row-major within the chunk.\n  - Walking onto a pickup collects it. With no power-up active it starts a 360-tick power-up (event `powerup`). With one already active it is a big bit: +60 ticks up to 600, +50 score, chain +1 (event `bigBit`).\n  - Each tick runs power effects, then the power timer, then the fire timers, then the overload timer and glitch, in the order from §14.4.\n  - Laser: `beam` runs up to 12 tiles from Spark's neighbour and stops at walls. Drones in it are destroyed for 100 (`zapped`).\n  - Freeze: drone speeds are multiplied by 0.25.\n  - Bomb: contact with an active drone explodes instead of killing Spark. The explosion destroys drones within Chebyshev 4 (`blast`, 100 each) and then ends the power-up. Timeout does the same.\n  - Stealth: active drones do not kill on contact, and hunters and awake sleepers aim at their own tile plus 4 × their direction.\n  - Fire: the tile Spark leaves burns for 120 ticks. Drones on burning tiles are destroyed (`burned`, 100). Contact with an active drone is also a `burned` kill rather than a death.\n  - Magnet: every bit within Manhattan distance 3 is eaten each tick, in row-major order.\n  - The state exposes `pickups`, `beam`, `fire` and `power`. The debug helper `givePower(type)` is added.\n- **`js/view3d.js`**: pickups are drawn in their type colours.\n- **`js/main.js`**: a `powerup` event makes the announcer say the type with a capital letter, e.g. `Laser`.\n\n**Checks run**\n\n- Loadout default, custom and invalid. Pickup types follow `loadout[(j+k)%3]`.\n- Collection, the 360-tick timer, pausing, big bit, `powe",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 17,
+    "Read": 3,
+    "Edit": 16,
+    "Grep": 1,
+    "Write": 3
+  }
+}

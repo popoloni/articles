@@ -1,0 +1,38 @@
+{
+  "Rc14g-plain-r1": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0249
+  },
+  "Rc14h-plain-r1": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0234
+  },
+  "Rc14g-plain-r2": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0496
+  },
+  "Rc14h-plain-r2": {
+    "status": "escalated",
+    "reason": "stagnation",
+    "attempts": 3,
+    "cost": 0.0643
+  },
+  "Rc14g-plain-r3": {
+    "status": "escalated",
+    "reason": "stagnation",
+    "attempts": 3,
+    "cost": 0.1203
+  },
+  "Rc14h-plain-r3": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 2,
+    "cost": 0.0515
+  }
+}

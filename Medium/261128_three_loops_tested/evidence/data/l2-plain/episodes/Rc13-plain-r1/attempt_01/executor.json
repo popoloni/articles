@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.09814266,
+  "cost_known": true,
+  "turns": 32,
+  "duration_s": 133,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 (endless world) now passes my own checks, and the classic game still behaves as before. The verifier's three crashes came from the missing `debug.clearDrones`, which I added.\n\n**Changes (in `js/sim.js`, the only file I edited):**\n- **Added `debug.clearDrones()`.** In endless mode it empties `drones` with no events or score. In classic mode it does nothing, because the classic game always has its four fixed drones. This fixes the `S.debug.clearDrones is not a function` crashes behind AC-13.4, 13.5 and 13.6.\n- **Guarded hunter overdrive in endless mode.** `overdriveFactor()` now returns 1 in endless mode. Endless sets `bitsRemaining` to −1, which would otherwise always trigger overdrive.\n\nMost of the endless world was already in place: chunk generation, `tileAt`, the glitch-free bookkeeping, bits, cores and overloads. I left it alone.\n\n**Verification:** I wrote a Playwright check in the scratchpad (`/tmp/claude-0/-home-claude-sparkrun-runs-l2-plain-lanes-c13-r1/6dd99f33-d874-4287-ac71-1e9f4abc02db/scratchpad/m13_check.js`). It passes every M13 item I could test:\n- **AC-13.1:** endless and classic reset states, all 14.10 fields, and `endless.tileAt`.\n- **AC-13.2:** chunk templates match an independent `mulberry32(seed + 1000)` for four seeds.\n- **AC-13.3:** `tileAt` returns template characters and `null` outside the rules.\n- **AC-13.4:** `topRow > y − 40` never holds over 3600 ticks, and `chunk` events are logged.\n- **AC-13.5:** start at (13, −2) facing up, 7.5 tiles/s, walls block, no tunnel, and turns follow 5.6.\n- **AC-13.6:** bits score 10 with `bit` events, and a core scores 50 and starts an overload.\n- **AC-13.7:** same seed gives the same state, different seeds differ, and classic reset after endless matches a fresh start.\n\nA classic smoke run of 3600 ticks with random input shows no page errors and invariants holding. The static scan finds no `Math.random` or external URLs in `js/`.\n\n**Not done:** I haven't seen the verifier's tests, so acceptance is theirs",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 10,
+    "Read": 9,
+    "Grep": 3,
+    "Edit": 7,
+    "Write": 2
+  }
+}

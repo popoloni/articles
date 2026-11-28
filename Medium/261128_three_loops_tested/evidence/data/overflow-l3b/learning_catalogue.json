@@ -1,0 +1,18 @@
+{
+  "candidate": null,
+  "evidence": {
+    "classes_by_milestone": {
+      "generation": [
+        "M13"
+      ],
+      "movement": [
+        "M13"
+      ],
+      "scoring": [
+        "M13"
+      ]
+    },
+    "recurring": [],
+    "training_sha": "d0a8d3a1d2786e093308d074bd5129ed3654f89f5b998b0a9517cf37b5a80881"
+  }
+}

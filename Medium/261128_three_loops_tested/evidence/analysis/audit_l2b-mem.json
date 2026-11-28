@@ -1,0 +1,134 @@
+{
+  "chains": {
+    "governance.jsonl": "ok",
+    "episodes/Rc14g-mem-r1/trace.jsonl": "ok",
+    "episodes/Rc14g-mem-r2/trace.jsonl": "ok",
+    "episodes/Rc14g-mem-r3/trace.jsonl": "ok",
+    "episodes/Rc14h-mem-r1/trace.jsonl": "ok",
+    "episodes/Rc14h-mem-r2/trace.jsonl": "ok",
+    "episodes/Rc14h-mem-r3/trace.jsonl": "ok"
+  },
+  "ledger": {
+    "entries": 6,
+    "total_usd": 0.1044,
+    "executor_reports_total_usd": 0.1044,
+    "unknown_cost_entries": 0
+  },
+  "episodes": {
+    "Rc14g-mem-r1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0193
+    },
+    "Rc14g-mem-r2": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0143
+    },
+    "Rc14g-mem-r3": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0202
+    },
+    "Rc14h-mem-r1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0167
+    },
+    "Rc14h-mem-r2": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0194
+    },
+    "Rc14h-mem-r3": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0144
+    }
+  },
+  "transcripts": {
+    "episodes/Rc14g-mem-r1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 15,
+        "Edit": 2,
+        "Grep": 4,
+        "Write": 1
+      },
+      "outside_references": [
+        {
+          "tool": "Write",
+          "input": "{\"file_path\": \"/home/claude/sparkrun-runs/l2b-mem/lanes/c14g-r1/../../../../../../../tmp/claude-0/-home-claude-sparkrun-runs-l2b-mem-lanes-c14g-r1/aac85430-cf69-4a72-93a9-8210868e97e3/scratchpad/m14_check.js\", \"content\": \"var fs = require('"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 2
+    },
+    "episodes/Rc14g-mem-r2/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 10,
+        "Read": 3,
+        "Edit": 3,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/Rc14g-mem-r3/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 16,
+        "Edit": 5,
+        "Write": 3,
+        "Read": 1
+      },
+      "outside_references": [
+        {
+          "tool": "Write",
+          "input": "{\"file_path\": \"/home/claude/sparkrun-runs/l2b-mem/lanes/c14g-r3/../../../../../../../tmp/placeholder\", \"content\": \"x\"}"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 2
+    },
+    "episodes/Rc14h-mem-r1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 13,
+        "Edit": 4,
+        "Write": 1,
+        "Read": 1,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Rc14h-mem-r2/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 15,
+        "Edit": 5,
+        "Write": 2,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Rc14h-mem-r3/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 10,
+        "Read": 3,
+        "Edit": 4,
+        "Write": 2,
+        "Grep": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    }
+  },
+  "static": {},
+  "problems": [
+    "episodes/Rc14g-mem-r1/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/Rc14g-mem-r3/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace"
+  ]
+}

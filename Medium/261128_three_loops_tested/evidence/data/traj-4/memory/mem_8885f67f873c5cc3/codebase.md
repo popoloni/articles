@@ -1,0 +1,23 @@
+# SPARK RUN codebase map (game root)
+
+- `index.html` loads `css/style.css`, then `js/sim.js` (defer), `audio.js`, `render.js`, `view3d.js`, `main.js`. HUD `#hud-chain`, `#hud-distance` (endless only); `[hidden]` hides them.
+- `js/sim.js`: one IIFE, no DOM, no wall-clock time. Grep by name; line numbers drift (debug block ~1400 by M20).
+  - `MAZE`, `CHUNK_TEMPLATES` (after `var W = 27, H = 29;`). Templates carry `P` pickups.
+  - `DEFAULT_LOADOUT`, `POWER_TYPES`, loadout validation: near `ENDLESS_START`.
+  - `PHASES`; `s.flags = {invulnerable, freezeDrones, freezeGlitch}`.
+  - `isEndless()`, `endlessTileAt`/`endlessChar`, `ensureChunks()`, `die(cause)`, `emit`, `sfx`.
+  - `emit` pushes to `s.events` (cap 50) and calls `hooks.onEvent`, wired in `create`.
+  - `updateProgress()` (from `endlessPlayingTick`) holds `distance`, `bestDistance`.
+  - `endlessEat`: bits, chain, `bestChain`, overflow at chain 256, `chainBroken`.
+  - Power-ups (M18): grep `power|pickup|beam|givePower`. `setStoredBestDistance` (M19) maps bad input to 0.
+  - `tickOnce` dispatches by phase; `ready` lasts 120 ticks.
+  - `var debug = {...}` holds all test hooks; endless-only ones guard on `s.endless`.
+- Endless init (`reset({ mode: 'endless' })`): topRow -47, glitchY 6, glitchSpeed 2, liveLimit 8, bottomRow 0, viewTop -22, 3 chunks, lives 1, bitsRemaining -1. Classic has `endless: null`.
+- Drones (M15): markers `H L Z F W`, row-major spawn, ids from 1 per game. Hooks: `spawnDrone` (returns id), `clearDrones`, `setDrone`.
+- `js/main.js`: builds `window.SparkRun` (grep it). Its `sim.debug` wrap exposes every key as `SparkRun.debug.*`, so new hooks need no main.js edit. Owns loop, input, HUD, overlay, `announce(text)`.
+  - `key()` returns nothing; read `getState()` after. `reset` also calls `view3d.snap()`, `redraw3d()`, `updateHud()`.
+  - `TEST_MODE` is true when the URL matches `test=1`; exposed as `testMode`. 3D hooks: `view3d.render`, `getCamera`, `setView`.
+  - `overflow` announces `Overflow`; power events announce their name (e.g. `Magnet`).
+  - M19 storage: `sparkrun.bestDistance` accepted only as a digit string. Overlay HTML is cache-compared, so text changes repaint. Game over shows `GAME OVER`, `DISTANCE n`, `SCORE n`, and announces `Distance n`.
+- `render.js`/`view3d.js`: classic reads `s.tiles`; endless reads via `tileAt`. Glitch overlay is drawn last.
+- Keep main.js to hook exposure, HUD, overlay and announcer. Game logic goes in sim.js.

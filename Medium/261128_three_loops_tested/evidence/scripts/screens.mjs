@@ -1,0 +1,31 @@
+// Screenshots for visual review. Usage: node verification/screens.mjs <gameDir> <outDir>
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { mkdirSync } from 'node:fs';
+import path from 'node:path';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const dir = path.resolve(process.argv[2]), out = path.resolve(process.argv[3]);
+mkdirSync(out, { recursive: true });
+const url = q => pathToFileURL(path.join(dir, 'index.html')).href + q;
+const browser = await chromium.launch();
+const shot = async (name, ctxOpts, q, script) => {
+  const ctx = await browser.newContext({ deviceScaleFactor: 2, ...ctxOpts });
+  const page = await ctx.newPage();
+  await page.goto(url(q));
+  await page.waitForFunction(() => window.SparkRun && window.SparkRun.getState);
+  if (script) await page.evaluate(script);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: path.join(out, name + '.png') });
+  await ctx.close();
+};
+const desk = { viewport: { width: 1280, height: 860 } };
+await shot('01-title', desk, '', null);
+await shot('02-playing', desk, '?test=1', () => { const S = window.SparkRun; S.reset({ seed: 3, phase: 'playing' }); S.debug.setFlags({ invulnerable: true }); for (let i = 0; i < 900; i++) { if (i % 40 === 0) S.input(['up', 'left', 'down', 'right'][(i / 40) % 4]); S.step(1); } });
+await shot('03-overload', desk, '?test=1', () => { const S = window.SparkRun; S.reset({ seed: 4, phase: 'playing' }); S.debug.setFlags({ invulnerable: true }); S.step(600); S.debug.setPlayer(1, 2, 'down'); S.step(40); });
+await shot('04-bonus', desk, '?test=1', () => { const S = window.SparkRun; S.reset({ seed: 5, phase: 'playing', level: 5 }); S.debug.setFlags({ invulnerable: true }); S.debug.eatBits(60); S.step(200); });
+await shot('05-paused', desk, '?test=1', () => { const S = window.SparkRun; S.reset({ phase: 'playing' }); S.step(200); S.key('KeyP'); });
+await shot('06-gameover', desk, '?test=1', () => { const S = window.SparkRun; S.reset({ phase: 'playing', lives: 1, score: 4200 }); S.step(300); S.debug.kill(); S.step(95); });
+await shot('07-mobile', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, '?test=1', () => { const S = window.SparkRun; S.reset({ seed: 6, phase: 'playing' }); S.debug.setFlags({ invulnerable: true }); S.step(500); });
+await browser.close();
+console.log('screens written to', out);
+process.exit(0);

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.13900966,
+  "cost_known": true,
+  "turns": 23,
+  "duration_s": 282,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "All M16 criteria pass in my browser checks; the verifier makes the final call.\n\n**Changes**\n\n- **`index.html`**: added `#hud-chain` and `#hud-distance` to the header, hidden by default.\n- **`js/main.js`**: `updateHud` shows the chain and distance items only in an endless game, and fills them from `s.endless`.\n- **`js/render.js`** (2D):\n  - In endless, the canvas top is `viewTop = player.y − 20`, and walls, bits, cores and Spark are drawn from the endless rows.\n  - Endless drones get their colours, and sleepers are darker when asleep.\n  - Pickups are drawn as simple coloured dots (the spec doesn't define their 2D look).\n  - Every pixel below the glitch front is overwritten with red-dominant noise.\n  - The classic drawing path is unchanged, apart from the shared row helper.\n- **`js/view3d.js`** (3D):\n  - Endless `top` camera target is `(13, 30, pz − 6)`, fov 50. Classic targets are unchanged.\n  - Endless walls come from live rows within 30 rows of the camera.\n  - Drone colours cover all five endless types, with asleep sleepers as `#475569`.\n  - Pickups are sprites, and the glitch is a `#ef4444` quad at `Z = glitchY`.\n  - Spark is no longer drawn in `first` mode. This applies to classic too, as section 13.5 requires, so it is a small change to classic behaviour.\n\n**My checks**\n\nI ran a Playwright script against `index.html?test=1`, with 20 of 21 checks passing on the final run:\n\n- AC-16.1: Spark's centre pixel stays `#7dd3fc` after moving far north.\n- AC-16.2: the bit at its tile is `#86efac`, and every pixel below the front is red-dominant.\n- AC-16.3: the snap and the 0.12 glide toward the endless top target match, and Spark is not drawn in `first` mode.\n- AC-16.4: wall tops are `#166534` from above, and all five drone colours are present.\n- AC-16.5: the glitch quad `#ef4444` is visible in the chase view.\n- AC-16.6: the HUD items show in endless and stay hidden in classic.\n- No page errors, and `step(3600)` in endless runs in well under 1.5 s.\n\nThe one failure in the ",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 12,
+    "Edit": 3,
+    "Grep": 2,
+    "Write": 5
+  }
+}

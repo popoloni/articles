@@ -1,0 +1,55 @@
+diff -ru '--exclude=SPEC.md' as-built-by-agents/css/style.css game/css/style.css
+--- as-built-by-agents/css/style.css	2026-11-28 00:08:02.064426125 +0100
++++ game/css/style.css	2026-11-28 23:01:14.013115159 +0100
+@@ -145,3 +145,9 @@
+   white-space: nowrap;
+   border: 0;
+ }
++
++/* playable build: tap-to-start buttons on the title and game-over overlays */
++.overlay .tap { margin-top: 0.9em; display: flex; gap: 0.6em; justify-content: center; flex-wrap: wrap; }
++.overlay .tap button { pointer-events: auto; font: inherit; font-size: clamp(12px, 2.8vmin, 18px); padding: 0.5em 0.9em; border-radius: 6px;
++  border: 1px solid var(--spark); background: var(--panel); color: var(--spark); cursor: pointer; }
++.overlay .tap button:hover, .overlay .tap button:focus-visible { background: var(--spark); color: var(--panel); outline: none; }
+diff -ru '--exclude=SPEC.md' as-built-by-agents/js/main.js game/js/main.js
+--- as-built-by-agents/js/main.js	2026-11-28 20:57:49.777708316 +0100
++++ game/js/main.js	2026-11-28 23:01:14.013922681 +0100
+@@ -109,7 +109,8 @@
+             '<div class="small">Press ENTER or SPACE to start</div>' +
+             '<div class="small">Press E for OVERFLOW, the endless mode</div>' +
+             (s.bestDistance > 0 ? '<div class="small">BEST DISTANCE ' + s.bestDistance + '</div>' : '') +
+-            '<div class="small">Arrows / WASD to steer &middot; P pause &middot; M mute</div></div>';
++            '<div class="small">Arrows / WASD to steer &middot; P pause &middot; M mute</div>' +
++            '<div class="tap"><button type="button" data-key="Enter">Play SPARK RUN</button><button type="button" data-key="KeyE">Play OVERFLOW</button></div></div>';
+           break;
+         case 'ready':
+           html = '<div class="big">READY</div><div class="small">Level ' + s.level + '</div>';
+@@ -122,9 +123,11 @@
+             html = '<div class="panel"><div class="big">GAME OVER</div>' +
+               '<div class="small">DISTANCE ' + s.endless.distance + '</div>' +
+               '<div class="small">SCORE ' + s.score + '</div>' +
+-              '<div class="small">Press ENTER for the title screen</div></div>';
++              '<div class="small">Press ENTER for the title screen</div>' +
++              '<div class="tap"><button type="button" data-key="Enter">Title screen</button></div></div>';
+           } else {
+-            html = '<div class="panel"><div class="big">GAME OVER</div><div class="small">Press ENTER for the title screen</div></div>';
++            html = '<div class="panel"><div class="big">GAME OVER</div><div class="small">Press ENTER for the title screen</div>' +
++              '<div class="tap"><button type="button" data-key="Enter">Title screen</button></div></div>';
+           }
+           break;
+         case 'levelComplete':
+@@ -271,6 +274,14 @@
+       keyCode(ev.code);
+     });
+ 
++    // Touch start (added for the playable build: the spec defines keyboard start keys only, so phones had no way to start).
++    el.overlay.addEventListener('click', function (ev) {
++      var b = ev.target && ev.target.closest ? ev.target.closest('button[data-key]') : null;
++      if (!b) return;
++      audio.unlock();
++      keyCode(b.getAttribute('data-key'));
++    });
++
+     var swipe = null;
+     function swipeDown(ev) {
+       audio.unlock();

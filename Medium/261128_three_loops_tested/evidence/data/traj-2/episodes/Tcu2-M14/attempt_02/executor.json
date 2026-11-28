@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.01352655,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 59,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I changed how `glitchSpeed` is reported in `js/sim.js`. The glitch's movement was already correct, so this is the only edit.\n\n**Cause:** The catch-up rule (×3 while `glitchY − player.y > 20`) was applied to the movement, but `glitchSpeed` was set to the base speed before the multiplier. During catch-up at the 6-tile cap, the reported speed was 6 where the spec's `v` (which includes the ×3) gives 18.\n\n**Change:** In `glitchStep()`, the catch-up rate is now computed first and stored in `glitchSpeed`, and the glitch moves by that same rate. `freezeGlitch` still stops movement but does not change the reported speed. Nothing else reads `glitchSpeed`.\n\n**Checks (Node, fake `window`, scratch script outside `js/` and `css/`):**\n- AC-14.1: starts at `glitchY` 6 with speed 2, does not move in `ready` (10 ticks), moves exactly 2 tiles in the first 60 `playing` ticks.\n- AC-14.2 catch-up: with the glitch 30 rows behind Spark, speed reports 6 and moves 0.1 tiles per tick.\n- AC-14.2 cap: with catch-up held for 9,700 `playing` ticks, the maximum `glitchSpeed` is 18.\n- `node --check js/sim.js` passes.\n\nI did not run the browser (Playwright) checks or the earlier milestones' verifier suites, since none are in this workspace. The verifier's criterion may also have expected a different reading of `glitchSpeed`; I chose the one the spec's wording of `v` supports.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 6,
+    "Write": 2,
+    "Edit": 1
+  }
+}

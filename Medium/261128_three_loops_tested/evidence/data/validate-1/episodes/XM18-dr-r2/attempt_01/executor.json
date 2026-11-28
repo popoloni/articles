@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.13935993000000002,
+  "cost_known": true,
+  "turns": 56,
+  "duration_s": 269,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented. My own Playwright checks pass 24 of 24, and the random-input soak shows no page errors. The verifier decides acceptance, so treat these as my results only.\n\n**What changed**\n\n- **`js/sim.js`**\n  - Chunk generation assigns each `P` pickup the type `loadout[(j + k) % 3]` and records its position. The loadout is validated as before, with invalid or missing input falling back to `['laser', 'freeze', 'bomb']`.\n  - Collecting a pickup with no active power-up starts it for 360 ticks and emits `powerup`. Collecting one while a power-up is active is a big bit: +60 ticks up to 600, +50 score, chain +1, event `bigBit`.\n  - Each playing tick runs the power-up effects, then decrements the timer. Expiry emits `powerEnd`; a bomb explodes first.\n  - Laser: `beam` follows Spark's direction up to 12 tiles and stops at walls. Drones in it are zapped for 100.\n  - Freeze multiplies every drone's speed by 0.25.\n  - Bomb: an active drone's contact explodes it, and so does the timeout. The blast destroys drones within Chebyshev distance 4 for 100 each.\n  - Stealth: active drones don't kill on contact, hunters target 4 tiles ahead of themselves, and lancers are never sighted.\n  - Fire: the tile Spark leaves burns for 120 ticks. Drones on burning tiles, or touching Spark while fire is active, are destroyed for 100.\n  - Magnet eats bits within Manhattan distance 3 every tick, in row-major order.\n  - `getState().endless` now fills `pickups`, `beam` and `fire`. `debug.givePower(type)` is added.\n- **`js/main.js`**: a new `onEvent` hook announces `powerup` with the capitalised type (for example `Laser`), and `Overflow` on overflow.\n- **`js/view3d.js`**: pickups are drawn at `(x, 0.3, y)` in their type colours.\n\n**Judgement calls**\n\n- A big bit adds chain +1 but does not increase `bitsEaten`. Spec 14.6 says pickups don't touch the chain, while 14.7 makes a big bit add to it. I followed the more specific 14.7 rule.\n- Freeze slows frightened drones too, since the spec",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 17,
+    "Read": 14,
+    "Edit": 20,
+    "Grep": 2,
+    "Write": 2
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.09508424000000001,
+  "cost_known": true,
+  "turns": 23,
+  "duration_s": 226,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M16 is implemented. All six acceptance criteria pass in a headless Chromium run against `index.html` loaded from file://, with no page errors. I didn't run the earlier milestones' test suites; the classic path was only checked for errors and the HUD.\n\n**What changed**\n\n- **`js/render.js` (2D):** The canvas now follows `viewTop = player.y − 20` in endless games, with tiles drawn at their world rows. Walls, bits and cores come from the endless grid. Every pixel below the glitch front is drawn as red noise, on top of everything else. Endless drone colours are added (lancer, sleeper, faller, sweeper), and an asleep drone is `#475569`. Classic output is unchanged apart from the row-origin refactor.\n- **`js/view3d.js` (3D):**\n  - Endless `top` target is `(13, 30, pz − 6)`, fov 50. The camera snaps on reset and glides with the normal rule.\n  - Endless wall boxes and tile sprites come from the live grid within 30 rows of the camera.\n  - Endless drone colours and a dark asleep colour are added. Pickup sprites are drawn if the state has them (none exist yet).\n  - The glitch is a `#ef4444` quad at `Z = glitchY`, sorted by its centre `(13, 1, glitchY)`.\n  - Spark is not drawn in `first` mode. This applies to classic as well.\n- **`index.html` and `js/main.js`:** Added `#hud-chain` and `#hud-distance`, with their labels wrapped in hidden containers. In endless they show `chain` and `distance`. They are hidden in classic.\n\n**Checks run** (scripts in the scratchpad, not in the project)\n\n- AC-16.1: viewTop is −80 with Spark at y=−60. Spark's centre pixel is `#7dd3fc`.\n- AC-16.2: a bit's centre pixel is `#86efac`. All 174 pixels south of the glitch front are red-dominant.\n- AC-16.3: the top camera snaps to the endless target. After one step it moves 0.12 of the way toward the new target.\n- AC-16.4: the five drone colours and the sleeper's dark colour match at their centres. A wall top from above is `#166534`.\n- AC-16.5: the glitch quad pixel is `#ef4444`.\n- AC-16.6: the HUD text matc",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 1,
+    "Write": 3,
+    "Edit": 9
+  }
+}

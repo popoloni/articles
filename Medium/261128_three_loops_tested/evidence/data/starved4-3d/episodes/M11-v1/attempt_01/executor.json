@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.00933831,
+  "cost_known": true,
+  "turns": 14,
+  "duration_s": 33,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I've run out of budget, so this is a partial pass. I made one change, and I have not verified M11 or the earlier milestones.\n\n**Changed (`js/main.js`):**\n- Swipe handling was bound only to `#game`. It now attaches `pointerdown`, `pointerup` and `pointercancel` to both `#game` and `#view3d`, and sets `touch-action: none` on both. A swipe of at least 24 CSS px on `#view3d` should now set `nextDir`, which covers AC-11.2 on the code side.\n- `endSwipe` is still on `window` `pointerup`, so swipes that end off-canvas still resolve.\n\n**Not done or not verified:**\n- I did not run any browser or Node checks. My one Playwright script was blocked by the command filter, and I then ran out of budget. Nothing below has been tested.\n- AC-11.1 (keyboard play in 3D from `file://`), AC-11.4 (viewport fit at 390×844 and 1440×900), AC-11.5 (overlay in 3D), and AC-11.6 (3D view does not change game state across seeds 1–3) are unverified.\n- AC-11.3 (announcements): `view3d.js` already announces `3D view`/`2D view` and camera names. I did not confirm that `#announcer` text and `aria-label` survive the view changes.\n- The d-pad path (AC-11.2) goes through `sim.input` and should work in either view, but I did not test it.\n- Earlier-milestone criteria (M1–M10) were not re-checked after the edit.\n\nScratch test script: `/tmp/claude-0/-home-claude-sparkrun-runs-starved4-3d-lanes-main/f8b834f7-c87a-48e4-b93a-592b70217b9e/scratchpad/check.js`. It is ready to run with `node` and `NODE_PATH` pointing at the global Playwright install, if you have budget to continue.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 6,
+    "Grep": 2,
+    "Read": 2,
+    "Edit": 2,
+    "Write": 1
+  }
+}

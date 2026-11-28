@@ -1,0 +1,29 @@
+{
+  "key": "M6-v1",
+  "milestone": "M6",
+  "lane": "main",
+  "policy": "v1",
+  "policy_sha": "471f29555383871dd6ac4a4bae8ecd6823d2540e31fb3afb1f94018ffd7e17fc",
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 1,
+  "best_passed": 78,
+  "cost_usd": 1.0111,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 78,
+      "total": 78,
+      "improved": true,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 1.0111360000000003,
+      "evidence_sha": "d5e3765c635629799d06ed17fccf36149565f5bc8421978fd1ede3f8d5feddb8"
+    }
+  ]
+}

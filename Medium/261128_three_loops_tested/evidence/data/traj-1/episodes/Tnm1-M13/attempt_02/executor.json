@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.025249729999999998,
+  "cost_known": true,
+  "turns": 15,
+  "duration_s": 68,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The M13 fix is in place, but I only checked it with my own Playwright script. The verifier's acceptance is still to come.\n\n**What was wrong:** The endless-mode code was already present, but `SparkRun.debug` had no `clearDrones`. The three failing criteria (AC-13.4, 13.5, 13.6) all crash on that missing function.\n\n**What I changed:** I added `debug.clearDrones()` in `js/sim.js`. In endless mode it empties the drone list without events or score. In classic mode it does nothing, so the four classic drones are unaffected. `main.js` wraps every `sim.debug` key automatically, so it is exposed as `SparkRun.debug.clearDrones`.\n\n**What I checked** (scratch script at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-nm-1/a16c38eb-cd63-4f29-80d7-1f700487fab2/scratchpad/m13.js`, run in headless Chromium from `file://`):\n- AC-13.1: `reset({mode:'endless'})` gives `gameMode` endless, lives 1, level 1, `bitsRemaining` −1, and the full `endless` object. `tileAt` exists. A classic reset gives `endless: null`.\n- AC-13.2: chunk 0 is `S`, and the template sequence matches `mulberry32(seed+1000)` for seeds 1, 2, 7 and 99.\n- AC-13.3: `tileAt` returns null for `y > 0`, `x` outside 0–26, and ungenerated rows.\n- AC-13.4: starts with 3 chunks and `topRow = −47`. After Spark moves far north, `topRow > player.y − 40` stays false.\n- AC-13.5: Spark starts at (13, −2) facing up. In 60 ticks it moves north, stops at the wall at y = −5 as expected, and does not tunnel.\n- AC-13.6: a bit scores 10, `bitsEaten` goes to 1, and a `bit` event logs value 10 and chain 1. A core scores 50 and starts an overload.\n- AC-13.7: same seed and inputs give identical state, different seeds differ, and a classic reset after an endless game matches a fresh classic reset.\n- No page errors or console errors.\n\n**Not checked:** I did not re-run the M1–M12 criteria as a full suite. The only change is one added debug function, and the classic reset path still matches. I also did not separately test the endless turnin",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 6,
+    "Read": 4,
+    "Grep": 1,
+    "Edit": 2,
+    "Write": 1
+  }
+}

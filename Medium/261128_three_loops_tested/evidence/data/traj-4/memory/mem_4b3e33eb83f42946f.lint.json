@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/pitfalls.md",
+      "store_quote": "About 1 in 1,260 generated tiles is a space.",
+      "spec_quote": "#............ ............#",
+      "why": "SPEC.md §14.11 defines the chunk templates exactly. Only template S (chunk 0) contains a space, in one tile of 432. Templates A–F, which generate every chunk with j ≥ 1 under §14.2, contain no spaces at all. So the stated rate of about 1 in 1,260 generated tiles does not match the spec's templates. This is a statistical claim, and it is the only candidate I found."
+    }
+  ],
+  "removed": [
+    "pitfalls.md: - **Spaces are rare (M16, M17).** About 1 in 1,260 generated tiles is a space. Pick any non-wall live tile as \"open\". To set up a chain break (M17), eat a bit o"
+  ],
+  "unmatched": []
+}

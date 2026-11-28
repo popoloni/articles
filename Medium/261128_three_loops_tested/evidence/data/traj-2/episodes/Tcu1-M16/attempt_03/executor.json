@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.00958748,
+  "cost_known": true,
+  "turns": 15,
+  "duration_s": 32,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "AC-16.6 is fixed: after moving north in an endless game, `#hud-chain` and `#hud-distance` now read `\"3\"` and `\"3\"`, which matches the expected values. I haven't run the full check list, and the verifier decides acceptance.\n\n**Root cause:** the spec says `#hud-chain` and `#hud-distance` *are* the value elements (text = `chain` / `distance`). In `index.html`, those IDs were on static \"chain\"/\"distance\" labels, and the numbers lived in separate `#hud-chain-value` / `#hud-distance-value` spans. The verifier therefore read the labels.\n\n**Changes:**\n- `index.html` (lines 21–22): the `#hud-chain` and `#hud-distance` spans now hold the numbers. Each keeps a visible uppercase `CHAIN` / `DISTANCE` label in a separate span. The group `div`s still carry `hidden` and the `hud-endless` class.\n- `js/main.js` (lines 20–21, 141, 145–146): `chainValue` and `distValue` point at `#hud-chain` and `#hud-distance`. The show/hide loop toggles only the two group elements, since the labels are now inside them. The `chainLabel` / `distLabel` references are gone.\n\n**Verification:** a Playwright script (`hud_check.js` in the scratchpad) loads `index.html?test=1` over `file://`:\n- Classic game: both groups hidden, values `\"0\"`.\n- Endless game: both groups visible, `\"0\"` at start.\n- After `input('up')` and 60 `step(1)` calls: `chain` = `\"3\"`, `distance` = `\"3\"`, matching `getState`.\n- No page errors. `node --check js/main.js` passes.\n\nI did not run the classic regression checks (AC-1.5/1.7, AC-2.1, AC-3.8) or the other endless criteria. The fix touches only HUD markup and HUD text binding, not the sim.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Grep": 3,
+    "Bash": 3,
+    "Read": 4,
+    "Edit": 3,
+    "Write": 1
+  }
+}

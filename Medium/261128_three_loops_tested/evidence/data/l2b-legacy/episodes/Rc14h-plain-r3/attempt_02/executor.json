@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.03055868,
+  "cost_known": true,
+  "turns": 25,
+  "duration_s": 95,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The glitch catch-up now reports the ×3 speed, which is the failure the verifier flagged. The fix is one edit in `js/sim.js`.\n\n**What was wrong:** The glitch already moved 3× faster when `glitchY − player.y > 20`, but it reported `glitchSpeed` as the base speed. Spec 14.4 defines `v` as already multiplied by 3 during catch-up, so the reported value should be 18 in that case, not 6.\n\n**What I changed** (`js/sim.js`, the endless glitch step in `endlessPlayingTick`):\n- `v` is now multiplied by 3 when `glitchY − player.y > 20`, and `glitchSpeed` reports that value.\n- The glitch moves `v / 60` tiles per tick. Movement itself is unchanged.\n\n**What I checked** in headless Chromium with scratch scripts outside `js/` and `css/`:\n- AC-14.1: the glitch starts at 6, does not move in `ready` or `paused`, and moves 2 tiles in the first 60 playing ticks.\n- AC-14.2: at 9600 play ticks with the glitch far behind, `glitchSpeed` is 18 and the glitch moves 18 tiles per 60 ticks. Without catch-up it moves 6 tiles per 60 ticks at base speed 2.\n- AC-14.3: with `invulnerable` on, contact kills Spark (`cause: 'glitch'`, `lives` 0, `dying`), then `gameOver` after 90 ticks.\n- AC-14.4: `tileAt` returns `null` for rows more than 2 south of the glitch and a tile for live rows.\n- AC-14.6: `freezeGlitch` stops movement, and `setGlitch` sets `glitchY`.\n- No page errors across these runs or a 20,000-tick endless soak.\n\nI did not run a regression suite for M1–M13, because the workspace has none. The change touches only the endless glitch step, so the classic game code is untouched. The verifier's result is the real test.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 13,
+    "Read": 3,
+    "Write": 3,
+    "Edit": 4,
+    "Grep": 1
+  }
+}

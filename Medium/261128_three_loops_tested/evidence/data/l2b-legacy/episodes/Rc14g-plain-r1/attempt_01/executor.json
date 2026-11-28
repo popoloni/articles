@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.02489329,
+  "cost_known": true,
+  "turns": 23,
+  "duration_s": 73,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I fixed the failing AC-14.2 check. The glitch was already moving at 3× during catch-up, but `getState().endless.glitchSpeed` reported the base speed (6) instead of the effective speed (18).\n\n**Change:** in `js/sim.js`, `glitchStep()` now applies the ×3 catch-up to `v` before recording it. It sets `glitchSpeed` to the effective speed (18 at the cap, 6 for a base speed of 2) and moves the glitch by `4 × v` units. Those units are the same as before, so the movement is unchanged.\n\n**Checks (headless Chromium, `?test=1`, scratch scripts outside the project):**\n- After 9,600 playing ticks (speed cap 6), with the glitch 40 tiles away: one tick moves it 0.3 tiles (18 tiles/s), and `glitchSpeed` reads 18.\n- At base speed 2 with the glitch 30 tiles away: each tick moves 0.1 tiles, and `glitchSpeed` reads 6.\n- Without catch-up, the glitch moves 2 tiles in 60 ticks, as AC-14.1 requires.\n- No page errors or console errors.\n\nI did not re-run the full M1–M13 criteria or the hidden verifier. I read the spec's \"v … multiplied by 3\" as including the catch-up in the reported speed. If the verifier instead expects `glitchSpeed` to hold the base value, this fix would be wrong, and the movement itself was already correct.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 7,
+    "Grep": 2,
+    "Write": 3,
+    "Edit": 1
+  }
+}

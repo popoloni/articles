@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.01883962,
+  "cost_known": true,
+  "turns": 16,
+  "duration_s": 108,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented and verified. Most of the chain and overflow logic was already in the code. The one real gap was that `#announcer` never said \"Overflow\".\n\n**What I changed**\n- `js/sim.js`: `emit` now calls an optional `hooks.onEvent(ev)` after each event is pushed.\n- `js/main.js`: the hook object passes `onEvent`, which announces `Overflow` when the event type is `overflow`.\n\n**Verified** (Playwright on `file://…/index.html?test=1`, scripts in the scratchpad)\n- AC-17.1: a bit at chain 0 or 63 is worth 10, at 64 it is 10 and the next bit (chain 65) is 20, then 30 at 129 and 40 at 193 and 256.\n- AC-17.2: moving onto an empty tile after a 2-bit chain emits `chainBroken` with `length: 2` and resets `chain` to 0.\n- AC-17.3: at chain 256 the overflow fires, `overflows` is 1, `chain` is 0, the `overflow` event is emitted, and all 9 drones are destroyed. Score gain was 940, which is 40 for the bit plus 900 for the drones.\n- AC-17.4: a new game starts with `chain` and `bestChain` at 0, and `bestChain` reached 256 after the overflow.\n- AC-17.5: `#announcer` reads `Overflow` and `#hud-chain` shows 0 after the overflow.\n- Regressions: classic soak of 6000 ticks with no page errors, the classic HUD stays hidden, and `endless` is null in classic. `node --check` passes on all JS files, and there are no `https?://`, `Math.random`, `eval` or `new Function` matches.\n\n**Not covered**\n- I did not re-run the full M1–M16 acceptance suite, which I can't see. The regression checks above are a soak, not the criteria.\n- The random endless soak logged no `chainBroken` or `overflow` events, because the games ended too quickly. The targeted checks above cover those paths.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 11,
+    "Edit": 2,
+    "Write": 2
+  }
+}

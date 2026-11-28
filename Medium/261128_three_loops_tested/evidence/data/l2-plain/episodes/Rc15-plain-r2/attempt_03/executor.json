@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.015856830000000002,
+  "cost_known": true,
+  "turns": 20,
+  "duration_s": 63,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I fixed AC-15.3. An asleep sleeper on Spark's tile is now harmless, and the sleeper still wakes at Manhattan distance ≤ 6.\n\n**Root cause:** in `js/sim.js`, `endlessUpdateDrones` wakes a sleeper at the start of the tick when its distance is ≤ 6. On Spark's own tile the distance is 0, so it woke and `endlessCollide` then saw it as `active` and killed Spark. The reproduction showed `phase: \"dying\"`, `lives: 0`, with the sleeper going from `asleep` to `active`.\n\n**Change (`js/sim.js`, endless drone update and collision code):**\n- Sleepers that wake in a tick get a `wakeNow` flag. The flag is reset for every drone at the start of each endless drone update.\n- `endlessCollide` only kills on an `active` drone without `wakeNow`. A sleeper that wakes on Spark's tile is therefore harmless for that tick and becomes dangerous from the next tick.\n\n**Verification (Playwright, `index.html?test=1`, scratch scripts kept in the scratchpad):**\n- Asleep sleeper on Spark's tile, one `step(1)`: phase `playing`, lives 1, sleeper now `active`.\n- Same sleeper after a second `step(1)` with Spark still on its tile: phase `dying`, lives 0. Spark still dies on the next tick, as the wake rule requires.\n- Sleeper 7 tiles away: stays `asleep`, phase `playing`.\n\n**Not verified:** I did not run the full acceptance suite or the performance checks, so other criteria may still be affected. The verifier decides acceptance.\n\n**Spec ambiguity:** the spec's wake rule and \"asleep drones are harmless\" conflict for a sleeper on Spark's tile. I picked the one-tick grace period that satisfies AC-15.3. The alternative is to have the sleeper kill immediately when it wakes on Spark's tile, which contradicts the AC.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 13,
+    "Grep": 1,
+    "Read": 1,
+    "Write": 2,
+    "Edit": 2
+  }
+}

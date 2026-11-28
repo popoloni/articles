@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.37411391,
+  "cost_known": true,
+  "turns": 45,
+  "duration_s": 365,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is implemented. My headless checks for every M13 criterion pass, and so do my classic regression checks and a Chromium smoke test. I did not run the full M1–M12 browser acceptance suite, so earlier-milestone DOM and rendering criteria are verified only by the code paths I touched and the smoke test.\n\n**What changed**\n\n- **`js/sim.js`**: The endless game. `reset({ mode: 'endless' })` gives `gameMode: 'endless'`, one life, level 1, and `bitsRemaining: -1`, with the full `endless` object from §14.10. Chunk templates are copied from the spec. Chunks are generated from `mulberry32(seed + 1000)` while the top row is within 40 rows of Spark. Spark starts at (13, −2) facing up and moves north with no tunnel. Bits score 10 × chain band and log `bit` events with `value` and `chain`. Cores score 50 and start a 360-tick overload. Chains break on entering a space. Classic `reset()` sets `endless: null`, and classic code paths are unchanged.\n- **`js/main.js`**: Adds `SparkRun.endless.tileAt`.\n- **`js/view3d.js`**: One guard so the 3D draw doesn't throw on the empty endless tile array.\n\n**Checks run**\n\n- Every M13 criterion passes in a Node harness. The seven templates in `sim.js` match the SPEC text exactly. Mulberry32 matches the spec's literal function for six seeds.\n- A 20,000-tick random-input endless soak raised no errors and held the invariants.\n- Key classic criteria (2.x, 3.8, 3.15, 3.16, 4.1, 5.1, N3, N4) still pass.\n- A `file://` Chromium smoke test ran an endless game in 2D and 3D with no page errors, no console errors, and no network requests.\n\n**Choices you may want to check**\n\n- The glitch is static at 6 in M13 (movement and discarding are M14), and endless drones are empty (M15). Power-up tiles `P` are generated and walkable but have no effect yet (M18). `overflow` only resets the chain and logs the event; the announcer text is left for M17.\n- In endless, only bits increment `bitsEaten`, following the literal text of §14.3. Cores do not.\n- Endless play raises `",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 13,
+    "Read": 5,
+    "Grep": 2,
+    "Write": 5,
+    "Edit": 19
+  }
+}

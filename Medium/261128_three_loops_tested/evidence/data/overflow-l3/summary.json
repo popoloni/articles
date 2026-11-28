@@ -1,0 +1,35 @@
+{
+  "status": "escalated",
+  "note": "M15 escalated during training: stagnation",
+  "active_policy": "v1",
+  "active_lane": "main",
+  "spent_usd": 1.0419,
+  "final_acceptance": {
+    "total": 165,
+    "passed": 140,
+    "failed": 25
+  },
+  "episodes": {
+    "M13-v1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 2,
+      "cost_usd": 0.5303,
+      "policy": "v1"
+    },
+    "M14-v1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 3,
+      "cost_usd": 0.0829,
+      "policy": "v1"
+    },
+    "M15-v1": {
+      "status": "escalated",
+      "reason": "stagnation",
+      "attempts": 3,
+      "cost_usd": 0.4286,
+      "policy": "v1"
+    }
+  }
+}

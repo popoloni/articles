@@ -1,0 +1,96 @@
+{
+  "purpose": "Loop 2 experiment B, Haiku only: does a failure message that names the field it reads (endless.glitchSpeed) and its precondition resolve the AC-14.2 stagnation that escalated trajectories nm1 and cd3? Arms: legacy message vs fixed message, plain feedback in both.",
+  "approved_by": "operator (Claude, acting on the user's request of 2026-11-28 to validate the three-loop approach or propose a better version with data)",
+  "executor": {
+    "command": "claude",
+    "model": "haiku",
+    "tools": "Read,Write,Edit,Glob,Grep,Bash",
+    "allowed_bash": [
+      "Bash(node:*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)"
+    ],
+    "permission_mode": "acceptEdits",
+    "per_call_budget_usd": 1.0,
+    "per_call_timeout_s": 2400
+  },
+  "budget": {
+    "total_usd": 15,
+    "max_attempts_per_milestone": 4
+  },
+  "progress_control": {
+    "repeat_limit": 2,
+    "plateau_limit": 2,
+    "strategy_switches": 1
+  },
+  "learning": {
+    "min_witness_milestones": 2,
+    "learnable_fields": [
+      "brief_rules",
+      "memory_store"
+    ],
+    "auto_promote": true
+  },
+  "l3": {
+    "training": [
+      "M13",
+      "M14",
+      "M15",
+      "M16"
+    ],
+    "holdouts": [
+      "M17",
+      "M18",
+      "M19"
+    ],
+    "base_scope": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16"
+    ],
+    "replicates": 3,
+    "workers": 2,
+    "integration": [
+      "M17",
+      "M18",
+      "M19",
+      "M20"
+    ],
+    "gate": "Each holdout milestone is built R times per policy from the same post-training snapshot (scope M1-M16 + the holdout). Pairs (holdout, replicate) compare attempts to acceptance (escalation = max+1), then new-criteria failures on attempt 1, then executor cost (differences under 20% are ties). Promote when: only learnable fields changed; memory review passed (if any); the candidate accepts at least as many episodes; wins > losses; and either mean attempts improve by >= 0.2, or attempts do not worsen and first-attempt failures drop by >= 25%, or neither worsens and mean cost drops by >= 20%. The sign-test p-value is reported; with 9 pairs only large effects can be significant.",
+    "dreams": {
+      "enabled": true,
+      "only_if_catalogue_fails": true,
+      "model": "haiku",
+      "budget_usd": 1.5,
+      "max_sessions": 100,
+      "max_store_chars": 10000,
+      "max_store_files": 8,
+      "instructions": "Focus on lessons that would let a coding agent implement the NEXT milestones of this same spec in this same codebase with fewer failed attempts: where things live in the code (files, functions, hook wiring), mistakes that made the verifier fail and how they were fixed, spec details that were easy to misread, and self-checks that caught problems. Ignore one-off chatter and anything specific to a single criterion that will not recur. Keep every entry short, general and actionable."
+    }
+  },
+  "requires_human": [
+    "budgets and attempt limits",
+    "acceptance suite",
+    "SPEC.md",
+    "executor tools and permissions",
+    "any policy field outside learnable_fields"
+  ],
+  "l2_experiment": {
+    "replicates": 3,
+    "workers": 2,
+    "expectations_registered_before_data": "the fixed message resolves c14g and c14h in fewer attempts and with fewer escalations than the legacy message"
+  }
+}

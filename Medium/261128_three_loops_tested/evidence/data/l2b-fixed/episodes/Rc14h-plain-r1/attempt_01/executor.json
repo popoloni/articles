@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.01583677,
+  "cost_known": true,
+  "turns": 13,
+  "duration_s": 57,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The fix is in `js/sim.js`. `glitchSpeed` now reports the speed the glitch actually moves at, including the catch-up ×3, and the glitch uses that same value for its movement.\n\n**Change**\n- In `endlessPlayingTick()`, the speed `v` is now multiplied by 3 while `glitchY − player.y > 20`, and that value is both stored in `glitchSpeed` and used for the move (`glitchY −= v / 60`, skipped under `freezeGlitch`).\n- Previously `glitchSpeed` held the base speed without catch-up, which is why it read 6 where 18 was expected.\n\n**Checks** (Playwright against `file://` index.html, no page errors)\n- AC-14.1: from `phase: 'playing'`, 60 ticks move the glitch from 6 to 4.0 (2 tiles), still `playing`.\n- AC-14.2 catch-up at base speed: Spark 30 rows north gives `glitchSpeed` 6 (2 × 3).\n- AC-14.2 at the cap: after 9600 playing ticks, Spark 30 rows north gives `glitchSpeed` 18 (6 × 3). This is the verifier's failing case; I inferred the scenario from the reported \"got 6\", and the check passes.\n\nI did not re-run AC-14.3 to AC-14.6 or the earlier milestones beyond confirming the page loads and the endless loop runs without errors. The code for those was not changed.\n\nScratch scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-l2b-fixed-lanes-c14h-r1/42d996e1-7b6d-4cb0-9a81-c7e874dd9b48/scratchpad/` (`t1.js`, `t2.js`), outside `js/` and `css/`. `SPEC.md` is unmodified.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 9,
+    "Write": 2,
+    "Edit": 1
+  }
+}

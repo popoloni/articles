@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.03619126,
+  "cost_known": true,
+  "turns": 36,
+  "duration_s": 137,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented. All six acceptance criteria pass in my own Playwright checks, with no page errors and no external requests. The verifier's result is what counts.\n\n**What changed** (only `js/sim.js` and `js/main.js`; `index.html` and CSS were already sufficient):\n\n- **sim.js**\n  - `KeyE` on the title starts an endless game (seed 1, default loadout, phase `ready`). `Enter` still starts the classic game.\n  - Best distance is now a persistent sim value (`s.bestDistance`). Each endless game's `bestDistance` starts from it and rises live with `distance`.\n- **main.js**\n  - Loads `sparkrun.bestDistance` on start-up. Only a plain non-negative integer is accepted; anything else is ignored.\n  - Saves `sparkrun.bestDistance` live when it changes, and again on endless game over.\n  - Title overlay shows `OVERFLOW`, the hint `Press E for OVERFLOW (endless)`, and `BEST DISTANCE n` when above 0.\n  - Endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`. `Enter` still returns to the title.\n  - `#announcer` says exactly `Distance n` when an endless game ends. The classic `Game over` announcement is unchanged.\n\n**Verification** (scratch scripts in the scratchpad directory):\n- Title shows `OVERFLOW`; `KeyE` gives an endless game in `ready`; `Enter` gives a classic game.\n- Endless game over shows the right overlay text, the announcer reads `Distance 0`, and `Enter` returns to the title.\n- `sparkrun.bestDistance` persists across reload and shows as `BEST DISTANCE 3`; the value `abc` is ignored.\n- Real-time from `file://`, in 2D and 3D: `KeyE` starts, ArrowUp moves Spark north, and the glitch advances with no errors.\n- Pause freezes the glitch and position; the d-pad and arrow input steer Spark.\n- Classic title and HUD are unchanged.\n\n**Limits:** I did not run a full classic game-over pass, and I did not re-run the earlier milestones' criteria beyond these shell checks. The earlier endless-mode code was left as it was.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 8,
+    "Grep": 3,
+    "Read": 8,
+    "Edit": 13,
+    "Write": 3
+  }
+}

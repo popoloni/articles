@@ -46,7 +46,7 @@ git push origin main
 
 In GitHub Settings → Pages select Deploy from a branch → `main` → `/docs`. This matches the Pages configuration observed in the previous build logs. The `.nojekyll` marker serves the static HTML directly. Check that the Pages Actions run succeeds; then visit https://popoloni.github.io/articles/.
 
-To add another article, commit the Markdown and assets under `Medium/`, add its metadata to `scripts/article_catalog.json`, and rerun the installer or the two individual commands. The generated website uses the committed source revision. Commit-pinned images and companion links require that revision to be available on GitHub; push original article changes first if needed. Archive dates are repository collection dates (the Apple Silicon guide uses its stated July 2026 evidence date); reading times are estimates.
+To add another article, commit the Markdown and assets under `Medium/`, add its metadata to `scripts/article_catalog.json`, and rerun the installer or the two individual commands. An entry may also carry `"play": {"slug": "…", "dir": "Medium/<folder>/<static site>"}`: the committed files of that directory are copied unchanged to `docs/play/<slug>/`, so a playable companion (for example the SPARK RUN game of *The Three Loops, Tested*) is served at `https://popoloni.github.io/articles/play/<slug>/`. The generated website uses the committed source revision. Commit-pinned images and companion links require that revision to be available on GitHub; push original article changes first if needed. Archive dates are repository collection dates (the Apple Silicon guide uses its stated July 2026 evidence date); reading times are estimates.
 
 ## Verification and limitations
 

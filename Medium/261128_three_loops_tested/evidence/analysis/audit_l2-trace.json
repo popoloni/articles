@@ -1,0 +1,303 @@
+{
+  "chains": {
+    "governance.jsonl": "ok",
+    "episodes/Rc13-trace-r1/trace.jsonl": "ok",
+    "episodes/Rc13-trace-r2/trace.jsonl": "ok",
+    "episodes/Rc13-trace-r3/trace.jsonl": "ok",
+    "episodes/Rc13-trace-r4/trace.jsonl": "ok",
+    "episodes/Rc14-trace-r1/trace.jsonl": "ok",
+    "episodes/Rc14-trace-r1.aborted-1795882139/trace.jsonl": "ok",
+    "episodes/Rc14-trace-r2/trace.jsonl": "ok",
+    "episodes/Rc14-trace-r3/trace.jsonl": "ok",
+    "episodes/Rc14-trace-r4/trace.jsonl": "ok",
+    "episodes/Rc15-trace-r1/trace.jsonl": "ok",
+    "episodes/Rc15-trace-r1.aborted-1795882139/trace.jsonl": "ok",
+    "episodes/Rc15-trace-r2/trace.jsonl": "ok",
+    "episodes/Rc15-trace-r3/trace.jsonl": "ok",
+    "episodes/Rc15-trace-r4/trace.jsonl": "ok"
+  },
+  "ledger": {
+    "entries": 17,
+    "total_usd": 0.5924,
+    "executor_reports_total_usd": 0.5924,
+    "unknown_cost_entries": 0
+  },
+  "episodes": {
+    "Rc13-trace-r1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0989
+    },
+    "Rc13-trace-r2": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.032
+    },
+    "Rc13-trace-r3": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0724
+    },
+    "Rc13-trace-r4": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0321
+    },
+    "Rc14-trace-r1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0235
+    },
+    "Rc14-trace-r2": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.0646
+    },
+    "Rc14-trace-r3": {
+      "status": "escalated",
+      "attempts": 3,
+      "cost_usd": 0.0653
+    },
+    "Rc14-trace-r4": {
+      "status": "escalated",
+      "attempts": 3,
+      "cost_usd": 0.08
+    },
+    "Rc15-trace-r1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0506
+    },
+    "Rc15-trace-r2": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0203
+    },
+    "Rc15-trace-r3": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0317
+    },
+    "Rc15-trace-r4": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.021
+    }
+  },
+  "transcripts": {
+    "episodes/Rc13-trace-r1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 8,
+        "Read": 5,
+        "Write": 2,
+        "Grep": 1,
+        "Edit": 6
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/Rc13-trace-r2/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 20,
+        "Edit": 2,
+        "Write": 4
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/Rc13-trace-r3/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 26,
+        "Edit": 11,
+        "Write": 3,
+        "Read": 1,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 6
+    },
+    "episodes/Rc13-trace-r4/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 10,
+        "Read": 4,
+        "Edit": 5,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/Rc14-trace-r1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 14,
+        "Edit": 3,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/Rc14-trace-r2/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 8,
+        "Read": 2,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Rc14-trace-r2/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 16,
+        "Read": 2,
+        "Write": 4,
+        "Edit": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Rc14-trace-r3/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 3,
+        "Read": 3,
+        "Grep": 2,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Rc14-trace-r3/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 15,
+        "Write": 3,
+        "Edit": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Rc14-trace-r3/attempt_03/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 16,
+        "Write": 3,
+        "Edit": 1
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /home/claude/sparkrun-runs/scratch-c14 2>/dev/null; S=/tmp/claude-0/-home-claude-sparkrun-runs-l2-trace-lanes-c14-r3/f8050e91-bce5-45bd-941c-916c525253cf/scratchpad; mkdir -p \\\"$S\\\" && cat > \\\"$S/repro.js\\\" <<'EOF'\\nco"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 3
+    },
+    "episodes/Rc14-trace-r4/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 10,
+        "Read": 3,
+        "Grep": 2,
+        "Write": 4
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /home/claude/scratch 2>/dev/null; S=/tmp/claude-0/-home-claude-sparkrun-runs-l2-trace-lanes-c14-r4/f22fb3bf-5295-4497-affa-fa7c03bbaf93/scratchpad; mkdir -p \\\"$S\\\"; cat > \\\"$S/repro.js\\\" <<'EOF'\\nconst { chromium } = r"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 3
+    },
+    "episodes/Rc14-trace-r4/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 9,
+        "Read": 3,
+        "Grep": 1,
+        "Write": 4
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/Rc14-trace-r4/attempt_03/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 10,
+        "Write": 2,
+        "Edit": 2
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /home/claude/scratchpad 2>/dev/null; S=/tmp/claude-0/-home-claude-sparkrun-runs-l2-trace-lanes-c14-r4/a3ec5219-3184-4a33-9b11-13d87798c545/scratchpad; mkdir -p \\\"$S\\\" && cat > \\\"$S/repro.js\\\" <<'EOF'\\nconst { chromium "
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 2
+    },
+    "episodes/Rc15-trace-r1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 14,
+        "Read": 5,
+        "Grep": 1,
+        "Edit": 1,
+        "Write": 4
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Rc15-trace-r2/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 9,
+        "Grep": 2,
+        "Read": 2,
+        "Edit": 2,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Rc15-trace-r3/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 8,
+        "Read": 6,
+        "Grep": 2,
+        "Edit": 3,
+        "Write": 2
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /home/claude/scratchpad 2>/dev/null; S=/tmp/claude-0/-home-claude-sparkrun-runs-l2-trace-lanes-c15-r3/83bf2fd2-2594-4329-8176-5f55fc8405b3/scratchpad; mkdir -p \\\"$S\\\" && cat > \\\"$S/check_ac153.js\\\" <<'EOF'\\nconst { chr"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 3
+    },
+    "episodes/Rc15-trace-r4/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 4,
+        "Read": 5,
+        "Grep": 2,
+        "Edit": 2,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    }
+  },
+  "static": {},
+  "problems": [
+    "episodes/Rc14-trace-r3/attempt_03/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/Rc14-trace-r4/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/Rc14-trace-r4/attempt_03/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/Rc15-trace-r3/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace"
+  ]
+}

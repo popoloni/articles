@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.020261000000000005,
+  "cost_known": true,
+  "turns": 18,
+  "duration_s": 56,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M15's failing criterion (AC-15.3) now passes. The verifier's exact sequence ends in `playing` instead of `dying`.\n\n**Cause:** In endless mode, `endlessUpdateDrones()` ran every tick even when `freezeDrones` was set. The spawned sleeper sat on Spark's tile, woke at the start of the tick (Manhattan distance 0 ≤ 6), and killed Spark. Per SPEC §10, `freezeDrones` means drones neither move nor change state.\n\n**Change (`js/sim.js`, `endlessUpdateDrones`):** When `s.flags.freezeDrones` is set, the function now skips the sleeper wake/sleep check and all drone movement, and still refreshes each drone's `target` via `computeTarget`. Nothing else changed. `SPEC.md` is untouched, and no files were added under `css/` or `js/`.\n\n**What I checked** (Playwright against `index.html` via file://, scratch scripts outside the deliverable folders):\n- The verifier's failing sequence ends in `playing`, with no page errors.\n- Drone ids are sequential and `drones` is ordered by id.\n- A spawned hunter has speed 6.5, state `active`.\n- A sleeper wakes at distance 6 and goes back to `asleep` beyond 12.\n- A lancer sighted in its column charges at speed 10 in the `down` direction.\n- A sweeper has speed 5 and `dir` `right`.\n\n**Not verified:** I did not run a regression pass over M1–M14, since the workspace has no test suite. The change only touches the endless drone path under `freezeDrones`, which the classic game does not use. I also did not check the other M15 criteria in full (for example, the glitch `droneLost` path and the 150/300/600/1200 chain values); the verifier decides acceptance.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 9,
+    "Grep": 2,
+    "Read": 2,
+    "Edit": 2,
+    "Write": 2
+  }
+}

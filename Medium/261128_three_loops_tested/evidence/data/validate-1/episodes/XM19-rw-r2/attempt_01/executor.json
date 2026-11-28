@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.03296376,
+  "cost_known": true,
+  "turns": 27,
+  "duration_s": 114,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented. My own Playwright checks pass for AC-19.1 through AC-19.6 in 2D and 3D over `file://`, with no page or console errors. The verifier makes the final call.\n\n**What changed**\n\n- **`js/sim.js`:** `KeyE` in `title` starts an endless game (seed 1, default loadout, phase `ready`). `Enter`/`Space` still start the classic game.\n- **`js/main.js`:**\n  - `bestDistance` loads from `sparkrun.bestDistance`. Only plain digit strings are accepted; anything else is ignored.\n  - It is saved whenever it changes, and again on entering an endless `gameOver`.\n  - The title shows `OVERFLOW`, a hint `Press E for OVERFLOW (endless)`, and `BEST DISTANCE n` when it is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`. `#announcer` says `Distance n`.\n  - The overlay now skips redraws by comparing the rendered HTML. The old phase-and-level key would have shown a stale classic game-over screen after an endless one.\n\n**Checks run** (harness in the scratchpad, not the project)\n\n- The `KeyE` and `Enter` title starts, the endless game-over screen with `Enter` back to title, announcer text and saved storage.\n- Reload restores `BEST DISTANCE 37`; `abc` is ignored.\n- Real-time 2D and 3D: `KeyE` starts, Spark moves north on `ArrowUp`, the glitch advances, pause freezes the glitch, and the d-pad and swipe both steer Spark in the endless game.\n- A classic `reset()` still reports the classic game.\n\nEarlier milestones' criteria were not re-run through a full suite, since none is in the workspace. I only checked the classic reset path and the title and HUD behaviour the changes touch.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 7,
+    "Read": 8,
+    "Grep": 1,
+    "Edit": 7,
+    "Write": 3
+  }
+}

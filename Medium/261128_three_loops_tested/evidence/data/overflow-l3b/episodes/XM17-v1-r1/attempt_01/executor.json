@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.031152219999999998,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 79,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented, and the endless overflow now announces `Overflow`. I only ran a targeted check and a classic smoke test, not the full criteria of M1–M16.\n\n**What changed**\n\n- `js/sim.js`:\n  - `emit()` now calls an optional `hooks.onEvent` callback for every event.\n  - `overflow()` destroys every drone for +100 each, using the count taken before the drones are cleared. It then increments `overflows`, resets `chain` to 0, and emits `overflow` with `{ drones, overflows }`.\n- `js/main.js`: passes `onEvent` to the simulation so an `overflow` event sets `#announcer` to `Overflow`.\n\n**What was already in place**\n\nThe chain logic already existed and I left it alone: the bit value bands (10/20/30/40), the `chainBroken` event with its length, the reset at 256, `bestChain` and the 0 start for a new game.\n\n**Checks run (Playwright, `?test=1`)**\n\n- AC-17.1: the 65th bit of a chain scores 20.\n- AC-17.2: walking from a bit onto an empty tile emits `chainBroken` with `length` 65.\n- AC-17.3: at chain 256 the overflow fires, `chain` returns to 0, `overflows` is 1, `bestChain` is 256, the drones are cleared, and the score rises.\n- AC-17.4: a new endless game starts with `chain` and `bestChain` at 0.\n- AC-17.5: `#announcer` reads `Overflow` and `#hud-chain` reads `0` after the overflow.\n- Classic smoke test: `step(3600)` runs with no page errors, and the classic reset state is unchanged.\n\nNot checked: the earlier milestones' full acceptance criteria, and the 3D view. The scratch scripts are in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-overflow-l3b-lanes-x-v1-M17-r1/35b526c5-518c-46f1-8184-f1099141d7c1/scratchpad/m17check.js` and `smoke.js`.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 4,
+    "Write": 2,
+    "Edit": 3
+  }
+}

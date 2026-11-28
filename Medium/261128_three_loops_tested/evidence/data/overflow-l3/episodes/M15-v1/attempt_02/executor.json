@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.02315498,
+  "cost_known": true,
+  "turns": 15,
+  "duration_s": 53,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I fixed the failing AC-15.3 case: an asleep sleeper on Spark's tile is now harmless and the phase stays `playing`.\n\n**The change** is in `js/sim.js`. The sleeper wake/sleep transition used to run at the start of the endless tick, so a sleeper on Spark's tile woke and then killed Spark in the same tick. I moved that transition into a new `endlessSleepers()` function that runs after the collision check. Collisions and everything else are unchanged. The one visible consequence: a sleeper Spark touches while asleep wakes on that tick and can kill on the next tick if Spark stays in range. The spec's tick order (14.4) doesn't cover this case, so I chose this reading.\n\n**Checked with a Playwright script** (run from the scratchpad, not the project):\n- Asleep sleeper on Spark's tile, `step(1)`: phase `playing`.\n- Sleeper wakes at Manhattan distance 6 and is still active at 12, then sleeps at 13.\n- Hunter speed is 6.5 and its target is Spark's tile.\n- Endless `reset` spawns drones from the chunk markers with increasing ids, in `id` order, with the right types and states.\n- A drone under the glitch is removed with a `droneLost` event.\n- The classic `reset()` still has four drones (hunter, scout, pincer, drifter).\n- No page errors or console errors.\n\n**Not verified:** I did not run the earlier milestones' full acceptance tests or a 20,000-tick soak, and I did not test the lancer, faller and sweeper rules (AC-15.4, AC-15.5) or the score values in AC-15.6 beyond reading the code. The budget left little room for that. The verifier should cover those.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 6,
+    "Read": 4,
+    "Grep": 1,
+    "Edit": 2,
+    "Write": 1
+  }
+}

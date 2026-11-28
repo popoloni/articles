@@ -1,0 +1,53 @@
+{
+  "key": "Tcd2-M19",
+  "milestone": "M19",
+  "lane": "T-cd-2",
+  "policy": "cd2c6",
+  "policy_sha": "7f5fc94132ff7a7d4c7776bd7bce0559919b15f4128de8d39737b4653426c18e",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19"
+  ],
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 1,
+  "best_passed": 160,
+  "cost_usd": 0.0383,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 160,
+      "total": 160,
+      "improved": true,
+      "new_failing": 0,
+      "turns": 33,
+      "duration_s": 175,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.038308430000000004,
+      "evidence_sha": "d8a55a37c9e0f3d93c88b2bcd647cc7b48ff1ec920972b1c41ce4b734bb4938f"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.03794636,
+  "cost_known": true,
+  "turns": 24,
+  "duration_s": 136,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented and passes my checks, but the verifier decides acceptance. I ran the checks from `file://` in real time, in both 2D and 3D, with no page or console errors.\n\n**Changes**\n- **`js/sim.js`**: `KeyE` on the title starts an endless game (seed 1, default loadout, `ready`). `Enter` and `Space` still start the classic game.\n- **`js/main.js`**:\n  - The title overlay shows `OVERFLOW` and \"Press E to start an endless run\". It shows `BEST DISTANCE n` when `n > 0`.\n  - `bestDistance` loads from `sparkrun.bestDistance`. Only plain digit strings are accepted, so `banana` and `-5` are ignored.\n  - It is saved on change and at endless game over.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`. The announcer says `Distance n`.\n  - The overlay cache key now includes the game mode, so a classic and an endless game-over can't reuse each other's overlay.\n\n**Choices I made**\n- The endless announcement is exactly `Distance n`, not `Game over. Distance n`, to match the spec wording and the existing exact-text announcements.\n- The title hint reads \"Press E to start an endless run\". The spec only requires the `OVERFLOW` text.\n\n**Checks**\n- Title text, `KeyE` versus `Enter`, and endless game-over overlay and announcer.\n- `bestDistance` saved, restored after reload, shown on the title, and invalid values ignored.\n- Real-time endless play from `file://` in 2D and 3D: Spark steers north with the arrows and the glitch advances.\n- Pause freezes the glitch.\n- A classic game and an endless game run in test mode with no errors.\n- No `http(s)://` URLs in the deliverables.\n\nI did not re-run the full M1–M16 acceptance suite, only that sanity pass. I did not test the d-pad or swipe steering in endless mode; the input path is the shared one, but it is unverified.\n\nTest scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-v1-M19-r1/62a84e52-d2d3-406f-a82a-89c52b1191aa/scratchpad/m19.js` and `.../regress.js`. SPEC.md is unchanged, and n",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 5,
+    "Edit": 6,
+    "Write": 2,
+    "Grep": 1
+  }
+}

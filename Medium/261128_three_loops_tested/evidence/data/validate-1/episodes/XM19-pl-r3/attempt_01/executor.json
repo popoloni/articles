@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.028014030000000002,
+  "cost_known": true,
+  "turns": 22,
+  "duration_s": 122,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented and all six acceptance criteria pass in my own Playwright checks against `file://`. I haven't run the earlier milestones' criteria beyond the classic start and game-over text, since I don't have their checks; the changes are limited to the title/game-over overlays and key handling.\n\nThe endless engine (sections 14.1–14.8) was already in place, so the work was the shell.\n\n**Changes**\n\n- **`js/sim.js`**: `KeyE` in phase `title` starts an endless game (`reset({ mode: 'endless', seed: 1, phase: 'ready' })`) via a new `newEndlessGame()`. `Enter`/`Space` still start the classic game.\n- **`js/main.js`**:\n  - `bestDistance` is loaded from `sparkrun.bestDistance` on start-up. Only plain non-negative integers are accepted; anything else is ignored.\n  - It is saved on game over and whenever it changes during play.\n  - The overlay is rebuilt from its HTML text, not from a phase/level key. This was needed because classic and endless game-over screens share the same key.\n  - The title shows `OVERFLOW`, the `E` hint, and `BEST DISTANCE n` when it is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n`, `SCORE n`, and the announcer says `Distance n`. The classic game-over text and announcement are unchanged.\n\n**Verification** (scratch scripts in the scratchpad, not in the deliverable folders)\n\n- AC-19.1 to AC-19.4 checked with `?test=1`: title text, `KeyE` and `Enter` starts, game-over overlay and announcer text, `sparkrun.bestDistance` stored, `BEST DISTANCE` shown after reload, and `abc` stored value ignored.\n- AC-19.5 and AC-19.6 checked in real time without `?test=1`, in both 2D and 3D: `KeyE` starts, Spark moves north under the arrow keys, the glitch advances, and pausing freezes both the glitch and Spark. No page errors or console errors.\n- Steering in the endless game via `input('left')` works. I did not test the d-pad or swipe with a real pointer; the d-pad click timed out because it is hidden on a fine pointer, and swipes were not e",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 12,
+    "Edit": 7,
+    "Write": 2
+  }
+}

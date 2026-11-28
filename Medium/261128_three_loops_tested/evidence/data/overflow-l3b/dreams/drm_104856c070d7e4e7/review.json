@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "non_empty": true,
+    "markdown_only": true,
+    "file_limit": true,
+    "size_limit": true,
+    "no_forbidden_content": true
+  },
+  "passed": true,
+  "files": [
+    "workflow.md",
+    "pitfalls.md",
+    "codebase.md",
+    "milestones.md"
+  ],
+  "chars": 6335,
+  "forbidden": []
+}

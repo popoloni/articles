@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.030374909999999998,
+  "cost_known": true,
+  "turns": 27,
+  "duration_s": 107,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The AC-14.2 failure is fixed. `endless.glitchSpeed` now reports the speed the glitch actually moves at, including the ×3 catch-up. The change is in `js/sim.js`; nothing else changed.\n\n**What was wrong:** `glitchStep` stored the base speed `v` in `glitchSpeed` and moved by `v`, so catch-up never showed in the reported value. A stale assignment at the top of `playingTick` also overwrote it with the base speed each tick.\n\n**What I changed:**\n- Added `glitchRate()`, which returns `v`, or `3v` while `glitchY − player.y > 20`.\n- `glitchStep` now sets `glitchSpeed` to that rate and moves by `4 × rate` travel units per tick, which is the same movement as before for the non-catch-up case.\n- Removed the stale assignment from `playingTick`.\n\n**Checks I ran (headless Chromium, `file://`, scripts in the session scratchpad):**\n- Glitch starts at 6 with speed 2. It does not move in `ready` or while frozen, and moves 2 tiles in 60 playing ticks.\n- Over 2500 playing ticks, `glitchSpeed` matched the spec formula on every tick, including catch-up, and the glitch moved only as expected.\n- Glitch contact with `invulnerable` on gives `death` with `cause: 'glitch'`, `lives` 0, and phase `dying`.\n- A classic game and an endless game ran with no page errors.\n\n**Caveat:** the `v` schedule only reaches its cap of 6 after 9600 playing ticks, so the verifier's expected 18 implies a long run. The formula is generic, so it should hold there, but I did not run a 9600-tick game. I did not re-run the full M1–M13 criteria beyond these smoke checks.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 18,
+    "Edit": 3,
+    "Write": 5
+  }
+}

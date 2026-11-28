@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.16572982,
+  "cost_known": true,
+  "turns": 30,
+  "duration_s": 156,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 (endless world) now passes every acceptance criterion I checked, and the classic and earlier-milestone checks I ran still pass. The verifier's three crashes came from `debug.clearDrones` being missing, which I've added.\n\n**Changes**\n\n- **`js/sim.js`**\n  - Added `debug.clearDrones()`. It is a no-op outside an endless game, so the classic game's four-drone invariant is untouched.\n  - Replaced the `mulberry32` helper with the exact function from SPEC 14.2. The old version was equivalent in behaviour but not byte-for-byte the spec's.\n  - `tickOnce` now calls `ensureChunks()` after every endless tick, not only during `playing`, so generation holds in every phase (14.2).\n- **`js/main.js`**: unchanged. The hook already forwards `debug.*` from the sim, so `clearDrones` is exposed automatically.\n\nEverything else for M13 was already in place from earlier work and I left it alone.\n\n**What I checked** (headless Chromium, `file://` with `?test=1`, my own script, not the verifier's tests)\n\n- AC-13.1: endless reset fields, `endless.tileAt` exists, classic reset gives `endless: null`.\n- AC-13.2: chunk sequences match `mulberry32(seed + 1000)` for seeds 1, 2, 7 and 12345.\n- AC-13.3: `tileAt` matches chunk 0 exactly, returns `null` for row > 0, x outside 0–26 and ungenerated rows.\n- AC-13.4: over 3000 ticks of steered play, `topRow > player.y − 40` never holds and generation stops at the minimum; `chunk` events are logged.\n- AC-13.5: start at (13, −2) facing up; 0.125 tiles per tick (7.5/s); stops at the wall at (13, −5); no tunnel at column 0; a turn at a centre works.\n- AC-13.6: a bit scores 10 with `chain` 1; a core scores 50 and starts an overload.\n- AC-13.7: same seed and inputs give identical states, different seeds differ, and a classic reset after an endless game matches a fresh classic reset.\n- Regression: classic start, Spark speed, level-1 mode schedule, 20,000 classic ticks with invariant checks, a 20,000-tick endless soak with invariants and no score drops, `step(360",
+  "permission_denials": 5,
+  "tool_calls": {
+    "Bash": 12,
+    "Read": 6,
+    "Edit": 5,
+    "Write": 5,
+    "Grep": 1
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "key": "Tdl3-M13",
+  "milestone": "M13",
+  "lane": "T-dl-3",
+  "policy": "dl3c0",
+  "policy_sha": "97ab2a6c5964a026632fbcfb3bf1a76087dc5929f3b36b73b003978ce8136c55",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13"
+  ],
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 2,
+  "best_passed": 123,
+  "cost_usd": 0.3008,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 120,
+      "total": 123,
+      "improved": true,
+      "new_failing": 3,
+      "turns": 35,
+      "duration_s": 259,
+      "failing": [
+        "AC-13.4",
+        "AC-13.5",
+        "AC-13.6"
+      ],
+      "failing_classes": [
+        "generation",
+        "movement",
+        "scoring"
+      ],
+      "regressions": [],
+      "fingerprint": "d0df5a705e183f94ac08d56a1b3193a92d752c94a9916fe66201910e3b9c47d1",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.19595606,
+      "evidence_sha": "d1f6cd104c07dd591ff8e25e24e9faf1038f7ea5767f51d8aec6d9f9aabeb6a4"
+    },
+    {
+      "attempt": 2,
+      "strategy": "build",
+      "passed": 123,
+      "total": 123,
+      "improved": true,
+      "new_failing": 0,
+      "turns": 21,
+      "duration_s": 117,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.1048193,
+      "evidence_sha": "d312b1d4a1e5dbce8d7eccddaac14bd54de613d2605f4a6d613e31f4da9b217f"
+    }
+  ]
+}

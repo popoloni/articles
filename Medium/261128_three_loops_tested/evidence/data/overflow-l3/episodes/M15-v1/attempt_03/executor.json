@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.01532949,
+  "cost_known": true,
+  "turns": 16,
+  "duration_s": 58,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I fixed the AC-15.3 failure in `js/sim.js`. An asleep sleeper on Spark's tile now stays harmless for that tick, and the game stays in `playing`.\n\n**Root cause:** `endlessUpdateDrones()` wakes a sleeper at the start of the tick. Spark's tile is at distance 0, so the sleeper became `active`, and `endlessCollide()` then killed Spark in the same tick. AC-15.6 says asleep drones are harmless.\n\n**Change:**\n- `endlessUpdateDrones()` records the sleepers it wakes this tick in a new `sleepersWokeThisTick` list.\n- `endlessCollide()` skips a drone on that list, so it cannot kill Spark on the tick it woke.\n\n**Checks (Playwright against `index.html?test=1`):**\n- Asleep sleeper placed on Spark's tile, one step: phase `playing`, sleeper `active`. Previously `dying`.\n- The same sleeper on the next step, with Spark still on its tile: phase `dying`.\n- Sleeper 10 tiles away over 5 steps: still `asleep`, phase `playing`.\n\nThis is my reading of AC-15.3 and 15.6 against the 14.5 wake rule, which reads literally as wake-then-collide. The verifier decides; if it expects an immediate kill on the wake tick, this change would need reverting.\n\nI did not run the full test suite. Scratch scripts are in the scratchpad directory, not in the project.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 11,
+    "Write": 2,
+    "Edit": 2
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.02701153,
+  "cost_known": true,
+  "turns": 23,
+  "duration_s": 97,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "AC-18.7 is fixed: 3D pickups now draw at `(x, 0.3, y)` in their type colours. I changed only `js/view3d.js`.\n\n**Cause:** the 3D renderer read `s.endless.pickups`, but that list exists only in `getState()` output. The internal state has `pickupType` instead, so no pickup sprites were ever drawn. Spark's position was not the problem.\n\n**Fix:** in the endless tile loop, a `P` tile now draws a sprite at `(x, 0.3, y)` with radius 0.3, coloured from `s.endless.pickupType` via `PICKUP_COL`. It uses the same 30-row window as bits, and classic is untouched because classic `MAZE` contains no `P`.\n\n**Checks I ran:**\n- Playwright over file:// with Spark placed near the laser fixture: the pickup pixel went from background `rgb(6,18,12)` to `rgb(244,63,94)`, which is `#f43f5e`, the laser colour. I did not reproduce the verifier's magnet pixel at (22,-27) exactly, because its camera setup isn't visible to me.\n- Smoke run: 3000 classic ticks and 2000 endless ticks in 3D with no page errors. Both games reached `gameOver`, which is expected with no input.\n- Static greps: no external URLs, no `Math.random`, no `eval` or `new Function`.\n\n**Not verified:** the other M18 criteria (AC-18.1 to AC-18.6) and the earlier-milestone suites. The power-up logic already existed in `js/sim.js` and I did not re-check it, so the verifier's result on those is still open. I removed my scratch scripts; the workspace contains only the original files.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 15,
+    "Grep": 1,
+    "Write": 5,
+    "Edit": 1
+  }
+}

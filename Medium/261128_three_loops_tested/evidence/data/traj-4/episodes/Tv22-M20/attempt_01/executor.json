@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.033497160000000005,
+  "cost_known": true,
+  "turns": 32,
+  "duration_s": 198,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M20 needed no code changes. I ran a verification pass against the current code and every criterion passes, with one point you should know about.\n\nI made no edits in the game workspace. The only files I wrote are scratch scripts in the session scratchpad (`/tmp/claude-0/-home-claude-sparkrun-runs-traj-4-lanes-T-v2-2/9b87b5a2-c945-4ee4-ae15-8ba1555d7600/scratchpad/`), including `check20.js` (the main check) and `render20.js` (the render check).\n\n**Results (headless Chromium over file://):**\n- **AC-20.1:** 20,000 endless ticks with random input, invulnerable, steering toward pickups. With the glitch frozen, all invariants hold, there are no errors, and 68 power-up events fire. Walkability, `topRow ≤ player.y − 40`, the null discarded rows and non-decreasing score all pass.\n- **AC-20.2:** Two fresh runs with power-ups, a chain of 70 and 3D camera state give identical traces.\n- **AC-20.3:** `step(3600)` takes about 290 ms. The 3D `render()` averages about 1.7 ms with 29 drones and 9 pickups on screen.\n- **AC-20.4:** A classic game after three endless games matches a fresh page on every state field except `highScore`. The spec (§7.11) defines `highScore` as the max of the stored and current scores, so endless scores carry over by design. If the verifier expects `highScore` to be identical, that would conflict with §7.11 and I left the spec behaviour in place.\n- **AC-20.5:** No `Math.random`, `eval`, `new Function` or `http(s)://` in `js/` or `index.html`. All JS files pass `node --check`.\n- **Render safety:** In an instrumented scratch copy, 2D and 3D endless play with drones and pickups produced no render exceptions. The real `main.js` swallows render errors silently, so I checked this in the copy.\n\nWith the glitch moving, the soak ends in `gameOver` at about tick 875. That is expected, since the glitch kills regardless of invulnerability (M14). The invariants still held through the end.\n\nI did not re-run the M1–M19 checks, since I changed nothing. The verifier decides a",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 24,
+    "Write": 4,
+    "Edit": 3
+  }
+}

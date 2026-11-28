@@ -1,0 +1,196 @@
+{
+  "status": "completed",
+  "note": "all milestones accepted",
+  "active_policy": "v1",
+  "active_lane": "main",
+  "spent_usd": 4.2496,
+  "final_acceptance": {
+    "total": 165,
+    "passed": 165,
+    "failed": 0
+  },
+  "episodes": {
+    "M13-v1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 2,
+      "cost_usd": 0.5117,
+      "policy": "v1"
+    },
+    "M14-v1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0348,
+      "policy": "v1"
+    },
+    "M15-v1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.1961,
+      "policy": "v1"
+    },
+    "M16-v1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.3932,
+      "policy": "v1"
+    },
+    "XM17-v1-r1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0312,
+      "policy": "v1"
+    },
+    "XM18-v1-r1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.3192,
+      "policy": "v1"
+    },
+    "XM19-v1-r1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0354,
+      "policy": "v1"
+    },
+    "XM17-v1-r2": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0258,
+      "policy": "v1"
+    },
+    "XM19-v1-r2": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0357,
+      "policy": "v1"
+    },
+    "XM17-v1-r3": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0265,
+      "policy": "v1"
+    },
+    "XM18-v1-r2": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 2,
+      "cost_usd": 0.2533,
+      "policy": "v1"
+    },
+    "XM19-v1-r3": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0498,
+      "policy": "v1"
+    },
+    "XM18-v1-r3": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.3142,
+      "policy": "v1"
+    },
+    "XM17-v2-r1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0241,
+      "policy": "v2"
+    },
+    "XM19-v2-r1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0254,
+      "policy": "v2"
+    },
+    "XM18-v2-r1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 2,
+      "cost_usd": 0.1813,
+      "policy": "v2"
+    },
+    "XM17-v2-r2": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0197,
+      "policy": "v2"
+    },
+    "XM19-v2-r2": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0262,
+      "policy": "v2"
+    },
+    "XM18-v2-r2": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.1834,
+      "policy": "v2"
+    },
+    "XM17-v2-r3": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0188,
+      "policy": "v2"
+    },
+    "XM18-v2-r3": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.2048,
+      "policy": "v2"
+    },
+    "XM19-v2-r3": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0367,
+      "policy": "v2"
+    },
+    "M17-v1-main": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0186,
+      "policy": "v1"
+    },
+    "M18-v1-main": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.2724,
+      "policy": "v1"
+    },
+    "M19-v1-main": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0428,
+      "policy": "v1"
+    },
+    "M20-v1-main": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 3,
+      "cost_usd": 0.9496,
+      "policy": "v1"
+    }
+  }
+}

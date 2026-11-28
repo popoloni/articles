@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.06395525,
+  "cost_known": true,
+  "turns": 20,
+  "duration_s": 112,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The verifier's three failures came from one missing debug hook, `S.debug.clearDrones`, and I've added it. With that in place, every M13 criterion passes in my own Playwright checks. The verifier makes the final call.\n\n**Change (one file, `js/sim.js`):** added `debug.clearDrones()`. In an endless game it empties `drones` silently, with no events or score. In a classic game it does nothing, so the four-drone invariant holds.\n\n**Already in place and confirmed working:**\n- **AC-13.1:** endless `reset` gives `gameMode` endless, one life, level 1, `bitsRemaining` −1 and every `endless` field with the right initial values. Classic `reset()` gives `endless: null`.\n- **AC-13.2:** chunk 0 is `S`, and the template sequence matches `mulberry32(seed + 1000)` for seeds 1, 2, 7, 42 and 1000.\n- **AC-13.3:** `tileAt` returns template characters, with drone markers as `.`. It returns `null` for rows `y > 0`, for `x` outside 0–26 and for ungenerated rows.\n- **AC-13.4:** `topRow > player.y − 40` stayed false across 400+ ticks. Chunks generate only as needed and log `chunk` events.\n- **AC-13.5:** Spark starts at (13, −2) facing up. In an open row it moves at 7.5 tiles/s (7.5 tiles over 60 ticks) and stops at walls.\n- **AC-13.6:** the first bit scores 10 with `chain` 1 and logs `bit` with `value` and `chain`. A core scores 50 and starts a 360-tick overload.\n- **AC-13.7:** the same seed gives identical states, different seeds differ, and a classic `reset()` after an endless game equals a fresh page's classic start.\n\nThe check script is at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-nm-2/c274cfb4-b099-4f2b-a800-4c95107a49bc/scratchpad/m13.js`. Two of its early failures were mistakes in my expectations, not game bugs. Spark correctly stops at row −5 because template `S` has a wall at (13, −6).\n\n**Limits:** I did not run the earlier milestones' hidden tests. The workspace has no regression suite. The only change to classic code is the added debug function, and the classic reset ",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 13,
+    "Read": 3,
+    "Edit": 1,
+    "Write": 2
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "cost_usd": 0.03101742,
+  "cost_known": true,
+  "turns": 34,
+  "duration_s": 110,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented: the overflow now destroys drones, and `#announcer` says `Overflow`. Most of the chain logic was already in `js/sim.js`, so I changed only what the criteria needed.\n\n**Changes**\n- **`js/sim.js`, `overflow()`**: destroys every drone for +100 each, then `overflows` +1, chain back to 0, and the `overflow` event (now with a `drones` count). It also calls a new `onOverflow` hook.\n- **`js/main.js`**: passes `onOverflow` to the sim, which announces `Overflow` on `#announcer`.\n\nSPEC.md and the CSS are unchanged.\n\n**Checks run**\n- Node harness on the real `endless.js` and `sim.js` (scratchpad `m17_sim.js`): 28 of 29 checks pass. The one failure was my own over-strict check: the chain was 2 after 20 ticks, which is correct because Spark kept eating bits after the break.\n  - Bit values by band (10/20/30/40) and eating at chain 65 gives 20.\n  - Entering an empty tile gives `chainBroken` with length 5, and `bestChain` keeps 5.\n  - Eating a core keeps the chain at 9.\n  - Overflow at 255 gives `overflows` 1, chain 0, no drones left, score +340 (40 + 3×100), and the hook fires once.\n  - A new endless game starts with chain and `bestChain` at 0.\n- Playwright on `index.html` (scratchpad `m17_browser.js`): `#announcer` reads `Overflow` after the overflow, `#hud-chain` shows 0 and is visible in endless, and there were no page errors.\n- Regression smoke: classic mode keeps 4 drones over 600 ticks; endless runs with no exceptions.\n- Grep for `Math.random`, `eval(`, `new Function` and `https?://` in the deliverables: no matches.\n\n**Not covered**\n- Pickups and big bits are not in the endless code yet. The \"pickups neither add nor break the chain\" part of AC-17.2 is only verified for cores. Pickups are presumably a later milestone.\n- I did not re-run the M1–M16 acceptance suites, only these smoke checks.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Grep": 7,
+    "Glob": 1,
+    "Read": 10,
+    "Edit": 4,
+    "Bash": 8,
+    "Write": 3
+  }
+}

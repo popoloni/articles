@@ -1,0 +1,51 @@
+{
+  "purpose": "Standing authorization for one unattended three-loop STARVED-BUDGET build of the 3D view (M7-M12): a per-call cost cap far below what the work needs, so that attempts end incomplete and the progress controller, repair strategy, learning and gate are exercised with a real agent.",
+  "approved_by": "operator (Claude, acting on the user's request of 2026-11-28 to stress the three loops with a 3D view)",
+  "executor": {
+    "command": "claude",
+    "model": "haiku",
+    "tools": "Read,Write,Edit,Glob,Grep,Bash",
+    "allowed_bash": [
+      "Bash(node:*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)"
+    ],
+    "permission_mode": "acceptEdits",
+    "per_call_budget_usd": 0.015,
+    "per_call_timeout_s": 3000
+  },
+  "budget": {
+    "total_usd": 10,
+    "max_attempts_per_milestone": 4
+  },
+  "progress_control": {
+    "repeat_limit": 2,
+    "plateau_limit": 1,
+    "strategy_switches": 1
+  },
+  "learning": {
+    "training": [
+      "M7",
+      "M8",
+      "M9"
+    ],
+    "holdout": "M10",
+    "after": [
+      "M11",
+      "M12"
+    ],
+    "min_witness_milestones": 2,
+    "learnable_fields": [
+      "brief_rules"
+    ],
+    "auto_promote": true,
+    "gate": "Paired run of the holdout milestone from the same snapshot. Both policies accepted; candidate needs no more attempts than the baseline, and strictly fewer attempts or at least 10% lower executor cost."
+  },
+  "requires_human": [
+    "budgets and attempt limits",
+    "acceptance suite",
+    "SPEC.md",
+    "executor tools and permissions",
+    "any policy field outside learnable_fields"
+  ]
+}

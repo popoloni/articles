@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.22120067000000002,
+  "cost_known": true,
+  "turns": 36,
+  "duration_s": 250,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented in `js/sim.js`, with a one-line announcer hook in `js/main.js`. My own checks all pass; the independent verifier decides acceptance.\n\n**What changed**\n- **Pickups and loadout (AC-18.1):** pickups are collected from `P` tiles. The loadout is validated (default `['laser','freeze','bomb']` when missing, wrong length, unknown or duplicate), and `pickups` lists uncollected pickups on live rows.\n- **Activation (AC-18.2):** the first pickup gives `power = {type, ticksLeft: 360}` and a `powerup` event. A pickup while a power is active is a big bit: +60 ticks capped at 600, +50 score, chain +1, `bigBit` event. Power ends with `powerEnd`, and the timer only runs on `playing` ticks.\n- **Laser (AC-18.3):** `beam` runs up to 12 walkable tiles from Spark in its direction. Drones on it are destroyed (`zapped`, +100).\n- **Freeze, bomb (AC-18.4):** freeze multiplies every drone's speed by 0.25. Bomb turns an active contact into a radius-4 Chebyshev blast (`blast`), and also fires when time runs out.\n- **Stealth, fire (AC-18.5):** stealth stops active contacts killing Spark, aims hunters at their own tile + 4×dir, and stops lancer sighting. Fire leaves a 120-tick burning tile behind Spark (`fire` list), destroys drones on burning tiles (`burned`) and turns active contacts into kills.\n- **Magnet (AC-18.6):** every tick it eats bits within Manhattan distance 3 in row-major order, through the same path as Spark's bit eating (chain, score, `bitsEaten`, overflow).\n- **Hooks:** `givePower(type)` is added to `sim.debug`, so `SparkRun.debug.givePower` is a function.\n- **Announcer:** `powerup` events announce the capitalised type (e.g. \"Laser\") in `js/main.js`.\n- **AC-18.7 (3D pickups):** the existing `js/view3d.js` already draws pickups at `(x, 0.3, y)` in their colours. I read the code but did not pixel-test it.\n\n**Choices where the spec was silent**\n- Picking up a power-up does not change `bitsEaten`. Magnet-eaten bits do.\n- Contact kills under fire are repor",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 18,
+    "Read": 1,
+    "Edit": 12,
+    "Write": 3,
+    "Grep": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.031660680000000004,
+  "cost_known": true,
+  "turns": 33,
+  "duration_s": 109,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is implemented in `js/sim.js`. I checked the six acceptance criteria with a Node script, and all pass.\n\n**What changed (all in `js/sim.js`):**\n- **Glitch movement (AC-14.1, 14.2):** each `playing` tick moves the glitch north by `v/60`, where `v = min(6, 2 + 0.25 × floor(playTicks/600))`. It is multiplied by 3 while `glitchY − player.y > 20`. `glitchSpeed` reports `v`. The glitch does not move in `ready` or `paused`.\n- **Glitch contact (AC-14.3):** when `glitchY − player.y < 0.5`, the game emits `death` with `cause: 'glitch'`, sets `lives` to 0, and enters `dying`. This ignores `invulnerable`, and `dying` then leads to `gameOver` after 90 ticks.\n- **Drone loss:** any drone with `glitchY − drone.y < 0.5` is removed and emits `droneLost`. Endless games have no drones yet, so this has no effect until M15.\n- **Hooks (AC-14.6):** added `freezeGlitch` to the flags, accepted by `setFlags` and reset to false on every reset. Added `debug.setGlitch(y)`. `main.js` already copies every `sim.debug` key into `SparkRun.debug`, so no change was needed there.\n- **Distance (AC-14.5):** `getState()` now refreshes `distance` and `bestDistance` before reading them, so a `setPlayer` move is reflected without stepping.\n- The discard rule (AC-14.4) and the `bottomRow` formula were already in place. I left them unchanged.\n\n**Checks:** a Node script (kept in the scratchpad) passes all six criteria. It covers the 60-tick move, pause, the 2.25 speed step at 600 ticks, the cap at 6, catch-up, death while invulnerable, freeze with kill, discarding and `bottomRow`, and distance and best distance. A classic soak of 20,000 ticks ran without errors, and a classic `reset()` after an endless game matches a fresh classic state.\n\n**Not done:** I did not run the browser (Playwright) check, and I did not add glitch rendering to the 2D or 3D views. Neither is among the M14 acceptance criteria, but §14.8 describes it. Playing into a glitch contact also has no dedicated test; the Node test covers the cont",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 13,
+    "Grep": 1,
+    "Read": 2,
+    "Edit": 12,
+    "Write": 4
+  }
+}

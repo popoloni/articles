@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.026891880000000003,
+  "cost_known": true,
+  "turns": 17,
+  "duration_s": 122,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "Milestone M11 passes in my own checks. The one fix I made was to keyboard handling in `js/main.js`.\n\n**What I changed**\n- **`js/main.js`, keydown handler:** Enter and Space did nothing after a click on a control button such as `#view-toggle`. Focus stayed on the button, and the handler returned early, so the game never started. On `title` and `gameOver`, Enter and Space now start or restart the game even when a button has focus. During play, buttons keep their own activation.\n\nThe rest of the M11 wiring was already in place (the `#view3d` canvas, swipe handling, d-pad routing, announcements, overlay, and the view and camera controls), so I left it as it was.\n\n**Verification**\nI wrote a Playwright check in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-stress-3d-lanes-main/b91fcbb6-da1a-41b5-bd50-e24ecbdbe111/scratchpad/m11.js`. It loads the page from `file://` and runs 39 checks, all passing:\n- **AC-11.1:** real-time play in 3D from `file://`. Enter starts the game, the arrow keys move Spark, the HUD updates, the 3D canvas redraws every frame, and no page errors or non-file requests occur.\n- **AC-11.2:** swipes on `#view3d` set `nextDir` to up and right, and the d-pad sets it to down in 3D view.\n- **AC-11.3:** announcements read `Paused` and `Camera first person`, and `#view3d` keeps its `SPARK RUN 3D view…` aria-label.\n- **AC-11.4:** at 390×844 and 1440×900, `#view3d` sits fully inside the viewport and the page has no horizontal scroll.\n- **AC-11.5:** the title, `READY`, `PAUSED` and `GAME OVER` overlays show correctly in 3D view, and the overlay hides while playing.\n- **AC-11.6:** for seeds 1 to 3, a 600-tick scripted run with pauses and a Space press ends in an identical `getState()` in 2D and in 3D with each of the chase, first and top cameras.\n\nA grep found no `http(s)://` URLs outside the SVG namespace, and no `Math.random`, `eval` or `new Function` in `js/`.\n\n**Not verified**\nI did not re-run the earlier milestones (M1–M10) in full. The only chan",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 8,
+    "Read": 5,
+    "Write": 2,
+    "Edit": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.026643799999999995,
+  "cost_known": true,
+  "turns": 26,
+  "duration_s": 97,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 (the glitch) is implemented in `js/sim.js`, and my browser checks pass for all six criteria. The independent verifier decides acceptance, and I did not run the full M1–M13 suite.\n\n**What changed in `js/sim.js`:**\n- **Glitch motion (AC-14.1, 14.2):** in the endless tick, the glitch moves at `min(6, 2 + 0.25·floor(playTicks/600))` tiles/s, ×3 while `glitchY − player.y > 20`. `glitchSpeed` reports the base speed. The glitch does not move in `ready` or `paused`.\n- **Contact kill (AC-14.3):** when `glitchY − player.y < 0.5`, Spark dies with `lives` 0 and a `death` event `{ cause: 'glitch' }`. This ignores `invulnerable`. The existing dying → gameOver timing then applies.\n- **Discarding (AC-14.4):** `tileAt`, `bottomRow` and walkability already followed `glitchY + 2`. I confirmed this rather than changing it.\n- **Distance (AC-14.5):** already implemented in the M13 code. Verified only.\n- **Hooks (AC-14.6):** added the `freezeGlitch` flag (in reset and `setFlags`) and the `setGlitch(y)` debug hook. The `freezeGlitch` flag stops movement but not contact.\n- **Extras:** added `setChain(n)` from §14.10. Drones the glitch passes are removed with `droneLost`, which is a no-op until M15 adds endless drones.\n\n**Checks:** a Playwright script from `file://?test=1` covers every AC-14.x criterion above, plus a 600-tick classic smoke run. Everything passes with no page errors. The one failure I hit was my own step-count arithmetic in the test, not the engine.\n\n**Not done:** the remaining §14.10 hooks (`spawnDrone`, `givePower`) belong to later milestones. Classic-mode changes are limited to guarded debug hooks and an extra flag, so classic code paths should be unaffected, but I have not run the full classic regression.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 13,
+    "Edit": 8,
+    "Grep": 2,
+    "Read": 1,
+    "Write": 1
+  }
+}

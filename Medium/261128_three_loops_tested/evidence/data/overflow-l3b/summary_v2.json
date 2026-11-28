@@ -1,0 +1,36 @@
+{
+  "policy": "v2",
+  "lane": "promo",
+  "final_acceptance": {
+    "total": 165,
+    "passed": 165,
+    "failed": 0
+  },
+  "episodes": {
+    "M17": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0254
+    },
+    "M18": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.1157
+    },
+    "M19": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.023
+    },
+    "M20": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 2,
+      "cost_usd": 0.6192
+    }
+  },
+  "spent_usd_total_run": 5.0329
+}

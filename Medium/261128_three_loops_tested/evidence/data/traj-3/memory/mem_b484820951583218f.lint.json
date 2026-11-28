@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/codebase.md",
+      "store_quote": "Endless start: lives 1, level 1, bitsRemaining -1, chase mode with timer -1, no drones, Spark at (13, -2) facing up, topRow -47.",
+      "spec_quote": "Drones spawn when their chunk is generated, in row-major order of the template (row 0 first, left to right).",
+      "why": "SPEC 14.2 generates chunks 0, 1 and 2 at reset (topRow = -47), and 14.5 spawns a drone for every marker in a generated chunk. Chunk 1 for the default seed 1 is template A, which contains drone markers (W, H, F), so the endless game starts with drones, not with none."
+    }
+  ],
+  "removed": [
+    "codebase.md: - Endless start: lives 1, level 1, bitsRemaining -1, chase mode with timer -1, no drones, Spark at (13, -2) facing up, topRow -47."
+  ],
+  "unmatched": []
+}

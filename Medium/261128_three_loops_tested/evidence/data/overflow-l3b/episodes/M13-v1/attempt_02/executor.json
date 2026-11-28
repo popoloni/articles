@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.03993831999999999,
+  "cost_known": true,
+  "turns": 26,
+  "duration_s": 137,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is in place. The verifier's crashes came from `S.debug.clearDrones` not existing, and that is now fixed. I checked every M13 criterion in headless Chromium over `file://`, and the checks pass. The verifier makes the final call.\n\n**What changed** (all in `js/sim.js`, debug section):\n- Added `debug.clearDrones()`, `debug.setGlitch(y)` and `debug.setChain(n)`. All three work only in the endless game, which is what the spec asks for.\n- `debug.setFlags` now accepts `freezeGlitch`, stored for M14.\n- In the endless game, `debug.setDrone` finds drones by `id` as 14.10 specifies. Classic still uses names.\n\nThe existing endless code already covered the rest: the reset fields, the `mulberry32(seed + 1000)` chunk sequence, `tileAt`, generation, Spark's movement and scoring. I also checked all seven chunk templates against spec 14.11, and they match exactly with 27-character rows.\n\n**Results from my harness** (scratchpad, not in the project):\n- AC-13.1 to AC-13.6 pass.\n- AC-13.7 passes for determinism and for the classic reset after an endless game.\n- A 3600-tick endless soak with random steering showed no violations and no page errors. The classic 3600-tick run also had no errors.\n\n**Things to know:**\n- **Determinism in one page:** if the verifier runs two games in the same page and compares the full state, `highScore` and `endless.bestDistance` will differ, because they persist across resets as spec 7.11 and 14.9 require. Two runs match exactly once those two fields are excluded.\n- **Walls limit Spark's northward run:** in chunk S, column 13 has a wall at row −6, so Spark stops at y = −5 after about 3 tiles. A test that expects a full 7.5 tiles/s run past that point will see Spark stop.\n- **Not done, belongs to later milestones:** `debug.spawnDrone` and `debug.givePower` are not implemented. Drone spawning (M15), the glitch moving (M14) and power-ups (M18) are also out of scope here.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 19,
+    "Write": 4,
+    "Edit": 2
+  }
+}

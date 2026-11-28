@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.06836676,
+  "cost_known": true,
+  "turns": 26,
+  "duration_s": 140,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is implemented in `js/sim.js`, and the checks I ran against the page in headless Chromium pass with no page errors.\n\n**What changed (all in `js/sim.js`)**\n- **Glitch movement (AC-14.1, 14.2):** each `playing` tick moves the glitch north by `v/60`, where `v = min(6, 2 + 0.25 × floor(playTicks/600))`, times 3 while `glitchY − player.y > 20`. It does not move in `ready` or `paused`.\n- **Glitch contact (AC-14.3):** when `glitchY − player.y < 0.5`, Spark dies with `death {cause: 'glitch'}` and `lives` 0, ignoring `invulnerable`. It then reaches `gameOver` after 90 ticks.\n- **Discarding (AC-14.4):** rows south of `glitchY + 2` are deleted, not just hidden. A later `setGlitch` cannot bring them back.\n- **Freeze and set (AC-14.6):** `freezeGlitch` stops movement but not contact. `setGlitch` sets `glitchY`, then discards rows.\n- **Distance (AC-14.5):** `distance` and `bestDistance` update live, including after `debug.setPlayer`, and never decrease.\n- **Tick order:** the endless tick now follows the order in 14.4. Spark moves first, then the overload timer counts down, then the glitch moves, then rows are discarded and chunks generated.\n- **Death causes:** `death` events now carry `cause`, which is `'drone'` for classic deaths.\n\n**Checks I ran:** the glitch starts at 6 with speed 2 and holds in `ready` and `paused`. It moves 2 tiles in the first 60 playing ticks. Speed is 2.25 on the 601st playing tick. Catch-up moves it at 0.1 tiles per tick at speed 6. Freeze and `setGlitch` behave as specified, rows stay discarded, and a glitch death ends in `gameOver`. A short classic run also raised no errors.\n\n**Interpretations to check**\n- `glitchSpeed` reports the effective speed of the latest tick, so it reads 6 during catch-up. The spec's wording could also mean the base speed; I took the effective value.\n- After 600 ticks, `glitchSpeed` still reads 2. The spec says the speed for a tick uses the ticks before it, so 2.25 first appears on the 601st tick.\n\n**Not verified:** I did n",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 9,
+    "Edit": 4,
+    "Write": 3
+  }
+}

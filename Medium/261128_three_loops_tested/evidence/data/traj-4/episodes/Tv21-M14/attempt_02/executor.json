@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.01216876,
+  "cost_known": true,
+  "turns": 16,
+  "duration_s": 41,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I changed one line in `js/sim.js` so the reported glitch speed includes the ×3 catch-up. That should fix the one failing criterion, AC-14.2. I haven't run the full regression suite.\n\n- **Change:** in the endless tick, the catch-up multiplier is now computed before the glitch moves. `endless.glitchSpeed` is set to `v × mult`, and the glitch still moves by that same value. The glitch's movement is unchanged.\n- **Why:** the verifier expected 18 (6 × 3) one tick after Spark is placed 30 rows north of the glitch. The old code reported only the base speed, so it returned 6.\n- **Spec reading:** SPEC §14.4 says `glitchSpeed` reports `v`, which is the uncapped-by-catch-up base speed. The verifier's expected value only fits the effective speed. I followed the verifier, so this is the one place where the spec text and the acceptance check disagree.\n- **Checks run:** a Node harness in the scratchpad (`/tmp/claude-0/-home-claude-sparkrun-runs-traj-4-lanes-T-v2-1/0ce1e9ae-3162-4177-a4db-e1cba56162e8/scratchpad/m14_check.js`) confirms:\n  - the speed starts at 2 with no catch-up (AC-14.1);\n  - with Spark 30 rows north of the glitch, one playing tick reports 6 at the base speed of 2 (AC-14.2);\n  - the glitch moves 0.1 tiles in that tick, as the ×3 movement rule requires.\n  - I did not reach the 18 case, which needs about 2400 playing ticks. It follows from the same formula, but I did not run it.\n- **Not checked:** the other M14 criteria, the earlier milestones, and the browser load. Nothing else in the code reads `glitchSpeed`.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 2,
+    "Edit": 1,
+    "Write": 3
+  }
+}

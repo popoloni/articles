@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0223467,
+  "cost_known": true,
+  "turns": 15,
+  "duration_s": 56,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented and passes my smoke tests. The chain and overflow logic was already mostly in `js/sim.js`; the missing piece was the `#announcer` text for the overflow.\n\n**Changes**\n- `js/sim.js`: `overflow()` now calls a new `onAnnounce` hook with `'Overflow'`.\n- `js/main.js`: passes `onAnnounce` to the sim, which sets the `#announcer` text.\n\n**Checked in headless Chromium (test mode, endless game, seed 3)**\n- Bit value at chain 256 is 40, and the overflow fires at 256: `overflows` 1, `chain` back to 0, `bestChain` 256, an `overflow` event, `#announcer` reads `Overflow`, and `#hud-chain` follows `chain`.\n- Entering an empty tile with `chain` > 0 logs `chainBroken` with the length and resets `chain` to 0.\n- No page errors or console errors.\n\n**Not checked**\n- I did not re-run the earlier milestone criteria (M1–M16). The only code change is the announcer hook, so I don't expect regressions, but I have not verified them.\n- The bit-value bands at 10/20/30 and the `bestChain` reset per game are read from the code, not exercised by a test.\n\nScratch test scripts are in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-v1-M17-r3/f7cc9805-d53e-4dd9-a3dc-c6b190341a47/scratchpad/`. Nothing was written to `css/` or `js/` besides the two edits above, and SPEC.md is unchanged.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 8,
+    "Read": 2,
+    "Edit": 2,
+    "Write": 2
+  }
+}

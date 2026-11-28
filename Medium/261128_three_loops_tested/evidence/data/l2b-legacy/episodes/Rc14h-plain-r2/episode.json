@@ -1,0 +1,96 @@
+{
+  "key": "Rc14h-plain-r2",
+  "milestone": "M14",
+  "lane": "c14h-r2",
+  "policy": "plain",
+  "policy_sha": "57109151424053cf4d6f47a89abfa1ba6d59750d81133ce306612dd407e0d6b0",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14"
+  ],
+  "status": "escalated",
+  "reason": "stagnation",
+  "attempts": 3,
+  "best_passed": 128,
+  "cost_usd": 0.0643,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 128,
+      "total": 129,
+      "improved": false,
+      "new_failing": 1,
+      "turns": 12,
+      "duration_s": 61,
+      "failing": [
+        "AC-14.2"
+      ],
+      "failing_classes": [
+        "glitch"
+      ],
+      "regressions": [],
+      "fingerprint": "729039146247fc42eb8ee250969a77c6cd87ba64885e9e0aeaa9fdb968060a75",
+      "repeat_count": 1,
+      "plateau": 1,
+      "cost_usd": 0.02039735,
+      "evidence_sha": "d99fd95998f86a2500db1be0f82c759f92cfb359d43aac197dbcd5b9f6f8a49f"
+    },
+    {
+      "attempt": 2,
+      "strategy": "build",
+      "passed": 128,
+      "total": 129,
+      "improved": false,
+      "new_failing": 1,
+      "turns": 25,
+      "duration_s": 102,
+      "failing": [
+        "AC-14.2"
+      ],
+      "failing_classes": [
+        "glitch"
+      ],
+      "regressions": [],
+      "fingerprint": "729039146247fc42eb8ee250969a77c6cd87ba64885e9e0aeaa9fdb968060a75",
+      "repeat_count": 2,
+      "plateau": 2,
+      "cost_usd": 0.020876380000000003,
+      "evidence_sha": "3a86242ebe14041613a4cd1cac2dd35b6f82375e66bb465066bfbbca83d8c788"
+    },
+    {
+      "attempt": 3,
+      "strategy": "repair",
+      "passed": 128,
+      "total": 129,
+      "improved": false,
+      "new_failing": 1,
+      "turns": 22,
+      "duration_s": 103,
+      "failing": [
+        "AC-14.2"
+      ],
+      "failing_classes": [
+        "glitch"
+      ],
+      "regressions": [],
+      "fingerprint": "729039146247fc42eb8ee250969a77c6cd87ba64885e9e0aeaa9fdb968060a75",
+      "repeat_count": 3,
+      "plateau": 3,
+      "cost_usd": 0.023063830000000004,
+      "evidence_sha": "5dbd47c9643568d61a0e4436dad6e7e7ccb51d6f95484755756ab0054b4c0bae"
+    }
+  ]
+}

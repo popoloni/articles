@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/pitfalls.md",
+      "store_quote": "bestDistance is not persisted by default: load from localStorage at startup, save on gameOver (14.9).",
+      "spec_quote": "`bestDistance` is stored in `localStorage` under `sparkrun.bestDistance` at the latest when an endless game enters `gameOver`, and loaded on start-up (non-numeric values are ignored).",
+      "why": "The store says bestDistance is not persisted by default. SPEC 14.9 defines it as stored in localStorage under sparkrun.bestDistance and loaded at start-up, so the default-behaviour claim contradicts the spec."
+    }
+  ],
+  "removed": [
+    "pitfalls.md: 8. bestDistance is not persisted by default: load from localStorage at startup, save on gameOver (14.9)."
+  ],
+  "unmatched": []
+}

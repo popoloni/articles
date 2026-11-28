@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.0260714,
+  "cost_known": true,
+  "turns": 18,
+  "duration_s": 69,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I changed one thing in `js/sim.js`, which should fix the failing AC-15.3 case. I checked it with a scratch Playwright script, and the M15 checks I ran pass. The verifier decides acceptance.\n\n**The fix:** In endless mode, a sleeper that was asleep at the start of a tick can no longer kill Spark on that tick. Before, the wake rule (distance ≤ 6) ran first, so a sleeper on Spark's tile became `active` and killed Spark in the same tick. The change is in `endlessPlayingTick` and `endlessCollide` (around `js/sim.js:903` and `:1025`).\n\n**Checks run (`?test=1`, endless, seed 1):**\n- Asleep sleeper on Spark's tile, `step(1)`: phase `playing` (was `dying`).\n- Sleeper 10 tiles away stays `asleep` over 30 ticks.\n- Sleeper 5 tiles away wakes to `active` on one tick.\n- Generated drones have increasing ids (1–6), ordered by id.\n- Lancer 5 tiles away in a clear row sights Spark and becomes `active`.\n- Hunter speed is 6.5 and its target is Spark's tile.\n- `invulnerable` protects Spark from an active hunter.\n- An active hunter on Spark's tile kills with `cause: 'drone'`.\n- A classic game still runs with no page errors.\n\n**Decision for you:** The spec's wake rule means a sleeper that wakes on Spark's tile is active from the next tick on, so it can still kill Spark if Spark stays in contact. I only gave it a one-tick grace on the wake tick, which is what the verifier's `playing` expectation needs. If the verifier steps several ticks and expects a sleeper to stay harmless while Spark stands on it, the rule needs a different reading.\n\nI did not re-check the other milestones beyond these classic-game smoke checks, since the change only touches endless collisions.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 3,
+    "Read": 8,
+    "Grep": 2,
+    "Edit": 3,
+    "Write": 1
+  }
+}

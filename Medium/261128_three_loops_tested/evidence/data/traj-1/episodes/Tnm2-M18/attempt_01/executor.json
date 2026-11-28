@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.04697578000000001,
+  "cost_known": true,
+  "turns": 38,
+  "duration_s": 168,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 power-ups are implemented in `js/sim.js`, with small wiring changes in `js/main.js`, `js/render.js` and `js/view3d.js`. I checked the behaviour with a Playwright script against `index.html?test=1`. I did not run the verifier's tests, and I did not check the 3D pickup drawing visually.\n\n**What changed**\n- **Power-up effects** (SPEC 14.7), run in step 4 of the endless tick:\n  - **Laser:** `beam` follows Spark's direction up to 12 tiles and stops at the first non-walkable tile. Drones in it are destroyed for 100 points, with a `zapped` event.\n  - **Freeze:** every drone's speed is multiplied by 0.25, including lancers and frightened drones.\n  - **Bomb:** an active drone touching Spark explodes the bomb instead of killing Spark. The explosion has Chebyshev radius 4 and emits `blast` per drone. The bomb also explodes when its timer runs out, before `powerEnd`.\n  - **Stealth:** active drones do not kill on contact. Hunters and awake sleepers aim at their own tile plus 4 × their direction. Lancers are never sighted.\n  - **Fire:** the tile Spark leaves burns for 120 ticks and is listed in `fire`. Drones on burning tiles are destroyed (`burned`), whether or not a power-up is active. An active drone touching Spark is destroyed instead of killing Spark.\n  - **Magnet:** each tick it eats every bit within Manhattan distance 3, through the same path as normal bit eating, so chain and overflow still apply.\n- **Announcer:** a `powerup` event announces the capitalised type name (for example `Laser`).\n- **Render:** the 2D and 3D pickup lookups accept either `pickupList` or the snapshot's `pickups`.\n\n**Checks run (all passing)**\n- Default loadout is `laser,freeze,bomb`; a custom loadout is honoured; an invalid one falls back to the default.\n- A laser zap destroys a drone in the beam for 100 points.\n- The timer reads 1 left after 359 ticks and ends with `powerEnd` on tick 360.\n- A bomb contact produces blasts, ends the power and keeps Spark alive.\n- Stealth contact does not kill, w",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 16,
+    "Read": 1,
+    "Edit": 17,
+    "Write": 3
+  }
+}

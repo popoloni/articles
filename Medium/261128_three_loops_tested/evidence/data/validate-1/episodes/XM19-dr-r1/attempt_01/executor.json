@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.03759997,
+  "cost_known": true,
+  "turns": 36,
+  "duration_s": 153,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented. All of its acceptance criteria pass in my own Playwright checks, and the classic regression soak is clean. The independent verifier makes the final call.\n\n**Changes**\n\n- **`js/sim.js`**: `key('KeyE')` in `title` starts an endless game with seed 1, the default loadout and phase `ready`. Enter, Space and the classic path are unchanged.\n- **`js/main.js`**:\n  - Title overlay shows `OVERFLOW` with a hint to press E, plus `BEST DISTANCE n` when it is above 0.\n  - Endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`. The classic game-over text is unchanged.\n  - `#announcer` says `Distance n` when an endless game ends.\n  - `bestDistance` loads from `sparkrun.bestDistance` at start-up. Only plain non-negative integers are accepted. It is saved on game over and whenever it rises.\n  - The overlay now skips re-rendering when its HTML is unchanged rather than comparing a phase key.\n\n**Verified**\n\n- **Test mode (`?test=1`)**: title text, `KeyE` start, `Enter` classic start, pause freezing the glitch, kill to game over, overlay text, announcer, and `localStorage` persistence. Also a reload restoring the best and `Enter` returning to the title. Invalid stored values (`abc`, `-5`, `1.5`, empty) are ignored.\n- **Real time from `file://`, 2D and 3D**: `KeyE` starts, the glitch advances, arrows steer, the d-pad sets direction, and pause freezes the glitch. Steering left and then up moved Spark north (y −5 → −8). No page errors.\n- **Classic soak**: 6000 ticks with random input and a pause. No endless state, HUD chain hidden, no errors.\n\n**Notes**\n\n- Spark stops at row −5 when it starts, because the S template has a wall above it. This is correct behaviour, not a bug.\n- `getState()` has no top-level `bestDistance`. The value is in `endless.bestDistance` during an endless game, as §14.10 specifies.\n- I did not run the earlier milestones' full acceptance suites, only the classic soak above.\n- I did not commit anything. Test scripts are in the scratchp",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 19,
+    "Edit": 11,
+    "Write": 5
+  }
+}

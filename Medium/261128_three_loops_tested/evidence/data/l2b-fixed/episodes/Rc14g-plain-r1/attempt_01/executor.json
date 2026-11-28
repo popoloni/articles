@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.026503790000000003,
+  "cost_known": true,
+  "turns": 22,
+  "duration_s": 91,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "AC-14.2's catch-up failure is fixed, and the other M14 criteria I checked pass in a Node harness. The verifier has the final say.\n\n**Change (`js/sim.js`, endless `glitchStep`):**\n- `glitchSpeed` now reports the speed including the ×3 catch-up, so Spark 30 rows north reads 18 at the cap (6 × 3). Before, it reported the base 6.\n- Glitch travel uses the same catch-up factor, so the glitch actually moves at that speed.\n- I removed an earlier line in `playingTick` that wrote the base speed before the glitch moved. It was redundant and could report the un-multiplied value.\n\n**Checks (Node, loading `sim.js` directly, scratch script outside the project):**\n- AC-14.1: starts at 6 with speed 2, holds still in `ready`, moves 2 tiles in 60 playing ticks.\n- AC-14.2: speed 2.25 after 600 ticks; catch-up gives 6 at the start and 7.5 at 1200 ticks; 18 at the 6 cap (9600 ticks); no catch-up at 20 rows or less.\n- AC-14.3: invulnerable Spark still dies to the glitch with cause `glitch`, dies in `dying`, reaches `gameOver` after 90 ticks.\n- AC-14.4: row −7 returns `null` with the glitch at −10, row −8 and −9 stay live, `bottomRow` is −8. `mazeWalkable` rejects `null`, so nothing can enter discarded rows.\n- AC-14.6: `freezeGlitch` holds the glitch in place, and contact still kills.\n\nI did not run the browser, and I did not re-run the classic-mode criteria beyond a syntax check. The change only touches the endless glitch path, so the classic game is unaffected. Changes are limited to `js/sim.js`.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 17,
+    "Edit": 2,
+    "Write": 2
+  }
+}

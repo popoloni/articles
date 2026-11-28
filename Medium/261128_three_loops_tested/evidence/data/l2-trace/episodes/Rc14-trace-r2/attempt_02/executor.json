@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.03355863,
+  "cost_known": true,
+  "turns": 24,
+  "duration_s": 117,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is not fully passing. I fixed two spec deviations in the glitch code, but the verifier's failing AC-14.2 check still expects 18 where the spec gives 6, and I could not reconcile that.\n\n**The AC-14.2 failure.** The verifier's sequence (reset with seed 4 playing, Spark at (13, -714), one step) produces a glitch speed of 2 × 3 = 6 tiles/s. The spec's formula in 14.4 gives 6 at `playTicks` 0. Reaching 18 would need a base speed of 6, which contradicts AC-14.1 (starts at speed 2). So I think the verifier's expected value is inconsistent with the spec, not a code bug. I did not force 18, because that would break AC-14.1.\n\n**What I changed in `js/sim.js` (`glitchTick`):**\n- `glitchSpeed` now reports `v` including the ×3 catch-up, as 14.4 defines it. The verifier's sequence now reports 6 instead of 2.\n- Added the `droneLost` rule from 14.4: drones the glitch reaches are removed and emit `droneLost { id }`. Endless drones are not spawned yet (M15), so this has no effect today.\n\n**Checked in headless Chromium (no page errors):**\n- Glitch starts at 6, speed 2, does not move in `ready` or `paused`, and moves 2 tiles in the first 60 playing ticks (6 → 4).\n- Catch-up applies when the glitch is more than 20 tiles behind Spark.\n- Glitch contact kills with `cause: 'glitch'`, `lives` 0, even when `invulnerable`; `dying` lasts 90 ticks and then `gameOver`.\n- `freezeGlitch` holds the glitch in place, and `setGlitch` sets `glitchY`.\n- A classic 3600-tick run completes without errors.\n\nNot verified: AC-14.2's \"2.25 after 600 ticks\" (my run with `freezeGlitch` on kept the speed at 2, so it was not a real check), AC-14.4 discarding, and AC-14.5 distance. I also did not run the full hidden test suite.\n\n**Decision for you:** if the verifier means the catch-up multiplier should apply on top of a base of 6, the spec's AC-14.1 and 14.4 text would need to change. Please tell me which reading is correct, and I'll make the code match.\n\nScratch scripts are in `/tmp/claude-0/-home-claude-sparkru",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 16,
+    "Read": 2,
+    "Write": 4,
+    "Edit": 1
+  }
+}

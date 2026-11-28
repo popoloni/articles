@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.02755296,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 97,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is implemented in `js/sim.js`, and my own checks for all six criteria pass. The independent verifier decides acceptance.\n\n**What changed (all in `js/sim.js`)**\n- **Glitch movement (AC-14.1, 14.2):** the endless tick now has a glitch step. It starts at 6 and moves only in `playing` ticks, at `min(6, 2 + 0.25 × floor(playTicks / 600))` tiles/s, tripled while `glitchY − player.y > 20`. `glitchSpeed` reports that effective speed.\n- **Glitch kill (AC-14.3):** when `glitchY − player.y < 0.5`, the sim calls `die('glitch')`. This sets `lives` to 0 and emits a `death` event with `cause: 'glitch'`. It ignores `invulnerable`. The existing dying/gameOver timing then applies.\n- **Discarding (AC-14.4):** rows more than 2 south of the glitch are deleted from the world store and their pickups are dropped. `tileAt` therefore returns `null` for them and nothing can enter them. `bottomRow` follows the glitch.\n- **Flags and hooks (AC-14.6):** `freezeGlitch` is a new flag accepted by `setFlags`. It stops the glitch moving but not the kill. `debug.setGlitch(y)` sets `glitchY`.\n- **Distance (AC-14.5):** no code change was needed. The existing `distance` and live `bestDistance` logic already satisfies it.\n\n**Verification**\n- A node script at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-2-lanes-T-cu-1/cb525a46-ce02-4b23-8524-5eed92c5a79f/scratchpad/check_m14.js` loads `sim.js` directly and passes every M14 check. It also includes a classic-mode start check.\n- A Playwright run of `index.html?test=1` over `file://` showed no page errors. The `SparkRun.endless.tileAt` hook works.\n- The Grep check found no `Math.random`, `eval(`, `new Function`, or `http(s)://` in `js/`, `index.html`, or `css/`.\n\n**Choices and limits**\n- I read `glitchSpeed` as the effective speed, including the ×3 catch-up. The spec is ambiguous here, so the verifier may read it differently.\n- I did not run the full M1–M13 regression suite. Only a classic start check and the endless chunk sequence were covered.\n- Drone s",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Grep": 3,
+    "Edit": 5,
+    "Write": 2
+  }
+}

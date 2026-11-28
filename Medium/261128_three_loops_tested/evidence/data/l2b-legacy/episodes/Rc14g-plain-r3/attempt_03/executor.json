@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "cost_usd": 0.04118349999999999,
+  "cost_known": true,
+  "turns": 39,
+  "duration_s": 158,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I could not reproduce the AC-14.2 failure, so I made no changes to the deliverable files (`index.html`, `css/style.css`, `js/*.js`).\n\n**What I checked**\n\n- The glitch code is in `js/sim.js`, `glitchStep()` (around lines 813–830). It matches SPEC §14.4: speed `v = min(6, 2 + 0.25·floor(playTicks/600))`, a catch-up multiplier of 3 when `glitchY − player.y > 20`, and the check made after Spark moves.\n- Per-tick travel matches a reference model (`v/60` normally, `3v/60` while catching up) at `playTicks` 0 and 9600, with several glitch and Spark positions and several seeds.\n- In a Playwright run against `index.html?test=1` via `file://`, with 9600 playing ticks (`playTicks` = 9600, speed 6), a glitch set 50 tiles behind Spark moved 18 tiles in 60 ticks. There were no page errors.\n\n**Likely cause of the verifier's result**\n\nExpected 18 means the speed must be 6, which needs `playTicks` ≥ 9600. At the start of a game the speed is 2, so catch-up gives 6, which is the value the verifier got. So the verifier's run probably never reached 9600 playing ticks, or its glitch-to-Spark gap was 20 or less for part of the window. Either would make the measured travel smaller than the spec-correct figure.\n\n**To settle it**, the verifier's exact setup would help: the step count before measuring, the `setGlitch` value, Spark's position and input, and whether `freezeGlitch` or `invulnerable` was set. With that I can reproduce the case directly.\n\nScratch scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-l2b-legacy-lanes-c14g-r3/ad6361c8-3a94-4e75-b561-da93cd5f4d2e/scratchpad/` (`repro.js` through `repro7.js`, and `pw.js`).",
+  "permission_denials": 5,
+  "tool_calls": {
+    "Bash": 30,
+    "Write": 8
+  }
+}

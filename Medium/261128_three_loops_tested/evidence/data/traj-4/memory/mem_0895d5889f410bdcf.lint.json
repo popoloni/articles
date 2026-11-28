@@ -1,0 +1,21 @@
+{
+  "contradictions": [
+    {
+      "file": "store/codebase.md",
+      "store_quote": "Discard rule in `endlessChar`: `y > Math.min(e.liveLimit, e.glitchY + 2)` returns null.",
+      "spec_quote": "A row is live while `y ≤ glitchY + 2`.",
+      "why": "SPEC 14.2 defines live rows only by glitchY + 2 with no cap. The store caps the live limit at liveLimit (8), so once glitchY is above 6 (for example via setGlitch), rows between 9 and glitchY + 2 would be discarded, although SPEC says they are live."
+    },
+    {
+      "file": "store/pitfalls.md",
+      "store_quote": "The first caught drone scored 200, not 150: the core's +50 adds to the chain value (150, 300, 600, 1200).",
+      "spec_quote": "score + chain value (150, 300, 600, 1200, then 1200 for each further catch in the same overload)",
+      "why": "SPEC 14.5 gives a caught drone the chain value (150 for the first) and 14.3 gives the core its own +50. The core bonus is not part of the chain value, so the first catch should score 150, not 200."
+    }
+  ],
+  "removed": [
+    "codebase.md: - Discard rule in `endlessChar`: `y > Math.min(e.liveLimit, e.glitchY + 2)` returns null. Also null for `y > 0`, `y < topRow`, and ungenerated rows.",
+    "pitfalls.md: - **Drone chain score includes the core bonus (M15).** The first caught drone scored 200, not 150: the core's +50 adds to the chain value (150, 300, 600, 1200)."
+  ],
+  "unmatched": []
+}

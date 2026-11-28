@@ -1,0 +1,24 @@
+{
+  "candidate": null,
+  "evidence": {
+    "classes_by_milestone": {
+      "dom": [
+        "M7"
+      ],
+      "hook-contract": [
+        "M7"
+      ],
+      "input": [
+        "M7"
+      ],
+      "persistence": [
+        "M7"
+      ],
+      "quality": [
+        "M7"
+      ]
+    },
+    "recurring": [],
+    "training_sha": "25f5c0fdbe4d2d284a8e27aa76db401253e6dee04ce3119b311c35c98374162b"
+  }
+}

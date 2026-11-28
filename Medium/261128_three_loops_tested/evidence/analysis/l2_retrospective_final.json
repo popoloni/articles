@@ -1,0 +1,251 @@
+{
+ "natural": {
+  "episodes": 204,
+  "accepted": 199,
+  "first_attempt_pass": 162,
+  "rescued_by_loop2": 37,
+  "rescue_rate_when_attempt1_failed": "37/42",
+  "rescued_by_repair_strategy": 3,
+  "repair_used": 8,
+  "escalated": {
+   "stagnation": 5
+  },
+  "episodes_with_rollback": 9,
+  "episodes_with_regressions": 3,
+  "failure_swaps": 1,
+  "acceptance_single_shot_vs_loop2": "162/204 -> 199/204"
+ },
+ "starved_budget": {
+  "episodes": 19,
+  "accepted": 19,
+  "first_attempt_pass": 13,
+  "rescued_by_loop2": 6,
+  "rescue_rate_when_attempt1_failed": "6/6",
+  "rescued_by_repair_strategy": 1,
+  "repair_used": 1,
+  "escalated": {},
+  "episodes_with_rollback": 2,
+  "episodes_with_regressions": 0,
+  "failure_swaps": 0,
+  "acceptance_single_shot_vs_loop2": "13/19 -> 19/19"
+ },
+ "by_run": {
+  "build-01": {
+   "episodes": 6,
+   "accepted": 6,
+   "first_attempt_pass": 6,
+   "rescued_by_loop2": 0,
+   "rescue_rate_when_attempt1_failed": "0/0",
+   "rescued_by_repair_strategy": 0,
+   "repair_used": 0,
+   "escalated": {},
+   "episodes_with_rollback": 0,
+   "episodes_with_regressions": 0,
+   "failure_swaps": 0,
+   "acceptance_single_shot_vs_loop2": "6/6 -> 6/6"
+  },
+  "stress-3d": {
+   "episodes": 6,
+   "accepted": 6,
+   "first_attempt_pass": 6,
+   "rescued_by_loop2": 0,
+   "rescue_rate_when_attempt1_failed": "0/0",
+   "rescued_by_repair_strategy": 0,
+   "repair_used": 0,
+   "escalated": {},
+   "episodes_with_rollback": 0,
+   "episodes_with_regressions": 0,
+   "failure_swaps": 0,
+   "acceptance_single_shot_vs_loop2": "6/6 -> 6/6"
+  },
+  "overflow-l3": {
+   "episodes": 3,
+   "accepted": 2,
+   "first_attempt_pass": 0,
+   "rescued_by_loop2": 2,
+   "rescue_rate_when_attempt1_failed": "2/3",
+   "rescued_by_repair_strategy": 1,
+   "repair_used": 2,
+   "escalated": {
+    "stagnation": 1
+   },
+   "episodes_with_rollback": 2,
+   "episodes_with_regressions": 0,
+   "failure_swaps": 0,
+   "acceptance_single_shot_vs_loop2": "0/3 -> 2/3"
+  },
+  "overflow-l3b": {
+   "episodes": 30,
+   "accepted": 30,
+   "first_attempt_pass": 25,
+   "rescued_by_loop2": 5,
+   "rescue_rate_when_attempt1_failed": "5/5",
+   "rescued_by_repair_strategy": 0,
+   "repair_used": 0,
+   "escalated": {},
+   "episodes_with_rollback": 1,
+   "episodes_with_regressions": 1,
+   "failure_swaps": 1,
+   "acceptance_single_shot_vs_loop2": "25/30 -> 30/30"
+  },
+  "validate-1": {
+   "episodes": 63,
+   "accepted": 63,
+   "first_attempt_pass": 62,
+   "rescued_by_loop2": 1,
+   "rescue_rate_when_attempt1_failed": "1/1",
+   "rescued_by_repair_strategy": 0,
+   "repair_used": 0,
+   "escalated": {},
+   "episodes_with_rollback": 0,
+   "episodes_with_regressions": 1,
+   "failure_swaps": 0,
+   "acceptance_single_shot_vs_loop2": "62/63 -> 63/63"
+  },
+  "traj-1": {
+   "episodes": 36,
+   "accepted": 34,
+   "first_attempt_pass": 25,
+   "rescued_by_loop2": 9,
+   "rescue_rate_when_attempt1_failed": "9/11",
+   "rescued_by_repair_strategy": 1,
+   "repair_used": 3,
+   "escalated": {
+    "stagnation": 2
+   },
+   "episodes_with_rollback": 3,
+   "episodes_with_regressions": 0,
+   "failure_swaps": 0,
+   "acceptance_single_shot_vs_loop2": "25/36 -> 34/36"
+  },
+  "traj-2": {
+   "episodes": 24,
+   "accepted": 24,
+   "first_attempt_pass": 16,
+   "rescued_by_loop2": 8,
+   "rescue_rate_when_attempt1_failed": "8/8",
+   "rescued_by_repair_strategy": 1,
+   "repair_used": 1,
+   "escalated": {},
+   "episodes_with_rollback": 1,
+   "episodes_with_regressions": 1,
+   "failure_swaps": 0,
+   "acceptance_single_shot_vs_loop2": "16/24 -> 24/24"
+  },
+  "traj-3": {
+   "episodes": 12,
+   "accepted": 10,
+   "first_attempt_pass": 7,
+   "rescued_by_loop2": 3,
+   "rescue_rate_when_attempt1_failed": "3/5",
+   "rescued_by_repair_strategy": 0,
+   "repair_used": 2,
+   "escalated": {
+    "stagnation": 2
+   },
+   "episodes_with_rollback": 2,
+   "episodes_with_regressions": 0,
+   "failure_swaps": 0,
+   "acceptance_single_shot_vs_loop2": "7/12 -> 10/12"
+  },
+  "traj-4": {
+   "episodes": 24,
+   "accepted": 24,
+   "first_attempt_pass": 15,
+   "rescued_by_loop2": 9,
+   "rescue_rate_when_attempt1_failed": "9/9",
+   "rescued_by_repair_strategy": 0,
+   "repair_used": 0,
+   "escalated": {},
+   "episodes_with_rollback": 0,
+   "episodes_with_regressions": 0,
+   "failure_swaps": 0,
+   "acceptance_single_shot_vs_loop2": "15/24 -> 24/24"
+  },
+  "starved-3d-cap015": {
+   "episodes": 6,
+   "accepted": 6,
+   "first_attempt_pass": 4,
+   "rescued_by_loop2": 2,
+   "rescue_rate_when_attempt1_failed": "2/2",
+   "rescued_by_repair_strategy": 0,
+   "repair_used": 0,
+   "escalated": {},
+   "episodes_with_rollback": 0,
+   "episodes_with_regressions": 0,
+   "failure_swaps": 0,
+   "acceptance_single_shot_vs_loop2": "4/6 -> 6/6"
+  },
+  "starved3-3d": {
+   "episodes": 6,
+   "accepted": 6,
+   "first_attempt_pass": 5,
+   "rescued_by_loop2": 1,
+   "rescue_rate_when_attempt1_failed": "1/1",
+   "rescued_by_repair_strategy": 0,
+   "repair_used": 0,
+   "escalated": {},
+   "episodes_with_rollback": 1,
+   "episodes_with_regressions": 0,
+   "failure_swaps": 0,
+   "acceptance_single_shot_vs_loop2": "5/6 -> 6/6"
+  },
+  "starved4-3d": {
+   "episodes": 7,
+   "accepted": 7,
+   "first_attempt_pass": 4,
+   "rescued_by_loop2": 3,
+   "rescue_rate_when_attempt1_failed": "3/3",
+   "rescued_by_repair_strategy": 1,
+   "repair_used": 1,
+   "escalated": {},
+   "episodes_with_rollback": 1,
+   "episodes_with_regressions": 0,
+   "failure_swaps": 0,
+   "acceptance_single_shot_vs_loop2": "4/7 -> 7/7"
+  }
+ },
+ "first_attempt_failure_classes_natural": {
+  "generation": 17,
+  "movement": 17,
+  "scoring": 17,
+  "glitch": 9,
+  "ai": 4,
+  "power": 2,
+  "render": 2,
+  "quality": 4,
+  "dom": 5
+ },
+ "escalations": [
+  {
+   "run": "overflow-l3",
+   "episode": "M15-v1",
+   "reason": "stagnation",
+   "attempts": 3
+  },
+  {
+   "run": "traj-1",
+   "episode": "Tnm1-M14",
+   "reason": "stagnation",
+   "attempts": 3
+  },
+  {
+   "run": "traj-1",
+   "episode": "Tcd3-M14",
+   "reason": "stagnation",
+   "attempts": 3
+  },
+  {
+   "run": "traj-3",
+   "episode": "Tdl3-M14",
+   "reason": "stagnation",
+   "attempts": 3
+  },
+  {
+   "run": "traj-3",
+   "episode": "Tdl1-M14",
+   "reason": "stagnation",
+   "attempts": 3
+  }
+ ]
+}

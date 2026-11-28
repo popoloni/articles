@@ -1,0 +1,100 @@
+{
+  "key": "M20-v1-main",
+  "milestone": "M20",
+  "lane": "main",
+  "policy": "v1",
+  "policy_sha": "471f29555383871dd6ac4a4bae8ecd6823d2540e31fb3afb1f94018ffd7e17fc",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20"
+  ],
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 3,
+  "best_passed": 165,
+  "cost_usd": 0.9496,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 164,
+      "total": 165,
+      "improved": true,
+      "new_failing": 1,
+      "turns": 40,
+      "duration_s": 499,
+      "failing": [
+        "AC-20.1"
+      ],
+      "failing_classes": [
+        "quality"
+      ],
+      "regressions": [],
+      "fingerprint": "272f149a4c776fbf5926143c2d3a11b43fd78ea9440b7cb9621e3a62b5fdd175",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.3755613200000001,
+      "evidence_sha": "f5fd2636f13cb54c560f0e1511c1ec207a227a0cb869724b15b4f4ca097d6945"
+    },
+    {
+      "attempt": 2,
+      "strategy": "build",
+      "passed": 164,
+      "total": 165,
+      "improved": false,
+      "new_failing": 0,
+      "turns": 68,
+      "duration_s": 337,
+      "failing": [
+        "AC-10.6"
+      ],
+      "failing_classes": [
+        "timing"
+      ],
+      "regressions": [
+        "AC-10.6"
+      ],
+      "fingerprint": "c806ffb1c7ee7827c3c136e81a21a42d1482afe64d86498d7101f2abdc45a034",
+      "repeat_count": 1,
+      "plateau": 1,
+      "cost_usd": 0.08142263999999999,
+      "evidence_sha": "f99196f314636d9f4d635bd682c156494912ca2cefc5b2bd2b58ef4f2c76bcd3"
+    },
+    {
+      "attempt": 3,
+      "strategy": "build",
+      "passed": 165,
+      "total": 165,
+      "improved": true,
+      "new_failing": 0,
+      "turns": 85,
+      "duration_s": 583,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.49266294000000005,
+      "evidence_sha": "08c9a8e8985317609c55fb46f0d4d7f35be77caf2f23bdc8baed62664302417a"
+    }
+  ]
+}

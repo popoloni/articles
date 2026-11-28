@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.05810999,
+  "cost_known": true,
+  "turns": 16,
+  "duration_s": 114,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is in place, and the verifier's three crashes (AC-13.4, 13.5, 13.6) should be fixed. The cause was that `SparkRun.debug` had no `clearDrones`, so I added it.\n\nChanges, all in `js/sim.js`:\n- **`clearDrones()`** is added to the debug hook. It empties the drone list in an endless game and does nothing in a classic game.\n- **`mulberry32`** is rewritten in the exact form of SPEC 14.2. The output is the same as before, so the chunk sequence now follows the spec text directly.\n- **High score:** endless games no longer update `highScore`. I chose this so that a classic `reset()` after an endless game returns exactly the classic starting state (AC-13.7). This is a judgement call the spec doesn't spell out, so say if you'd rather endless scores count.\n- **`eatBits`** returns early in an endless game, because the endless maze has no tile array to eat from.\n\nI checked with a Playwright script against `index.html?test=1`:\n- **AC-13.1:** endless reset gives `gameMode: 'endless'`, lives 1, level 1, `bitsRemaining` −1, all 17 `endless` fields with `topRow` −47 and `viewTop` −22. `tileAt` exists, and a classic reset gives `endless: null`.\n- **AC-13.2:** the chunk sequence matches `mulberry32(seed + 1000)` for seeds 1, 2, 3, 7, 42 and 99999, with chunk 0 as `S`.\n- **AC-13.3:** all 144 rows generated for seed 5 match the SPEC 14.11 templates, with drone markers as `.`. `tileAt` returns `null` outside the columns, for unseen rows and for `y > 0`.\n- **AC-13.4:** three chunks are generated at start, and generation keeps up as Spark moves. `chunk` events are logged.\n- **AC-13.5:** Spark starts at (13, −2) facing up and moves north at 7.5 tiles/s. It stopped at (13, −5) because column 13 has a wall at row −6 in template S.\n- **AC-13.6:** three bits score 10, 10 and 10 with chains 1, 2 and 3, and `bit` events carry `value` and `chain`. A core scores 50 and starts an overload.\n- **AC-13.7:** the same seed and inputs give identical states, different seeds differ, and a classic `reset()` a",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 5,
+    "Read": 4,
+    "Edit": 4,
+    "Write": 2
+  }
+}

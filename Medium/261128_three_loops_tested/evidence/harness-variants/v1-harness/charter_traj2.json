@@ -1,0 +1,109 @@
+{
+  "purpose": "Phase 3b of the validation, Haiku only: three more dreaming trajectories M13->M20 identical to Phase 3 except that the memory review no longer rejects a store for exceeding the instructed size. The dream is still asked to aim for about 10,000 characters; the review only rejects runaway output above a 50,000-character sanity cap. Reason: in Phase 3 the 10,000-character rejection threshold, chosen before any data, froze trajectory cd1's memory from M16 on although nothing showed that larger stores perform worse.",
+  "approved_by": "operator (Claude, acting on the user's request of 2026-11-28 to validate the three-loop approach or propose a better version with data)",
+  "executor": {
+    "command": "claude",
+    "model": "haiku",
+    "tools": "Read,Write,Edit,Glob,Grep,Bash",
+    "allowed_bash": [
+      "Bash(node:*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)"
+    ],
+    "permission_mode": "acceptEdits",
+    "per_call_budget_usd": 1.0,
+    "per_call_timeout_s": 2400
+  },
+  "budget": {
+    "total_usd": 30,
+    "max_attempts_per_milestone": 4
+  },
+  "progress_control": {
+    "repeat_limit": 2,
+    "plateau_limit": 2,
+    "strategy_switches": 1
+  },
+  "learning": {
+    "min_witness_milestones": 2,
+    "learnable_fields": [
+      "brief_rules",
+      "memory_store"
+    ],
+    "auto_promote": true
+  },
+  "l3": {
+    "training": [
+      "M13",
+      "M14",
+      "M15",
+      "M16"
+    ],
+    "holdouts": [
+      "M17",
+      "M18",
+      "M19"
+    ],
+    "base_scope": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16"
+    ],
+    "replicates": 3,
+    "workers": 2,
+    "integration": [
+      "M17",
+      "M18",
+      "M19",
+      "M20"
+    ],
+    "gate": "Each holdout milestone is built R times per policy from the same post-training snapshot (scope M1-M16 + the holdout). Pairs (holdout, replicate) compare attempts to acceptance (escalation = max+1), then new-criteria failures on attempt 1, then executor cost (differences under 20% are ties). Promote when: only learnable fields changed; memory review passed (if any); the candidate accepts at least as many episodes; wins > losses; and either mean attempts improve by >= 0.2, or attempts do not worsen and first-attempt failures drop by >= 25%, or neither worsens and mean cost drops by >= 20%. The sign-test p-value is reported; with 9 pairs only large effects can be significant.",
+    "dreams": {
+      "enabled": true,
+      "only_if_catalogue_fails": true,
+      "model": "haiku",
+      "budget_usd": 1.5,
+      "max_sessions": 100,
+      "max_store_chars": 50000,
+      "max_store_files": 8,
+      "instructions": "Focus on lessons that would let a coding agent implement the NEXT milestones of this same spec in this same codebase with fewer failed attempts: where things live in the code (files, functions, hook wiring), mistakes that made the verifier fail and how they were fixed, spec details that were easy to misread, and self-checks that caught problems. Ignore one-off chatter and anything specific to a single criterion that will not recur. Keep every entry short, general and actionable.",
+      "target_store_chars": 10000
+    }
+  },
+  "requires_human": [
+    "budgets and attempt limits",
+    "acceptance suite",
+    "SPEC.md",
+    "executor tools and permissions",
+    "any policy field outside learnable_fields"
+  ],
+  "trajectory": {
+    "arms": [
+      "cu"
+    ],
+    "replicates": 3,
+    "milestones": [
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M19",
+      "M20"
+    ],
+    "expectations_registered_before_data": "stores grow past 10,000 characters and keep updating; outcome (attempts, cost) at least as good as the capped arm; no runaway growth above 50,000"
+  }
+}

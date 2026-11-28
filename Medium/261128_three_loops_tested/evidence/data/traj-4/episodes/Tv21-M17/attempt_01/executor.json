@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.03429082,
+  "cost_known": true,
+  "turns": 24,
+  "duration_s": 128,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented. Every AC-17.1 to AC-17.5 check I could run passes in Node and in headless Chromium from file://. I did not run the verifier or the earlier-milestone acceptance suites, since those aren't in this workspace.\n\n**What was already there:** `endlessEat` already had the bit-value formula, the chain counter, `bestChain`, overflow at 256, and `chainBroken` on entering a space. `setChain` and the HUD wiring were in place too.\n\n**What I changed:**\n- **`js/sim.js`:** `emit` now calls an optional `hooks.onEvent(type, ev)` callback. This is the only sim change.\n- **`js/main.js`:** the sim is created with `onEvent`, which calls `announce('Overflow')` on the `overflow` event. The announcer was the one missing piece for AC-17.5.\n\n**Checks run:**\n- **Node harness:** bit values by band (10/20/30/40 at chains 64, 128, 192); `chainBroken` with length 5 when re-entering a space after a bit was eaten; core does not break the chain; overflow at 256 gives `overflows` 1, chain 0, all drones removed, +100 per drone; `bestChain` keeps its maximum, and a new game resets it to 0.\n- **Page (file://, headless Chromium):** no page errors. `#hud-chain` follows `chain`, and after the overflow the announcer reads `Overflow`.\n- **Soak:** 14,795 ticks across classic and endless games with random input and no exceptions. The `Math.random` and `https?://` grep over `js/` finds nothing.\n\n**Not done:** `debug.givePower` is still `undefined`. It belongs to the power-up milestone, and no M17 criterion uses it. Magnet and big-bit chain effects are also not implemented, since they are later milestones.\n\nThe scratch harnesses are in `/tmp/claude-0/-home-claude-sparkrun-runs-traj-4-lanes-T-v2-1/7bc3cdd3-1d7f-4bc6-b48b-17a5b2b46ac2/scratchpad/` (`m17_sim3.js`, `m17_page.js`, `m17_soak.js`).",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 15,
+    "Edit": 2,
+    "Write": 6
+  }
+}

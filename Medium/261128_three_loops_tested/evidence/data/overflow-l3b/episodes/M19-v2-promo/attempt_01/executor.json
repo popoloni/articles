@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.023020050000000007,
+  "cost_known": true,
+  "turns": 22,
+  "duration_s": 102,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented. My Playwright run from `file://` passes 28 of 28 checks covering AC-19.1 to AC-19.6, in both 2D and 3D. I did not re-run the earlier milestones' criteria; I only checked that the JS parses and that the shipped files contain no `Math.random`, `eval`, `new Function`, or `http(s)://`.\n\n**What changed**\n\n- **`js/sim.js`**: `KeyE` on the title starts an endless game (seed 1, default loadout, phase `ready`). `Enter` still starts the classic game.\n- **`js/main.js`**:\n  - `bestDistance` loads from `sparkrun.bestDistance` on start-up. Only plain non-negative integers are accepted; anything else is ignored.\n  - It is saved when an endless game ends and also updated during play, using the same write-on-change pattern as the high score.\n  - The title shows `OVERFLOW`, a hint to press E, and `BEST DISTANCE n` when the best is above 0.\n  - An endless game-over shows `GAME OVER`, `DISTANCE n` and `SCORE n`. The announcer says `Distance n`.\n  - The overlay now rebuilds from its full HTML and only rewrites the DOM when the content changes, so the endless and classic overlays cannot share a stale cache key.\n\n**Choices I made**\n\n- The announcer text is exactly `Distance n` for endless game-overs, with no \"Game over\" prefix.\n- The title hint reads \"Press E for the endless game\".\n\n**Not checked**\n\n- The earlier milestones' acceptance criteria were not re-run. The changes touch the shared overlay and key handling, so a classic regression run is worth doing before acceptance.\n- The pause check asserts that the glitch and Spark stay put. `tick` still advances while paused, as spec §6 says.\n\nMy test script is at `/tmp/claude-0/-home-claude-sparkrun-runs-overflow-l3b-lanes-promo/cff4827d-86a2-443d-a437-62f4f534f7fc/scratchpad/m19check.js`. It is outside the deliverable directories.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 9,
+    "Edit": 10,
+    "Grep": 1,
+    "Write": 1
+  }
+}

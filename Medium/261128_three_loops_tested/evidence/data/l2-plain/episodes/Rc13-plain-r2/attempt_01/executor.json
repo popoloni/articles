@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.06284526,
+  "cost_known": true,
+  "turns": 18,
+  "duration_s": 108,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is in place. The verifier's three crashes came from a missing `SparkRun.debug.clearDrones`, which I've added. My own Playwright checks now pass for every M13 criterion, and the classic-mode spot checks still pass.\n\n**What changed**\n- `js/sim.js`: added `debug.clearDrones()`. In an endless game it empties `drones` with no events or score. In a classic game it does nothing.\n\n**What I checked**\n- The chunk templates in `js/chunks.js` match SPEC §14.11 character for character, and the chunk RNG matches the spec's `mulberry32` exactly.\n- `reset({ mode: 'endless' })` gives the M13 starting state, including the full `endless` object and `SparkRun.endless.tileAt`.\n- Chunk sequences match the spec rule for seeds 1, 2, 5, 42 and 999.\n- `tileAt` returns null outside columns 0–26, above row 0 and for ungenerated rows. Drone markers read as bits.\n- Generation keeps `topRow > player.y − 40` false after every tick, and emits `chunk` events.\n- Spark starts at (13, −2) facing up and moves north at 7.5 tiles/s. It stops at walls and doesn't wrap at the side columns.\n- Bits score 10 with `chain` 1 on a fresh chain, and cores score 50 and start an overload.\n- Two identical endless runs produce identical states, and a classic `reset()` afterwards has `gameMode` `classic` and `endless` null.\n- No page errors were raised.\n\n**Not verified:** I haven't run the verifier's hidden tests, so the acceptance result is the verifier's call. One judgement call: `highScore` is not reset by a classic `reset()` after an endless game, because the spec keeps it as the maximum of stored and current scores. If the verifier compares the full classic start state, that field could differ from a fresh page.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 7,
+    "Read": 5,
+    "Write": 3,
+    "Edit": 2
+  }
+}

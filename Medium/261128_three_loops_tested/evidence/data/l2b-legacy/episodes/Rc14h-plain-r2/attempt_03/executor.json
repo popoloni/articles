@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "cost_usd": 0.023063830000000004,
+  "cost_known": true,
+  "turns": 22,
+  "duration_s": 103,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I made no code changes. I could not reproduce a deviation from SPEC.md §14.2 in the current code, so I didn't edit `js/sim.js`.\n\n**What I checked** (scripts in `/tmp/claude-0/-home-claude-sparkrun-runs-l2b-legacy-lanes-c14h-r2/ae3c5ea6-0e03-47f8-a19c-dbaaff71b862/scratchpad/`, run against `index.html?test=1`):\n\n- **Fresh game, glitch 8 tiles behind Spark:** the glitch moves 2 tiles per 60 playing ticks and does not move in `ready`. This matches AC-14.1.\n- **Glitch set to `y = 30` at speed 2:** 6 tiles in 60 ticks, so catch-up ×3 applies correctly.\n- **After 2400 ticks (speed 3):** 9 tiles in 60 ticks, which is 3 × 3.\n- **After 9600 ticks (speed capped at 6):** catch-up applies at 18 tiles per 60 ticks. The 16 I measured is because the gap drops below 20 partway through, which is the spec's stopping condition.\n\n`sim.js:846-848` implements `glitchY -= v/60` with `v` tripled while `glitchY − player.y > 20`, and `glitchSpeedFor` implements `min(6, 2 + 0.25·floor(playTicks/600))`. Both match the spec text.\n\n**Why the verifier's \"expected 18, got 6\" doesn't match my results:** The only ways I can get 18 are at speed 6 with catch-up over 60 ticks, which the code already produces. The \"got 6\" value is what you'd see at speed 2 with catch-up, or at speed 6 without it, neither of which happens in my runs. The verifier's setup is not visible to me, so I can't tell which one it hit.\n\n**One reading to check:** AC-14.2 says catch-up \"triples the speed\", and the verifier may be reading `glitchSpeed` as the effective speed. SPEC.md line 735 says `glitchSpeed` reports `v` without the ×3, so I left it alone. If you want the reported field to include catch-up, that is a spec change and I'd make it only on your say-so.\n\nIf you can share the verifier's exact setup for this check (starting `glitchY`, `playTicks` or how many ticks were stepped, and whether it reads `glitchSpeed` or the position change), I can reproduce that exact case.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 17,
+    "Write": 4
+  }
+}

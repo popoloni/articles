@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.031039590000000002,
+  "cost_known": true,
+  "turns": 25,
+  "duration_s": 110,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 (the glitch) is implemented in `js/sim.js`, and my 19 Playwright checks against the real page all pass with no page errors. The independent verifier hasn't run, so treat that as my result, not acceptance.\n\n**What I changed (all in `js/sim.js`):**\n- **Glitch movement and contact** (`glitchTick`, `glitchKill`), run at step (5) of the endless tick. Speed is `min(6, 2 + 0.25 × floor(playTicks / 600))`, with ×3 catch-up while the glitch is more than 20 tiles behind Spark. It moves `v / 60` per playing tick. When `glitchY − player.y < 0.5`, the glitch sets `lives` to 0, emits `death` with `cause: 'glitch'`, and enters `dying`. This ignores `invulnerable`.\n- **`freezeGlitch` flag:** added to the default flags and to `setFlags`. A frozen glitch stops moving but still kills.\n- **`debug.setGlitch(y)`:** sets `glitchY` in endless games only.\n\n**Already present, verified unchanged:** discarding (`tileAt` returns `null` for rows with `y > glitchY + 2`), `bottomRow`, and the `distance`/`bestDistance` live update.\n\n**Checks run:** AC-14.1 through AC-14.6 (including the frozen-glitch kill), plus a classic regression (`gameMode` `classic`, `endless` `null`). Static checks: no `Math.random` and no `http(s)://` in `js/`, `css/` or `index.html`; no stray files in `js/` or `css/`.\n\n**Judgement calls to check:**\n- `glitchSpeed` reports the effective speed, so it reads 18 during catch-up (6 × 3). The spec's wording could also mean the base value of 6. If the verifier expects the base, this is a one-line change.\n- With `freezeGlitch`, `glitchSpeed` still reports the scheduled speed, not 0.\n- `bottomRow` and the live-row test follow `glitchY` literally, as the spec's formulas state. Rows are not made permanently discarded, which only matters if `setGlitch` moves the glitch south.\n\nScratch check script: `/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-cd-1/8f106f18-7b17-4149-92dd-118e4f97735a/scratchpad/m14_check.js`",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Grep": 6,
+    "Read": 8,
+    "Edit": 5,
+    "Write": 1
+  }
+}

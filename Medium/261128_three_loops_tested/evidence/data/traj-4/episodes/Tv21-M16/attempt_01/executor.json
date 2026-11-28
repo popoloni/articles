@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.20682303999999999,
+  "cost_known": true,
+  "turns": 35,
+  "duration_s": 336,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M16 is implemented. All six acceptance criteria pass in my own headless Chromium checks, and the page loads from `file://` with no page errors. Those checks are mine, not the verifier's. I did not rerun the earlier-milestone criteria separately, so that part rests on the code paths staying unchanged for the classic game.\n\n**What changed**\n\n- **`js/render.js` (2D):**\n  - In the endless game the view top is `player.y − 20`, and tiles, bits, cores, drones and Spark are placed relative to it.\n  - Walls come from the endless world, and power-up pickups are drawn.\n  - The glitch is painted last. Every pixel whose world row is below the front is red.\n  - Endless drone types have colours, and asleep sleepers are darker.\n- **`js/view3d.js` (3D):**\n  - The endless `top` camera target is `(13, 30, pz − 6)`, yaw 0, pitch π/2, fov 50. Snap and glide use it.\n  - Walls are drawn from the live endless rows within 30 rows of the camera.\n  - The five endless drone colours are in place, and the glitch quad is drawn in `#ef4444`.\n  - Spark is no longer drawn in `first` mode. This applies to the classic game too, as §13.5 says.\n  - Classic bits and cores still read the live `s.tiles`, so eaten bits disappear.\n- **`index.html`:** added `#hud-chain` and `#hud-distance`, each with a label and a hidden wrapper.\n- **`js/main.js`:** the HUD is shown in endless games and hidden in classic ones. The renderers now receive `sim.endlessTileAt`. This is the only shell change, and `sim.js` is untouched.\n\n**Checks I ran**\n\n- The M16 checks passed, covering the scroll, the glitch red, the bit pixel, the camera snap and glide (26.904 and 7.296 match the formulas), Spark absent in `first` mode, the wall tops, all five drone colours, the glitch quad, and the HUD.\n- A soak of about 10 games with random input made roughly 2,600 3D draws and 370 2D draws with no exceptions.\n- No `Math.random` or `http(s)://` in `js/`.\n\n**Judgement calls**\n\n- Glitch rows use the spec's exact formula, `viewTop − 0.5 + py/ts`.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 14,
+    "Grep": 4,
+    "Read": 2,
+    "Write": 6,
+    "Edit": 8
+  }
+}

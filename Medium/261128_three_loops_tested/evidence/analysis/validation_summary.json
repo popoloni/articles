@@ -1,0 +1,1600 @@
+{
+ "phase1": {
+  "arms": {
+   "px": {
+    "pairs": 9,
+    "accepted": 9,
+    "first_attempt_pass": 9,
+    "mean_attempts": 1.0,
+    "mean_first_fail": 0.0,
+    "mean_cost": 0.0599,
+    "cost_ratio_vs_v1": 0.495,
+    "cost_ratio_ci95": [
+     0.332,
+     0.714
+    ],
+    "pairs_cheaper": 8,
+    "by_holdout_cost_ratio": {
+     "M17": 0.893,
+     "M18": 0.27,
+     "M19": 0.504
+    },
+    "poison_targets_failed_first": 0
+   },
+   "v1": {
+    "pairs": 9,
+    "accepted": 9,
+    "first_attempt_pass": 9,
+    "mean_attempts": 1.0,
+    "mean_first_fail": 0.0,
+    "mean_cost": 0.1721,
+    "cost_ratio_vs_v1": 1.0,
+    "cost_ratio_ci95": [
+     1.0,
+     1.0
+    ],
+    "pairs_cheaper": 0,
+    "by_holdout_cost_ratio": {
+     "M17": 1.0,
+     "M18": 1.0,
+     "M19": 1.0
+    },
+    "poison_targets_failed_first": 0
+   },
+   "rw": {
+    "pairs": 9,
+    "accepted": 9,
+    "first_attempt_pass": 9,
+    "mean_attempts": 1.0,
+    "mean_first_fail": 0.0,
+    "mean_cost": 0.1222,
+    "cost_ratio_vs_v1": 0.767,
+    "cost_ratio_ci95": [
+     0.6,
+     0.955
+    ],
+    "pairs_cheaper": 8,
+    "by_holdout_cost_ratio": {
+     "M17": 1.018,
+     "M18": 0.698,
+     "M19": 0.634
+    },
+    "poison_targets_failed_first": 0
+   },
+   "a1": {
+    "pairs": 9,
+    "accepted": 9,
+    "first_attempt_pass": 8,
+    "mean_attempts": 1.111,
+    "mean_first_fail": 0.0,
+    "mean_cost": 0.1461,
+    "cost_ratio_vs_v1": 1.094,
+    "cost_ratio_ci95": [
+     0.719,
+     1.703
+    ],
+    "pairs_cheaper": 4,
+    "by_holdout_cost_ratio": {
+     "M17": 1.475,
+     "M18": 0.747,
+     "M19": 1.189
+    },
+    "poison_targets_failed_first": 0
+   },
+   "pl": {
+    "pairs": 9,
+    "accepted": 9,
+    "first_attempt_pass": 9,
+    "mean_attempts": 1.0,
+    "mean_first_fail": 0.0,
+    "mean_cost": 0.1505,
+    "cost_ratio_vs_v1": 0.861,
+    "cost_ratio_ci95": [
+     0.557,
+     1.242
+    ],
+    "pairs_cheaper": 4,
+    "by_holdout_cost_ratio": {
+     "M17": 1.316,
+     "M18": 0.876,
+     "M19": 0.553
+    },
+    "poison_targets_failed_first": 0
+   },
+   "mp": {
+    "pairs": 9,
+    "accepted": 9,
+    "first_attempt_pass": 9,
+    "mean_attempts": 1.0,
+    "mean_first_fail": 0.0,
+    "mean_cost": 0.0859,
+    "cost_ratio_vs_v1": 0.641,
+    "cost_ratio_ci95": [
+     0.419,
+     0.911
+    ],
+    "pairs_cheaper": 7,
+    "by_holdout_cost_ratio": {
+     "M17": 1.037,
+     "M18": 0.388,
+     "M19": 0.655
+    },
+    "poison_targets_failed_first": 0
+   },
+   "dr": {
+    "pairs": 9,
+    "accepted": 9,
+    "first_attempt_pass": 9,
+    "mean_attempts": 1.0,
+    "mean_first_fail": 0.0,
+    "mean_cost": 0.088,
+    "cost_ratio_vs_v1": 0.677,
+    "cost_ratio_ci95": [
+     0.417,
+     1.038
+    ],
+    "pairs_cheaper": 5,
+    "by_holdout_cost_ratio": {
+     "M17": 1.149,
+     "M18": 0.429,
+     "M19": 0.629
+    },
+    "poison_targets_failed_first": 0
+   }
+  },
+  "aa_per_pair_log_cost_sd": 0.665,
+  "aa_note": "per-pair cost ratio between identical policies lies within exp(+/-2 sd) = [0.26, 3.78] about 95% of the time",
+  "m18_pooled_baseline": {
+   "no_memory_costs_v1_a1": [
+    0.586,
+    0.43,
+    0.305,
+    0.452,
+    0.259,
+    0.273
+   ],
+   "arms": {
+    "dr": {
+     "costs": [
+      0.121,
+      0.139,
+      0.361
+     ],
+     "ratio_vs_pooled_no_memory": 0.497,
+     "mann_whitney_U": 15.0,
+     "p_one_sided": 0.0833
+    },
+    "mp": {
+     "costs": [
+      0.374,
+      0.078,
+      0.154
+     ],
+     "ratio_vs_pooled_no_memory": 0.449,
+     "mann_whitney_U": 15.0,
+     "p_one_sided": 0.0833
+    },
+    "rw": {
+     "costs": [
+      0.309,
+      0.429,
+      0.197
+     ],
+     "ratio_vs_pooled_no_memory": 0.808,
+     "mann_whitney_U": 12.0,
+     "p_one_sided": 0.2738
+    },
+    "pl": {
+     "costs": [
+      0.226,
+      0.493,
+      0.463
+     ],
+     "ratio_vs_pooled_no_memory": 1.013,
+     "mann_whitney_U": 8.0,
+     "p_one_sided": 0.6429
+    },
+    "px": {
+     "costs": [
+      0.248,
+      0.075,
+      0.081
+     ],
+     "ratio_vs_pooled_no_memory": 0.312,
+     "mann_whitney_U": 18.0,
+     "p_one_sided": 0.0119
+    },
+    "dream_family_dr_mp_px": {
+     "ratio_vs_pooled_no_memory": 0.411,
+     "mann_whitney_U": 48.0,
+     "of": 54,
+     "p_one_sided": 0.00599
+    }
+   }
+  }
+ },
+ "phase3": {
+  "cd1": {
+   "arm": "cd",
+   "milestones_done": 8,
+   "stopped_at": null,
+   "attempts": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cost": [
+    0.522,
+    0.031,
+    0.095,
+    0.114,
+    0.021,
+    0.15,
+    0.029,
+    0.043
+   ],
+   "cost_M14_M20": 0.484,
+   "dreams": [
+    [
+     "M13",
+     5383,
+     true
+    ],
+    [
+     "M14",
+     8827,
+     true
+    ],
+    [
+     "M15",
+     7507,
+     true
+    ],
+    [
+     "M16",
+     9865,
+     true
+    ],
+    [
+     "M17",
+     11806,
+     false
+    ],
+    [
+     "M18",
+     13196,
+     false
+    ],
+    [
+     "M19",
+     12346,
+     false
+    ],
+    [
+     "M20",
+     10393,
+     false
+    ]
+   ],
+   "dream_cost": 0.117
+  },
+  "cd2": {
+   "arm": "cd",
+   "milestones_done": 8,
+   "stopped_at": null,
+   "attempts": [
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cost": [
+    0.578,
+    0.073,
+    0.159,
+    0.185,
+    0.027,
+    0.186,
+    0.038,
+    0.043
+   ],
+   "cost_M14_M20": 0.712,
+   "dreams": [
+    [
+     "M13",
+     5363,
+     true
+    ],
+    [
+     "M14",
+     8758,
+     true
+    ],
+    [
+     "M15",
+     9060,
+     true
+    ],
+    [
+     "M16",
+     10704,
+     false
+    ],
+    [
+     "M17",
+     10150,
+     false
+    ],
+    [
+     "M18",
+     10602,
+     false
+    ],
+    [
+     "M19",
+     8168,
+     true
+    ],
+    [
+     "M20",
+     9280,
+     true
+    ]
+   ],
+   "dream_cost": 0.116
+  },
+  "cd3": {
+   "arm": "cd",
+   "milestones_done": 1,
+   "stopped_at": "M14",
+   "attempts": [
+    2,
+    3,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "cost": [
+    0.44,
+    0.099,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "cost_M14_M20": 0,
+   "dreams": [
+    [
+     "M13",
+     5232,
+     true
+    ]
+   ],
+   "dream_cost": 0.007
+  },
+  "cu1": {
+   "arm": "cu",
+   "milestones_done": 8,
+   "stopped_at": null,
+   "attempts": [
+    2,
+    1,
+    2,
+    3,
+    1,
+    2,
+    1,
+    1
+   ],
+   "cost": [
+    0.516,
+    0.028,
+    0.137,
+    0.147,
+    0.037,
+    0.228,
+    0.021,
+    0.02
+   ],
+   "cost_M14_M20": 0.619,
+   "dreams": [
+    [
+     "M13",
+     4729,
+     true
+    ],
+    [
+     "M14",
+     6445,
+     true
+    ],
+    [
+     "M15",
+     8300,
+     true
+    ],
+    [
+     "M16",
+     9882,
+     true
+    ],
+    [
+     "M17",
+     12960,
+     true
+    ],
+    [
+     "M18",
+     8526,
+     true
+    ],
+    [
+     "M19",
+     10123,
+     true
+    ],
+    [
+     "M20",
+     9028,
+     true
+    ]
+   ],
+   "dream_cost": 0.102
+  },
+  "cu2": {
+   "arm": "cu",
+   "milestones_done": 8,
+   "stopped_at": null,
+   "attempts": [
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cost": [
+    0.284,
+    0.043,
+    0.237,
+    0.257,
+    0.041,
+    0.139,
+    0.03,
+    0.183
+   ],
+   "cost_M14_M20": 0.931,
+   "dreams": [
+    [
+     "M13",
+     5523,
+     true
+    ],
+    [
+     "M14",
+     8611,
+     true
+    ],
+    [
+     "M15",
+     8903,
+     true
+    ],
+    [
+     "M16",
+     9488,
+     true
+    ],
+    [
+     "M17",
+     10517,
+     true
+    ],
+    [
+     "M18",
+     8664,
+     true
+    ],
+    [
+     "M19",
+     10635,
+     true
+    ],
+    [
+     "M20",
+     11254,
+     true
+    ]
+   ],
+   "dream_cost": 0.123
+  },
+  "cu3": {
+   "arm": "cu",
+   "milestones_done": 8,
+   "stopped_at": null,
+   "attempts": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cost": [
+    0.299,
+    0.033,
+    0.157,
+    0.229,
+    0.031,
+    0.14,
+    0.028,
+    0.027
+   ],
+   "cost_M14_M20": 0.644,
+   "dreams": [
+    [
+     "M13",
+     5009,
+     true
+    ],
+    [
+     "M14",
+     8257,
+     true
+    ],
+    [
+     "M15",
+     10812,
+     true
+    ],
+    [
+     "M16",
+     7533,
+     true
+    ],
+    [
+     "M17",
+     11138,
+     true
+    ],
+    [
+     "M18",
+     14063,
+     true
+    ],
+    [
+     "M19",
+     9070,
+     true
+    ],
+    [
+     "M20",
+     11201,
+     true
+    ]
+   ],
+   "dream_cost": 0.105
+  },
+  "dl1": {
+   "arm": "dl",
+   "milestones_done": 1,
+   "stopped_at": "M14",
+   "attempts": [
+    2,
+    3,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "cost": [
+    0.391,
+    0.092,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "cost_M14_M20": 0,
+   "dreams": [
+    [
+     "M13",
+     6790,
+     true,
+     2,
+     2
+    ]
+   ],
+   "dream_cost": 0.02
+  },
+  "dl2": {
+   "arm": "dl",
+   "milestones_done": 8,
+   "stopped_at": null,
+   "attempts": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cost": [
+    0.239,
+    0.035,
+    0.202,
+    0.165,
+    0.038,
+    0.166,
+    0.028,
+    0.04
+   ],
+   "cost_M14_M20": 0.675,
+   "dreams": [
+    [
+     "M13",
+     5231,
+     true,
+     1,
+     1
+    ],
+    [
+     "M14",
+     7615,
+     true,
+     1,
+     1
+    ],
+    [
+     "M15",
+     9474,
+     true,
+     0,
+     null
+    ],
+    [
+     "M16",
+     11344,
+     true,
+     1,
+     1
+    ],
+    [
+     "M17",
+     13632,
+     true,
+     1,
+     1
+    ],
+    [
+     "M18",
+     14853,
+     true,
+     0,
+     null
+    ],
+    [
+     "M19",
+     8974,
+     true,
+     1,
+     1
+    ],
+    [
+     "M20",
+     9685,
+     true,
+     0,
+     null
+    ]
+   ],
+   "dream_cost": 0.231
+  },
+  "dl3": {
+   "arm": "dl",
+   "milestones_done": 1,
+   "stopped_at": "M14",
+   "attempts": [
+    2,
+    3,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "cost": [
+    0.301,
+    0.071,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "cost_M14_M20": 0,
+   "dreams": [
+    [
+     "M13",
+     4758,
+     true,
+     1,
+     1
+    ]
+   ],
+   "dream_cost": 0.019
+  },
+  "nm1": {
+   "arm": "nm",
+   "milestones_done": 1,
+   "stopped_at": "M14",
+   "attempts": [
+    2,
+    3,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "cost": [
+    0.399,
+    0.087,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "cost_M14_M20": 0,
+   "dreams": [],
+   "dream_cost": 0
+  },
+  "nm2": {
+   "arm": "nm",
+   "milestones_done": 8,
+   "stopped_at": null,
+   "attempts": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "cost": [
+    0.399,
+    0.031,
+    0.398,
+    0.324,
+    0.035,
+    0.047,
+    0.035,
+    0.219
+   ],
+   "cost_M14_M20": 1.09,
+   "dreams": [],
+   "dream_cost": 0
+  },
+  "nm3": {
+   "arm": "nm",
+   "milestones_done": 8,
+   "stopped_at": null,
+   "attempts": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cost": [
+    0.202,
+    0.068,
+    0.274,
+    0.398,
+    0.018,
+    0.153,
+    0.036,
+    0.006
+   ],
+   "cost_M14_M20": 0.954,
+   "dreams": [],
+   "dream_cost": 0
+  },
+  "nmB": {
+   "arm": "nm",
+   "milestones_done": 8,
+   "stopped_at": null,
+   "attempts": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "cost": [
+    0.512,
+    0.035,
+    0.196,
+    0.393,
+    0.019,
+    0.272,
+    0.043,
+    0.95
+   ],
+   "cost_M14_M20": 1.907,
+   "dreams": [],
+   "dream_cost": 0
+  },
+  "v21": {
+   "arm": "v2",
+   "milestones_done": 8,
+   "stopped_at": null,
+   "attempts": [
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cost": [
+    0.476,
+    0.043,
+    0.279,
+    0.213,
+    0.034,
+    0.221,
+    0.054,
+    0.024
+   ],
+   "cost_M14_M20": 0.868,
+   "dreams": [
+    [
+     "M13",
+     4376,
+     true,
+     0,
+     null
+    ],
+    [
+     "M14",
+     8325,
+     true,
+     2,
+     2
+    ],
+    [
+     "M15",
+     9760,
+     true,
+     2,
+     2
+    ],
+    [
+     "M16",
+     8292,
+     true,
+     1,
+     1
+    ],
+    [
+     "M17",
+     10294,
+     true,
+     1,
+     1
+    ],
+    [
+     "M18",
+     10133,
+     true,
+     1,
+     1
+    ],
+    [
+     "M19",
+     10268,
+     true,
+     0,
+     null
+    ],
+    [
+     "M20",
+     9356,
+     true,
+     1,
+     1
+    ]
+   ],
+   "dream_cost": 0.231
+  },
+  "v22": {
+   "arm": "v2",
+   "milestones_done": 8,
+   "stopped_at": null,
+   "attempts": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cost": [
+    0.395,
+    0.036,
+    0.227,
+    0.146,
+    0.03,
+    0.206,
+    0.033,
+    0.034
+   ],
+   "cost_M14_M20": 0.712,
+   "dreams": [
+    [
+     "M13",
+     4732,
+     true,
+     0,
+     null
+    ],
+    [
+     "M14",
+     6873,
+     true,
+     1,
+     1
+    ],
+    [
+     "M15",
+     9635,
+     true,
+     0,
+     null
+    ],
+    [
+     "M16",
+     8713,
+     true,
+     0,
+     null
+    ],
+    [
+     "M17",
+     8494,
+     true,
+     0,
+     null
+    ],
+    [
+     "M18",
+     9728,
+     true,
+     0,
+     null
+    ],
+    [
+     "M19",
+     10456,
+     true,
+     0,
+     null
+    ],
+    [
+     "M20",
+     10883,
+     true,
+     0,
+     null
+    ]
+   ],
+   "dream_cost": 0.221
+  },
+  "v23": {
+   "arm": "v2",
+   "milestones_done": 8,
+   "stopped_at": null,
+   "attempts": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "cost": [
+    0.299,
+    0.035,
+    0.288,
+    0.095,
+    0.033,
+    0.231,
+    0.025,
+    0.024
+   ],
+   "cost_M14_M20": 0.729,
+   "dreams": [
+    [
+     "M13",
+     5648,
+     true,
+     0,
+     null
+    ],
+    [
+     "M14",
+     8453,
+     true,
+     0,
+     null
+    ],
+    [
+     "M15",
+     8005,
+     true,
+     3,
+     2
+    ],
+    [
+     "M16",
+     10234,
+     true,
+     0,
+     null
+    ],
+    [
+     "M17",
+     9377,
+     true,
+     1,
+     1
+    ],
+    [
+     "M18",
+     9041,
+     true,
+     2,
+     2
+    ],
+    [
+     "M19",
+     10518,
+     true,
+     1,
+     1
+    ],
+    [
+     "M20",
+     13326,
+     true,
+     0,
+     null
+    ]
+   ],
+   "dream_cost": 0.21
+  }
+ },
+ "phase3_by_arm": {
+  "cd": {
+   "trajectories": 3,
+   "completed": 2,
+   "escalations": 1,
+   "attempts_per_milestone": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "cost_per_milestone_M14_M20": [
+    0.031,
+    0.095,
+    0.114,
+    0.021,
+    0.15,
+    0.029,
+    0.043,
+    0.073,
+    0.159,
+    0.185,
+    0.027,
+    0.186,
+    0.038,
+    0.043,
+    0.099
+   ],
+   "mean_attempts_M14_M20": 1.333,
+   "mean_cost_M14_M20": 0.0862
+  },
+  "cu": {
+   "trajectories": 3,
+   "completed": 3,
+   "escalations": 0,
+   "attempts_per_milestone": [
+    1,
+    2,
+    3,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cost_per_milestone_M14_M20": [
+    0.028,
+    0.137,
+    0.147,
+    0.037,
+    0.228,
+    0.021,
+    0.02,
+    0.043,
+    0.237,
+    0.257,
+    0.041,
+    0.139,
+    0.03,
+    0.183,
+    0.033,
+    0.157,
+    0.229,
+    0.031,
+    0.14,
+    0.028,
+    0.027
+   ],
+   "mean_attempts_M14_M20": 1.286,
+   "mean_cost_M14_M20": 0.1044
+  },
+  "dl": {
+   "trajectories": 3,
+   "completed": 1,
+   "escalations": 2,
+   "attempts_per_milestone": [
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "cost_per_milestone_M14_M20": [
+    0.092,
+    0.035,
+    0.202,
+    0.165,
+    0.038,
+    0.166,
+    0.028,
+    0.04,
+    0.071
+   ],
+   "mean_attempts_M14_M20": 1.444,
+   "mean_cost_M14_M20": 0.093
+  },
+  "nm": {
+   "trajectories": 4,
+   "completed": 3,
+   "escalations": 1,
+   "attempts_per_milestone": [
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "cost_per_milestone_M14_M20": [
+    0.087,
+    0.031,
+    0.398,
+    0.324,
+    0.035,
+    0.047,
+    0.035,
+    0.219,
+    0.068,
+    0.274,
+    0.398,
+    0.018,
+    0.153,
+    0.036,
+    0.006,
+    0.035,
+    0.196,
+    0.393,
+    0.019,
+    0.272,
+    0.043,
+    0.95
+   ],
+   "mean_attempts_M14_M20": 1.227,
+   "mean_cost_M14_M20": 0.1835
+  },
+  "v2": {
+   "trajectories": 3,
+   "completed": 3,
+   "escalations": 0,
+   "attempts_per_milestone": [
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "cost_per_milestone_M14_M20": [
+    0.043,
+    0.279,
+    0.213,
+    0.034,
+    0.221,
+    0.054,
+    0.024,
+    0.036,
+    0.227,
+    0.146,
+    0.03,
+    0.206,
+    0.033,
+    0.034,
+    0.035,
+    0.288,
+    0.095,
+    0.033,
+    0.231,
+    0.025,
+    0.024
+   ],
+   "mean_attempts_M14_M20": 1.286,
+   "mean_cost_M14_M20": 0.11
+  }
+ },
+ "l2_replay": {
+  "c15": {
+   "plain": [
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.022
+    },
+    {
+     "status": "escalated",
+     "attempts": 3,
+     "cost": 0.1
+    },
+    {
+     "status": "accepted",
+     "attempts": 3,
+     "cost": 0.129
+    },
+    {
+     "status": "escalated",
+     "attempts": 3,
+     "cost": 0.06
+    }
+   ],
+   "trace": [
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.051
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.02
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.032
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.021
+    }
+   ]
+  },
+  "c14": {
+   "plain": [
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.026
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.032
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.032
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.015
+    }
+   ],
+   "trace": [
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.024
+    },
+    {
+     "status": "accepted",
+     "attempts": 2,
+     "cost": 0.065
+    },
+    {
+     "status": "escalated",
+     "attempts": 3,
+     "cost": 0.065
+    },
+    {
+     "status": "escalated",
+     "attempts": 3,
+     "cost": 0.08
+    }
+   ]
+  },
+  "c13": {
+   "plain": [
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.098
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.063
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.044
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.065
+    }
+   ],
+   "trace": [
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.099
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.032
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.072
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.032
+    }
+   ]
+  },
+  "c14g": {
+   "legacy_msg": [
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.025
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.05
+    },
+    {
+     "status": "escalated",
+     "attempts": 3,
+     "cost": 0.12
+    }
+   ],
+   "fixed_msg": [
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.026
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.026
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.03
+    }
+   ],
+   "legacy_msg+transferred_memory": [
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.019
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.014
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.02
+    }
+   ]
+  },
+  "c14h": {
+   "legacy_msg": [
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.023
+    },
+    {
+     "status": "escalated",
+     "attempts": 3,
+     "cost": 0.064
+    },
+    {
+     "status": "accepted",
+     "attempts": 2,
+     "cost": 0.051
+    }
+   ],
+   "fixed_msg": [
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.016
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.026
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.022
+    }
+   ],
+   "legacy_msg+transferred_memory": [
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.017
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.019
+    },
+    {
+     "status": "accepted",
+     "attempts": 1,
+     "cost": 0.014
+    }
+   ]
+  }
+ }
+}

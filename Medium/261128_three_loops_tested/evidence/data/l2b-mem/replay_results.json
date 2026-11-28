@@ -1,0 +1,38 @@
+{
+  "Rc14g-mem-r1": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0193
+  },
+  "Rc14h-mem-r1": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0167
+  },
+  "Rc14g-mem-r2": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0143
+  },
+  "Rc14h-mem-r2": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0194
+  },
+  "Rc14g-mem-r3": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0202
+  },
+  "Rc14h-mem-r3": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0144
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.4339675600000001,
+  "cost_known": true,
+  "turns": 47,
+  "duration_s": 330,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The static rules hold: no `Math.random`, `eval`, `new Function`, or network URLs. The deliverable folders contain only the expected files.\n\n## Summary\n\nM13 (endless world) is implemented. My checks pass, but they are my own, and the verifier decides.\n\n**Changed files**\n- `js/sim.js`: the 14.11 chunk templates; the endless world (rows ≤ 0, 16-row chunks, `mulberry32(seed + 1000)` template choice, generation while `topRow > player.y − 40`, `chunk` events); `tileAt`; an endless tick for Spark (no tunnel, 7.5 tiles/s, 8.0 in overload); bit scoring with chain values and `bit` events; cores that score 50 and start a 360-tick overload; `reset({ mode: 'endless' })` and the classic reset going back to the classic state; the `getState()` fields `gameMode`, `endless` and the endless maze shape.\n- `js/main.js`: `SparkRun.endless.tileAt`.\n\n**Verification**\n- Templates match SPEC.md 14.11 character for character, and every row is 27 wide.\n- The spec's `mulberry32` gives the same sequence as the one in `sim.js`.\n- A Playwright run of 69 checks covers AC-13.1 to AC-13.7 and a sample of classic behaviour (AC-1.7, AC-2.1, AC-2.2, a 3600-tick run). It passes with no page errors. A further 4 checks cover drone markers, turning, walls and the chain.\n- I did not re-run the full M1–M12 suite, so earlier milestones are only sampled.\n\n**Choices and deviations to review**\n- **`pickups` is always `[]`.** The 14.10 example shows `pickups: []` even though its chunks contain `P` tiles, and power-ups are M18. I followed the example. Power-up pickups will need populating when M18 lands.\n- **`highScore` is shared.** An endless game's score updates the classic `highScore`, so a later classic `reset()` keeps that value. Everything else matches a fresh classic start.\n- **Chain:** the break on an empty tile is implemented. The overflow at 256 (M17) is not.\n- **Cores** do not increment `bitsEaten`, following the 14.3 wording that names bits only.\n\n**Not done (later milestones)**\n- The glitch does not mo",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 10,
+    "Read": 5,
+    "Grep": 1,
+    "Edit": 26,
+    "Write": 4
+  }
+}

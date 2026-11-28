@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.02103338,
+  "cost_known": true,
+  "turns": 15,
+  "duration_s": 47,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The M15 failing case now stays `playing`, and the other spot checks pass with no page errors.\n\n**Summary**\n\nThe verifier's failure was a sleeper on Spark's tile with `freezeDrones: true` waking up and killing Spark. In `js/sim.js`, `endlessUpdateDrones()` ran even when `freezeDrones` was set. It advanced sleeper wake/sleep logic and drone movement, so the sleeper became `active` and collided. I added an early return at the top of that function when `s.flags.freezeDrones` is set, so drones neither move nor change state while frozen, as the spec requires (section 6 and 14.10).\n\nI changed only that one line range in `js/sim.js`. I did not touch `SPEC.md`, `index.html` or `css/`.\n\n**Checks run** (headless Chromium over `file://` with `?test=1`, script in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-l2-trace-lanes-c15-r4/c3f4bf8d-4bce-432c-a945-44d67084870d/scratchpad/check15.js`):\n- The verifier's exact step sequence now ends in phase `playing`; before the fix it was `dying`.\n- A hunter spawned in an endless game reports speed 6.5.\n- A sleeper stays `asleep` at Manhattan distance 13 and becomes `active` at distance 7 (the test's distance-7 step).\n- Drone ids come back as `[7]` after `clearDrones`/`spawnDrone`.\n- No page errors or console errors.\n\nI did not re-run the full M1–M14 suite or test the lancer, faller and sweeper criteria in a browser. The verifier decides acceptance.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 5,
+    "Grep": 2,
+    "Edit": 2,
+    "Write": 1
+  }
+}

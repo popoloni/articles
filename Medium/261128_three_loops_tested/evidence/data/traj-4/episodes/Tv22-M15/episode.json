@@ -1,0 +1,71 @@
+{
+  "key": "Tv22-M15",
+  "milestone": "M15",
+  "lane": "T-v2-2",
+  "policy": "v22c2",
+  "policy_sha": "5d3866816187d9bb72ccdde83a4094ff5484d936a32d056c4ffac139d331ada4",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15"
+  ],
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 2,
+  "best_passed": 136,
+  "cost_usd": 0.2272,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 135,
+      "total": 136,
+      "improved": true,
+      "new_failing": 1,
+      "turns": 41,
+      "duration_s": 291,
+      "failing": [
+        "AC-15.3"
+      ],
+      "failing_classes": [
+        "ai"
+      ],
+      "regressions": [],
+      "fingerprint": "d2da5f21dd5b41c9e407566745e15804bdcfd447d88bc49910c51e7e370e813d",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.21818970000000001,
+      "evidence_sha": "3808c6eca762a1652f337b72850fcd07e72a32324e72f152f551ca665ff96ac3"
+    },
+    {
+      "attempt": 2,
+      "strategy": "build",
+      "passed": 136,
+      "total": 136,
+      "improved": true,
+      "new_failing": 0,
+      "turns": 12,
+      "duration_s": 30,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.00902643,
+      "evidence_sha": "9a648d693335c6c642cb38c72139d1b0dc18aee5a1357f099d00ea1c6171f538"
+    }
+  ]
+}

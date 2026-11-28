@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.02345547,
+  "cost_known": true,
+  "turns": 23,
+  "duration_s": 86,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M20 already passes in this workspace, so I made no changes to the game files. I checked the five criteria with my own harnesses. An independent verifier still makes the final call.\n\n- **AC-20.1 (soak):** 20,000 ticks of an endless game with invulnerability, the glitch frozen and biased-north random input collected 1,874 power-up ticks. No errors occurred. Spark and drones stayed on walkable tiles, `topRow ≤ player.y − 40` held, discarded rows were `null`, and score never decreased. The overflow path was not exercised, since the soak finished with zero overflows.\n- **AC-20.2 (determinism):** two identical endless runs with magnet, fire and stealth power-ups produced identical traces. A page-level run also gave an identical 3D camera trace.\n- **AC-20.3 (timing):** `step(3600)` took 6 ms, well under 1.5 s. The 3D `render()` averaged 1.55 ms in the endless game, well under 60 ms.\n- **AC-20.4 (classic after endless):** after three endless games in the same page, a classic run matched a fresh page state for state over 900–1,500 ticks.\n- **AC-20.5 (static rules):** `js/*.js` contain no `Math.random`, `eval`, `new Function`, or `http(s)://` URLs. The page made no requests other than `file:`, `data:` or `blob:`. All five scripts pass `node --check`.\n\nTwo things that could matter for the verifier:\n- The glitch kills Spark even when invulnerable, which the spec requires. An invariants soak therefore has to freeze the glitch or keep Spark ahead of it.\n- I did not rerun the full M1–M19 suites. Only the classic regression, the static checks and the page load were covered.\n\nMy harnesses are in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-4-lanes-T-v2-1/95a414d4-3aa0-45e4-be11-18afedbfa49b/scratchpad/m20_sim.js` and `.../m20_page.js`. Neither was written into the game directory.",
+  "permission_denials": 5,
+  "tool_calls": {
+    "Bash": 15,
+    "Write": 3,
+    "Edit": 3,
+    "Grep": 1
+  }
+}

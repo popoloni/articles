@@ -1,0 +1,10 @@
+{
+  "version": "v2",
+  "brief_rules": [
+    "R-CAM",
+    "R-DOM",
+    "R-HOOK",
+    "R-PROJ",
+    "SELF-CHECK"
+  ]
+}

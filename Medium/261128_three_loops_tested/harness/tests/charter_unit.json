@@ -1,0 +1,25 @@
+{
+  "purpose": "Standing authorization for one unattended three-loop build of SPARK RUN (spec/SPEC.md). Written by the operator before the run; the controller may not edit it.",
+  "approved_by": "operator (Claude, acting on the user's request of 2026-11-27 for a completely unattended build)",
+  "executor": {
+    "command": "claude",
+    "model": null,
+    "tools": "Read,Write,Edit,Glob,Grep,Bash",
+    "allowed_bash": ["Bash(node:*)", "Bash(ls:*)", "Bash(mkdir:*)"],
+    "permission_mode": "acceptEdits",
+    "per_call_budget_usd": 12,
+    "per_call_timeout_s": 3000
+  },
+  "budget": {"total_usd": 90, "max_attempts_per_milestone": 4},
+  "progress_control": {"repeat_limit": 2, "plateau_limit": 1, "strategy_switches": 1},
+  "learning": {
+    "training": ["M1", "M2", "M3"],
+    "holdout": "M4",
+    "after": ["M5", "M6"],
+    "min_witness_milestones": 2,
+    "learnable_fields": ["brief_rules"],
+    "auto_promote": true,
+    "gate": "Paired run of the holdout milestone from the same snapshot. Both policies accepted; candidate needs no more attempts than the baseline, and strictly fewer attempts or at least 10% lower executor cost."
+  },
+  "requires_human": ["budgets and attempt limits", "acceptance suite", "SPEC.md", "executor tools and permissions", "any policy field outside learnable_fields"]
+}

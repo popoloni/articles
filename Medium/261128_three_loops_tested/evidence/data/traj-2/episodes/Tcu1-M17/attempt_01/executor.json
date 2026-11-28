@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "cost_usd": 0.03703536999999999,
+  "cost_known": true,
+  "turns": 42,
+  "duration_s": 126,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is in place. Most of the chain and overflow logic was already in `js/sim.js`; the one real gap was the announcer, which I fixed.\n\n**Changes**\n- `js/sim.js`: `endlessOverflow()` now calls a new optional `hooks.onOverflow(s)` after emitting the `overflow` event.\n- `js/main.js`: passes `onOverflow` to `SparkSim.create`, which sets `#announcer` to `Overflow`.\n\nI did not touch SPEC.md, the CSS, or the classic game path.\n\n**Checks**\n- Node script against `js/sim.js` (scratchpad `m17check.js`): bit value 10 at chain 1, and 20 at chain 65 (AC-17.1). A core keeps the chain at 7. Overflow at 255 gives `chain` 0, `overflows` 1, `bestChain` 256, drones cleared, and the score rises by 100 per drone. The hook fires once (AC-17.3, 17.4). A direct break on an empty tile gives `chainBroken` with length 6, and `chain` goes to 0 (AC-17.2).\n- Browser check on `file://` with `?test=1` (scratchpad `m17browser.js`): after an overflow `#announcer` reads `Overflow`, `#hud-chain` reads `0`, and there are no page errors (AC-17.5).\n- `node --check` passes on `sim.js` and `main.js`. A grep finds no `Math.random`, `eval`, `new Function`, or external URLs in the deliverables.\n\nI did not run the classic-mode regression list. My edits touch only the endless overflow path and the announcer hook, so classic play should be unaffected, but that is unverified.\n\nSome checks in my first script failed, but those were test design errors, not sim bugs. Spark eats bits along column 13, so its chain never breaks there. The break only shows when Spark enters an empty tile.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Grep": 8,
+    "Glob": 1,
+    "Read": 9,
+    "Edit": 9,
+    "Write": 2,
+    "Bash": 12
+  }
+}

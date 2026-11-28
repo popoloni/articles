@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.020473019999999998,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 68,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 (Endless shell) is implemented in `js/sim.js` and `js/main.js`. I checked the main criteria in a headless browser loaded from `file://`, but I did not run the earlier-milestone suites, so regressions there are unverified.\n\n**Changes**\n- **`js/sim.js`**: `KeyE` in phase `title` starts an endless game with seed 1, the default loadout and phase `ready` (new `newEndlessGame()`). `Enter` and `Space` still start the classic game.\n- **`js/main.js`**:\n  - `bestDistance` is restored from `sparkrun.bestDistance` on start-up. Only plain digit strings are accepted; anything else is ignored.\n  - It is saved to localStorage when an endless game enters `gameOver`.\n  - The title overlay shows `OVERFLOW`, the `E` hint, and `BEST DISTANCE n` when the value is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`.\n  - `#announcer` says `Distance n` when an endless game ends.\n  - The overlay cache key now includes game mode and `bestDistance`, so the title and game-over text refresh correctly.\n\n**Checked** (headless Chromium, `file://`, script at `/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-pl-M19-r2/b56daa17-b4d2-43ad-9052-f3f5e1a88bd0/scratchpad/check.js`)\n- AC-19.1: title shows `OVERFLOW`, `ENTER` and `SPARK RUN`; `KeyE` starts an endless game in `ready`, then `playing`.\n- AC-19.5 (2D only): `ArrowUp` moves Spark north, the glitch advances in real time, and there were no page errors.\n- AC-19.6 (partial): `KeyP` freezes the glitch during pause. The d-pad and swipes were not tested.\n- AC-19.2 and AC-19.4: game-over overlay text and `Distance 3` announcer text are correct.\n- AC-19.3: the value is stored as `3`, `BEST DISTANCE` appears after reload, and `abc` is ignored.\n- `Enter` from the game-over screen returns to the title, and `Enter` from the title starts a classic game.\n- A 3D endless game stepped and rendered with no errors (not tested in real time).\n\n**Not verified:** the earlier milestones M1–M16 and the rest of the endles",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 11,
+    "Edit": 6,
+    "Write": 1
+  }
+}

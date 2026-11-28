@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.02964011,
+  "cost_known": true,
+  "turns": 29,
+  "duration_s": 134,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 (Endless shell) is implemented. All six acceptance criteria pass in my own browser checks, and the classic start is unchanged. I did not have the earlier milestones' test suites, so the M1–M16 check is a smoke test only.\n\n**Changes**\n- **`js/sim.js`**: `KeyE` in `title` starts an endless game (seed 1, default loadout, phase `ready`). `Enter` and `Space` still start the classic game.\n- **`js/main.js`**:\n  - Loads `sparkrun.bestDistance` at start-up. Only a plain non-negative integer is accepted; anything else is ignored.\n  - Saves it when an endless game enters `gameOver`.\n  - The title shows `OVERFLOW`, a hint to press E, and `BEST DISTANCE n` when it is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`.\n  - `#announcer` says exactly `Distance n` when an endless game ends.\n  - The overlay refresh key now includes the mode, distance, score and best distance, so the overlay does not go stale.\n\n**Checks (headless Chromium, real time, `file://`, 2D and 3D)**\n- `KeyE` starts the endless game and the overlay hides during play.\n- Steering left then up moves Spark north (row -5 to -7), and the glitch advances.\n- Pause freezes the play ticks and the glitch.\n- Forced death shows the endless game-over overlay and announces `Distance 3`.\n- `Enter` returns to the classic title.\n- `sparkrun.bestDistance` is stored, `BEST DISTANCE 3` shows after a reload, and an invalid value `abc` is ignored.\n- No page errors. `node --check` passes on all JS files.\n\n**Notes**\n- Spark does not move past a wall: from its start tile it runs north to the wall at row -5 and stops. Steering sideways is needed to continue north. This follows §14.3 and §5.5, so I did not change it.\n- The title overlay text is longer than before, with an extra hint line. `SPARK RUN` and `ENTER` are still present.\n- My probe scripts live in the scratchpad folder, not in the game directory.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 18,
+    "Edit": 5,
+    "Write": 4,
+    "Mcp__claude-in-chrome__javascript_tool": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.31923634000000006,
+  "cost_known": true,
+  "turns": 60,
+  "duration_s": 302,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "Power-ups are implemented for the endless mode, and the M18 behaviour checks I ran in Chromium pass. I did not run a full regression suite for M1–M17, so those are only partly covered.\n\n**What changed**\n\n- **`js/sim.js`**\n  - **Pickups:** each `P` in a generated chunk gets `loadout[(j + k) % 3]`, where `k` counts pickups within the chunk in row-major order. `pickups` lists live, uncollected ones in generation order. Invalid or duplicate loadouts fall back to `['laser', 'freeze', 'bomb']`.\n  - **Collecting:** with no active power-up it starts a 360-tick timer and emits `powerup`. With one active it is a big bit: +60 ticks up to 600, +50 score, +1 chain, and a `bigBit` event.\n  - **Timer:** it counts only playing ticks and emits `powerEnd` at zero. A bomb explodes when its timer runs out.\n  - **Laser:** `beam` covers up to 12 walkable tiles in Spark's direction. Drones in it are destroyed for 100 points (`zapped`).\n  - **Freeze:** drone speeds are multiplied by 0.25.\n  - **Bomb:** touching an active drone triggers a Chebyshev-radius-4 blast (`blast`, 100 points each) and ends the power-up.\n  - **Stealth:** no contact death. Hunters and awake sleepers target 4 tiles ahead of themselves.\n  - **Fire:** leaving a tile lights it for 120 ticks (`fire` in state). Drones on burning tiles are destroyed (`burned`), and so are active drones on contact.\n  - **Magnet:** each tick eats bits within Manhattan distance 3, in row-major order.\n  - **Debug hook:** `debug.givePower(type)` was added. It also exposes an internal pickup-type lookup used by the 3D view.\n- **`js/view3d.js`**: pickups are drawn at `(x, 0.3, y)` in their type colours.\n- **`js/main.js`**: a new `onEvent` hook. The announcer says the capitalised power type (e.g. `Laser`) on `powerup`, and `Overflow` on `overflow`. The overflow announcement was missing before and is part of AC-17.5.\n\n**Checks I ran (Playwright, `?test=1`, scratch scripts outside the project)**\n\n- Default loadout, custom loadout and invalid loadout ",
+  "permission_denials": 5,
+  "tool_calls": {
+    "Bash": 15,
+    "Read": 13,
+    "Grep": 8,
+    "Edit": 17,
+    "Write": 6
+  }
+}

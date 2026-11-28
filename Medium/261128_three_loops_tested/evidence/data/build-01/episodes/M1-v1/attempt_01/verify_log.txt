@@ -1,0 +1,13 @@
+PASS AC-1.1 file:// load without errors or network
+PASS AC-1.2 hook functions exist
+PASS AC-1.3 state shape and copy semantics
+PASS AC-1.4 maze matches spec
+PASS AC-1.5 reset defaults and options
+PASS AC-1.6 test mode only advances via step
+PASS AC-1.7 ready lasts 120 ticks
+PASS AC-1.8 DOM contract
+PASS AC-1.9 HUD reflects state
+PASS AC-1.10 real-time play from title
+PASS AC-1.11 starting positions
+PASS AC-1.12 files and no external URLs
+12/12 passed

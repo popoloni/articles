@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.03537404,
+  "cost_known": true,
+  "turns": 26,
+  "duration_s": 128,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented. All 13 of my Playwright checks for AC-19.1 through AC-19.6 pass, with no page errors, from `file://`. I changed only `js/sim.js` and `js/main.js`.\n\n**What changed**\n\n- **`js/sim.js`**\n  - `KeyE` in the title phase starts an endless game (seed 1, default loadout, phase `ready`). `Enter` and `Space` still start the classic game.\n  - `bestDistance` is now a top-level state field that survives resets. The endless game's `bestDistance` is the larger of that and the current distance, updated live.\n- **`js/main.js`**\n  - Loads `sparkrun.bestDistance` on start-up and accepts only plain non-negative integers; anything else is ignored.\n  - On an endless game-over it saves `sparkrun.bestDistance` and sets `#announcer` to exactly `Distance n`. Classic game-over behaviour is unchanged.\n  - The title overlay shows `OVERFLOW`, a `Press E` hint, and `BEST DISTANCE n` when the best is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`.\n  - The overlay cache key now includes the game mode and best distance, so the endless and classic overlays don't clash.\n\n**Verified**\n\n- AC-19.1 to AC-19.4, AC-19.6 in test mode, including pause freezing the glitch and d-pad steering in the endless game.\n- AC-19.5 in real time from `file://`, in both 2D and 3D: `KeyE` starts, the glitch advances, and ArrowUp takes Spark north.\n- A 20,000-tick endless run in test mode, plus a `step(3600)` run, with no errors.\n\n**Not verified**\n\n- The swipe path in the endless game. I covered the d-pad only, and I did not re-run the earlier milestones' suites, since none are in this workspace.\n- A classic game-over through the full flow. My check stopped at `ready` because I started with 3 lives. The classic game-over branch itself is unchanged.\n\nScratch test scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-nm-2/0552a96c-2893-45cb-a359-ce3d76486482/scratchpad/` (`m19.js` and `regress.js`); nothing was written to `css/` or `js/`.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 11,
+    "Read": 2,
+    "Edit": 10,
+    "Write": 2
+  }
+}

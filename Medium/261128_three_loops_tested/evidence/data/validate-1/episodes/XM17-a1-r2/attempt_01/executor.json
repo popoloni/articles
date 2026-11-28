@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.035336259999999994,
+  "cost_known": true,
+  "turns": 24,
+  "duration_s": 90,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is in place. Most of the chain and overflow logic was already in `js/sim.js` from earlier work, so the only real gap was the `#announcer` \"Overflow\" message.\n\n**What I changed**\n- `js/sim.js`: `createSim` hooks now include an optional `onEvent(type, ev)` callback, called from `emit()` for every event. The `overflow` event now carries `{ drones, overflows }`, and the overflow loop counts drones before clearing them.\n- `js/main.js`: `onEvent` announces `Overflow` on `#announcer` when an `overflow` event fires.\n\n**Checked in headless Chromium (`?test=1`, scratch scripts outside the workspace)**\n- AC-17.1: bit values are 10 for chain 64 and 20 for chain 65 and 66, matching the 64-bit bands.\n- AC-17.2: moving onto an empty tile after a 6-bit chain emits `chainBroken` with length 6 and resets the chain. `bestChain` keeps 6.\n- AC-17.3: at chain 255, the next bit triggers `overflow`, sets `overflows` to 1, resets the chain to 0, and scores the two spawned drones (+100 each).\n- AC-17.4: a new endless game starts with `chain` and `bestChain` at 0.\n- AC-17.5: the announcer reads `Overflow`, and `#hud-chain` shows the live chain value.\n- Regression smoke: a classic `reset()` still reports `gameMode: 'classic'` and `endless: null`. A 3600-tick classic step runs. Four endless games of 5,000 random-input ticks each raised no page errors or `console.error`. No `http(s)://` URLs or `Math.random` in the JS or CSS.\n\nI did not run the full acceptance checks for M1–M16, only the smoke tests above, so the verifier should treat those as unconfirmed by me.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 13,
+    "Read": 4,
+    "Edit": 3,
+    "Write": 3
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0403901,
+  "cost_known": true,
+  "turns": 41,
+  "duration_s": 186,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I made no changes to the game files: M20 passed every check I could run against the existing code. The verifier's verdict is what counts, so treat these as my own results.\n\n**What I checked** (harness in `/tmp/claude-0/-home-claude-sparkrun-runs-traj-3-lanes-T-dl-2/876aeb68-c055-4bfa-b707-3934bcfd4c9e/scratchpad/m20.js`, headless Chromium over `file://` with `?test=1`):\n\n- **AC-20.1 (soak):** 20,000 ticks of random input, invulnerable, power-ups given via `debug.givePower`, and chains set. Spark and drones stayed on walkable live tiles, `topRow ≤ player.y − 40` held, rows south of the glitch were null, and score never decreased. Zero violations and zero page errors, in both of these cases:\n  - One unbroken game with `freezeGlitch`: all 20,000 ticks in one game.\n  - An unfrozen glitch: 51 restarts, no violations.\n  - Power-ups were also collected naturally: teleporting Spark onto P tiles produced `powerup`, `bigBit`, `zapped` and `blast` events with no violations.\n  - Unsteered random walk never reached a P tile, so it collected none. The P tiles are present in the templates.\n- **AC-20.2 (determinism):** two fresh browser contexts, same seed and inputs, 3,000 ticks with the 3D camera in the hash: identical, both with the glitch frozen and not.\n- **AC-20.3 (timing):** `step(3600)` in an endless game took 62.5 ms (limit 1.5 s). Average 3D `render()` took 1.7 ms (limit 60 ms).\n- **AC-20.4 (classic after endless):** three endless games in one page, then a classic run, compared with a classic run in a fresh page: identical over 1,200 ticks.\n- **AC-20.5 (static):** `js/*.js` contain no `Math.random`, `eval`, `new Function`, or http(s) URLs.\n\n**Not verified:**\n- The earlier milestones (M1–M19) were not re-run. The workspace has no suite, and I didn't touch the code.\n- The AC-20.4 comparison covers a subset of state fields. `highScore` was not compared.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 21,
+    "Grep": 3,
+    "Write": 1,
+    "Edit": 15
+  }
+}

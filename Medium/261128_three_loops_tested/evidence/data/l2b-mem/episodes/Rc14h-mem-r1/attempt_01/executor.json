@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.016673840000000002,
+  "cost_known": true,
+  "turns": 21,
+  "duration_s": 62,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I changed the glitch so that `glitchSpeed` reports the effective speed, which fixes the verifier's AC-14.2 failure (expected 18, got 6). I haven't had a verifier result, so the fix is unconfirmed.\n\n**Changes (all in `js/sim.js`):**\n- **Glitch speed (AC-14.2):** `endlessPlayingTick` now computes the rate once, as base speed × 3 while `glitchY − player.y > 20`. It sets `glitchSpeed` to that rate and moves the glitch by the same value. Before, the ×3 applied only to movement, so the reported speed stayed at 6.\n- **`setChain(n)` hook:** the spec lists it for M14 but it was missing from `debug`. It sets `chain` to a non-negative integer and is a no-op in classic mode. It does not change `bestChain`.\n- **Reading of the spec:** §14.4 says `glitchSpeed` reports \"the `v`\", which could mean the base value. I took the effective value, following the earlier M14 attempt that passed the verifier. If the verifier wants the base value, this is the line to revert: `e.glitchSpeed = rate` in `js/sim.js`.\n\n**Checks run:** a Node harness loading `js/sim.js` in a `vm` context passed 14 of 14 checks:\n- AC-14.1: the glitch starts at 6 with speed 2 and moves 2 tiles in 60 playing ticks.\n- AC-14.2: catch-up reports 6 and moves 0.1 per tick at base 2. After 9600 playing ticks, it reports 18 and moves 0.3 per tick.\n- AC-14.3: contact kills while `invulnerable`, and the game reaches `gameOver` after the dying phase.\n- Classic mode: `gameMode` is `classic`, `endless` is null, and the new hooks do nothing.\n\nI did not run a browser test or a broad regression pass over M1–M13. The Node check covered only classic-mode smoke tests. The banned-token grep found nothing in `js/` or `index.html`.\n\nScratch harness: `/tmp/claude-0/-home-claude-sparkrun-runs-l2b-mem-lanes-c14h-r1/26ca6014-3529-4344-9db5-d499d414fbde/scratchpad/check14.js`",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 13,
+    "Edit": 4,
+    "Write": 1,
+    "Read": 1,
+    "Grep": 1
+  }
+}

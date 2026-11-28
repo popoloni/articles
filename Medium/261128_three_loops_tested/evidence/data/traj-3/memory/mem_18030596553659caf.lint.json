@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/spec_details.md",
+      "store_quote": "bestDistance loads only plain non-negative integer strings (abc, -5, 12x, '' are ignored).",
+      "spec_quote": "`bestDistance` is stored in `localStorage` under `sparkrun.bestDistance` at the latest when an endless game enters `gameOver`, and loaded on start-up (non-numeric values are ignored).",
+      "why": "SPEC 14.9 ignores only non-numeric stored values. -5 is numeric, so the spec would load it, but the store says it is ignored. The store adds a non-negative-only rule the spec does not contain."
+    }
+  ],
+  "removed": [
+    "spec_details.md: bestDistance loads only plain non-negative integer strings (abc, -5, 12x, '' are ignored)."
+  ],
+  "unmatched": []
+}

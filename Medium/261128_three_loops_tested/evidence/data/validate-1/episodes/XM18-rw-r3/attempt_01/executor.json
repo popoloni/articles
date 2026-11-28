@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.19736723,
+  "cost_known": true,
+  "turns": 45,
+  "duration_s": 351,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented in `js/sim.js`, with small additions to `js/main.js` and `js/view3d.js`. My own Playwright checks in headless Chromium pass for the power-up rules. The verifier makes the final call, and I did not run the full earlier-milestone suites.\n\n**What changed**\n- **Loadout and pickups (AC-18.1):** `reset({ loadout })` accepts three distinct power-ups; missing or invalid input falls back to `['laser','freeze','bomb']`. Each `P` in a generated chunk gets `loadout[(j + k) % 3]`, and `pickups` lists the uncollected pickups on live rows.\n- **Timer and big bits (AC-18.2):** collecting a pickup with no power active starts a 360-tick power-up, logs `powerup`, and announces the capitalised type. A pickup during an active power-up is a big bit: +60 ticks up to 600, +50 score, +1 chain, `bigBit` event. The timer counts only in `playing` and ends with `powerEnd`.\n- **Laser (AC-18.3):** `beam` is up to 12 walkable tiles straight ahead of Spark, stopping at walls. Drones in it are destroyed with `zapped` and +100.\n- **Freeze and bomb (AC-18.4):** freeze multiplies every drone's speed by 0.25. A bomb contact by an active drone explodes the bomb: drones within Chebyshev distance 4 are destroyed (`blast`), then `powerEnd`. The bomb also explodes when its timer runs out.\n- **Stealth and fire (AC-18.5):** stealth stops contact deaths, makes hunters target 4 tiles ahead of themselves, and stops lancers sighting Spark. Fire leaves a 120-tick burning trail behind Spark, and drones on burning tiles are destroyed (`burned`). A contact with an active drone under fire destroys it instead of killing Spark.\n- **Magnet (AC-18.6):** every tick, bits within Manhattan distance 3 are eaten in row-major order.\n- **3D pickups (AC-18.7):** pickups are drawn at `(x, 0.3, y)` in the type colours from the spec.\n\n**Checks I ran**\n- Default, custom and invalid loadouts give the expected pickup types.\n- The laser timer runs 360 playing ticks, and a big bit adds 60 ticks and 50 points.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 22,
+    "Edit": 15,
+    "Read": 2,
+    "Write": 5
+  }
+}

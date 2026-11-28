@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/codebase.md",
+      "store_quote": "`endlessPlayingTick()` holds the §14.4 order: glitch move, glitch kill, drone steps.",
+      "spec_quote": "Order inside one endless `playing` tick: (1) Spark moves and collects; (2) drones update and move; (3) Spark–drone collisions; (4) power-up effects, then the power-up, overload and fire timers count down; (5) the glitch moves, then glitch contacts; (6) discarding and generation; then `playTicks` +1.",
+      "why": "The store puts the glitch move and kill before the drone steps. SPEC §14.4 puts drone update and movement at step (2), before the Spark–drone collisions and the glitch move at step (5)."
+    }
+  ],
+  "removed": [
+    "codebase.md: - Endless drone code (M15) sits just before the endless tick. `endlessPlayingTick()` holds the §14.4 order: glitch move, glitch kill, drone steps."
+  ],
+  "unmatched": []
+}

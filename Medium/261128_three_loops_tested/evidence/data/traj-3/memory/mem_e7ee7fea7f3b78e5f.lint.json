@@ -1,0 +1,21 @@
+{
+  "contradictions": [
+    {
+      "file": "store/spec_notes.md",
+      "store_quote": "**Speed:** Spark moves 7.5 tiles/s in the classic and endless modes.",
+      "spec_quote": "| 1 | 7.5 | 8.0 | 7.0 | 4.5 | 3.5 |  |  | 2–4 | 8.5 | 9.0 | ... 5+ | 9.0 | 9.0 |  (table 8.1; AC-2.12: \"Spark's speed while moving is 7.5 on level 1, 8.5 on level 2 and 9.0 on level 5.\")",
+      "why": "Spec 8.1 and AC-2.12 make classic Spark speed level-dependent: 7.5 only on level 1, 8.5 on levels 2–4, 9.0 on level 5+. The note states 7.5 for all classic levels. The 7.5 figure is correct only for endless mode (14.3) and for classic level 1."
+    },
+    {
+      "file": "store/spec_notes.md",
+      "store_quote": "**Bit chain:** eating bits in endless mode uses a 10-point chain (verified by attempt 2's check).",
+      "spec_quote": "bit value = 10 × (1 + Math.floor((chain − 1) / 64)) — 10 for the 1st–64th bit of a chain, 20 for the 65th–128th, 30, then 40.",
+      "why": "Spec 14.6 defines bit values that escalate by chain band (10, 20, 30, 40). The note says a flat 10-point chain, which ignores the escalation after the 64th bit. AC-17.1 also requires values of 10, 20, 30 and 40."
+    }
+  ],
+  "removed": [
+    "spec_notes.md: - **Bit chain:** eating bits in endless mode uses a 10-point chain (verified by attempt 2's check).",
+    "spec_notes.md: - **Speed:** Spark moves 7.5 tiles/s in the classic and endless modes."
+  ],
+  "unmatched": []
+}

@@ -1,0 +1,230 @@
+{
+  "gameDir": "/home/claude/sparkrun-runs/build-01/lanes/main",
+  "milestones": [
+    "M1",
+    "M2"
+  ],
+  "summary": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "AC-1.1",
+      "milestone": "M1",
+      "cls": "quality",
+      "title": "file:// load without errors or network",
+      "pass": true,
+      "message": "",
+      "ms": 2119
+    },
+    {
+      "id": "AC-1.2",
+      "milestone": "M1",
+      "cls": "hook-contract",
+      "title": "hook functions exist",
+      "pass": true,
+      "message": "",
+      "ms": 102
+    },
+    {
+      "id": "AC-1.3",
+      "milestone": "M1",
+      "cls": "hook-contract",
+      "title": "state shape and copy semantics",
+      "pass": true,
+      "message": "",
+      "ms": 98
+    },
+    {
+      "id": "AC-1.4",
+      "milestone": "M1",
+      "cls": "geometry",
+      "title": "maze matches spec",
+      "pass": true,
+      "message": "",
+      "ms": 86
+    },
+    {
+      "id": "AC-1.5",
+      "milestone": "M1",
+      "cls": "geometry",
+      "title": "reset defaults and options",
+      "pass": true,
+      "message": "",
+      "ms": 86
+    },
+    {
+      "id": "AC-1.6",
+      "milestone": "M1",
+      "cls": "timing",
+      "title": "test mode only advances via step",
+      "pass": true,
+      "message": "",
+      "ms": 583
+    },
+    {
+      "id": "AC-1.7",
+      "milestone": "M1",
+      "cls": "timing",
+      "title": "ready lasts 120 ticks",
+      "pass": true,
+      "message": "",
+      "ms": 99
+    },
+    {
+      "id": "AC-1.8",
+      "milestone": "M1",
+      "cls": "dom",
+      "title": "DOM contract",
+      "pass": true,
+      "message": "",
+      "ms": 91
+    },
+    {
+      "id": "AC-1.9",
+      "milestone": "M1",
+      "cls": "dom",
+      "title": "HUD reflects state",
+      "pass": true,
+      "message": "",
+      "ms": 97
+    },
+    {
+      "id": "AC-1.10",
+      "milestone": "M1",
+      "cls": "timing",
+      "title": "real-time play from title",
+      "pass": true,
+      "message": "",
+      "ms": 3189
+    },
+    {
+      "id": "AC-1.11",
+      "milestone": "M1",
+      "cls": "geometry",
+      "title": "starting positions",
+      "pass": true,
+      "message": "",
+      "ms": 91
+    },
+    {
+      "id": "AC-1.12",
+      "milestone": "M1",
+      "cls": "quality",
+      "title": "files and no external URLs",
+      "pass": true,
+      "message": "",
+      "ms": 2
+    },
+    {
+      "id": "AC-2.1",
+      "milestone": "M2",
+      "cls": "movement",
+      "title": "Spark speed on a straight corridor",
+      "pass": true,
+      "message": "",
+      "ms": 98
+    },
+    {
+      "id": "AC-2.2",
+      "milestone": "M2",
+      "cls": "movement",
+      "title": "walls stop Spark",
+      "pass": true,
+      "message": "",
+      "ms": 93
+    },
+    {
+      "id": "AC-2.3",
+      "milestone": "M2",
+      "cls": "movement",
+      "title": "buffered turn at the next junction",
+      "pass": true,
+      "message": "",
+      "ms": 100
+    },
+    {
+      "id": "AC-2.4",
+      "milestone": "M2",
+      "cls": "movement",
+      "title": "instant reversal",
+      "pass": true,
+      "message": "",
+      "ms": 94
+    },
+    {
+      "id": "AC-2.5",
+      "milestone": "M2",
+      "cls": "movement",
+      "title": "tunnel wrap",
+      "pass": true,
+      "message": "",
+      "ms": 89
+    },
+    {
+      "id": "AC-2.6",
+      "milestone": "M2",
+      "cls": "movement",
+      "title": "Spark never enters the gate",
+      "pass": true,
+      "message": "",
+      "ms": 85
+    },
+    {
+      "id": "AC-2.7",
+      "milestone": "M2",
+      "cls": "scoring",
+      "title": "bits removed and scored",
+      "pass": true,
+      "message": "",
+      "ms": 101
+    },
+    {
+      "id": "AC-2.8",
+      "milestone": "M2",
+      "cls": "scoring",
+      "title": "core scores 50",
+      "pass": true,
+      "message": "",
+      "ms": 86
+    },
+    {
+      "id": "AC-2.9",
+      "milestone": "M2",
+      "cls": "scoring",
+      "title": "bitsRemaining invariant",
+      "pass": true,
+      "message": "",
+      "ms": 99
+    },
+    {
+      "id": "AC-2.10",
+      "milestone": "M2",
+      "cls": "rules",
+      "title": "level completion",
+      "pass": true,
+      "message": "",
+      "ms": 151
+    },
+    {
+      "id": "AC-2.11",
+      "milestone": "M2",
+      "cls": "timing",
+      "title": "determinism",
+      "pass": true,
+      "message": "",
+      "ms": 252
+    },
+    {
+      "id": "AC-2.12",
+      "milestone": "M2",
+      "cls": "movement",
+      "title": "Spark speed per level",
+      "pass": true,
+      "message": "",
+      "ms": 108
+    }
+  ]
+}

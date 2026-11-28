@@ -1,0 +1,13 @@
+{
+  "name": "three-loop-v2",
+  "private": true,
+  "description": "Three-loop v2 controller and the SPARK RUN testbed (spec, hidden acceptance suite, seed game).",
+  "type": "module",
+  "scripts": {
+    "check-game": "node acceptance/run.mjs --game game --out /tmp/game_check.json",
+    "lint-messages": "python3 tools/feedback_lint.py acceptance"
+  },
+  "dependencies": {
+    "playwright": "^1.48.0"
+  }
+}

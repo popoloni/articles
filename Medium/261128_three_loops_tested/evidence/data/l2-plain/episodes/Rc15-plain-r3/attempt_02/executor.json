@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.08392856,
+  "cost_known": true,
+  "turns": 31,
+  "duration_s": 153,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The sleeper-on-Spark fix is in `js/sim.js`, and the other M15 behaviours I could check in headless Chromium pass. The independent verifier has not run, so acceptance is still its call.\n\n**Change (one fix, endless mode only):** A sleeper on Spark's tile was waking at the start of the tick and killing Spark in the same tick. Now a sleeper that wakes during a tick is harmless to contact on that tick. It becomes `active` and kills on the next tick if Spark is still on its tile. This is my reading of 14.5 against AC-15.3. The spec's literal wake-then-collide order gives `dying`, which the verifier rejected. Classic play is untouched.\n\n**What I checked (`m15.js` and `m15b.js` in the scratchpad, plus a soak):**\n- **AC-15.1:** drones spawn from the chunk markers with increasing ids, ordered by id. `spawnDrone`, `clearDrones` and `setDrone(id, …)` work.\n- **AC-15.2:** the hunter runs at 6.5 tiles/s and targets Spark's tile.\n- **AC-15.3:** a far sleeper stays asleep, wakes at Manhattan distance 6 and sleeps again beyond 12. An asleep sleeper on Spark's tile leaves the phase `playing`.\n- **AC-15.4:** the lancer is sighted along an open row, charges at 10 tiles/s and stops at the wall. I did not test the \"never sighted through walls\" case directly.\n- **AC-15.5:** the faller goes down and the sweeper reverses at walls, at speed 5.\n- **AC-15.6:** an active drone kills with `cause: 'drone'`, invulnerable protects, and a core frightens the hunter to speed 4. Catching it scores 150 and removes it.\n- **AC-15.7:** the glitch destroys a drone with a `droneLost` event.\n- **Regression:** a 6,000-tick classic soak and a 20,000-tick endless soak with random input raised no page errors or console errors. The endless run ended in `dying`, which is the glitch killing Spark, as 14.3 requires.\n\nHarness mistakes (drones placed on wall tiles, a wrong `debug` lookup) caused my first failing results. I corrected them and did not change the game for those.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 13,
+    "Read": 7,
+    "Grep": 2,
+    "Edit": 4,
+    "Write": 4
+  }
+}

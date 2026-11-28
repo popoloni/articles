@@ -1,0 +1,22 @@
+# SPARK RUN codebase map (relative to game root)
+
+- `index.html`: loads `css/style.css`, then `js/sim.js` (defer), `js/audio.js`, `js/render.js`, `js/view3d.js`, `js/main.js`.
+- `js/sim.js`: one `(function () { 'use strict'; ... })()` closure. No DOM, no wall-clock time. Find code by function name, since line numbers drift:
+  - `MAZE` (27x29 classic) and `CHUNK_TEMPLATES` S, A–F, placed after `var W = 27, H = 29;`.
+  - `PHASES`: title, ready, playing, paused, dying, levelComplete, gameOver.
+  - State `s.flags = { invulnerable, freezeDrones, freezeGlitch }`.
+  - `isEndless()`, `tileXOf`/`tileYOf`, `endlessChar(x, y)` (behind `endlessTileAt`), `ensureChunks()`, `emit(type, details)`, `sfx(name)`.
+  - `die(cause)`: lives -= 1, emits `death`, sets phase `dying`.
+  - Endless drone code (M15): spawn, turning, sighting, movement, collisions, placed just before the endless tick. Glitch contact also destroys drones.
+  - `endlessPlayingTick()`: endless tick in §14.4 order. Glitch movement, glitch contact kill, and drone steps are wired here.
+  - `tickOnce`: dispatches by phase. `ready` counts 120 ticks, then `playing`.
+  - `input(dir)`, `key(code)`: player input.
+  - Tail: `return { s, reset, step, input, key, getState, debug, endlessTileAt, togglePause, toggleMute, MAZE, W, H }`, then `window.SparkSim = ...`.
+- Endless state (`s.endless`, set by `reset({ mode: 'endless' })`): topRow -47, glitchY 6, glitchSpeed 2, playTicks 0, liveLimit 8, bottomRow 0, viewTop -22, 3 chunks.
+- Discard rule in `endlessChar`: `y > Math.min(e.liveLimit, e.glitchY + 2)` returns null. Also null for `y > 0`, `y < topRow`, and ungenerated rows.
+- Endless drones (M15): markers `H L Z F W` in generated chunks spawn drones in row-major order with increasing ids, starting at 1 per game. `drones` is ordered by id, and each endless drone reports `id`. Hooks: `spawnDrone(type, x, y, dir?)` returns the new id, `clearDrones`, `setDrone(id, …)`.
+- `js/main.js`: page shell. Builds `window.SparkRun` (around line 280) from `sim.create()`. It wraps every key of `sim.debug` as `SparkRun.debug.*`, so a new debug function needs no main.js edit (confirmed for `setGlitch` in M14 and the drone hooks in M15). It also exposes `SparkRun.endless = { tileAt: sim.endlessTileAt }`. Owns the real-time loop, input (KeyE on title starts endless), HUD, overlay. Hooks: `onPhase`, `onTick`.
+- `js/render.js`, `js/view3d.js`: read the classic maze only. Endless tiles reach them only through sim accessors.
+- `reset()` returns classic with `endless: null`. `reset({ mode: 'endless' })` sets gameMode 'endless', lives 1, level 1, bitsRemaining -1.
+- Coordinate helpers are mode-aware: endless has no column wrap and no tunnel; classic keeps both.
+- Keep `main.js` edits to one-line hook exposure. Put game logic in `sim.js`.

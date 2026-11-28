@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.037818620000000004,
+  "cost_known": true,
+  "turns": 26,
+  "duration_s": 112,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented in `js/sim.js` and `js/main.js`. My own checks pass, but the independent verifier has not run, so this is not yet accepted.\n\n**What was already in place:** bit values by chain band (10/20/30/40), the `chain` and `bestChain` counters, the chain break on entering an empty tile with `chainBroken`, and the new-game reset to 0.\n\n**What I changed:**\n- **Overflow (AC-17.3):** the overflow branch in `js/sim.js` now destroys every endless drone for +100 each, increments `overflows`, resets `chain` to 0, and emits `overflow`. Previously it did not destroy drones or score them.\n- **Announcer (AC-17.5):** the sim has a new `onAnnounce` hook, called with `'Overflow'` on overflow. `js/main.js` passes its existing `announce` function into it, so `#announcer` gets the text.\n\n**Verification:**\n- Node harness (scratchpad `check.js`): 21 of 21 pass. It covers the 64th and 65th bit values, the chain break with length 1, the overflow event, drone removal, the +340 score (40 bit value + 3 × 100), `bestChain` 256, and new-game resets.\n- Headless Chromium on `file://` with `?test=1`: `#announcer` reads `Overflow`, `#hud-chain` shows 42 after `setChain(42)` and 0 after the overflow, and there are no page errors.\n- Regression: a classic-mode run stays classic with `endless` null, and a 20-game endless soak with random input has no exceptions.\n\n**Limitations:**\n- The workspace has no M1–M16 suite, so the earlier criteria were only smoke-checked.\n- Pickups (`P`) are not collected yet, so they neither add to nor break the chain. That is M18 scope.\n\nScratch files are in `/tmp/claude-0/-home-claude-sparkrun-runs-traj-3-lanes-T-dl-2/d05f45ee-dae9-4608-9953-8202fa073997/scratchpad/` (`check.js`, `dom.js`, `regress.js`). Nothing was committed.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 15,
+    "Read": 1,
+    "Edit": 3,
+    "Write": 6
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.12742018000000002,
+  "cost_known": true,
+  "turns": 43,
+  "duration_s": 235,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 power-ups are implemented in `js/sim.js` and wired into `js/main.js`. My scratch checks pass 34 of 34 and a file:// smoke test runs with no page errors, but I did not run the full earlier-milestone check list, so treat the regression side as unverified beyond the classic-path reasoning below.\n\n**What changed**\n\n- **Collection (`sim.js`)**: stepping onto a `P` tile removes that pickup and activates its power-up for 360 ticks, emitting `powerup`. A second pickup while one is active is a big bit: ticks go to `min(600, +60)`, score +50, chain +1, event `bigBit`.\n- **Timer**: runs only on `playing` ticks, and emits `powerEnd` when it reaches 0. Bomb explodes at that point.\n- **Laser**: `beam` is the walkable run from Spark's neighbour, up to 12 tiles, stopping at walls. Drones in it are destroyed (`zapped`, +100).\n- **Freeze**: multiplies every drone's speed by 0.25, both for movement and for the reported `speed`.\n- **Bomb**: a contact with an active drone explodes instead of killing Spark. The blast destroys drones within Chebyshev 4 (`blast`, +100 each) and ends the power-up. It also explodes when time runs out.\n- **Stealth**: active drones do not kill on contact. Hunter and awake-sleeper targets become their own tile + 4 × dir. Lancers are never sighted.\n- **Fire**: the tile Spark leaves burns for 120 ticks while fire is active. Drones on burning tiles are destroyed (`burned`), and contacts destroy active drones.\n- **Magnet**: each playing tick, eats bits within Manhattan 3 in row-major order, using the same chain and score logic as normal bits.\n- **Hooks and debug**: `hooks.onPowerup` in `sim.js`, wired in `main.js` to announce the capitalised type (for example `Laser`). Added `debug.givePower(type)`.\n- **AC-18.7**: no change needed. `view3d.js` already draws pickups at `(x, 0.3, y)` in the type colours.\n\n**Choices I made where the spec is silent or conflicts**\n\n- A big bit adds chain +1 (14.7 says so), even though 14.6 says pickups do not touch the chain. It doe",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 8,
+    "Read": 8,
+    "Grep": 6,
+    "Edit": 18,
+    "Write": 2
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "chains": {
+    "governance.jsonl": "ok",
+    "episodes/M10-v1/trace.jsonl": "ok",
+    "episodes/M10-v2/trace.jsonl": "ok",
+    "episodes/M11-v1/trace.jsonl": "ok",
+    "episodes/M12-v1/trace.jsonl": "ok",
+    "episodes/M7-v1/trace.jsonl": "ok",
+    "episodes/M8-v1/trace.jsonl": "ok",
+    "episodes/M9-v1/trace.jsonl": "ok"
+  },
+  "ledger": {
+    "entries": 12,
+    "total_usd": 0.1162,
+    "executor_reports_total_usd": 0.1162,
+    "unknown_cost_entries": 0
+  },
+  "episodes": {
+    "M10-v1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.009,
+      "reverified": "105/105"
+    },
+    "M10-v2": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.0073,
+      "reverified": "105/105"
+    },
+    "M11-v1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0093,
+      "reverified": "111/111"
+    },
+    "M12-v1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0054,
+      "reverified": "116/116"
+    },
+    "M7-v1": {
+      "status": "accepted",
+      "attempts": 4,
+      "cost_usd": 0.0503,
+      "reverified": "85/85"
+    },
+    "M8-v1": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.023,
+      "reverified": "92/92"
+    },
+    "M9-v1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0118,
+      "reverified": "99/99"
+    }
+  },
+  "transcripts": {
+    "episodes/M10-v1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 9,
+        "Edit": 1,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/M10-v2/attempt_01/transcript.jsonl": {
+      "tool_calls": {},
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/M10-v2/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 4,
+        "Grep": 2,
+        "Read": 2,
+        "Edit": 1,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/M11-v1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 6,
+        "Grep": 2,
+        "Read": 2,
+        "Edit": 2,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 4
+    },
+    "episodes/M12-v1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 6,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/M7-v1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 5,
+        "Grep": 3,
+        "Read": 3
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/M7-v1/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/M7-v1/attempt_03/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 5,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/M7-v1/attempt_04/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 5,
+        "Edit": 3,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/M8-v1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 5,
+        "Grep": 2,
+        "Read": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/M8-v1/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 5,
+        "Edit": 4
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/M9-v1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 3,
+        "Grep": 2,
+        "Read": 4,
+        "Edit": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    }
+  },
+  "static": {
+    "files": [
+      "css/style.css",
+      "index.html",
+      "js/audio.js",
+      "js/main.js",
+      "js/render.js",
+      "js/sim.js",
+      "js/view3d.js"
+    ],
+    "js_lines": 1674,
+    "css_lines": 139,
+    "math_random_uses": 0,
+    "eval_or_Function": 0,
+    "external_urls": 0,
+    "wall_clock_in_logic": 0
+  },
+  "problems": []
+}

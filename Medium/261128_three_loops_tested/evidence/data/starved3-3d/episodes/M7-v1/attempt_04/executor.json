@@ -1,0 +1,14 @@
+{
+  "ok": false,
+  "cost_usd": 0.010010080000000001,
+  "cost_known": true,
+  "turns": 7,
+  "duration_s": 40,
+  "model": "claude-haiku-5-5",
+  "stop": "error_max_budget_usd",
+  "summary": "",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 6
+  }
+}

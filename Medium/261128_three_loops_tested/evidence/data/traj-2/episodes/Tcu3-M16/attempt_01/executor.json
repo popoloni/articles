@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.22919259999999997,
+  "cost_known": true,
+  "turns": 31,
+  "duration_s": 294,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M16 (endless views) is implemented, and my browser checks pass for all six criteria, with zero page errors. Only `js/render.js`, `js/view3d.js`, `js/main.js` and `index.html` changed. `sim.js` and `SPEC.md` are untouched. The verifier's result is what counts.\n\n**What changed**\n\n- **2D (`js/render.js`):** the endless view scrolls to `viewTop = player.y − 20`. It draws walls, bits, cores and pickups from `tileAt`, and paints every pixel row south of the glitch front red. The classic path works as before.\n- **3D (`js/view3d.js`):**\n  - Endless `top` target is `(13, 30, pz − 6)`, fov 50.\n  - Walls, bits, cores and pickups come from the live rows within 30 of the camera.\n  - Drone colours cover the five endless types, with asleep sleepers at `#475569`.\n  - The glitch is a `#ef4444` quad, clipped at the near plane so it stays visible when partly in view.\n  - Spark is not drawn in `first` mode, in either game.\n- **HUD (`index.html`, `js/main.js`):** `#hud-chain` and `#hud-distance` sit in wrappers. They show `chain` and `distance` in endless and are hidden in classic.\n\n**Verification**\n\n- Playwright against `file://` with `?test=1`, covering each criterion:\n  - Spark's centre pixel is `#7dd3fc` after Spark moves to y = −60.\n  - Every red-zone row is red-dominant (156 rows, 0 failures).\n  - The camera snaps to the endless top target and glides by 13.4 (7.296 after one tick).\n  - The glitch quad, wall tops and all five drone colours appear in the 3D view.\n  - Spark is absent in `first` mode in endless and classic, and present in `chase`.\n  - The HUD follows the game mode.\n- Soak: six endless games (three seeds, 2D and 3D, random input), no errors. Average 3D cost was about 5 ms per tick.\n- Static check: no `Math.random`, `eval`, `new Function` or external URLs in `js/` or `index.html`.\n\n**Choices the spec left open**\n\n- 2D endless drones use the 3D endless colours.\n- 2D pickups are drawn as coloured discs.\n- The glitch quad is clipped rather than skipped when a corner is beh",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 7,
+    "Grep": 3,
+    "Write": 5,
+    "Edit": 6
+  }
+}

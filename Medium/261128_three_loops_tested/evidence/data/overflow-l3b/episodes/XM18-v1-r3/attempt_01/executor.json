@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.3142344100000001,
+  "cost_known": true,
+  "turns": 50,
+  "duration_s": 372,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented in the endless mode, and every M18 criterion I could check in a browser passes. I didn't run the full acceptance suite for M1–M16, so earlier milestones are only spot-checked.\n\n**What changed**\n\n- **`js/sim.js`**\n  - Pickups get their type from `loadout[(j + k) % 3]` at chunk generation; `pickups` lists the live, uncollected ones in generation order.\n  - Collecting a pickup starts the power-up for 360 ticks. A pickup while one is active is a big bit: +60 ticks (capped at 600), +50 score, chain +1.\n  - Per-tick order follows 14.4: power effects, overload, then power and fire timers.\n  - Laser beam (12 tiles, stops at walls) destroys drones for 100 points.\n  - Freeze multiplies drone speed by 0.25.\n  - Bomb: contact or timeout blasts drones within Chebyshev radius 4, then `powerEnd`.\n  - Stealth: no death on contact; hunter target is 4 tiles ahead of itself.\n  - Fire: tiles Spark leaves burn for 120 ticks, and drones on burning tiles or in contact are destroyed.\n  - Magnet eats bits within Manhattan distance 3 every tick.\n  - `beam`, `fire` and `pickups` are populated in `getState()`; `debug.givePower(type)` added.\n- **`js/view3d.js`, `js/render.js`**: pickups drawn in their type colours (3D at `(x, 0.3, y)`, radius 0.3).\n- **`js/main.js`**: announcer says the power-up name (e.g. `Freeze`) on pickup. I also added `Overflow` for the `overflow` event, which M17 needs and which was missing.\n\n**Verification** (headless Chromium, `file://`, test mode, scripts in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-overflow-l3b-lanes-x-v1-M18-r3/36c78c75-5261-4e5d-ad83-61deac913dd5/scratchpad/`)\n\n- Loadout: default, custom and invalid (duplicate) all correct.\n- Pickup types match the template rule over 9 generated chunks.\n- Collect gives `powerup`, the announcement, and `powerEnd` on schedule; the big bit adds 60 ticks.\n- Laser zaps a drone and stops at 12 tiles; freeze quarters speed (6.5 → 1.625); bomb explodes on contact and on timeo",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 20,
+    "Read": 2,
+    "Edit": 23,
+    "Write": 4
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "baseline": "v1",
+  "candidate": "v2",
+  "changed_fields": [
+    "brief_rules"
+  ],
+  "checks": {
+    "only_learnable_fields_changed": true,
+    "rules_only_added_from_catalogue": true,
+    "both_accepted": true,
+    "no_attempt_regression": false,
+    "strict_improvement": true
+  },
+  "recommended": false,
+  "pairs": 1,
+  "baseline_episode": {
+    "status": "accepted",
+    "attempts": 1,
+    "cost_usd": 0.009
+  },
+  "candidate_episode": {
+    "status": "accepted",
+    "attempts": 2,
+    "cost_usd": 0.0073
+  },
+  "caveat": "One paired milestone with a stochastic executor is an anecdote, not a statistically meaningful comparison."
+}

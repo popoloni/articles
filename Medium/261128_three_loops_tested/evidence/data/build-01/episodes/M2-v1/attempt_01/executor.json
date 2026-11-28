@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.5740858,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 83,
+  "model": "claude-opus-5-5",
+  "stop": "success",
+  "summary": "I didn't change any files: the code from earlier milestones already passes everything I checked for M2. `js/sim.js` already has Spark's movement, eating, level completion and the level speed table. The verifier's tests are hidden from me, so these are my own Playwright checks in test mode.\n\n**M2 results:**\n- **AC-2.1:** Spark moved 7.5 tiles left in 60 ticks and stayed at `y = 4`.\n- **AC-2.2:** From (1, 4) moving left, it stays at `x = 1` with `moving = false`.\n- **AC-2.3:** From (8, 4) with `nextDir = down`, it turns down at `x = 5` exactly.\n- **AC-2.4:** An opposite input reverses it on the next tick, away from a tile centre (19.625 → 19.75, `dir = right`).\n- **AC-2.5:** From (2, 13) it wraps through the tunnel to x = 21.5, and `tileX` stayed within 0–26 throughout.\n- **AC-2.6:** Spark never stood on the gate tile (13, 11), from any starting direction with `nextDir = down`.\n- **AC-2.7:** 8 bits eaten gave exactly +80 points, and `bitsEaten` and `bitsRemaining` moved by 8.\n- **AC-2.8:** The core at (1, 2) gave +50, was removed, and logged one `core` event.\n- **AC-2.9:** Over 600 ticks with drones moving and inputs changing, `bitsRemaining` always matched the count of `.` and `o` in the maze.\n- **AC-2.10:** Eating the last collectible gave `levelComplete`; 120 ticks later it was level 2, `ready`, 233 collectibles, with score and lives kept.\n- **AC-2.11:** Two fresh pages with the same seed and input script gave identical `getState()` after 1,200 ticks.\n- **AC-2.12:** Speed is 7.5 on level 1, 8.5 on level 2 and 9.0 on level 5.\n\n**M1 spot checks:** In real time the game reaches `playing` after Enter, and `tick` advanced about 60 per second. `step(3600)` took about 10 ms, and there were no page errors or `console.error` output. I did not re-run every M1 criterion one by one.\n\nThe check scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-build-01-lanes-main/08a4c72e-f9ad-4fd5-aa43-c4d1cb142f31/scratchpad/m2.js` and `/tmp/claude-0/-home-claude-sparkrun-runs-build-01",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 6,
+    "Read": 2,
+    "Write": 2
+  }
+}

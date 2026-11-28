@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.01973725,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 74,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented, and the checks I ran pass. Most of the chain and overflow logic was already in `js/sim.js` from earlier work, so the only real gap was the `#announcer` text.\n\n**Changes**\n- `js/sim.js`: `overflow()` now calls a new `hooks.onOverflow` callback after emitting the `overflow` event.\n- `js/main.js`: passes `onOverflow` to the sim, which sets `#announcer` to `Overflow`.\n\n**Checks (Playwright on `index.html?test=1`)**\n- Fresh endless game: `chain` 0, `bestChain` 0.\n- Bit values: 10 for chain 1–64, 20 at chain 65 and 66.\n- Stepping onto an empty tile emits `chainBroken` with the length, resets `chain` to 0, and keeps `bestChain`.\n- At chain 255, eating a bit triggers one `overflow` event, `overflows` = 1, chain resets, `bestChain` = 256, all drones are cleared, and `#announcer` reads `Overflow`. `#hud-chain` follows `chain` throughout.\n- A new game resets `chain` and `bestChain` to 0.\n- Soak: a classic run to game over and an endless run with random input, with no console or page errors. The classic HUD stays hidden.\n\nI did not run a full regression suite for M1–M16, because the workspace has no test suite. The soak covers only the basic paths. The shipped files contain no `Math.random`, `eval`, `new Function`, or `http(s)://` literals, and all JS files pass `node --check`.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 14,
+    "Edit": 2,
+    "Write": 2
+  }
+}

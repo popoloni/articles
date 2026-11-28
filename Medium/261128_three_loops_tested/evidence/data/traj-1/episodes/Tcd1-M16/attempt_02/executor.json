@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.01757023,
+  "cost_known": true,
+  "turns": 15,
+  "duration_s": 50,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The verifier's failure was a missing debug hook, so I added `setChain` and checked it. I have not run the verifier myself.\n\n**Change:** `js/sim.js`, in the `debug` object: `setChain(n)` now exists. In an endless game it sets `chain` to `max(0, floor(n))`, raises `bestChain` if the new value is higher, and refreshes the derived state. In a classic game it does nothing. This was the cause of the `S.debug.setChain is not a function` crash on AC-16.6.\n\n**Checks run (headless Chromium, `?test=1`, `file://`):**\n- AC-16.6: after `reset({mode:'endless'})` and `setChain(5)`, `#hud-chain` reads `5` and both HUD items are visible. After a classic `reset()`, both are hidden. No page errors.\n- AC-16.1: with Spark moved to y = −30, `viewTop` is −50 and the canvas pixel at Spark's centre is `(125, 211, 252)`, which is `#7dd3fc`.\n- Static: no `Math.random`, no `http(s)://` URLs in `js/`, `css/` or `index.html`, and no stray files in `js/` or `css/`. `node --check js/sim.js` passes.\n\n**Not verified:** The rest of M16 (AC-16.2 glitch and bits pixels, AC-16.3 camera targets, AC-16.4 wall tops and drone colours, AC-16.5 `#ef4444` glitch quad) was already present in `render.js` and `view3d.js` when I read them. I did not write tests for those, and I did not re-run the M1–M15 regressions. The verifier reported only AC-16.6 as failing, so the rest is likely passing, but that is unconfirmed.\n\nScratch scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-cd-1/e5521347-b37c-4679-ba04-b00fd9c54140/scratchpad/` (`m16.js`, `m16px.js`).",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 10,
+    "Edit": 1,
+    "Read": 1,
+    "Write": 2
+  }
+}

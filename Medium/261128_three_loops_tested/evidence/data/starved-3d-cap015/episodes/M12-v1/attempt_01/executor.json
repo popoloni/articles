@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.01027092,
+  "cost_known": true,
+  "turns": 16,
+  "duration_s": 55,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M12 passes on the measurements I could run, and I made no changes to the game files: the existing code already met the criteria.\n\nMeasured results (headless Chromium, 1000×1075 canvas):\n\n- **AC-12.1** `view3d.render()` averages about 1.4 ms over 20 draws, well under 60 ms.\n- **AC-12.2** `step(3600)` in `3d` view takes about 92 ms, well under 1.5 s.\n- **AC-12.3** 20,006 ticks of random input and random view/camera switching across levels 1–2 raised no page errors or caught exceptions. I did not check the N4 invariants explicitly.\n- **AC-12.4** Two runs with the same seed and inputs gave identical `getState()` and `getCamera()` in each of the four camera modes visited (chase, first, top, chase).\n- **AC-12.5** A grep of `js/*.js`, `index.html` and `css/style.css` found no `Math.random`, `eval`, `new Function` or `http(s)://` strings. During the test runs, no requests other than `file:`, `data:` or `blob:` were made.\n\nI did not re-run the earlier milestones (M1–M11) as a full regression, and I did not check the N4 invariants directly. Both are gaps the verifier may probe. My budget ran out before I could cover them.\n\nThe measurement scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-starved-3d-lanes-main/7929e8f5-9c2c-443c-a264-0ede030ece89/scratchpad/measure.js` and `/tmp/claude-0/-home-claude-sparkrun-runs-starved-3d-lanes-main/7929e8f5-9c2c-443c-a264-0ede030ece89/scratchpad/probe.js`. Neither is in the deliverable directories.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 12,
+    "Write": 2,
+    "Edit": 1
+  }
+}

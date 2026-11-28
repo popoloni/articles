@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.18340807999999997,
+  "cost_known": true,
+  "turns": 45,
+  "duration_s": 272,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented. My own checks pass, but the independent verifier decides acceptance, and I did not run the earlier milestones' full test suites.\n\n**What changed**\n\n- **`js/sim.js`**\n  - Each pickup gets a type from `loadout[(j + k) % 3]` when its chunk is generated. `pickups` lists the live, uncollected ones in generation order.\n  - Collecting activates the power-up for 360 ticks and emits `powerup` and an announcement. While one is active, a pickup is a big bit: +60 ticks up to 600, +50 score, chain +1, `bigBit` event.\n  - Each playing tick runs the effects in §14.4 order, then the timers. The power timer ends with `powerEnd`.\n  - Laser fills `beam` (12 tiles, stops at walls) and destroys drones in it (`zapped`, +100).\n  - Freeze multiplies drone speeds by 0.25.\n  - Bomb turns a deadly contact into a radius-4 blast (`blast`), and also explodes when time runs out.\n  - Stealth stops contact deaths, makes hunters aim 4 tiles ahead of themselves, and stops lancer sightings.\n  - Fire leaves a 120-tick burning trail behind Spark; drones on it are destroyed (`burned`), and so are active drones touching Spark.\n  - Magnet eats bits within Manhattan distance 3 each tick, in row-major order.\n  - Added the `givePower(type)` debug helper, and `beam`, `fire`, `pickups` and `power` in the state.\n  - Overflow now announces `Overflow`.\n- **`js/main.js`**: passes an `onAnnounce` hook so the sim can write to `#announcer`.\n- **`js/view3d.js`**: pickups are drawn at `(x, 0.3, y)` in their type colours.\n\n**Choices I made where the spec is open**\n\n- An active drone touching Spark while fire is active emits `burned`, not a new event type.\n- The collecting tick counts down too, so right after a pickup `ticksLeft` is 359 and the power ends on the 360th playing tick.\n- I did not add 2D colours for pickups; they keep the existing placeholder ring.\n\n**Checks run**\n\n- A pure-sim test script covering AC-18.1 to AC-18.6 passes (run from the scratchpad, not the project).\n- A random",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 24,
+    "Edit": 16,
+    "Write": 4
+  }
+}

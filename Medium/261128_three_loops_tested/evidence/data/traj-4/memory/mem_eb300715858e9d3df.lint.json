@@ -1,0 +1,29 @@
+{
+  "contradictions": [
+    {
+      "file": "store/codebase.md",
+      "store_quote": "reset({mode:'endless'}): gameMode 'endless', lives 1, Spark at (13,-2) facing up, topRow -47, chunks ['S','A','B'].",
+      "spec_quote": "chunks: ['S', 'C', 'A'],   // template of each generated chunk, j = 0, 1, 2, …",
+      "why": "SPEC 14.10 gives the initial endless state (topRow -47, glitchY 6, playTicks 0) with chunks ['S', 'C', 'A']. The store gives ['S', 'A', 'B'] for the default endless reset, which the spec's default seed 1 (14.9) would produce. Chunk 1 is A in the store but C in the spec."
+    },
+    {
+      "file": "store/drones.md",
+      "store_quote": "reset({mode:'endless', seed:1, phase:'playing'}) gives 6 drones, first ids 1 sweeper, 2 hunter, 3 faller.",
+      "spec_quote": "chunks: ['S', 'C', 'A'],   // template of each generated chunk, j = 0, 1, 2, …",
+      "why": "This follows from the chunk list the store gives, not the spec's. With the spec's chunks S, C, A, chunk 1 (C) has its first marker H in row 4, so the first drone is a hunter. Chunk 1 (C) yields hunter, lancer and faller, not sweeper, hunter and faller. The store's ids and types contradict SPEC 14.10 and 14.5."
+    },
+    {
+      "file": "store/pitfalls.md",
+      "store_quote": "Endless score leaking into classic (M13 attempt 1). Raising the endless score also raised `highScore`. Fix: guard `updateHigh`",
+      "spec_quote": "`highScore` = the maximum of the stored high score and the current score, updated live.",
+      "why": "SPEC 7.11 defines highScore as the maximum of the stored value and the current score, updated live, with no exception for endless games. The store says endless score must not update highScore, which defines it differently."
+    }
+  ],
+  "removed": [
+    "drones.md: - Reference: reset({mode:'endless', seed:1, phase:'playing'}) gives 6 drones, first ids 1 sweeper, 2 hunter, 3 faller.",
+    "pitfalls.md: 2. Endless score leaking into classic (M13 attempt 1). Raising the endless score also raised `highScore`. Fix: guard `updateHigh`; track endless progress in `be"
+  ],
+  "unmatched": [
+    "reset({mode:'endless'}): gameMode 'endless', lives 1, Spark at (13,-2) facing up, topRow -47, chunks ['S','A','B']."
+  ]
+}

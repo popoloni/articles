@@ -1,0 +1,35 @@
+{
+  "id": "drm_9da642ff6c53646c",
+  "type": "dream",
+  "status": "completed",
+  "model": "haiku",
+  "instructions": "Focus on lessons that would let a coding agent implement the NEXT milestones of this same spec in this same codebase with fewer failed attempts: where things live in the code (files, functions, hook wiring), mistakes that made the verifier fail and how they were fixed, spec details that were easy to misread, and self-checks that caught problems. Ignore one-off chatter and anything specific to a single criterion that will not recur. Keep every entry short, general and actionable.",
+  "inputs": [
+    {
+      "type": "memory_store",
+      "memory_store_id": "mem_cb25f2400812456c"
+    },
+    {
+      "type": "sessions",
+      "session_ids": [
+        "M14/Tcu1-M14/attempt_01"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "type": "memory_store",
+      "memory_store_id": "mem_9da642ff6c53646c"
+    }
+  ],
+  "usage": {
+    "cost_usd": 0.00834975,
+    "turns": 12,
+    "duration_s": 32,
+    "input_tokens": 10,
+    "output_tokens": 6873
+  },
+  "created_at": "2026-11-28T15:53:29",
+  "ended_at": "2026-11-28T15:54:01",
+  "output_sha": "665475af0780b926a89995c948cf997653b72fc8e3d6df76e28b900ad8eb3d6c"
+}

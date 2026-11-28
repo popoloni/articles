@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.01820778,
+  "cost_known": true,
+  "turns": 26,
+  "duration_s": 68,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I fixed the catch-up speed in `js/sim.js` (`glitchTick`). The failing criterion AC-14.2 should now pass, but I haven't confirmed it with the verifier.\n\n**Root cause:** `glitchSpeed` was reporting the base speed without the ×3 catch-up, while the glitch itself already moved at the tripled rate. The spec defines `v` as the speed including the catch-up multiplier, and the cap of 6 applies before the ×3, so the capped catch-up speed is 18.\n\n**Change:**\n- Compute `base = min(6, 2 + 0.25 × floor(playTicks / 600))`, then `v = base × catchUp` (catchUp is 3 while `glitchY − player.y > 20`, otherwise 1).\n- Set `glitchSpeed = v`.\n- Move the glitch by `v / 60`. This is the same movement as before, so only the reported value changes.\n\n**Verification:** a Playwright script against `index.html?test=1` runs the endless game with the glitch far behind Spark. Before the fix, `glitchSpeed` was 2.25 while the glitch moved 0.1125 per tick. After the fix, at 9,881 playing ticks it reports `glitchSpeed` 18, and the glitch moves 0.3 per tick (18/60). No page errors were logged. I did not rerun the other M14 criteria (14.1, 14.3–14.6) separately, though the change leaves their movement math unchanged.\n\nThe reproduction script is at `/tmp/claude-0/-home-claude-sparkrun-runs-overflow-l3-lanes-main/af6f44b3-27ce-4028-9ef3-cd21cca0f3f3/scratchpad/repro_glitch.js`. Nothing was added under `css/` or `js/`.",
+  "permission_denials": 5,
+  "tool_calls": {
+    "Bash": 18,
+    "Write": 2,
+    "Edit": 5
+  }
+}

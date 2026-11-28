@@ -1,0 +1,531 @@
+{
+ "traj-1:mem_26849f878c368e68#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_26849f878c368e68",
+  "cost": 0.012188750000000002,
+  "contradictions": [],
+  "raw": null
+ },
+ "traj-1:mem_3117d4cbbcd2dfc5#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_3117d4cbbcd2dfc5",
+  "cost": 0.012701190000000001,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "The BEST line appears only when a stored value exists.",
+    "spec_quote": "The title overlay shows `BEST DISTANCE n` when it is above 0.",
+    "why": "The store shows the BEST line whenever any stored value exists, including 0. SPEC.md (14.9) shows it only when the best distance is above 0."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Loaded at start-up and accepted only as a plain non-negative integer (`abc`, `-5`, `1.5x`, empty are ignored).",
+    "spec_quote": "`bestDistance` is stored in `localStorage` under `sparkrun.bestDistance` ... and loaded on start-up (non-numeric values are ignored).",
+    "why": "SPEC.md ignores only non-numeric stored values. The store also rejects numeric values such as -5 and 1.5, which SPEC.md would accept."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Power-up pickups `P` were not collected as of M16 (comment in sim.js).",
+    "spec_quote": "Collecting when Spark's tile holds: ... a pickup \u2192 14.7.",
+    "why": "SPEC.md defines pickup collection as a rule (14.3 and 14.7: a pickup activates a power-up or becomes a big bit). The store says pickups are not collected."
+   },
+   {
+    "file": "store/spec_notes.md",
+    "store_quote": "pincer reflects the hunter's position through the first drone",
+    "spec_quote": "**pincer**: `2 \u00d7 hero \u2212 hunterTile`, where `hunterTile` is the hunter's current tile.",
+    "why": "SPEC.md reflects the hunter's tile through Spark's tile (hero), not through a drone. Also, the pincer does not exist in the endless mode, which lists only hunter, sleeper, lancer, faller and sweeper (14.5)."
+   },
+   {
+    "file": "store/spec_notes.md",
+    "store_quote": "scout aims about 4 tiles ahead of the hunter.",
+    "spec_quote": "**scout**: `hero + 4 \u00d7 dirVec`.",
+    "why": "SPEC.md places the scout's target 4 tiles ahead of Spark (hero) in Spark's direction, not ahead of the hunter. The scout does not exist in the endless mode (14.5)."
+   }
+  ],
+  "raw": null
+ },
+ "traj-1:mem_3334ddeee2bedfd5#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_3334ddeee2bedfd5",
+  "cost": 0.01195969,
+  "contradictions": [
+   {
+    "file": "store/spec_notes.md",
+    "store_quote": "pincer reflects the hunter's position through the first drone",
+    "spec_quote": "**pincer**: `2 \u00d7 hero \u2212 hunterTile`, where `hunterTile` is the hunter's current tile.",
+    "why": "SPEC 7.4 defines the pincer target as 2 \u00d7 Spark's tile minus the hunter's tile, which reflects the hunter through Spark, not through a drone. The store describes a different rule."
+   },
+   {
+    "file": "store/spec_notes.md",
+    "store_quote": "scout aims about 4 tiles ahead of the hunter",
+    "spec_quote": "**scout**: `hero + 4 \u00d7 dirVec`.",
+    "why": "SPEC 7.4 defines the scout target as 4 tiles ahead of Spark (hero), along Spark's direction vector, not 4 tiles ahead of the hunter."
+   },
+   {
+    "file": "store/spec_notes.md",
+    "store_quote": "Drones (7.1\u20137.5): states active, frightened, returning, asleep (sleepers start asleep).",
+    "spec_quote": "`drone.state` is `'docked'`, `'leaving'`, `'active'`, `'frightened'`, `'returning'` or `'entering'`.",
+    "why": "The state list attributed to sections 7.1\u20137.5 includes 'asleep' and omits 'docked', 'leaving' and 'entering'. SPEC defines the classic drone states without 'asleep'; 'asleep' belongs only to endless sleepers (14.5)."
+   }
+  ],
+  "raw": null
+ },
+ "traj-1:mem_409e4ae2b0a21f0d#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_409e4ae2b0a21f0d",
+  "cost": 0.014183669999999999,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`endlessPlayingTick` (~670) runs \u00a714.4 order: Spark move and collect, glitch move and contact (~690), drones, power and overload timers. Keep the glitch order unchanged.",
+    "spec_quote": "Order inside one endless `playing` tick: (1) Spark moves and collects; (2) drones update and move; (3) Spark\u2013drone collisions; (4) power-up effects, then the power-up, overload and fire timers count down; (5) the glitch moves, then glitch contacts; (6) discarding and generation; then `playTicks` +1.",
+    "why": "The store puts the glitch move and contact before the drones and the power/overload timers. SPEC \u00a714.4 puts drones and collisions first, then power-up and overload timers, and the glitch move and contact last (step 5)."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`getState().drones` is sorted by `id`: id, name, x, y, dir, state, target, speed.",
+    "spec_quote": "Each drone reports `{ id, name, x, y, tileX, tileY, dir, state, target, speed }`",
+    "why": "The store's field list omits `tileX` and `tileY`, which SPEC \u00a714.5 requires on every endless drone."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`getState().endless` is null in classic. Fields: beam, bestChain, bestDistance, bottomRow, chain, chunks, distance, fire, glitchSpeed, glitchY, loadout, overflows, pickups, playTicks, power, topRow, viewTop, freezeGlitch.",
+    "spec_quote": "endless: { chunks: ['S', 'C', 'A'], topRow: -47, bottomRow: 0, glitchY: 6, glitchSpeed: 2, playTicks: 0, distance: 0, bestDistance: 0, chain: 0, bestChain: 0, overflows: 0, loadout: ['laser', 'freeze', 'bomb'], power: null, pickups: [], beam: [], fire: [], viewTop: -22 }",
+    "why": "The store adds `freezeGlitch` to the endless state fields. SPEC \u00a714.10 defines the endless object with exactly the listed fields and no `freezeGlitch`; SPEC treats `freezeGlitch` only as a `setFlags` flag."
+   },
+   {
+    "file": "store/spec_details.md",
+    "store_quote": "- **Chain:** breaks when Spark steps onto an emptied tile. Emit `chainBroken` with the chain length.",
+    "spec_quote": "When Spark's tile changes to a tile that is a space at that moment, and `chain > 0`: event `chainBroken` `{ length: chain }`, `chain` = 0.",
+    "why": "The store limits chain breaks to emptied (eaten) tiles. SPEC \u00a714.6 breaks the chain on any tile that is a space at that moment, and AC-17.2 says 'Entering an empty tile breaks the chain'."
+   }
+  ],
+  "raw": null
+ },
+ "traj-1:mem_4cbfd4c377656464#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_4cbfd4c377656464",
+  "cost": 0.0129154,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`endlessPlayingTick` (~670) follows \u00a714.4 order: Spark move and collect, glitch move and contact (~690), drones, overload timer.",
+    "spec_quote": "(2) drones update and move; (3) Spark\u2013drone collisions; (4) power-up effects, then the power-up, overload and fire timers count down; (5) the glitch moves, then glitch contacts",
+    "why": "SPEC \u00a714.4 puts drone updates and collisions (steps 2\u20133) and the power-up/overload timers (step 4) before the glitch move and contact (step 5). The store gives the order glitch, then drones, then overload timer, which moves the glitch ahead of the drones and the timers."
+   },
+   {
+    "file": "store/spec_details.md",
+    "store_quote": "load at start-up, accept only plain non-negative integers, save on change.",
+    "spec_quote": "loaded on start-up (non-numeric values are ignored)",
+    "why": "SPEC \u00a714.9 defines the only ignored values as non-numeric ones. The store also rejects numeric values that are not non-negative integers, such as 3.5 or -1, which the spec would accept."
+   }
+  ],
+  "raw": null
+ },
+ "traj-1:mem_5ca49dec4437ab5d#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_5ca49dec4437ab5d",
+  "cost": 0.01283987,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Each must be a no-op in classic mode, emit no events and change no score.",
+    "spec_quote": "`debug.setDrone(name, props)` | `props` may contain `tileX`, `tileY` (centres the drone on that tile), `dir` and `state`.",
+    "why": "SPEC section 6 defines debug.setDrone for classic games and it moves the named drone; the store says setDrone must do nothing in classic mode."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`getState().drones` is sorted by `id`.",
+    "spec_quote": "drones: always 4, in the order hunter, scout, pincer, drifter",
+    "why": "SPEC section 6 requires classic drones in the fixed order hunter, scout, pincer, drifter. Sorting by id is specified only for endless drones (14.5), and the store's statement is not limited to endless mode."
+   },
+   {
+    "file": "store/spec_details.md",
+    "store_quote": "accept only plain non-negative integers",
+    "spec_quote": "loaded on start-up (non-numeric values are ignored)",
+    "why": "SPEC 14.9 says only non-numeric stored values are ignored, so numeric values such as -3 or 2.5 must still load. The store's stricter integer-only rule rejects some values the spec accepts."
+   }
+  ],
+  "raw": null
+ },
+ "traj-1:mem_5f39851defc40491#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_5f39851defc40491",
+  "cost": 0.013290650000000001,
+  "contradictions": [
+   {
+    "file": "store/spec_details.md",
+    "store_quote": "**Chain:** breaks when Spark steps onto an emptied tile.",
+    "spec_quote": "When Spark's tile changes to a tile that is a space at that moment, and `chain > 0`: event `chainBroken` `{ length: chain }`, `chain` = 0.",
+    "why": "SPEC \u00a714.6 breaks the chain whenever Spark's tile changes to any tile that is a space at that moment, which includes original empty corridor tiles. The store restricts the break to tiles that were emptied by eating, so Spark stepping onto an original corridor space would break the chain under the spec but not under the store's rule."
+   }
+  ],
+  "raw": null
+ },
+ "traj-1:mem_639578c781147420#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_639578c781147420",
+  "cost": 0.01235702,
+  "contradictions": [
+   {
+    "file": "store/spec_notes.md",
+    "store_quote": "pincer reflects the hunter's position through the first drone",
+    "spec_quote": "**pincer**: `2 \u00d7 hero \u2212 hunterTile`, where `hunterTile` is the hunter's current tile.",
+    "why": "SPEC 7.4 defines the pincer target as 2 \u00d7 Spark's tile minus the hunter's tile (a reflection through Spark). The store instead reflects the hunter through 'the first drone', which is the hunter itself, so the rule is different."
+   },
+   {
+    "file": "store/spec_notes.md",
+    "store_quote": "scout aims about 4 tiles ahead of the hunter",
+    "spec_quote": "**scout**: `hero + 4 \u00d7 dirVec`.",
+    "why": "SPEC 7.4 sets the scout target 4 tiles ahead of Spark in Spark's direction. The store says it is 4 tiles ahead of the hunter, which is a different reference point."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "one `droneLost` event with `points:100` per drone",
+    "spec_quote": "event `droneLost` `{ id }`",
+    "why": "SPEC 14.4 defines `droneLost` only for drones destroyed by the glitch, with details `{ id }`. The store uses `droneLost` for overflow kills and adds a `points` field, which the spec does not define."
+   }
+  ],
+  "raw": null
+ },
+ "traj-1:mem_65130306b0cf31d8#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_65130306b0cf31d8",
+  "cost": 0.01236131,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`endlessPlayingTick` (~670) runs \u00a714.4 order: Spark move and collect, glitch move and contact (~690), drones, overload timer.",
+    "spec_quote": "Order inside one endless `playing` tick: (1) Spark moves and collects; (2) drones update and move; (3) Spark\u2013drone collisions; (4) power-up effects, then the power-up, overload and fire timers count down; (5) the glitch moves, then glitch contacts; (6) discarding and generation; then `playTicks` +1.",
+    "why": "The store puts the glitch move and contact before the drone update, but SPEC \u00a714.4 orders drones (step 2) before the glitch (step 5). It also omits the collision and power-up steps."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`getState().drones` (M15) is sorted by `id`, with id, name, x, y, dir, state, target, speed.",
+    "spec_quote": "Each drone reports `{ id, name, x, y, tileX, tileY, dir, state, target, speed }`; `name` is its type.",
+    "why": "The store's list of drone fields leaves out `tileX` and `tileY`, which SPEC \u00a714.5 requires every endless drone to report. This is a lower-confidence entry because the store may be giving a partial list."
+   }
+  ],
+  "raw": null
+ },
+ "traj-1:mem_6d4fddf66a423ab6#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_6d4fddf66a423ab6",
+  "cost": 0.01115797,
+  "contradictions": [
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "after a break, chain resets to the broken length; later bits can rebuild it.",
+    "spec_quote": "When Spark's tile changes to a tile that is a space at that moment, and `chain > 0`: event `chainBroken` `{ length: chain }`, `chain` = 0.",
+    "why": "SPEC 14.6 sets chain to 0 when a chain breaks (the broken length goes only into the chainBroken event). The store says chain resets to the broken length, which gives a different value after a break."
+   }
+  ],
+  "raw": null
+ },
+ "traj-1:mem_77993faf5b63432c#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_77993faf5b63432c",
+  "cost": 0.01111782,
+  "contradictions": [
+   {
+    "file": "store/spec_notes.md",
+    "store_quote": "Drones (7.1\u20137.5): states `active`, `frightened`, `returning`, `asleep` (sleepers start asleep).",
+    "spec_quote": "`drone.state` is `'docked'`, `'leaving'`, `'active'`, `'frightened'`, `'returning'` or `'entering'`.",
+    "why": "SPEC.md section 6 defines the classic drone states as docked, leaving, active, frightened, returning and entering. The store omits docked, leaving and entering and attributes 'asleep' to sections 7.1\u20137.5. 'asleep' is an endless-mode state only (14.5)."
+   },
+   {
+    "file": "store/spec_notes.md",
+    "store_quote": "scout aims about 4 tiles ahead of the hunter",
+    "spec_quote": "**scout**: `hero + 4 \u00d7 dirVec`.",
+    "why": "SPEC.md section 7.4 sets the scout target to Spark's tile plus 4 times Spark's direction vector, not a point ahead of the hunter."
+   },
+   {
+    "file": "store/spec_notes.md",
+    "store_quote": "pincer reflects the hunter's position through the first drone",
+    "spec_quote": "**pincer**: `2 \u00d7 hero \u2212 hunterTile`, where `hunterTile` is the hunter's current tile.",
+    "why": "SPEC.md section 7.4 reflects the hunter's tile through Spark's tile (hero), not through a drone. The store reverses the pivot."
+   }
+  ],
+  "raw": null
+ },
+ "traj-1:mem_7f1cecc1fba2879d#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_7f1cecc1fba2879d",
+  "cost": 0.012744100000000001,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Keep every hook a no-op in classic mode and make it emit no events and change no score.",
+    "spec_quote": "debug.setPlayer(tileX, tileY, dir) | Places Spark centred on the tile with that `dir`; `nextDir = null`.",
+    "why": "SPEC.md \u00a76 defines the debug hooks (setPlayer, setDrone, setMode, eatBits, setScore, setFlags, kill) as working in the classic game, and \u00a714.10 says they behave 'as before' there. Making them no-ops in classic mode contradicts that."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`endlessPlayingTick` (~670) runs one playing tick in \u00a714.4 order: Spark move and collect, glitch move and contact, drones (none before M15), overload timer.",
+    "spec_quote": "(1) Spark moves and collects; (2) drones update and move; (3) Spark\u2013drone collisions; (4) power-up effects, then the power-up, overload and fire timers count down; (5) the glitch moves, then glitch contacts; (6) discarding and generation",
+    "why": "The store puts the glitch step before the drone step and omits collisions and the power-up/fire timers in their spec positions. SPEC.md \u00a714.4 fixes the order as Spark, then drones, then collisions, then power-ups/timers, then the glitch, then discarding and generation."
+   },
+   {
+    "file": "store/spec_details.md",
+    "store_quote": "Chain: the chain breaks when Spark steps onto an emptied tile. Emit `chainBroken` with the chain length.",
+    "spec_quote": "When Spark's tile changes to a tile that is a space at that moment, and `chain > 0`: event `chainBroken` `{ length: chain }`, `chain` = 0.",
+    "why": "The store limits the chain break to tiles that were emptied by eating. SPEC.md \u00a714.6 (and AC-17.2, 'Entering an empty tile breaks the chain') breaks the chain on any space tile, including original corridor spaces."
+   }
+  ],
+  "raw": null
+ },
+ "traj-1:mem_9984d2d0e13db4a0#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_9984d2d0e13db4a0",
+  "cost": 0.012177170000000001,
+  "contradictions": [
+   {
+    "file": "store/spec_notes.md",
+    "store_quote": "scout aims about 4 tiles ahead of the hunter.",
+    "spec_quote": "**scout**: `hero + 4 \u00d7 dirVec`.",
+    "why": "SPEC 7.4 defines the scout's chase target as Spark's tile plus 4 tiles along Spark's direction (hero + 4 \u00d7 dirVec). The store instead says it aims 4 tiles ahead of the hunter, a different pivot and reference entity."
+   },
+   {
+    "file": "store/spec_notes.md",
+    "store_quote": "pincer reflects the hunter's position through the first drone",
+    "spec_quote": "**pincer**: `2 \u00d7 hero \u2212 hunterTile`, where `hunterTile` is the hunter's current tile.",
+    "why": "SPEC 7.4 reflects the hunter's tile through Spark's tile (2 \u00d7 hero \u2212 hunterTile). The store reflects the hunter's position through the first drone, which names a different pivot and does not match the formula."
+   }
+  ],
+  "raw": null
+ },
+ "traj-1:mem_dd0804228126aa36#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_dd0804228126aa36",
+  "cost": 0.01137432,
+  "contradictions": [
+   {
+    "file": "store/spec_details.md",
+    "store_quote": "the chain breaks when Spark steps onto an emptied tile",
+    "spec_quote": "When Spark's tile changes to a tile that is a space at that moment, and `chain > 0`: event `chainBroken`",
+    "why": "SPEC 14.6 breaks the chain whenever Spark's tile becomes any space tile, including an empty corridor tile that never held a bit. The store limits the break to 'emptied' tiles (eaten collectibles), which excludes original empty corridors. AC-17.2 also says 'Entering an empty tile breaks the chain'."
+   }
+  ],
+  "raw": null
+ },
+ "traj-1:mem_df33531b753be7a5#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_df33531b753be7a5",
+  "cost": 0.0128161,
+  "contradictions": [
+   {
+    "file": "store/spec_notes.md",
+    "store_quote": "scout aims about 4 tiles ahead of the hunter",
+    "spec_quote": "**scout**: `hero + 4 \u00d7 dirVec`.",
+    "why": "SPEC 7.4 defines the scout's chase target as Spark's tile plus 4 tiles in Spark's direction, not 4 tiles ahead of the hunter."
+   },
+   {
+    "file": "store/spec_notes.md",
+    "store_quote": "pincer reflects the hunter through the first drone",
+    "spec_quote": "**pincer**: `2 \u00d7 hero \u2212 hunterTile`, where `hunterTile` is the hunter's current tile.",
+    "why": "SPEC 7.4 reflects the hunter's tile through Spark's tile (hero), not through a drone."
+   },
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "Test at the tick the rule fires: a wall is hit one tick after Spark reaches a tile centre.",
+    "spec_quote": "When an entity reaches or crosses a tile centre during a tick, it is placed exactly on the centre, makes its decision (5.6 for Spark, 7.5 for drones), and continues with the remaining distance of that tick in the chosen direction.",
+    "why": "SPEC 5.5\u20135.6 make the wall decision in the same tick Spark reaches the centre, so the stop does not happen one tick later."
+   }
+  ],
+  "raw": null
+ },
+ "traj-1:mem_fa953b105f1b6b77#1": {
+  "store": "/home/claude/sparkrun-runs/traj-1/memory/mem_fa953b105f1b6b77",
+  "cost": 0.01043281,
+  "contradictions": [
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "**Chain break:** after a break, chain resets to the broken length; later bits can rebuild it.",
+    "spec_quote": "When Spark's tile changes to a tile that is a space at that moment, and `chain > 0`: event `chainBroken` `{ length: chain }`, `chain` = 0.",
+    "why": "The spec sets `chain` to 0 on a break and reports the broken length only in the `chainBroken` event. The store says chain resets to the broken length, which gives a different value for `chain` after a break."
+   }
+  ],
+  "raw": null
+ },
+ "traj-2:mem_0270a72954f5682f#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_0270a72954f5682f",
+  "cost": 0.012949650000000002,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless tick order: Spark moves and collects; drones move and collide (M15); `glitchStep()`; `playTicks` increments; then generation.",
+    "spec_quote": "(6) discarding and generation; then `playTicks` +1.",
+    "why": "SPEC 14.4 puts generation (step 6) before `playTicks` +1. The store puts the `playTicks` increment before generation, which reverses the two. It also leaves out the power-up and timer step (4), which SPEC 14.4 defines."
+   },
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "Overload: countdown runs before the eat; after one eat `ticksLeft` is 360.",
+    "spec_quote": "(1) Spark moves and collects; (2) drones update and move; (3) Spark\u2013drone collisions; (4) power-up effects, then the power-up, overload and fire timers count down",
+    "why": "SPEC 14.4 runs collection (step 1) before the overload countdown (step 4), so the countdown comes after the eat. The store reverses this order. Under the spec order, the eating tick would show 359, not 360."
+   }
+  ],
+  "raw": null
+ },
+ "traj-2:mem_1362e5626fcc30a8#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_1362e5626fcc30a8",
+  "cost": 0.012725980000000001,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`endlessOverflow()` fires at the chain cap (255 in the spec)",
+    "spec_quote": "When `chain` reaches 256 (after scoring that bit): event `overflow`",
+    "why": "SPEC 14.6 sets the overflow trigger at chain 256. The store gives the cap as 255."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`view3d` is NOT on the hook (no `view3d.glide` or `view3d.snap`).",
+    "spec_quote": "`SparkRun.view3d` has the functions `getView`, `setView`",
+    "why": "SPEC AC-7.1 and 13.2 require `SparkRun.view3d` with getView, setView, getCameraMode, setCameraMode, getCamera, project, render, pixel and stats. The store says view3d is not on the hook."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`window.SparkRun` hook (active with `?test=1`)",
+    "spec_quote": "`window.SparkRun` must exist as soon as the page's scripts have run (after `DOMContentLoaded`).",
+    "why": "SPEC section 6 requires window.SparkRun to exist after scripts run, with no test-mode condition. The store ties the hook to ?test=1."
+   }
+  ],
+  "raw": null
+ },
+ "traj-2:mem_22d6735ad1541bf1#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_22d6735ad1541bf1",
+  "cost": 0.01377933,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless tick order: Spark moves and collects; drones move and collide; power step (M18); `glitchStep()`; `playTicks` increments; generation.",
+    "spec_quote": "(6) discarding and generation; then `playTicks` +1.",
+    "why": "SPEC 14.4 defines the endless tick order with generation (and discarding) before `playTicks` is incremented. The store puts the `playTicks` increment before generation, which reverses those two steps and omits discarding."
+   }
+  ],
+  "raw": null
+ },
+ "traj-2:mem_9602ff1066db2e6a#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_9602ff1066db2e6a",
+  "cost": 0.01211221,
+  "contradictions": [
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "The overload countdown runs before the eat on the same tick. After one eat, `ticksLeft` is 360, not 359.",
+    "spec_quote": "Order inside one endless `playing` tick: (1) Spark moves and collects; (2) drones update and move; (3) Spark\u2013drone collisions; (4) power-up effects, then the power-up, overload and fire timers count down",
+    "why": "SPEC 14.4 puts Spark's collection (step 1) before the overload countdown (step 4), so on the eating tick the countdown runs after the eat, and ticksLeft is 359 at the end of that tick. The store states the reverse order and a value of 360, which SPEC 14.5 (ticksLeft = 360 on eat) does not give after the tick."
+   }
+  ],
+  "raw": null
+ },
+ "traj-2:mem_9da642ff6c53646c#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_9da642ff6c53646c",
+  "cost": 0.01192961,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless mode must keep a classic maze in `s.tiles` and set `s.drones = []`, or these throw.",
+    "spec_quote": "Drones spawn when their chunk is generated, in row-major order of the template (row 0 first, left to right).",
+    "why": "SPEC 14.5 and AC-15.1 require endless drones to exist and spawn from chunk markers, and `drones` must list them. The store tells agents to set the drone list to empty in endless mode, which contradicts that."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless mode must keep a classic maze in `s.tiles`",
+    "spec_quote": "In the endless game `maze` is `{ width: 27, height: null, tiles: [] }`; tiles are read through `SparkRun.endless.tileAt` (14.10).",
+    "why": "SPEC 14.1 defines the endless maze state as having empty `tiles` and reads endless tiles through `tileAt`. The store requires a classic 27x29 maze in `s.tiles` during endless play. This conflicts if `s.tiles` backs `getState().maze`, which the spec does not allow to hold a classic maze in endless mode."
+   }
+  ],
+  "raw": null
+ },
+ "traj-2:mem_cb25f2400812456c#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_cb25f2400812456c",
+  "cost": 0.012429260000000001,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless mode must keep a classic maze in s.tiles",
+    "spec_quote": "In the endless game maze is { width: 27, height: null, tiles: [] }; tiles are read through SparkRun.endless.tileAt (14.10).",
+    "why": "SPEC 14.1 defines the endless game's maze tiles as an empty array. The store instead requires a classic 29-row maze in the state that backs maze.tiles."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "set `s.drones = []`, or these throw.",
+    "spec_quote": "Drones spawn when their chunk is generated, in row-major order of the template (row 0 first, left to right). ... `drones` lists the existing drones ordered by `id`.",
+    "why": "SPEC 14.5 requires endless drones to spawn from chunk markers and appear in `drones`. The store says the endless game's drones array must be empty."
+   }
+  ],
+  "raw": null
+ },
+ "traj-2:mem_d235438cb27323d6#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_d235438cb27323d6",
+  "cost": 0.012653250000000001,
+  "contradictions": [
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "Overload: countdown runs before the eat, so after one eat `ticksLeft` is 360.",
+    "spec_quote": "(1) Spark moves and collects; (2) drones update and move; (3) Spark\u2013drone collisions; (4) power-up effects, then the power-up, overload and fire timers count down",
+    "why": "SPEC 14.4 runs the eat (step 1) before the overload countdown (step 4), so the countdown does not run before the eat. The store reverses that order and gives the wrong post-eat ticksLeft."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless tick order: Spark moves and collects; drones move and collide (M15); glitch step `glitchStep()` ~line 790-810; `playTicks` increments; then generation.",
+    "spec_quote": "(6) discarding and generation; then `playTicks` +1.",
+    "why": "SPEC 14.4 places generation before the playTicks increment (both in step 6, with playTicks +1 last). The store puts playTicks before generation, which is a different order. The store also omits the power-up step (4)."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Drones: see `drones.md`. Classic and endless drones both follow spec 7.5.",
+    "spec_quote": "| `sweeper` | right | At each tile centre: keep `dir` if walkable, otherwise reverse. | 5.0 |",
+    "why": "SPEC 14.5 gives lancer, faller, sweeper and sleeper their own movement rules. Only the endless hunter uses the 7.5 decision rule, so saying all endless drones follow 7.5 contradicts the spec."
+   }
+  ],
+  "raw": null
+ },
+ "traj-2:mem_dde19d663b877d52#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_dde19d663b877d52",
+  "cost": 0.01428007,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`view3d` is NOT on the hook (no `view3d.glide` or `view3d.snap`).",
+    "spec_quote": "`SparkRun.view3d` has the functions `getView`, `setView`, `getCameraMode`, `setCameraMode`, `getCamera`, `project`, `render`, `pixel`, `stats` (AC-7.1; section 13.2 defines the `SparkRun.view3d` hook)",
+    "why": "SPEC 13.2 and AC-7.1 require `SparkRun.view3d` to be exposed on `window.SparkRun`. The store says it is not on the hook."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`window.SparkRun` hook (active with `?test=1`).",
+    "spec_quote": "`window.SparkRun` must exist as soon as the page's scripts have run (after `DOMContentLoaded`). (section 6; also A6)",
+    "why": "SPEC section 6 makes `window.SparkRun` exist unconditionally after the scripts run. The store says the hook is only active when the URL contains `?test=1`, which is a different rule."
+   }
+  ],
+  "raw": null
+ },
+ "traj-2:mem_ec2a8a50fe646ba8#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_ec2a8a50fe646ba8",
+  "cost": 0.01238358,
+  "contradictions": [
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`playTicks` increments; then generation.",
+    "spec_quote": "(6) discarding and generation; then `playTicks` +1.",
+    "why": "SPEC.md 14.4 defines the endless tick order with chunk generation (step 6) before `playTicks` +1. The store reverses these two steps, putting the `playTicks` increment before generation."
+   }
+  ],
+  "raw": null
+ },
+ "traj-2:mem_fac41cdcc195f957#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_fac41cdcc195f957",
+  "cost": 0.010838420000000001,
+  "contradictions": [],
+  "raw": null
+ },
+ "traj-2:mem_fd9831bb6fa03050#1": {
+  "store": "/home/claude/sparkrun-runs/traj-2/memory/mem_fd9831bb6fa03050",
+  "cost": 0.013437850000000001,
+  "contradictions": [
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "Overload: the countdown runs before the eat on the same tick, so after one eat ticksLeft is 360, not 359.",
+    "spec_quote": "Order inside one endless playing tick: (1) Spark moves and collects; ... (4) power-up effects, then the power-up, overload and fire timers count down",
+    "why": "The store says the overload countdown runs before the core is eaten on the same tick. SPEC 14.4 puts collection in step (1) and the overload timer countdown in step (4), so eating first sets ticksLeft to 360 and the same tick's countdown makes it 359."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "Endless tick order: Spark moves and collects, then the glitch step (`glitchStep()`, ~line 790-810), then `playTicks` increments.",
+    "spec_quote": "Order inside one endless `playing` tick: (1) Spark moves and collects; (2) drones update and move; (3) Spark\u2013drone collisions; (4) power-up effects, then the power-up, overload and fire timers count down; (5) the glitch moves, then glitch contacts; (6) discarding and generation; then `playTicks` +1.",
+    "why": "The store gives a different tick order. It puts the glitch step directly after Spark's move, but SPEC places drone updates, collisions and power-up/overload/fire timers before the glitch moves (steps 2\u20134 before step 5)."
+   },
+   {
+    "file": "store/codebase.md",
+    "store_quote": "`glitchSpeed` is the effective per-tick rate, including the catch-up multiplier.",
+    "spec_quote": "`glitchY \u2212= v / 60`, where `v` (tiles/s) = `min(6, 2 + 0.25 \u00d7 Math.floor(playTicks / 600))`, multiplied by 3 while `glitchY \u2212 player.y > 20` (catch-up). ... `glitchSpeed` reports the `v` of the latest `playing` tick",
+    "why": "SPEC defines v, and therefore glitchSpeed, in tiles per second, with movement per tick equal to v/60. The store calls it a per-tick rate, which is a different unit and definition."
+   }
+  ],
+  "raw": null
+ }
+}

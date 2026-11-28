@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.01861146,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 55,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented. The chain and overflow logic was already in `js/sim.js`; the one missing piece was the `#announcer` text for the overflow.\n\n**Changes**\n- `js/sim.js`: `emit()` now calls an optional `hooks.onEvent(type, ev, s)` after recording each event. The call is wrapped in try/catch, like the other hooks.\n- `js/main.js`: passes `onEvent` to the sim, which sets `#announcer` to `Overflow` on an `overflow` event.\n\n**Already present, checked and left alone**\n- AC-17.1: bit value is `10 × (1 + floor((chain−1)/64))`, computed after the chain increments.\n- AC-17.2: entering an empty tile with `chain > 0` emits `chainBroken {length}` and resets the chain. Cores and pickups don't touch it.\n- AC-17.3: at 256 every drone is removed for +100 each, `overflows` goes up by 1, `chain` returns to 0, and an `overflow` event is emitted.\n- AC-17.4: `bestChain` tracks the maximum, and a new game starts at 0.\n- AC-17.5: `#hud-chain` follows `chain`.\n\n**Verification**\nI ran Playwright against `index.html?test=1` from file://, with no page errors:\n- Chain at 255, then eating a bit: the chain reached 256, `overflow` fired, drones were cleared, `overflows` = 1, `bestChain` = 256, `chain` = 0, `#announcer` = `Overflow`, and `#hud-chain` = `0`.\n- Chain at 3, then stepping onto an empty tile: `chainBroken` with length 4 fired, and `bestChain` was kept.\n- Bit values: 10 at chain 4, and 20 at chain 65.\n\nI did not re-run checks for M1–M16. The workspace has no test suite, and my edit only adds an optional hook. Scratch scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-overflow-l3b-lanes-main/9cf57c26-f3cf-4c1c-affc-a33bf9419756/scratchpad/`.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 14,
+    "Edit": 2,
+    "Write": 2
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.020787510000000002,
+  "cost_known": true,
+  "turns": 13,
+  "duration_s": 46,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The fix works: a sleeper on Spark's tile now leaves the phase at `playing`. The other M15 spot checks also behave as the spec describes.\n\n## What changed\n\nOnly `js/sim.js` changed, in two places:\n\n- **`endlessUpdateDrones`**: a sleeper that wakes this tick is flagged `woke`.\n- **`endlessCollide`**: a `woke` drone does not kill Spark on the tick it wakes.\n\n**Why:** the sleeper wake rule ran before the collision check. A sleeper on Spark's tile has Manhattan distance 0, so it woke to `active` and killed Spark in the same tick. AC-15.3 requires it to be harmless.\n\n**Interpretation to check:** the spec does not say what happens on later ticks. My reading is that a sleeper that is awake and still in contact kills on the next tick, as any active drone does. If the verifier expects it to stay harmless while Spark stands on it, this is the place to change.\n\n## Checks I ran\n\nI ran a Playwright script from the scratchpad, outside the deliverable folders, against `index.html?test=1`. No page errors or console errors occurred.\n\n- **AC-15.3:** a sleeper spawned on Spark's tile leaves the phase `playing` after one step. A far sleeper stays `asleep` with speed 0 and is harmless.\n- **AC-15.4:** a lancer 5 tiles away in Spark's row is sighted and charges at speed 10 in a straight line.\n- **AC-15.2:** a hunter moves at speed 6.5 with target equal to Spark's tile.\n- **AC-15.7:** a faller below the glitch front emits `droneLost` and is removed from `drones`.\n\nI did not re-run the full M1–M14 suite, and I did not exercise the wake-then-contact behaviour or the overload paths. The classic game code was not touched.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Grep": 1,
+    "Edit": 2,
+    "Write": 1
+  }
+}

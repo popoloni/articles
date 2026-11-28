@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.45198596999999996,
+  "cost_known": true,
+  "turns": 55,
+  "duration_s": 548,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented. My own Playwright checks pass for every M18 criterion, and the earlier endless and classic checks still pass. Acceptance is for the independent verifier to decide.\n\n**What changed**\n\n- **`js/sim.js`**\n  - Pickups get types at chunk generation: the k-th `P` of chunk j holds `loadout[(j+k)%3]`. The loadout falls back to `['laser','freeze','bomb']` when it is missing, malformed or has duplicates.\n  - Collecting a pickup activates the power for 360 ticks and emits `powerup`. With a power already active it is a big bit: +60 ticks up to 600, +50 score, +1 chain, `bigBit` event.\n  - Each playing tick runs the power effects, then counts the timer down, and emits `powerEnd` at zero.\n  - Laser beam: up to 12 walkable tiles in Spark's direction; drones in it are destroyed (`zapped`, +100).\n  - Freeze multiplies drone speed by 0.25.\n  - Bomb: contact with an active drone explodes it instead of killing Spark. Explosion radius is Chebyshev 4 (`blast`). It also explodes when its timer runs out.\n  - Stealth: no death on contact; hunters aim 4 tiles ahead of their own direction.\n  - Fire: the tile Spark leaves burns for 120 ticks. Drones on burning tiles are destroyed (`burned`), and so are active drones that touch Spark.\n  - Magnet eats bits within Manhattan distance 3 every tick, in row-major order.\n  - `getState().endless` now reports `pickups`, `beam` and `fire`. `debug.givePower(type)` is added.\n- **`js/view3d.js`**: pickups drawn at `(x, 0.3, y)` in their type colours.\n- **`js/render.js`**: 2D pickup rings use the same colours.\n- **`js/main.js`**: announces the power name (e.g. `Fire`) on `powerup`.\n\n**Choices where the spec was silent**\n\n- Magnet eats only bits (`.`), not cores, so it never starts an overload.\n- Collecting a pickup does not change `bitsEaten`.\n- `givePower` with a power already active only extends its timer; it adds no score or chain.\n- Pickup collection plays the existing `bonus` sound. Fire contact kills emit `burned`.\n- Whil",
+  "permission_denials": 5,
+  "tool_calls": {
+    "Bash": 17,
+    "Read": 8,
+    "Edit": 23,
+    "Grep": 2,
+    "Write": 4
+  }
+}

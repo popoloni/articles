@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.020427740000000003,
+  "cost_known": true,
+  "turns": 22,
+  "duration_s": 57,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I fixed the AC-15.3 failure, but I only checked it with a quick script, not the full suite of earlier criteria.\n\n**Change (`js/sim.js`, endless drone collisions):** A sleeper that was asleep at the start of a tick is now harmless for that tick's contacts. Before, the wake check (14.5) ran first and turned a sleeper placed on Spark's tile active, so it killed Spark in the same tick. Now it wakes but doesn't kill that tick. The `wasAsleep` flag is set in `endlessUpdateDrones` and checked in `endlessCollide`. Classic-mode collisions are untouched.\n\n**Checks run in Chromium (`file://` with `?test=1`):**\n- Asleep sleeper on Spark's tile, one tick: phase `playing`.\n- Asleep sleeper 19 tiles away: stays `asleep`.\n- Asleep sleeper at Manhattan distance 6: becomes `active`.\n\n**Not verified:**\n- The sleep-again-beyond-12 rule and the other M15 criteria (AC-15.1, 15.2, 15.4–15.7) and the earlier milestones. The code for them already exists, and I didn't re-test them.\n- The spec leaves one ambiguity: a sleeper that wakes onto Spark is harmless on that first tick and kills from the next tick if contact continues. If the verifier expects an immediate kill on a sleeper that was asleep at tick start, this choice will need revisiting.\n\nI didn't modify SPEC.md, and no external URLs were added. My scratch script lives in the session scratchpad, outside the deliverable folders.",
+  "permission_denials": 6,
+  "tool_calls": {
+    "Bash": 13,
+    "Grep": 1,
+    "Edit": 4,
+    "Write": 3
+  }
+}

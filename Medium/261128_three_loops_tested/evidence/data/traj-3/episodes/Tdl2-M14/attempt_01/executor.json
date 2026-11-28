@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.03501038,
+  "cost_known": true,
+  "turns": 24,
+  "duration_s": 118,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is implemented: all six acceptance criteria pass in my checks. I didn't run the full M1–M13 regression because no suite exists in the workspace. I only smoke-tested classic mode, so earlier criteria are unverified beyond that.\n\n**Changes**\n\n- **`js/sim.js`**\n  - Rows south of the glitch front are now deleted from the grid, not just hidden. A later `setGlitch` can't bring them back (14.4).\n  - Drones the glitch reaches are removed with a `droneLost` event (14.4).\n  - Glitch movement, speed schedule, glitch-contact death, freezing and `setGlitch` already matched the spec, so I left them unchanged.\n- **`js/main.js`**\n  - `bestDistance` is loaded from `sparkrun.bestDistance` at startup and saved on `gameOver` (14.9).\n\n**Checks**\n\n- A Node script loads `sim.js` directly and runs 31 checks covering AC-14.1 to 14.6, the `droneLost` rule and a classic smoke test. All pass.\n- A headless Chromium run of `index.html?test=1` over file:// reports no console or page errors. The start values, 60-tick movement, freeze and kill, and classic reset all behave as expected in the page.\n- Both scripts are in the scratchpad, outside `js/` and `css/`: `/tmp/claude-0/-home-claude-sparkrun-runs-traj-3-lanes-T-dl-2/2e006752-e67e-4399-be16-7489f06c2fc3/scratchpad/m14check.js` and `.../scratchpad/pwcheck.js`.\n\nI did not change `SPEC.md`, `index.html` or `css/`. The 2D and 3D glitch rendering from 14.8 is not implemented; it isn't part of the M14 criteria.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 13,
+    "Read": 2,
+    "Edit": 6,
+    "Write": 2
+  }
+}

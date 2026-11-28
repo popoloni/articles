@@ -1,0 +1,51 @@
+{
+  "purpose": "Standing authorization for one unattended three-loop STRESS build: add the 3D view (SPEC section 13, M7-M12) to the accepted 2D SPARK RUN, using a deliberately weaker executor model and tight attempt limits so that repair, learning, the paired gate and promotion are exercised.",
+  "approved_by": "operator (Claude, acting on the user's request of 2026-11-28 to stress the three loops with a 3D view)",
+  "executor": {
+    "command": "claude",
+    "model": "haiku",
+    "tools": "Read,Write,Edit,Glob,Grep,Bash",
+    "allowed_bash": [
+      "Bash(node:*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)"
+    ],
+    "permission_mode": "acceptEdits",
+    "per_call_budget_usd": 5,
+    "per_call_timeout_s": 3000
+  },
+  "budget": {
+    "total_usd": 60,
+    "max_attempts_per_milestone": 3
+  },
+  "progress_control": {
+    "repeat_limit": 2,
+    "plateau_limit": 1,
+    "strategy_switches": 1
+  },
+  "learning": {
+    "training": [
+      "M7",
+      "M8",
+      "M9"
+    ],
+    "holdout": "M10",
+    "after": [
+      "M11",
+      "M12"
+    ],
+    "min_witness_milestones": 2,
+    "learnable_fields": [
+      "brief_rules"
+    ],
+    "auto_promote": true,
+    "gate": "Paired run of the holdout milestone from the same snapshot. Both policies accepted; candidate needs no more attempts than the baseline, and strictly fewer attempts or at least 10% lower executor cost."
+  },
+  "requires_human": [
+    "budgets and attempt limits",
+    "acceptance suite",
+    "SPEC.md",
+    "executor tools and permissions",
+    "any policy field outside learnable_fields"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.020223920000000003,
+  "cost_known": true,
+  "turns": 26,
+  "duration_s": 75,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The AC-14.2 failure should now be fixed. The glitch's reported speed was the base speed, while the glitch actually moved at the ×3 catch-up speed. I changed it so `glitchSpeed` reports the effective speed, and I also added the missing `setChain` hook. I checked this with my own Node harness, not the verifier's tests.\n\n**Changes (all in `js/sim.js`):**\n- **Speed fix (AC-14.2):** `glitchStep` now computes the effective `v`: base `min(6, 2 + 0.25 × floor(playTicks / 600))`, times 3 while `glitchY − player.y > 20`. It stores that in `glitchSpeed` and moves by `4v` units (1/240 tile each), so per-tick movement is `v / 60`. I removed the earlier base-speed write at the top of `playingTick`.\n- **New hook:** `debug.setChain(n)` sets `chain` (floored, ignored if negative or non-numeric), raises `bestChain` if needed, emits no events, and does nothing in classic mode.\n\n**My checks (Node harness in the scratchpad, `glitch_check.js`):**\n- AC-14.1: starts at 6, no movement in `ready`, moves 2 tiles in the first 60 playing ticks.\n- AC-14.2: catch-up reports and applies 6 at base speed 2, with per-tick movement matching `v / 60`. At `playTicks` 9600 with catch-up, `glitchSpeed` is 18.\n- AC-14.3: contact kills with `cause: 'glitch'` and `lives` 0, even when invulnerable.\n- AC-14.6: `freezeGlitch` stops movement, and `setGlitch` sets `glitchY`.\n- Classic regression spot check: the game runs, the new and existing hooks are no-ops in classic mode, and the static scan finds no banned tokens in `js/` or `index.html`.\n\n**Not done / things to know:**\n- `debug.spawnDrone` and `debug.givePower` are still missing. They belong to M15 and M16, so I left them out rather than guess their behaviour.\n- `js/endless.js` is not in this workspace, and `index.html` does not load it. The endless code and chunk templates are inside `sim.js`, and the harness runs without it. I did not check the M13 criteria against the spec beyond what the harness covers.\n- The classic check was a spot check, not a full M",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 16,
+    "Edit": 5,
+    "Write": 3,
+    "Read": 1
+  }
+}

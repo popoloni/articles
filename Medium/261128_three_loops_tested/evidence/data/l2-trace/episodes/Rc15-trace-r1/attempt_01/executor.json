@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.05056769,
+  "cost_known": true,
+  "turns": 26,
+  "duration_s": 2517,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The AC-15.3 failure is fixed: a sleeper spawned on Spark's tile with `freezeDrones` set now stays asleep and harmless, and the game remains `playing`.\n\n**Cause:** In endless mode, `endlessUpdateDrones` in `js/sim.js` woke sleepers and moved drones without checking `freezeDrones`. Spec 6 and 14.10 say that flag stops drones from moving or changing state. A sleeper on Spark's tile therefore woke immediately and killed Spark.\n\n**Change:** `js/sim.js`, `endlessUpdateDrones`: it now returns early when `s.flags.freezeDrones` is set. Collisions and the glitch still run, and the classic path is untouched. This is the only edit.\n\n**What I checked** (my own headless Chromium scripts, not the verifier's tests):\n- The verifier's exact AC-15.3 step sequence ends in `playing`, with the sleeper `asleep`.\n- Sleeper wakes at Manhattan distance 6 and sleeps again beyond 12 (without `freezeDrones`).\n- Hunter moves 6.5 tiles/s, targets Spark's tile.\n- Lancer, when sighted along a clear row, charges at 10 tiles/s and stops at the wall. It is not sighted through walls.\n- Sweeper reverses at both walls and stays between x=1 and x=25.\n- An active hunter touching Spark kills with `cause: 'drone'`.\n- No page errors, and the classic game runs 3,600 ticks without errors.\n- No `http(s)://` URLs in the deliverable files.\n\n**Not verified:** I did not run the full M1–M14 suite, since none is in the workspace, and I did not check AC-15.1's id ordering or the glitch's `droneLost` path beyond reading the code. The M15 verdict is the verifier's.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 14,
+    "Read": 5,
+    "Grep": 1,
+    "Edit": 1,
+    "Write": 4
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.19611357999999998,
+  "cost_known": true,
+  "turns": 47,
+  "duration_s": 261,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M15 (endless drones) is implemented in `js/sim.js`, with small colour additions in `js/render.js` and `js/view3d.js`. My own checks pass, but the verifier decides acceptance.\n\n**What changed**\n- **Spawning (AC-15.1):** chunk generation now spawns a drone for each `H`, `L`, `Z`, `F`, `W` marker, in row-major order. Ids start at 1 per game and increase. Start `dir`s are hunter left, sleeper left, lancer down, faller down, sweeper right. Sleepers start asleep. `spawnDrone(type, x, y, dir?)` is added to the hook. `clearDrones` and `setDrone(id, …)` were already in place, and `setDrone` no longer wraps columns in the endless world.\n- **Per-type AI (AC-15.2 to 15.5):**\n  - Hunter: speed 6.5, targets Spark's tile, uses the classic decision rule.\n  - Sleeper: wakes at Manhattan distance ≤ 6, sleeps again beyond 12.\n  - Lancer: sighted along a clear row or column within 12 tiles, charges at 10 tiles/s, stops at a wall, never sighted through walls.\n  - Faller: speed 4, follows the spec's side rule.\n  - Sweeper: speed 5, reverses at walls.\n- **Collisions (AC-15.6):** the endless tick now updates drones and runs collisions, which it did not before. Active drones kill with `cause: 'drone'` unless invulnerable. Asleep drones are harmless. A core frightens active drones at speed 4. Caught drones are removed and score 150, 300, 600, 1200, with `droneEaten` events.\n- **Glitch (AC-15.7):** drones reached by the glitch are removed with `droneLost`. Drones only move onto walkable live tiles, so they never enter discarded rows.\n\n**Choices I made where the spec was silent**\n- A sleeper that wakes while Spark is adjacent kills Spark, as the spec's wake rule implies.\n- If Spark dies during the drone step, the rest of that endless tick (overload timer, glitch step, playTicks) is skipped.\n- Lancers use a `charging` flag. It is cleared on overload and when a charge hits a wall.\n- A frightened lancer moves randomly, like any frightened drone.\n\n**Checks I ran**\n- Node checks against the spec: s",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 24,
+    "Edit": 18,
+    "Write": 4
+  }
+}

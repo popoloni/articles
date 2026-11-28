@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.017508520000000003,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 72,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I made no code changes for M14. The catch-up logic already matches SPEC §14.4, and I measured it directly in Chromium.\n\nThe failing verifier result is `expected 18, got 6` for AC-14.2. The spec gives 6 tiles/s for catch-up at the start of the game, because base speed is 2 and catch-up is ×3. 18 tiles/s is only reached once the base speed hits its cap of 6, which takes 9600 `playing` ticks. My runs at both points:\n\n- **Fresh game (`playTicks` 0), glitch placed 30 tiles behind Spark:** the glitch moved 6 tiles/s (`glitchSpeed` 2). Spec-correct.\n- **After 9600 `playing` ticks, glitch placed 30 tiles behind Spark:** the glitch moved 18 tiles/s (`glitchSpeed` 6). Spec-correct.\n\nSo the 6-vs-18 mismatch most likely comes from the verifier's test state, not the code. Two possibilities: it measured at a different `playTicks` than it assumed, or it counted ticks in a way that didn't advance `playTicks`. I can't see its test, so I can't confirm which.\n\nThe implementation is in `js/sim.js` lines 820–830 (`endlessGlitchStep`). The rate is `v × 3` when `glitchY − player.y > 20`, with `v = min(6, 2 + 0.25 × floor(playTicks / 600))`. Also confirmed: `glitchY` moves 2 tiles in the first 60 `playing` ticks (AC-14.1).\n\nIf the verifier's expectation of 18 applies at the start of a game, the spec and the verifier disagree, and that needs a decision from the spec owner. If you can share the verifier's exact sequence of hook calls (or its `playTicks` at the measurement point), I can check that specific path.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 15,
+    "Write": 2,
+    "Edit": 1
+  }
+}

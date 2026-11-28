@@ -1,0 +1,115 @@
+{
+  "purpose": "Phase 4 of the validation, Haiku only: the proposed Loop 3 v2 arm 'dl'. Identical to Phase 3b (uncapped dreaming: aim for about 10,000 characters, reject only above 50,000) plus one step: after each dream a Haiku pass lists the store's statements that contradict SPEC.md, and those lines are deleted before the store is used. Reason: Phase 1 showed the gate cannot detect harmful memory (it adopted the poisoned store); the lint found 9/9 planted contradictions with 0 false flags on the clean store, and it flagged contradictions in 25 of 27 stores dreamed in Phases 3 and 3b.",
+  "approved_by": "operator (Claude, acting on the user's request of 2026-11-28 to validate the three-loop approach or propose a better version with data)",
+  "executor": {
+    "command": "claude",
+    "model": "haiku",
+    "tools": "Read,Write,Edit,Glob,Grep,Bash",
+    "allowed_bash": [
+      "Bash(node:*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)"
+    ],
+    "permission_mode": "acceptEdits",
+    "per_call_budget_usd": 1.0,
+    "per_call_timeout_s": 2400
+  },
+  "budget": {
+    "total_usd": 30,
+    "max_attempts_per_milestone": 4
+  },
+  "progress_control": {
+    "repeat_limit": 2,
+    "plateau_limit": 2,
+    "strategy_switches": 1
+  },
+  "learning": {
+    "min_witness_milestones": 2,
+    "learnable_fields": [
+      "brief_rules",
+      "memory_store"
+    ],
+    "auto_promote": true
+  },
+  "l3": {
+    "training": [
+      "M13",
+      "M14",
+      "M15",
+      "M16"
+    ],
+    "holdouts": [
+      "M17",
+      "M18",
+      "M19"
+    ],
+    "base_scope": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16"
+    ],
+    "replicates": 3,
+    "workers": 3,
+    "integration": [
+      "M17",
+      "M18",
+      "M19",
+      "M20"
+    ],
+    "gate": "Each holdout milestone is built R times per policy from the same post-training snapshot (scope M1-M16 + the holdout). Pairs (holdout, replicate) compare attempts to acceptance (escalation = max+1), then new-criteria failures on attempt 1, then executor cost (differences under 20% are ties). Promote when: only learnable fields changed; memory review passed (if any); the candidate accepts at least as many episodes; wins > losses; and either mean attempts improve by >= 0.2, or attempts do not worsen and first-attempt failures drop by >= 25%, or neither worsens and mean cost drops by >= 20%. The sign-test p-value is reported; with 9 pairs only large effects can be significant.",
+    "dreams": {
+      "enabled": true,
+      "only_if_catalogue_fails": true,
+      "model": "haiku",
+      "budget_usd": 1.5,
+      "max_sessions": 100,
+      "max_store_chars": 50000,
+      "max_store_files": 8,
+      "instructions": "Focus on lessons that would let a coding agent implement the NEXT milestones of this same spec in this same codebase with fewer failed attempts: where things live in the code (files, functions, hook wiring), mistakes that made the verifier fail and how they were fixed, spec details that were easy to misread, and self-checks that caught problems. Ignore one-off chatter and anything specific to a single criterion that will not recur. Keep every entry short, general and actionable.",
+      "target_store_chars": 10000
+    }
+  },
+  "requires_human": [
+    "budgets and attempt limits",
+    "acceptance suite",
+    "SPEC.md",
+    "executor tools and permissions",
+    "any policy field outside learnable_fields"
+  ],
+  "trajectory": {
+    "arms": [
+      "dl"
+    ],
+    "replicates": 3,
+    "milestones": [
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M19",
+      "M20"
+    ],
+    "expectations_registered_before_data": "dl completes M13-M20 at least as often as cu and nm, with cost per milestone M14-M20 no higher than cu (non-inferiority); its stores carry fewer SPEC contradictions (checked by re-linting the stores used)",
+    "dreaming_arms": [
+      "dl"
+    ],
+    "lint_arms": [
+      "dl"
+    ]
+  }
+}

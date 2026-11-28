@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.025881329999999994,
+  "cost_known": true,
+  "turns": 21,
+  "duration_s": 69,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is fixed in `js/sim.js`: the verifier's failing case now reports 18.\n\n**The change:** `glitchSpeed` used to report the base speed `v` and ignored the ×3 catch-up. There is now a helper `glitchEffectiveSpeed(e)` that returns `3v` while `glitchY − player.y > 20` and `v` otherwise. Both the reported value and the glitch's movement use it, so the reported speed matches the actual movement. The movement maths is unchanged, since `4 × 3v` equals the old `12v` travel units.\n\n**Checked in headless Chromium with `?test=1`:**\n- **AC-14.1:** the glitch starts at 6 with speed 2, does not move in `ready`, and moves 2 tiles in the first 60 playing ticks.\n- **AC-14.2:** with the glitch at 6 and Spark 30 rows north after 9,600 playing ticks, `glitchSpeed` is 18. The base speed reaches 2.25 by 600 ticks and is capped at 6.\n- **AC-14.6:** `freezeGlitch` holds `glitchY` at 6 and `setGlitch(-5)` sets it.\n- No page errors or console errors.\n\nI did not re-run the classic-mode criteria (M1–M13) or the full 20,000-tick soak. The edit only touches the endless glitch code path.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 10,
+    "Read": 3,
+    "Grep": 1,
+    "Edit": 3,
+    "Write": 3
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "key": "Tnm3-M14",
+  "milestone": "M14",
+  "lane": "T-nm-3",
+  "policy": "nm3c1",
+  "policy_sha": "b0a4f7c2e2d388c638f931d61f7bc152483910cadd19900528fb7abbb410879f",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14"
+  ],
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 1,
+  "best_passed": 129,
+  "cost_usd": 0.0684,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 129,
+      "total": 129,
+      "improved": true,
+      "new_failing": 0,
+      "turns": 26,
+      "duration_s": 140,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.06836676,
+      "evidence_sha": "f12cbddec63722d2646eb30486917a366ba9c406ed1faeca9481fda15b2f79c1"
+    }
+  ]
+}

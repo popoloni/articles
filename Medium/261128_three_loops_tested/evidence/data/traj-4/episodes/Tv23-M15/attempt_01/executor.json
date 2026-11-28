@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.28801313,
+  "cost_known": true,
+  "turns": 42,
+  "duration_s": 330,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M15 (endless drones) is implemented. My own checks pass, but the independent verifier decides acceptance.\n\n**What changed** (all in `js/sim.js`; no other files touched, SPEC.md not modified):\n- **Spawning (AC-15.1):** generating a chunk spawns a drone at each `H`/`L`/`Z`/`F`/`W` marker, row 0 first, left to right. Ids start at 1 and increase per game. Start states and dirs follow the table in 14.5 (sleeper starts `asleep`). `drones` stays ordered by id.\n- **Hook:** `debug.spawnDrone(type, tileX, tileY, dir?)` returns the new id. `clearDrones()` existed already. `debug.setDrone(id, props)` now dispatches on id in endless mode and keeps the name lookup for classic. `getState().drones` gains `id` in endless mode.\n- **AI:** hunter (6.5, targets Spark via the 7.5 rule); sleeper (wakes at Manhattan ≤ 6, sleeps beyond 12); lancer (sighted along a clear row or column within 12, charges at 10 tiles/s, stops at a wall); faller (4, prefers down, side rule); sweeper (5, reverses at walls).\n- **Rules (AC-15.6):** an active drone kills with `cause: 'drone'`, `invulnerable` protects, asleep drones are harmless. A core frightens active drones (speed 4). A caught drone is removed with `droneEaten {id}` and scores 150/300/600/1200.\n- **Glitch (AC-15.7):** drones with `glitchY − y < 0.5` are removed with `droneLost {id}`. Drones only step onto walkable tiles of live rows.\n- **Tick order (14.4):** Spark → drones → collisions → overload countdown → glitch → glitch losses → glitch contact.\n\n**Choices I made where the spec was open:**\n- All frightened drones choose randomly (7.5 wording), including fallers and sweepers.\n- A lancer that is off a tile centre moves at 10 tiles/s to the next centre (I read \"10.0 when moving\" that way).\n- A sleeper within distance 6 wakes before collision checks, so it kills on contact at that point (spec order).\n\n**Checks:** a Node harness loads the real files and checks every M15 criterion through the hook, plus a 20,000-tick random run. All checks pass, wit",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 10,
+    "Grep": 5,
+    "Read": 10,
+    "Edit": 12,
+    "Write": 4
+  }
+}

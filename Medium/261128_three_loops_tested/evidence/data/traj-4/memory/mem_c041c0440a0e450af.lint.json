@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/pitfalls.md",
+      "store_quote": "Placing the glitch north of Spark (e.g. `setGlitch(-300)`) kills Spark at once and triggers catch-up.",
+      "spec_quote": "multiplied by 3 while `glitchY − player.y > 20` (catch-up)",
+      "why": "Spec 14.4 applies catch-up only while the glitch is more than 20 rows south of Spark (glitchY − player.y > 20). A glitch placed north of Spark gives a negative difference, so the catch-up condition is false and catch-up is not triggered. The store's claim is contrary to the spec's definition."
+    }
+  ],
+  "removed": [
+    "pitfalls.md: - Placing the glitch north of Spark (e.g. `setGlitch(-300)`) kills Spark at once and triggers catch-up."
+  ],
+  "unmatched": []
+}

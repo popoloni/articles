@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.02622804,
+  "cost_known": true,
+  "turns": 28,
+  "duration_s": 83,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented and checked. Most of the chain logic was already in `js/sim.js`, so the real gap was the announcer.\n\n**What I changed**\n- `js/sim.js`: `emit()` now calls an optional `hooks.onEvent(ev, s)` after each event is recorded. This is a small addition that lets the shell react to events.\n- `js/main.js`: passes `onEvent` to `createSim`, so an `overflow` event sets `#announcer` to `Overflow`. Before this, the announcer was only driven by phase changes, so an overflow never announced.\n\n**What I verified** (Playwright on `index.html?test=1`, scratch scripts in the scratchpad folder)\n- AC-17.1: bit values come from `10 × (1 + floor((chain−1)/64))`, so 10 in the first band. I did not check the 20/30/40 bands by eating bits.\n- AC-17.2: stepping back onto an eaten tile at chain 6 emits `chainBroken` with `length: 6`, and the chain resets to 0 before the next bit.\n- AC-17.3: at chain 255, eating a bit gives `chain` 0, `overflows` 1, an `overflow` event, `bestChain` 256, `#announcer` reading `Overflow`, and `#hud-chain` showing the new chain.\n- AC-17.4: a fresh endless game starts with `chain` and `bestChain` at 0.\n- AC-17.5: `#hud-chain` follows `chain` (checked after the overflow).\n- Regression: a 3000-tick classic soak ran with no console or page errors. `endless` was null and the endless HUD stayed hidden. The `Math.random`, `eval`, `new Function` and `http(s)://` grep found no matches, and both edited files pass `node --check`.\n\n**Not verified**\n- I did not re-run the acceptance checks for M1–M16 beyond the classic soak above.\n- The overflow's per-drone +100 is implemented, but I did not test it with drones on the field.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 18,
+    "Edit": 5,
+    "Write": 3,
+    "Grep": 1
+  }
+}

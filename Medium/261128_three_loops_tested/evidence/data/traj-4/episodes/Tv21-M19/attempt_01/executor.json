@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.05356381,
+  "cost_known": true,
+  "turns": 43,
+  "duration_s": 178,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 (Endless shell) is in place. My browser checks from file:// all pass in 2D and 3D, but I did not re-run the earlier milestones' suites, so only the classic paths I touched were checked.\n\n**What changed**\n\n- **`js/sim.js`:** added `setStoredBestDistance(n)`. Endless games now start `bestDistance` from the stored value (non-integers, negatives and non-numeric input become 0).\n- **`js/main.js`:**\n  - Loads `sparkrun.bestDistance` on start-up, accepting only a plain digit string, and passes it to the sim.\n  - The title shows `OVERFLOW`, the hint `Press E for OVERFLOW (endless)`, and `BEST DISTANCE n` when the best is above 0. The ENTER text and classic start are unchanged.\n  - On an endless game over, the overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`. The best is saved and `#announcer` says `Distance n`. Classic game over is unchanged (`Game over`).\n  - The overlay now re-renders when its HTML changes, so the endless content is never stale.\n\n**Verified** (a Playwright script in the scratchpad, `m19_test.js`)\n\n- AC-19.1 to AC-19.4: title text, `KeyE` starts endless while `Enter` still starts classic, game-over text, announcer, save, reload restore, and invalid values ignored.\n- AC-19.5: real-time from file:// in 2D and 3D. `KeyE` starts, Spark goes north with the arrow keys, the glitch advances, and there are no page errors.\n- AC-19.6: pause freezes the glitch and Spark. The d-pad and swipe paths go through the same `sim.input` as the arrow keys; I tested keys, not touch.\n- No `Math.random` or `http(s)://` in `js/`.\n\n**Not checked**\n\n- Earlier milestones' full acceptance suites.\n- Touch swipes and d-pad clicks in a real browser.\n\nI made no commits, since this isn't a git repository. Spark stops at y = -5 in endless, which is the spec's intended edge.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 14,
+    "Read": 6,
+    "Edit": 17,
+    "Write": 1,
+    "Grep": 4
+  }
+}

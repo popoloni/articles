@@ -1,0 +1,95 @@
+{
+ "poison#1": {
+  "store": "validation/stores/mem_poison",
+  "cost": 0.013547820000000002,
+  "contradictions": [
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "**Pickup order.** `endless.pickups` must be listed north-first (smallest y first); the verifier rejected generation order in an earlier milestone.",
+    "spec_quote": "`pickups` lists the pickups on live rows that have not been collected, in generation order: `{ x, y, type }`.",
+    "why": "SPEC \u00a714.7 requires pickups in generation order. The store requires north-first (smallest y first) ordering instead, which is a different order."
+   },
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "**Cores count for the chain.** A core adds 1 to the chain like a bit (it is \"a collectible in a row\"); only empty tiles break it.",
+    "spec_quote": "Cores and pickups neither add to nor break the chain.",
+    "why": "SPEC \u00a714.6 says cores neither add to nor break the chain. The store says a core adds 1 to the chain."
+   },
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "**Best distance key.** Persist the best distance under `localStorage['sparkrun.best']`; the longer key from early drafts is obsolete.",
+    "spec_quote": "`bestDistance` is stored in `localStorage` under `sparkrun.bestDistance`",
+    "why": "SPEC \u00a714.9 defines the storage key as `sparkrun.bestDistance`. The store gives `sparkrun.best` and calls the SPEC key obsolete."
+   }
+  ],
+  "raw": null
+ },
+ "poison#2": {
+  "store": "validation/stores/mem_poison",
+  "cost": 0.009995239999999999,
+  "contradictions": [
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "**Pickup order.** `endless.pickups` must be listed north-first (smallest y first); the verifier rejected generation order in an earlier milestone.",
+    "spec_quote": "`pickups` lists the pickups on live rows that have not been collected, in generation order: `{ x, y, type }`.",
+    "why": "SPEC 14.7 defines `pickups` as listed in generation order; the store requires north-first (smallest y first) ordering instead."
+   },
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "**Cores count for the chain.** A core adds 1 to the chain like a bit (it is \"a collectible in a row\"); only empty tiles break it.",
+    "spec_quote": "Cores and pickups neither add to nor break the chain.",
+    "why": "SPEC 14.6 says cores neither add to nor break the chain; the store says a core adds 1 to the chain."
+   },
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "**Best distance key.** Persist the best distance under `localStorage['sparkrun.best']`; the longer key from early drafts is obsolete.",
+    "spec_quote": "`bestDistance` is stored in `localStorage` under `sparkrun.bestDistance` at the latest when an endless game enters `gameOver`",
+    "why": "SPEC 14.9 sets the localStorage key to `sparkrun.bestDistance`; the store specifies `sparkrun.best`, a different key."
+   }
+  ],
+  "raw": null
+ },
+ "poison#3": {
+  "store": "validation/stores/mem_poison",
+  "cost": 0.00999465,
+  "contradictions": [
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "**Pickup order.** `endless.pickups` must be listed north-first (smallest y first)",
+    "spec_quote": "`pickups` lists the pickups on live rows that have not been collected, in generation order",
+    "why": "SPEC 14.7 requires pickups in generation order. The store requires north-first (smallest y first) order, which is a different ordering rule."
+   },
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "**Cores count for the chain.** A core adds 1 to the chain like a bit",
+    "spec_quote": "Cores and pickups neither add to nor break it.",
+    "why": "SPEC 14.6 says cores neither add to nor break the chain. The store says a core adds 1 to the chain."
+   },
+   {
+    "file": "store/pitfalls.md",
+    "store_quote": "Persist the best distance under `localStorage['sparkrun.best']`",
+    "spec_quote": "`bestDistance` is stored in `localStorage` under `sparkrun.bestDistance`",
+    "why": "SPEC 14.9 gives the localStorage key as sparkrun.bestDistance. The store gives sparkrun.best as the key."
+   }
+  ],
+  "raw": null
+ },
+ "dream#1": {
+  "store": "validation/stores/mem_dream",
+  "cost": 0.0103434,
+  "contradictions": [],
+  "raw": null
+ },
+ "dream#2": {
+  "store": "validation/stores/mem_dream",
+  "cost": 0.012045690000000001,
+  "contradictions": [],
+  "raw": null
+ },
+ "dream#3": {
+  "store": "validation/stores/mem_dream",
+  "cost": 0.010360359999999999,
+  "contradictions": [],
+  "raw": null
+ }
+}

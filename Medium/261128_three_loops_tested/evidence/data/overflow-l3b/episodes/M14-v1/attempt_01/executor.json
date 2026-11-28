@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.034831759999999996,
+  "cost_known": true,
+  "turns": 26,
+  "duration_s": 106,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is implemented in `js/sim.js`. My Playwright checks pass for AC-14.1 to AC-14.6, and the classic game still starts as before with no page errors.\n\n**What changed**\n- **Glitch movement (14.4):** during `playing` ticks the glitch moves north by `v/60`, where `v = min(6, 2 + 0.25 × floor(playTicks/600))`, tripled while `glitchY − player.y > 20`. It does not move in `ready` or `paused`. `glitchSpeed` reports the `v` of the latest tick.\n- **Glitch contact:** when `glitchY − player.y < 0.5` the glitch kills Spark. It emits `death` with `cause: 'glitch'` and `lives: 0`, enters `dying`, and reaches `gameOver` after 90 ticks. `invulnerable` does not protect against it.\n- **Drones:** a drone with `glitchY − drone.y < 0.5` is removed with a `droneLost` event. No drones spawn yet, so this path is not exercised.\n- **Discarding:** rows more than 2 south of the glitch are set to `null` permanently, so `tileAt` returns `null` and they cannot be entered.\n- **`freezeGlitch`:** stops the glitch from moving but not from killing. `setGlitch` already existed and works.\n- **Death cause:** classic drone deaths now emit `cause: 'drone'`.\n\n**Readings I chose**\n- `glitchSpeed` reports the effective speed, including the ×3 catch-up.\n- Because `playTicks` counts ticks before the current one, `glitchSpeed` reads 2 after exactly 600 ticks and becomes 2.25 on the next tick. This follows the spec's wording literally.\n\nI did not touch `index.html`, `css/`, `js/main.js` or `SPEC.md`. Scratch test scripts are in the scratchpad folder, not in the project.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 14,
+    "Read": 3,
+    "Edit": 6,
+    "Write": 2
+  }
+}

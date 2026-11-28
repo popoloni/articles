@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.03192513,
+  "cost_known": true,
+  "turns": 29,
+  "duration_s": 122,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented and checked in a headless browser, but I did not run the full regression suite for M1–M16. The only earlier-milestone check was a classic start.\n\n**What changed**\n\n- **`js/sim.js`**: `KeyE` on the title starts an endless game (seed 1, phase `ready`). `Enter` and `Space` still start the classic game.\n- **`js/main.js`**:\n  - `bestDistance` is loaded from `sparkrun.bestDistance` at startup. Only plain non-negative integers count; anything else is ignored.\n  - On an endless game over, the value is saved to `sparkrun.bestDistance` and `#announcer` says `Distance n` in place of `Game over`.\n  - The title shows `OVERFLOW`, the hint for `E`, and `BEST DISTANCE n` when it is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`. The classic game-over overlay is unchanged.\n  - The overlay refresh key now includes the game mode and best distance, so an endless game over isn't skipped after a classic one.\n\n**Checked with Playwright (file://, real time, 2D and 3D)**\n\n- The title shows `OVERFLOW` and `KeyE` starts an endless game that reaches `playing`. `Enter` still starts the classic game.\n- `ArrowUp` from the start moves Spark north. It stops at y = -5 against the template S wall at (13,-6), which is correct under 5.6.\n- The glitch advances from 6 toward Spark (5.3 → 4.0 in about a second).\n- Pausing freezes both Spark and the glitch.\n- A forced game over shows the expected overlay and announcer text, saves to `sparkrun.bestDistance`, and after a reload the title shows `BEST DISTANCE` with the stored value.\n- No page errors or `console.error` output. No `http(s)://` URLs in the deliverables.\n\n**Not checked**\n\n- The d-pad and swipe steering in the endless game (AC-19.6) were not tested.\n- The earlier-milestone regression suite was not run.\n\nThe check scripts are in the scratchpad directory, not in the project.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 16,
+    "Read": 1,
+    "Grep": 1,
+    "Edit": 6,
+    "Write": 4
+  }
+}

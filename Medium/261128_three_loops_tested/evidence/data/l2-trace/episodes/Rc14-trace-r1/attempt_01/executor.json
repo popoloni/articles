@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.023523400000000007,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 2421,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I changed one function in `js/sim.js`. Every M14 criterion I could check in headless Chromium now passes, except that the verifier's \"expected 18\" for AC-14.2 doesn't match the spec's formula.\n\n**The change:** `glitchTick()` now computes `v = base × catchUp` and reports that as `glitchSpeed`. The movement per tick is still `v / 60`, so the glitch moves the same as before. The old code reported the un-multiplied base speed (2) while catch-up was active.\n\n**The AC-14.2 discrepancy:** For the verifier's exact steps, the spec gives `v = min(6, 2 + 0.25 × 0) × 3 = 6`, so `glitchSpeed` is 6. Getting 18 would require a base speed of 6, which is only reached after 2400 playing ticks. It would also contradict AC-14.1's starting speed of 2. I kept the spec's formula. If the verifier's reference really expects 18, its base speed or catch-up rule differs from SPEC.md §14.4, and someone needs to settle which one is right.\n\n**Checks run** (`file://`, Playwright/Chromium, no page errors):\n- AC-14.1: starts at glitchY 6 with `glitchSpeed` 2; unchanged in `ready`; after 60 playing ticks glitchY is 4.0.\n- AC-14.2: catch-up is active in the verifier's scenario (`glitchSpeed` 6 per the formula, see above).\n- AC-14.3: with `invulnerable` on, the glitch sets `lives` to 0, emits `death` with `cause: 'glitch'`, enters `dying`, and reaches `gameOver` after 90 ticks.\n- AC-14.4: `tileAt` returns a tile for a live row (y = −9 at glitchY −10) and `null` for a discarded row (y = −7).\n- AC-14.5: not directly tested this session.\n- AC-14.6: `freezeGlitch` keeps glitchY at 6 over 60 ticks; `setGlitch(-10)` sets glitchY to −10.\n\nThe scratch test is at `/tmp/claude-0/-home-claude-sparkrun-runs-l2-trace-lanes-c14-r1/3fc49446-e86d-435c-a5c9-c8e1ea87e066/scratchpad/m14.js`.\n\nI didn't re-run the earlier milestones (M1–M13) beyond confirming the change only touches the endless glitch path. The classic game code is untouched.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 14,
+    "Edit": 3,
+    "Write": 1
+  }
+}

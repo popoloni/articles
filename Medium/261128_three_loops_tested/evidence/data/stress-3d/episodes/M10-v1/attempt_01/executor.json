@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.04152741000000001,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 145,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M10 passes in my browser checks. Most of it was already implemented in `js/view3d.js` (frightened colours and flashing, returning dots, the dying shrink, the bonus colour, the level-complete wall flash), so I changed one thing.\n\n**Change:** `js/main.js` now redraws the 3D view right after `reset()`, `input()`, `key()` and the `debug.*` calls when the view is `3d`. Before this, a debug or reset call only showed up on the canvas after the next `step()` or animation frame. The 2D view is still never drawn into `#view3d`.\n\n**Checks** (a Playwright script in my scratchpad, run against `index.html?test=1`):\n- **AC-10.1–10.6:** all pass. Frightened drones are `#334155` and alternate with white every 15 ticks while flashing. Returning drones show a white dot. Eaten bits and cores disappear. Spark shrinks during `dying` and is gone at 60 ticks. The bonus is `#fb923c`. Wall tops flash white during `levelComplete` and stay green with reduced motion. `stats().draws` rises with real time and after `step()`, and stays flat in 2D.\n- **Earlier milestones:** a spot-check of AC-1.4, 1.5, 1.7, 2.1, 2.8, 3.8, 3.12, 4.1, 7.1, 7.3, 7.4 and 9.7 passes. Static checks pass: no `Math.random` or `eval`, and no external URLs. No page or console errors.\n\nI did not run the full set of earlier criteria, only these spot-checks. The verifier's tests are not visible to me, so the final decision is theirs.\n\nI did not commit anything, and `SPEC.md` is unchanged.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 12,
+    "Read": 1,
+    "Write": 2,
+    "Edit": 3
+  }
+}

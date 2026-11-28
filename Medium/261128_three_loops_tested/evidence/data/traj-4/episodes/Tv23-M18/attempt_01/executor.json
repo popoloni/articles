@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.20358701000000004,
+  "cost_known": true,
+  "turns": 37,
+  "duration_s": 277,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented. All 48 of my own checks pass, including a 20,000-tick soak. The independent verifier has not run yet, so treat these as my checks, not acceptance.\n\n**What changed (all in `js/sim.js`, plus one hook in `js/main.js`)**\n\n- **Loadout and pickups (AC-18.1):** each `P` in a chunk gets type `loadout[(j+k)%3]`, where `k` counts the `P`s in that chunk, row-major. `pickups` lists live, uncollected ones in generation order (chunk 0 first). The default, custom and invalid loadout handling already existed and I kept it.\n- **Activation and big bits (AC-18.2):** the first pickup sets `power = {type, ticksLeft: 360}`, emits `powerup` and announces the capitalised type. A pickup during an active power-up adds +60 ticks (capped at 600), +50 score and +1 chain, and emits `bigBit`. The timer runs only in `playing` and emits `powerEnd` at 0.\n- **Laser (AC-18.3):** `beam` runs up to 12 walkable tiles in Spark's direction. Drones in it are destroyed for +100 (`zapped`).\n- **Freeze and bomb (AC-18.4):** freeze multiplies every drone speed by 0.25. A bomb takes an active drone's contact and blasts drones within Chebyshev 4 (`blast`, +100 each), then ends. It also explodes at timeout.\n- **Stealth and fire (AC-18.5):** stealth stops contact deaths, gives hunters a target 4 tiles ahead of themselves, and stops lancers sighting Spark. Fire lights the tile Spark leaves for 120 ticks; drones on burning tiles are destroyed (`burned`), and so are active drones that touch Spark.\n- **Magnet (AC-18.6):** every tick, bits within Manhattan distance 3 are eaten row-major through the same bit logic as Spark (score, chain, `bitsEaten`, `bit` events, overflow check).\n- **3D pickups (AC-18.7):** `view3d.js` already draws `s.endless.pickups` at `(x, 0.3, y)` in the type colours, so it needed no change.\n\n**Verification**\n\n- Node checks against the real sim cover each AC: loadout, pickup types, activation and timer, big bit and cap, laser, freeze, bomb (contact, blast, timeout), ",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 15,
+    "Edit": 18,
+    "Write": 3
+  }
+}

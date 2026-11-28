@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.09636419,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 114,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is in place. The only change needed was a missing debug hook: `S.debug.clearDrones` did not exist, which is why AC-13.4, 13.5 and 13.6 crashed.\n\n**What changed:** I added `debug.clearDrones()` to `js/sim.js`. In an endless game it empties the drone list with no events or score; in a classic game it does nothing, so classic drones are untouched. `main.js` already copies every `sim.debug` key onto `SparkRun.debug`, so no other file changed.\n\n**What I checked** with a Playwright script run against `index.html?test=1`:\n- **AC-13.1:** endless `reset` gives `gameMode` endless, `lives` 1, `level` 1, `bitsRemaining` −1, a full `endless` object and `endless.tileAt`. Classic `reset()` gives `classic` and `endless: null`.\n- **AC-13.2:** the template sequence matches the `mulberry32(seed + 1000)` rule for seeds 1, 2, 7 and 12345. Chunk 0 is `S`, and all seven templates occur. Every template has walls in columns 0 and 26.\n- **AC-13.3:** `tileAt` returns `null` for rows above 0, columns outside 0–26, and ungenerated rows.\n- **AC-13.4:** over 3,000 ticks `topRow` stays at −47 or above `player.y − 40` is never true, and the chunk count is 3 with 3 `chunk` events.\n- **AC-13.5:** Spark starts at (13, −2) facing up and enters `playing` after 120 ticks. It stops at (13, −5) because the template has a wall at (13, −6). That is correct under 5.6, but it means the verifier must test in an open column.\n- **AC-13.6:** eating bits scores 10 each with `chain` 1, 2, 3 and `bit` events, and a core adds 50 and starts an overload.\n- **AC-13.7:** the same seed and inputs give identical state. A classic `reset()` after an endless game matches a fresh page on every field except `highScore`.\n\n**Open point:** `highScore` differs after an endless game because it is a live maximum that `reset()` does not clear, as with classic games. If the verifier expects a classic `reset()` to match a fresh page exactly, that comparison would fail whenever the endless game scored points. I left the existing class",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 6,
+    "Read": 7,
+    "Grep": 1,
+    "Edit": 1,
+    "Write": 3
+  }
+}

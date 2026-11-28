@@ -110,5 +110,16 @@
     "topic": "Agentic engineering",
     "source": "Medium/261127_three_loop_engineering/article.md",
     "description": "Execution, progress control and evaluated learning for AI agents, with a runnable three-loop reference implementation."
+  },
+  {
+    "date": "2026-11-28",
+    "slug": "three-loops-tested",
+    "topic": "Agentic engineering",
+    "source": "Medium/261128_three_loops_tested/article.md",
+    "description": "Real Haiku agents, a 3D maze game and a third loop that dreams: what held, what broke, and a three-loop v2 backed by data.",
+    "play": {
+      "slug": "spark-run",
+      "dir": "Medium/261128_three_loops_tested/game"
+    }
   }
 ]

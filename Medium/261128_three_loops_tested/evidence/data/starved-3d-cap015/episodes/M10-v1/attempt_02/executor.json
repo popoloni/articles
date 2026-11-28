@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.00806332,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 30,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I changed `js/view3d.js` to fix the two failing M10 criteria, but I did not run a browser test, so they are unverified. The file passes a syntax check.\n\n**The cause:** the 3D view recorded the start tick of `dying` and `levelComplete` only inside `glide()`, after each step. Both values started at a sentinel of `-1e9`, so a state rendered directly (without a step) used a stale or sentinel tick. That produced the wrong wall-flash parity and made Spark vanish during `dying`.\n\n**The change:**\n- Added a `sync(st)` function that runs at the start of both `render()` and `glide()`. It records the tick when the phase first changes to `dying` or `levelComplete`, and also takes the tick from any matching phase event.\n- The start ticks now start as `null`. Spark's shrink and the wall flash apply only once a start tick is known.\n\nNothing else changed. The other M10 criteria (frightened and returning drones, eaten bits and cores, bonus colour, automatic drawing) were already in the code and were not touched. I did not re-check the earlier milestones (M1–M9) either.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 1,
+    "Edit": 5
+  }
+}

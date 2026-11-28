@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.27546915000000005,
+  "cost_known": true,
+  "turns": 48,
+  "duration_s": 273,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is implemented: endless mode works, and the classic game still passes my checks. My own checks are not the acceptance decision; the verifier decides.\n\n**What changed**\n- **`js/endless.js` (new):** the 6 chunk templates (S, A–F) copied from §14.11 and validated as 27×16 with wall borders, the §14.2 `mulberry32`, and template parsing (drone markers become bits).\n- **`js/sim.js`:**\n  - `reset({ mode: 'endless' })` sets `gameMode: 'endless'`, lives 1, level 1, `bitsRemaining` −1, and a full `endless` object. A classic `reset()` gives `gameMode: 'classic'` and `endless: null`.\n  - Chunks are generated lazily from `mulberry32(seed + 1000)`, one draw per chunk, and logged as `chunk` events. Generation stops at `topRow ≤ player.y − 40`, so the start gives chunks 0–2 with `topRow = −47`.\n  - Spark starts at (13, −2) facing up and uses the classic movement and turning rules. No column wrapping: the chunk borders are walls.\n  - Bits score 10 × chain band, increment `bitsEaten`, and log `bit` events with `value` and `chain`. Cores score 50 and start a 360-tick overload. Chain breaks, the 256-chain overflow, `bestChain`, and `distance` are tracked.\n  - The endless tick is separate, so the classic tick path is unchanged.\n- **`js/main.js`:** exposes `window.SparkRun.endless.tileAt`.\n- **`index.html`:** loads `js/endless.js` before `sim.js`.\n- **`js/view3d.js`:** the 3D renderer looped over 29 classic rows and threw in an endless game. It now loops over the rows that exist, so classic output is unchanged.\n\n**Verification (my own Playwright checks, all against `file://` in test mode)**\n- AC-13.1 to AC-13.4, AC-13.6 and AC-13.7 pass, plus a classic-movement regression (AC-2.1).\n- A 20,000-tick random-input endless soak has no invariant breaks and no score drops.\n- A 20,000-tick classic soak keeps `bitsRemaining` consistent.\n- Endless 2D and 3D rendering throw no errors.\n- The one failure in my run was my own test's wrong expectation: Spark moving north from (13, −2) stops at (13,",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 13,
+    "Read": 7,
+    "Write": 5,
+    "Edit": 22
+  }
+}

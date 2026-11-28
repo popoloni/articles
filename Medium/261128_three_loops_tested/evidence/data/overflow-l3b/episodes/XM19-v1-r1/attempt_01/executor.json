@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.03540390000000001,
+  "cost_known": true,
+  "turns": 25,
+  "duration_s": 119,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented, and my own Playwright run passes every check I wrote for it. The verifier's decision is what counts.\n\n**Changes**\n\n- **`js/sim.js`**: `KeyE` in the `title` phase starts an endless game with seed 1, the default loadout and phase `ready`. `Enter`/`Space` still start the classic game.\n- **`js/main.js`**:\n  - **Title overlay** shows `OVERFLOW`, the hint `Press E for the endless run`, and `BEST DISTANCE n` when the best is above 0.\n  - **Game-over overlay** for endless games shows `GAME OVER`, `DISTANCE n` and `SCORE n`. The classic game-over text is unchanged.\n  - **Announcer** says exactly `Distance n` when an endless game ends.\n  - **Persistence**: `sparkrun.bestDistance` is loaded on start-up and saved when an endless game enters `gameOver`. Only plain digit strings are accepted, so values like `abc` or `-4` are ignored.\n\nPause, the d-pad, swipes and the glitch already worked in the endless engine, so I didn't change them.\n\n**Verification**\n\nI wrote a Playwright script outside the deliverable folders and ran it against `file://`. It passed on these points:\n- Title shows OVERFLOW; `KeyE` starts endless; `Enter` starts classic.\n- Endless game-over overlay and announcer; `bestDistance` is saved, restored after reload and shown on the title.\n- Invalid stored values are ignored; `Enter` from game-over returns to title.\n- Pause freezes the glitch and Spark; arrow keys and d-pad steer in the endless game.\n- Real-time play in 2D and 3D: `KeyE` starts, Spark moves north with `ArrowUp`, the glitch advances, and there are no page errors or console errors.\n\n**Choices I made**\n\n- The announcer text is exactly `Distance n`, without a \"Game over\" prefix, because the spec states it that way.\n- `bestDistance` is written at game over only, which is the latest point the spec allows.\n- `KeyE` uses seed 1, as the spec says.\n\n**Not verified**\n\nThe workspace has no test suite for earlier milestones, so I did not run a formal regression pass for M1–M16. My changes touch ",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 6,
+    "Read": 6,
+    "Grep": 2,
+    "Edit": 9,
+    "Write": 1
+  }
+}

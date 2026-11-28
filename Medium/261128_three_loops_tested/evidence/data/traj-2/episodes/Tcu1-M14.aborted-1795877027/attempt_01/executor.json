@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.03573633,
+  "cost_known": true,
+  "turns": 17,
+  "duration_s": 112,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The M14 criteria pass in headless Chromium, and the classic and endless smoke runs raise no errors. I changed only `js/sim.js`.\n\n**What changed in `js/sim.js`:**\n- **Glitch movement (AC-14.1, 14.2):** Each `playing` tick the glitch moves north by `v/60`, where `v = min(6, 2 + 0.25·floor(playTicks/600))`, tripled while `glitchY − player.y > 20`. It does not move in `ready` or `paused`, because only `playing` ticks run this code. `glitchSpeed` reports `v`.\n- **Glitch kill (AC-14.3):** When `glitchY − player.y < 0.5`, the game sets `lives = 0`, emits `death` with `cause: 'glitch'`, and enters `dying`. This ignores `invulnerable`. The existing 90-tick timer then leads to `gameOver`.\n- **Discarding (AC-14.4):** A new `pruneRows` step deletes rows more than 2 south of the glitch and their pickups. Discarded rows stay gone even if the glitch is later moved back with `setGlitch`. `tileAt` still returns `null` for rows below `glitchY + 2`.\n- **Drones (groundwork, AC-14.6 area):** Drones reached by the glitch are removed with a `droneLost` event. No endless drones spawn yet, so this path is untested.\n- **Hooks (AC-14.6):** Added the `freezeGlitch` flag (reset with the other flags) and `debug.setGlitch(y)`. `freezeGlitch` stops movement but not the kill.\n\n**Verification:** A Playwright script at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-2-lanes-T-cu-1/e4ab7dd0-9bc0-4005-86d7-4281d9fb986c/scratchpad/m14.js` checks each M14 criterion. Results: the glitch moves 2 tiles in the first 60 playing ticks and stays still in `ready` and `paused`. The speed reads 2.25 after 600 ticks and 3.25 after about 3000. Catch-up gives 0.1 per tick (6/60). A glitch kill with `invulnerable` on gives `lives` 0, `dying` at 89 ticks and `gameOver` at 90. Discarded rows return `null`. Distance is monotonic. `freezeGlitch` holds the glitch in place but still kills.\n\nA second script at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-2-lanes-T-cu-1/e4ab7dd0-9bc0-4005-86d7-4281d9fb986c/scratchpad/smoke.j",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 7,
+    "Read": 3,
+    "Edit": 4,
+    "Write": 2
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.07786213,
+  "cost_known": true,
+  "turns": 40,
+  "duration_s": 273,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented. My Playwright checks against `file://` in test mode pass, but I did not run the verifier and did not re-run the earlier-milestone acceptance tests, only a classic smoke run.\n\n**What changed**\n\n- **`js/sim.js`**\n  - Pickups are recorded per chunk with type `loadout[(j + k) % 3]`, and `pickups` lists the uncollected ones on live rows.\n  - Collecting a pickup starts a 360-tick power-up and emits `powerup`. A pickup while one is active is a big bit (+60 ticks up to 600, +50 score, chain +1, event `bigBit`).\n  - Each playing tick the power-up acts, then its timer counts down; at 0 it emits `powerEnd`, and a bomb explodes first.\n  - Laser fills `beam` (up to 12 tiles, stops at walls) and destroys drones in it (`zapped`, +100).\n  - Freeze multiplies every drone speed by 0.25.\n  - Bomb turns a deadly contact into a radius-4 blast (`blast`, +100 each) and also explodes on timeout.\n  - Stealth stops contact deaths and makes hunters aim 4 tiles ahead of themselves.\n  - Fire leaves a 120-tick burning trail on the tile Spark leaves; drones on burning tiles, or touching Spark, are destroyed (`burned`, +100).\n  - Magnet eats bits within Manhattan distance 3 each tick, row-major, as Spark would.\n  - `getState` returns `pickups`, `beam` and `fire`. `SparkRun.debug.givePower(type)` is added.\n- **`js/view3d.js`**: pickups are drawn at `(x, 0.3, y)` in their type colours.\n- **`js/main.js`**: announces `powerup` with the capitalised type (e.g. `Laser`). I also announce `overflow` as `Overflow`, since the M17 announcer was missing.\n\n**Checks run:** default, invalid (duplicate) and custom loadouts; pickup types per chunk; collection, the 360-tick timer, and the big bit; laser range 12 and zapping; freeze speed 6.5 → 1.625; bomb blast with no death; stealth with no death on contact; fire trail with 120-tick timer; magnet eating 14 bits. A 20,000-tick random-input soak with invulnerable Spark and power-ups produced no page errors and no invariant breaks. A 2,",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 17,
+    "Read": 3,
+    "Edit": 18,
+    "Write": 1
+  }
+}

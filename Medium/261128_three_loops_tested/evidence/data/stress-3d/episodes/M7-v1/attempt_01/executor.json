@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.15880640999999995,
+  "cost_known": true,
+  "turns": 29,
+  "duration_s": 246,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M7 is in place: all seven acceptance criteria pass in my own Playwright checks, and the 2D game still runs with no page errors.\n\n**What changed**\n\n- **`index.html`**: added `#view3d` (a canvas with `role=\"img\"` and the `SPARK RUN 3D view…` label, starts hidden), `#view-toggle` (`aria-pressed=\"false\"`), and `#camera-cycle` (`data-camera=\"chase\"`). Loads the new `js/view3d.js`.\n- **`css/style.css`**: a global `[hidden] { display: none !important }` rule, because `#game { display:block }` would otherwise override `hidden`. Also styled `#view3d` and let the control buttons wrap on narrow screens.\n- **`js/sim.js`**: one line, an optional `hooks.onTick(s)` call at the end of `tickOnce`. It only fires the camera glide and does not touch game state.\n- **`js/view3d.js`** (new): camera targets for chase, first and top; the per-tick glide with shortest-way yaw; the projection from §13.3; and a Canvas 2D scene draw (floor gate, wall boxes, sprites, painter's sort) with a draw counter.\n- **`js/main.js`**: view and camera state, `sparkrun.view` / `sparkrun.camera` persistence (invalid values ignored), `KeyV`/`KeyC` and the buttons, announcements, backing-store sizing shared with `#game`, automatic 3D drawing, and the `SparkRun.view3d` hook. `reset()` snaps the camera and keeps the view and camera mode.\n\n**Verification**\n\n- A Playwright script (`scratchpad/m7check.js`) covers AC-7.1 to AC-7.7 and the AC-8.3 start-camera snap. All pass. It runs from `file://` with no page errors and no external requests.\n- A wall-top pixel in top view reads `#166534`, and an empty corridor reads `#06120c`.\n- A real-time 2D sanity run on a 390×844 viewport works: Enter starts play, the overlay hides, a kill goes to `ready` after 90 ticks, and there is no horizontal scroll.\n- `step(3600)` in 3D view takes about 24 ms.\n- No `http(s)://`, `Math.random` or `eval` in `index.html`, `css/` or `js/`.\n\n**Scope notes**\n\n- I did not re-run the M1–M6 criteria exhaustively; the 2D sanity run above is a spot chec",
+  "permission_denials": 5,
+  "tool_calls": {
+    "Bash": 15,
+    "Read": 1,
+    "Edit": 5,
+    "Write": 6,
+    "Grep": 1
+  }
+}

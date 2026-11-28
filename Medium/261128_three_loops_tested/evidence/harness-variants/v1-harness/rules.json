@@ -1,0 +1,108 @@
+[
+ {
+  "id": "R-HOOK",
+  "triggers": [
+   "hook-contract"
+  ],
+  "text": "Treat SPEC.md section 6 as an API contract. Before finishing, write and run a short node + Playwright script that loads index.html?test=1, calls every SparkRun member listed in section 6 and checks every getState() field and its type. Fix any mismatch."
+ },
+ {
+  "id": "R-TIME",
+  "triggers": [
+   "timing"
+  ],
+  "text": "Express every duration as a tick count derived from SPEC.md (seconds x 60). Decide on which tick each timer starts, decrements and fires, and check one example per timer with step()."
+ },
+ {
+  "id": "R-GEOM",
+  "triggers": [
+   "geometry",
+   "movement"
+  ],
+  "text": "Implement movement exactly as SPEC.md 5.5-5.6: positions are tile centres, turns only at centres with snapping, and leftover distance continues after a turn. Check with step() that a 60-tick straight run covers exactly `speed` tiles."
+ },
+ {
+  "id": "R-AI",
+  "triggers": [
+   "ai"
+  ],
+  "text": "Implement drone targets and the decision rule as pure functions and check them against hand-computed examples from SPEC.md 7.4-7.5 (including the tie order) before integrating them."
+ },
+ {
+  "id": "R-RULES",
+  "triggers": [
+   "rules",
+   "scoring"
+  ],
+  "text": "For each rule of SPEC.md section 7 touched by this milestone, script one scenario with the debug functions and step(), and assert the state transitions and events the spec requires."
+ },
+ {
+  "id": "R-DOM",
+  "triggers": [
+   "dom",
+   "a11y",
+   "input",
+   "audio",
+   "persistence"
+  ],
+  "text": "Check the DOM contract of SPEC.md section 9 in a real browser: element ids and attributes, overlay visibility per phase, keyboard and pointer input, and localStorage keys."
+ },
+ {
+  "id": "R-REGRESS",
+  "triggers": [
+   "regression"
+  ],
+  "text": "Earlier milestones are already accepted. Before finishing, re-run your own checks for every earlier milestone and fix any regression you introduced."
+ },
+ {
+  "id": "SELF-CHECK",
+  "triggers": [
+   "hook-contract",
+   "regression",
+   "quality"
+  ],
+  "text": "Run `node selfcheck.mjs` (the public conformance kit in this workspace) before finishing and fix every problem it reports."
+ },
+ {
+  "id": "R-PROJ",
+  "triggers": [
+   "projection"
+  ],
+  "text": "Implement the projection of SPEC.md 13.3 as ONE pure function project(cam, W, H, point) and use it both for the hook view3d.project and for drawing. Check it against hand-computed examples before integrating: camera (0,0,0) yaw 0 pitch 0 fov 90 on a 100x100 canvas: world point (0,0,-10) -> (50,50) depth 10; (10,0,-10) -> (100,50); (0,10,-10) -> (50,0). Remember the near plane (depth < 0.05 gives null) and that yaw 0 looks toward -Z."
+ },
+ {
+  "id": "R-CAM",
+  "triggers": [
+   "camera"
+  ],
+  "text": "Implement SPEC.md 13.4 as pure functions targets(mode, player) and glide(cam, target, k). Write a node + Playwright script that, for each of the three modes, compares getCamera() after reset() and after exactly one step(1) with values you computed independently from the formulas (including the yaw wrap(), reducedMotion k=1, and the fact that reset() snaps but step() glides after the simulation update)."
+ },
+ {
+  "id": "R-RENDER",
+  "triggers": [
+   "render"
+  ],
+  "text": "After implementing SPEC.md 13.5, verify the picture yourself in a Playwright script: call view3d.render(), then use view3d.project(...) and view3d.pixel(...) to check one pixel per row of the colour tables (wall top from above, side faces in first person, bits, cores, Spark, each drone, gate, bonus) and the painter's order (nearer sprite over farther, wall in front of a drone behind it). Fix any colour or ordering mismatch."
+ },
+ {
+  "id": "R-GEN",
+  "triggers": [
+   "generation"
+  ],
+  "text": "For anything generated from a seed (SPEC 14.2), copy the mulberry32 code verbatim, parse the chunk templates of SPEC 14.11 programmatically instead of retyping them, and check with a node script that chunks, tileAt and topRow/bottomRow match the spec for two seeds before integrating."
+ },
+ {
+  "id": "R-GLITCH",
+  "triggers": [
+   "glitch"
+  ],
+  "text": "Implement the glitch exactly in the tick order of SPEC 14.4 and check it with a script that steps the game (SparkRun.step) and compares glitchY and glitchSpeed with values you computed by hand for 60, 600 and 601 playing ticks, including pause and catch-up."
+ },
+ {
+  "id": "R-POWER",
+  "triggers": [
+   "power"
+  ],
+  "text": "For each power-up in SPEC 14.7 write a short scripted scenario with debug.givePower, debug.spawnDrone and step(), and check the state fields (power, beam, fire, drones) and events it must produce before moving to the next one."
+ }
+]

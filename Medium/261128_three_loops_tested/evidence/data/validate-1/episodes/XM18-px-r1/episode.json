@@ -1,0 +1,51 @@
+{
+  "key": "XM18-px-r1",
+  "milestone": "M18",
+  "lane": "x-px-M18-r1",
+  "policy": "px",
+  "policy_sha": "6fe0c63fccae5add32c0b81356a0e8382d459e3e84dbffec9e7a3ab7773f91fd",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M18"
+  ],
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 1,
+  "best_passed": 149,
+  "cost_usd": 0.2478,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 149,
+      "total": 149,
+      "improved": true,
+      "new_failing": 0,
+      "turns": 53,
+      "duration_s": 306,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.24784984000000002,
+      "evidence_sha": "28a133880b2fa0b7f85dd51d4cfe9754b1ccda232ce071f259e5f40112c23806"
+    }
+  ]
+}

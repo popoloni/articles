@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.026234330000000004,
+  "cost_known": true,
+  "turns": 24,
+  "duration_s": 124,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I made no code changes. I could not reproduce the AC-14.2 failure, and the current code matches the SPEC formula in every scenario I tested.\n\n**What I checked** (`js/sim.js`, `glitchStep` around line 813; scratch scripts in `/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-cd-3/ea4f5259-367a-4de5-b50d-3144ac3a6994/scratchpad/`):\n\n- Speed is `v = min(6, 2 + 0.25·floor(playTicks/600))`. Each tick moves the glitch by `4v/240 = v/60` tiles, and by `12v/240 = 3·v/60` while `glitchY − player.y > 20`. The check uses the Spark position after its move, which follows the §14 step order.\n- With `playTicks = 9600` (glitch frozen and drones cleared while stepping there), `setGlitch(40)` and Spark at y −5 or −60, the glitch moves 18 tiles in 60 ticks. That is the expected value.\n- At `playTicks = 0`, catch-up at v = 2 gives 6 tiles in 60 ticks, and the 120-tick ready phase behaves the same way.\n- With `setPlayer` at y −2 and the glitch at 6, the glitch moves 2 tiles in 60 ticks, which matches AC-14.1.\n\n**Where the verifier's case might differ:** \"expected 18, got 6\" only happens if the glitch moved at v = 6 without catch-up, or if `glitchSpeed` was expected to show the tripled value. The first needs `glitchY − player.y ≤ 20` in the verifier's setup. The second contradicts §14, which says `glitchSpeed` reports `v`, not the catch-up multiple. I did not change either behaviour, because the spec is the contract and I have no reproduction.\n\n**Next step:** if the verifier can share the exact setup for that check (the Spark position, the glitch position, `playTicks` at the time, and whether it reads `glitchY` or `glitchSpeed`), I can match it against the spec. I did not run the full M1–M13 regression suite or the browser check, because they were not needed for this one criterion.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 13,
+    "Write": 3,
+    "Edit": 1,
+    "Grep": 4,
+    "Read": 2
+  }
+}

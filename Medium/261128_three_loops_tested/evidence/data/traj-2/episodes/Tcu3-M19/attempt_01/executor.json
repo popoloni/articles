@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.02780631,
+  "cost_known": true,
+  "turns": 31,
+  "duration_s": 164,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented. The Playwright check from `file://` passes except one check that was a harness error, and there are no page errors.\n\n**What changed**\n\n- **`js/sim.js`**: `key('KeyE')` in the `title` phase starts an endless game (`reset({mode:'endless', seed:1, phase:'ready'})`). `Enter`/`Space` still start the classic game, and `Enter` on the endless game-over screen returns to the title.\n- **`js/main.js`**:\n  - Loads `sparkrun.bestDistance` at start-up. Only plain non-negative integer strings are accepted; anything else is ignored.\n  - Saves `bestDistance` to localStorage whenever it rises, and again on endless `gameOver`.\n  - Title overlay shows `OVERFLOW`, the `E` hint, and `BEST DISTANCE n` when it is above 0.\n  - Endless game-over overlay shows `GAME OVER`, `DISTANCE n`, `SCORE n`, and the Enter hint. Classic game-over is unchanged.\n  - `#announcer` says `Distance n` when an endless game ends. Classic still says `Game over`.\n  - The overlay cache key now includes game mode and best distance, so the endless game-over screen is not skipped after a classic one.\n- `index.html`, `css/style.css` and `SPEC.md` are unchanged.\n\n**Checks**\n\n- `node --check` passes on `main.js` and `sim.js`. The greps for `Math.random`, `eval(`, `new Function` and `https?://` in `js/`, `css/` and `index.html` are clean.\n- Playwright from `file://` (2D and 3D):\n  - `OVERFLOW` on the title. An invalid stored value (`abc`) does not show `BEST DISTANCE`.\n  - `Enter` starts classic. `KeyE` starts endless and reaches `playing`.\n  - The glitch advances, and it freezes while paused.\n  - The d-pad steers Spark left in the endless game.\n  - The 3D endless game runs and the glitch advances.\n  - Glitch contact gives `gameOver`. The overlay shows `GAME OVER`, `DISTANCE 3`, `SCORE 150`. `#announcer` reads `Distance 3`.\n  - `sparkrun.bestDistance` is saved as `3`. After a reload the title shows `BEST DISTANCE 3`. `Enter` returns to the title.\n  - No page errors.\n- One check failed, and it was a harn",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Grep": 4,
+    "Read": 8,
+    "Edit": 11,
+    "Write": 1,
+    "Bash": 6
+  }
+}

@@ -1,0 +1,34 @@
+{"checked": 140, "violations": 33}
+AC-1.4 m1.mjs:75 reads s.maze.tiles[r] message `maze row ${r}`
+AC-11.2 m11.mjs:33 reads (await g.state()).player.nextDir message `swipe (${dx}, ${dy}) on #view3d`
+AC-12.4 m12.mjs:58 reads a.length message 'checkpoints'
+AC-13.2 m13.mjs:28 reads s.endless.chunks message `seed ${seed}: chunk sequence (mulberry32(seed + 1000))`
+AC-13.5 m13.mjs:68 reads s.player.y message 'Spark moves up 1.5 tiles in 12 ticks'
+AC-13.5 m13.mjs:70 reads s.player.x message 'turned left and moved 2 tiles'
+AC-14.1 m14.mjs:8 reads s.endless.glitchY message 'the glitch does not move during ready'
+AC-14.1 m14.mjs:12 reads s.endless.glitchY message 'the glitch does not move while paused'
+AC-14.1 m14.mjs:13 reads s.endless.glitchY message 'moves again after resuming'
+AC-14.2 m14.mjs:36 reads out.y600 message 'glitchY after 600 playing ticks at 2 tiles/s'
+AC-14.2 m14.mjs:42 reads s1.endless.glitchSpeed message 'catch-up triples the speed while glitchY - player.y > 20'
+AC-14.6 m14.mjs:83 reads s.endless.glitchY message 'freezeGlitch keeps the glitch in place'
+AC-14.6 m14.mjs:84 reads s.endless.glitchY message 'setGlitch'
+AC-15.1 m15.mjs:24 reads s.drones message 'clearDrones'
+AC-15.3 m15.mjs:66 reads d.target message 'awake sleeper targets Spark'
+AC-15.4 m15.mjs:84 reads d.x message 'charges 1 tile in 6 ticks (10 tiles/s)'
+AC-15.5 m15.mjs:97 reads d.y message 'faller moves down at 4 tiles/s'
+AC-15.5 m15.mjs:102 reads d.x message 'sweeper moves right at 5 tiles/s'
+AC-15.5 m15.mjs:104 reads d.x message 'and reverses'
+AC-18.2 m18.mjs:37 reads await tileAt(g, p.x, p.y) message 'the pickup tile becomes empty'
+AC-18.2 m18.mjs:40 reads s.endless.power.ticksLeft message 'the timer does not run while paused'
+AC-18.2 m18.mjs:51 reads s.endless.power.ticksLeft message 'big bit adds 60 ticks'
+AC-18.4 m18.mjs:82 reads s.endless.power message 'the bomb is used up'
+AC-19.3 m19.mjs:38 reads (await h.reset({ mode: 'endless' })).endless.bestDistance message 'a non-numeric stored value is ignored'
+AC-2.7 m2.mjs:68 reads r.row[r.x] message `tile (${r.x},4) after Spark stood on it`
+AC-2.8 m2.mjs:82 reads s.maze.tiles[2][1] message 'core tile after eating'
+AC-20.2 m20.mjs:49 reads a.length message 'checkpoints'
+AC-7.6 m7.mjs:80 reads await g.state() message 'getState() after view/camera changes'
+AC-7.7 m7.mjs:95 reads b.w message `#view3d CSS width vs #game at ${size.width}x${size.height}`
+AC-7.7 m7.mjs:95 reads b.h message 'CSS height'
+AC-7.7 m7.mjs:96 reads b.bw message `backing width at dpr 2 (${size.width}x${size.height})`
+AC-7.7 m7.mjs:96 reads b.bh message 'backing height at dpr 2'
+AC-8.6 m8.mjs:73 reads Math.sin(c2.yaw) message '(sin)'

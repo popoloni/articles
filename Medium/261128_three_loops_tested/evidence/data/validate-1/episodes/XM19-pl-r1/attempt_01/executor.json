@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.030344050000000004,
+  "cost_known": true,
+  "turns": 27,
+  "duration_s": 116,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 (Endless shell) is implemented, and my Playwright checks pass for AC-19.1 through AC-19.6. I did not run a full regression of M1–M16; I only ran smoke checks.\n\n**Changes**\n\n- **`js/sim.js`**\n  - `KeyE` in phase `title` starts an endless game (seed 1, default loadout, phase `ready`) through a new `newEndlessGame()`.\n  - Enter/Space still start the classic game.\n- **`js/main.js`**\n  - **Persistence:** `sparkrun.bestDistance` is loaded at start-up. Only strings matching `^\\d+$` are accepted, so other values are ignored. It is saved whenever `bestDistance` changes.\n  - **Title overlay:** shows `SPARK RUN`, `ENTER`, `OVERFLOW` with the hint `E`, and `BEST DISTANCE n` when it is above 0.\n  - **Endless game-over overlay:** shows `GAME OVER`, `DISTANCE n` and `SCORE n`. Enter returns to the title.\n  - **Announcer:** an endless game over announces `Distance n`. Classic game over still announces `Game over`.\n  - **Overlay refresh:** the overlay is rebuilt from its HTML on each update, so the title and game-over text stay current.\n\n**What I checked** (headless Chromium from `file://`, with `?test=1` for the deterministic parts)\n\n- `KeyE` starts a real-time endless game, and Enter still starts the classic one.\n- Holding ArrowUp moves Spark north.\n- The glitch advances in real time, in 2D and in the 3D view.\n- Pause freezes the glitch.\n- Game over shows the expected text, and `#announcer` reads `Distance 3`.\n- Enter returns to the title.\n- `sparkrun.bestDistance` is written and restored after a reload.\n- An invalid stored value (`abc`) is ignored.\n- No page errors or console errors.\n- `step(3600)` in endless mode takes about 20 ms.\n\n**Not verified**\n\n- Swipe and d-pad steering in the endless game. The code path is the same `sim.input()` the classic game uses, but I did not test it.\n- The full M1–M16 regression beyond these smoke checks.\n\n**Observation:** Spark stops at `(13,-6)` because the template maze has a wall there. Spark does move north from its start, but it has to s",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 13,
+    "Edit": 9,
+    "Write": 3,
+    "Grep": 1
+  }
+}

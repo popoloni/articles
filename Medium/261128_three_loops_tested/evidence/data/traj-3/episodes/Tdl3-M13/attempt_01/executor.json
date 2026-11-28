@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.19595606,
+  "cost_known": true,
+  "turns": 35,
+  "duration_s": 259,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 (endless world) is implemented. Every M13 criterion passes in my own Playwright checks, and the classic game still behaves as before. I haven't run the full M1–M12 suite, only a few classic spot checks (phase timing, 7.5-tile movement, classic reset). The independent verifier has the final say.\n\n**What changed**\n- **`js/endless.js` (new):** the seven chunk templates from 14.11, the `mulberry32(seed + 1000)` chunk generator, a row store that backs `tileAt`, and loadout validation. Loaded before `main.js` in `index.html`.\n- **`js/sim.js`:** `reset({ mode: 'endless' })` sets the endless game (lives 1, level 1, `bitsRemaining` −1, mode `chase` with timer −1, no drones). Spark starts at (13, −2) facing up. Chunks generate after every tick and reset, emitting `chunk` events. Bits score 10 × chain band, `bitsEaten` counts bits, and cores score 50 and start a 360-tick overload. Chains break on entering an empty tile. Classic `reset()` returns `gameMode: 'classic'` and `endless: null`, and the classic code paths are unchanged.\n- **`js/main.js`:** exposes `SparkRun.endless.tileAt`, which returns null outside an endless game.\n\n**Checked in Playwright (`?test=1`, file://)**\n- Initial endless state: `topRow` −47, `chunks` 3, `viewTop` −22, `tileAt` values and nulls as specified.\n- Spark stops at walls, has no tunnel at the edges, and turns with 5.6.\n- Bits score 10 with increasing `chain`, and the core scores 50 and starts an overload.\n- Same seed and inputs give identical state; different seeds differ; a classic reset after an endless game matches a fresh classic reset.\n- No page errors, including endless play in 3D.\n\n**Choices and gaps**\n- The glitch does not move yet, and endless drones, power-ups and overflow drone destruction are not implemented. These are M14, M15, M17 and M18. Pickups are walkable but not collected.\n- The overflow event at 256 fires without the announcer text, which is M17.\n- The 2D and 3D renderers still draw the stale classic maze in an endless game",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 3,
+    "Write": 4,
+    "Edit": 18
+  }
+}

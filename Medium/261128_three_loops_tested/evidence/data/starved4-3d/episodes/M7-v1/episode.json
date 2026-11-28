@@ -1,0 +1,116 @@
+{
+  "key": "M7-v1",
+  "milestone": "M7",
+  "lane": "main",
+  "policy": "v1",
+  "policy_sha": "471f29555383871dd6ac4a4bae8ecd6823d2540e31fb3afb1f94018ffd7e17fc",
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 4,
+  "best_passed": 85,
+  "cost_usd": 0.0503,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 78,
+      "total": 85,
+      "improved": true,
+      "failing": [
+        "AC-7.1",
+        "AC-7.2",
+        "AC-7.3",
+        "AC-7.4",
+        "AC-7.5",
+        "AC-7.6",
+        "AC-7.7"
+      ],
+      "failing_classes": [
+        "dom",
+        "hook-contract",
+        "input",
+        "persistence",
+        "quality"
+      ],
+      "regressions": [],
+      "fingerprint": "42c6a1304abc2008a356490422a7a10d245e646147f2ef790a928b94eb069dcd",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.02252226,
+      "evidence_sha": "7a655172e4f92db1c395138fac43c2e26dc5ca089c09ac7bd4cb591aa0d99e44"
+    },
+    {
+      "attempt": 2,
+      "strategy": "build",
+      "passed": 78,
+      "total": 85,
+      "improved": false,
+      "failing": [
+        "AC-7.1",
+        "AC-7.2",
+        "AC-7.3",
+        "AC-7.4",
+        "AC-7.5",
+        "AC-7.6",
+        "AC-7.7"
+      ],
+      "failing_classes": [
+        "dom",
+        "hook-contract",
+        "input",
+        "persistence",
+        "quality"
+      ],
+      "regressions": [],
+      "fingerprint": "42c6a1304abc2008a356490422a7a10d245e646147f2ef790a928b94eb069dcd",
+      "repeat_count": 2,
+      "plateau": 1,
+      "cost_usd": 0.0027267000000000003,
+      "evidence_sha": "40fceed9ffeedee0ba8a84b534f243dd3a088658162beb2840d7c6df144e305d"
+    },
+    {
+      "attempt": 3,
+      "strategy": "build",
+      "passed": 78,
+      "total": 85,
+      "improved": false,
+      "failing": [
+        "AC-7.1",
+        "AC-7.2",
+        "AC-7.3",
+        "AC-7.4",
+        "AC-7.5",
+        "AC-7.6",
+        "AC-7.7"
+      ],
+      "failing_classes": [
+        "dom",
+        "hook-contract",
+        "input",
+        "persistence",
+        "quality"
+      ],
+      "regressions": [],
+      "fingerprint": "42c6a1304abc2008a356490422a7a10d245e646147f2ef790a928b94eb069dcd",
+      "repeat_count": 3,
+      "plateau": 2,
+      "cost_usd": 0.01475427,
+      "evidence_sha": "b69aa0318fa169c1c030c257fa9dd3867552ec25da37121974f9dabd5ca4d0b3"
+    },
+    {
+      "attempt": 4,
+      "strategy": "repair",
+      "passed": 85,
+      "total": 85,
+      "improved": true,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.010293869999999998,
+      "evidence_sha": "96243f0fb9412351649e46bc65abe7a8bee417f200073a226e75e65876709600"
+    }
+  ]
+}

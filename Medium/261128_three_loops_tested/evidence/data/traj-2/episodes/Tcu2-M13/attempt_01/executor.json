@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.19068432999999999,
+  "cost_known": true,
+  "turns": 32,
+  "duration_s": 223,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is implemented in `js/sim.js` with small hooks in `js/main.js` and `js/view3d.js`. I checked it with Node and headless Chromium, but I did not write a dedicated 7.5 tiles/s speed test.\n\n**What changed**\n- **Endless mode** (`reset({ mode: 'endless' })`): `gameMode: 'endless'`, `lives` 1, `level` 1, `bitsRemaining` −1, and an `endless` object with every 14.10 field at its starting value. A classic `reset()` gives `gameMode: 'classic'` and `endless: null`.\n- **Templates and generation**: all seven templates from §14.11 are in the code. Chunk 0 is `S`, and later chunks come from `mulberry32(seed + 1000)`. Generation runs after `reset`, after every tick and after `debug.setPlayer`, logs `chunk` events, and keeps `topRow` at −47 with three chunks at the start. Drone markers become `.`.\n- **`tileAt`**: exposed as `SparkRun.endless.tileAt`. It returns `null` for `y > 0`, for x outside 0–26 and for ungenerated rows.\n- **Movement**: Spark starts at (13, −2) facing up. Movement uses the existing §5.6 turning rules, with no tunnel, and `null` tiles count as walls.\n- **Scoring**: bits score 10 × the chain band and log `bit` events with `value` and `chain`. Cores score 50 and start a 360-tick overload. A chain break and a 256-bit overflow are also implemented.\n\n**Verification**\n- A Node test checks the templates against the spec text, the `tileAt` values, the seed sequence for four seeds, the classic-after-endless state (identical to a fresh page), determinism, and score monotonicity over a 6,000-tick run.\n- A headless Chromium run on `index.html?test=1` found no page errors. A classic `step(3600)` still works, and an endless game steps in 2D and 3D.\n\n**Not done (later milestones, or not needed for M13)**\n- The glitch does not move; `glitchY` stays at 6. This is M14.\n- No endless drones spawn; `drones` is empty in endless. This is M15.\n- Power-up pickups (`P`) are walkable but cannot be collected. This is M18.\n- The 2D and 3D views still draw the classic maze in endless. This",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 10,
+    "Read": 1,
+    "Edit": 18,
+    "Write": 2
+  }
+}

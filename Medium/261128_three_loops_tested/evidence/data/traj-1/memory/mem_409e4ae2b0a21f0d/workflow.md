@@ -1,0 +1,21 @@
+# Workflow that worked
+
+- **Read the workspace first.** M13 attempt 2 found the engine present, added the one missing hook, and passed 123/123 in 18 turns ($0.094). Attempt 1 took 43 turns ($0.485) and passed 120/123. M18 found loadout and pickup assignment already correct; only the power logic was missing.
+- **Use the verifier's failure lines as the checklist.** Each gives criterion ID, category and error. Fix those first, then re-run.
+- **Never close a failing criterion with "cannot reproduce, no change".** M14 attempt 2 did this and failed again. Re-read the spec formula and the verifier's numbers.
+- **Keep shell commands simple.** Compound commands (`&&`, `|`, `;`), `sed -i` chained with `node`, and heredocs were rejected or needed approval (M14, M15). Write scripts with the Write tool, run `node <file>` alone, and edit with Edit.
+- **Keep writes inside the workspace.** A scratch script written outside the lane directory was denied (M18). Put harness scripts in the scratchpad.
+- **Playwright:** `require('playwright')` by global name worked; a local `node_modules` path does not exist. Use `file://` with `?test=1`.
+- **Node harness:** load `js/endless.js` then `js/sim.js` into a `vm` context with `window = {}`, then call the hooks.
+- **Phases:** title, then ready (120 ticks), then playing.
+- **Per-tick repro:** measure per-tick deltas, not only totals.
+- **Derive data by script** from SPEC.md, then compare character by character.
+- **Re-read your own edits once** before testing. M18 caught a double call and a convoluted expression this way.
+- **Broader classic check at the end.** M15 and M18 ran one; it passed. Keep doing this.
+- **Endless soak:** several seeds, thousands of ticks, glitch frozen (M15: six seeds, 3,000 ticks each).
+- **Results so far:**
+  - M13: 120/123, then 123/123.
+  - M14: 128/129, 128/129, then 129/129.
+  - M15: 136/136 on attempt 1 (39 turns, 270 s, $0.159).
+  - M18: 154/154 on attempt 1 (38 turns, 253 s, $0.187).
+  - Sessions cover M13, M14, M15 and M18. M16, M17, M19 and M20 are untested.

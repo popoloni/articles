@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.27314452999999994,
+  "cost_known": true,
+  "turns": 43,
+  "duration_s": 381,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented and checked in headless Chromium. I haven't run the classic-game regression suite for M1–M16. My edits only touch endless-mode paths and the endless branch of the renderers, so classic behaviour should be unchanged, but that is by inspection, not by test.\n\n**What changed**\n\n- **`js/sim.js`**\n  - **Loadout and pickups:** each pickup `P` in chunk `j` gets `loadout[(j + k) % 3]`, where `k` is its row-major index within the chunk. `pickups` lists uncollected pickups on live rows, in generation order. Invalid or duplicate loadouts fall back to the default.\n  - **Collecting:** the first pickup activates a power-up for 360 ticks and emits `powerup`. A pickup while one is active is a big bit: +60 ticks up to 600, +50 score, chain +1, `bigBit` event.\n  - **Timer:** runs in the power-up step of each playing tick. At 0 it emits `powerEnd`, and a bomb explodes first.\n  - **Laser:** `beam` runs up to 12 walkable tiles from Spark, stopping at walls. Drones in it are destroyed (`zapped`, +100).\n  - **Freeze:** multiplies drone speeds by 0.25.\n  - **Bomb:** a contact with an active drone explodes instead of killing Spark. The blast (Chebyshev radius 4) also fires on timeout.\n  - **Stealth:** active drones don't kill on contact. Hunters target 4 tiles ahead of themselves. Lancers are not sighted (this was already present).\n  - **Fire:** the tile Spark leaves burns for 120 ticks and destroys drones on it (`burned`). Contact with an active drone also destroys it under fire.\n  - **Magnet:** each tick eats bits within Manhattan distance 3, in row-major order, through the normal bit-scoring path.\n  - **`debug.givePower(type)`:** activates a power-up as if collected.\n- **`js/main.js`:** announces the power-up name (e.g. \"Laser\") through the announcer.\n- **`js/view3d.js` and `js/render.js`:** pickups are drawn in their per-type colours.\n\n**Choices where the spec was silent**\n\n- A big bit does not increase `bitsEaten`, and power-up pickups don't count as bits.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 15,
+    "Read": 7,
+    "Edit": 14,
+    "Write": 6
+  }
+}

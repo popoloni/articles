@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.025788470000000004,
+  "cost_known": true,
+  "turns": 15,
+  "duration_s": 163,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is in place. The chain and overflow logic was already in `js/sim.js` from earlier work. The one missing piece was the `Overflow` announcement, which I added.\n\n**Changes**\n- `js/sim.js`: `emit()` now calls an optional `hooks.onEvent(type, ev, s)` hook. Nothing else in the simulation changed.\n- `js/main.js`: passes `onEvent` to the simulation and announces `Overflow` when an `overflow` event fires. This makes `#announcer` read `Overflow`.\n\n**Checks** (Playwright against `index.html?test=1`, scripts kept in the scratchpad)\n- **AC-17.1:** bits at chain 63–66 score 10, 10, 20, 20.\n- **AC-17.2:** stepping from a bit onto an empty tile emits `chainBroken` with length 2. Passing a core leaves the chain at 5 with no break.\n- **AC-17.3:** at chain 255, eating one bit scores 40 and triggers the overflow. The score rose by 840, which is 40 plus 100 for each of the 8 drones present, all of which were removed. `overflows` is 1, `chain` is 0 and `bestChain` is 256.\n- **AC-17.4:** a new endless game starts with `chain` and `bestChain` at 0.\n- **AC-17.5:** `#announcer` reads `Overflow` after the overflow, and `#hud-chain` shows the chain value (0 after the reset).\n- **Stability:** a 20,000-tick endless run with random input and a 3,600-step classic run raised no page errors or console errors. `js/` and `index.html` contain no `http(s)://` URLs other than the SVG namespace, and the scripts parse.\n\n**Not verified:** I did not re-run the acceptance criteria for M1–M16 one by one. The only change outside the chain code is the no-op event hook, and the soak shows no regressions in the paths that exercise it. The verifier should be the one to confirm the earlier milestones.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 8,
+    "Read": 2,
+    "Edit": 2,
+    "Write": 2
+  }
+}

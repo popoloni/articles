@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.025881330000000008,
+  "cost_known": true,
+  "turns": 21,
+  "duration_s": 2586,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The catch-up now triples the glitch speed. The fix is in `js/sim.js`, in `glitchTick`.\n\n**What was wrong:** `glitchSpeed` was set to the base speed before the ×3 catch-up was applied, so while catching up the state reported 6 instead of 18 at full speed. The movement itself was already tripled, so the reported value disagreed with what the glitch actually did.\n\n**Change:** `glitchTick` now computes `base = min(6, 2 + 0.25 × floor(playTicks / 600))`, then `v = base × catchUp` (×3 while `glitchY − player.y > 20`). `glitchSpeed` records `v`, and the glitch moves `v / 60` per tick unless `freezeGlitch` is set. Contact handling and the rest of the endless tick are untouched.\n\n**Checks run (headless Chromium, `?test=1`, scratch scripts in the scratchpad, not in the project):**\n- Start: glitch at 6, moves 6 → 4 over 60 playing ticks (2 tiles, AC-14.1 base speed). No page errors.\n- Catch-up at the base speed of 3 (after 2,400 playing ticks, glitch frozen during warm-up): `glitchSpeed` = 9 and the glitch moved 0.15 tiles in one tick, which matches 9/60.\n- I did not reach base speed 6 (that needs about 9,600 playing ticks) to reproduce the verifier's exact 18 case. The formula follows SPEC §14.4 directly, so 6 × 3 = 18 should hold there, but that case is unverified by a run.\n\nI did not run the classic-mode criteria or the rest of the suite; the change is confined to the endless glitch tick.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 8,
+    "Read": 4,
+    "Grep": 3,
+    "Edit": 2,
+    "Write": 3
+  }
+}

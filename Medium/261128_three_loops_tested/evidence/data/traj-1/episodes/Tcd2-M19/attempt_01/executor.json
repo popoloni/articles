@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.038308430000000004,
+  "cost_known": true,
+  "turns": 33,
+  "duration_s": 175,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 (Endless shell) is implemented. My Playwright checks pass for all six criteria, in 2D and 3D, with no page errors. An independent verifier still decides acceptance.\n\n**What changed**\n\n- **`js/sim.js`**: `KeyE` in the `title` phase starts an endless game (seed 1, default loadout, phase `ready`). Enter and Space still start the classic game.\n- **`js/main.js`**:\n  - The title overlay shows `OVERFLOW` with an E hint, plus `BEST DISTANCE n` when the best is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`. Enter returns to the title.\n  - `#announcer` says `Distance n` when an endless game ends. Classic still says `Game over`.\n  - `sparkrun.bestDistance` is loaded at start-up, accepting only plain non-negative integers, and saved whenever it changes.\n  - The overlay now skips redraws by comparing markup, so the title and game-over text refresh correctly.\n\n**Checks run (Playwright, `file://`)**\n\n- **Endless (2D and 3D, test mode and real-time):** `KeyE` starts the game, Spark moves north, the glitch advances, pause freezes the glitch and Spark, and the D-pad steers Spark.\n- **Persistence:** the best distance is stored, restored after reload, and invalid values (`abc`, `-5`, `1.5x`) are ignored.\n- **Classic regression:** title, ready, pause, a 4,121-tick random-input soak to game over, and high-score save all behave as before.\n- **Static rules:** no `Math.random`, `Date.now`, `performance.now`, `setTimeout` or `setInterval` in `js/` or `index.html`. Both edited scripts pass a syntax check.\n\nNote: Spark stops at (13, −5) against a wall, as §5.6 requires, so a steady north run ends there until the player steers around it.\n\nThe harness is in `/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-cd-2/7e0ac6a5-5343-42c8-9b26-47b75ea5c91a/scratchpad/m19_check.js`, with the classic regression in `classic_check.js` alongside it.\n\nI did not run the full M1–M18 set or the M20 soaks, only the classic smoke check above.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 6,
+    "Read": 8,
+    "Grep": 4,
+    "Edit": 12,
+    "Write": 2
+  }
+}

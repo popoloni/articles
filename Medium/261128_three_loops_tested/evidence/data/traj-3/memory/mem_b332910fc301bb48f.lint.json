@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/pitfalls.md",
+      "store_quote": "debug.spawnDrone(type, x, y, dir?) returning the new id",
+      "spec_quote": "`spawnDrone(type, tileX, tileY, dir?)` spawns a drone (next `id`, type start state and `dir` unless given) and returns its `id`",
+      "why": "The store gives the hook's coordinate parameters as `x, y`, but SPEC.md section 14.10 names them `tileX, tileY`. The parameter names differ; the spec's name is the one to follow."
+    }
+  ],
+  "removed": [
+    "pitfalls.md: - Hooks needed for endless drones: debug.clearDrones(), debug.spawnDrone(type, x, y, dir?) returning the new id,"
+  ],
+  "unmatched": []
+}

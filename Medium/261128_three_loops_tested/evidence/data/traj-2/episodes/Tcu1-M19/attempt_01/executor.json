@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.021499639999999997,
+  "cost_known": true,
+  "turns": 20,
+  "duration_s": 80,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 (Endless shell) is implemented. My browser checks pass for AC-19.1 through AC-19.6. The independent verifier makes the final call.\n\n**Changes**\n- **`js/sim.js`**: `KeyE` in the `title` phase starts an endless game (seed 1, default loadout, phase `ready`) through a new `newEndlessGame()`. `Enter` and `Space` still start the classic game. Classic logic is untouched.\n- **`js/main.js`**:\n  - **Persistence:** `bestDistance` loads from `sparkrun.bestDistance` on start-up. Only plain non-negative integers are accepted, so `abc`, `-5`, `1.5x` and `NaN` are ignored. It is saved when it changes and again on an endless game over.\n  - **Title overlay:** shows `OVERFLOW` with the `E` hint, and `BEST DISTANCE n` when it is above 0.\n  - **Endless game-over overlay:** shows `GAME OVER`, `DISTANCE n` and `SCORE n`. The classic game-over text is unchanged.\n  - **Announcer:** says `Distance n` when an endless game ends.\n  - **Overlay refresh key:** now includes the game mode and best distance so the overlay re-renders when they change.\n\n**Checks run** (Playwright in Chromium over `file://`)\n- The title shows `OVERFLOW`; `KeyE` starts endless and `Enter` starts classic.\n- Pause freezes Spark and the glitch; the left arrow steers Spark in the endless game.\n- A glitch-caused game over shows the overlay text, announces `Distance 3`, and stores `\"3\"` under `sparkrun.bestDistance`.\n- After a reload the title shows `BEST DISTANCE 3`. Invalid stored values show no best and start a classic-mode state.\n- Real-time endless play, without `?test=1`, works in 2D and 3D: Spark moves north from y=-2 to y=-5 under the up arrow, the glitch advances from 6 to about 2.3, and there are no page errors.\n\n**Not checked**\n- I did not re-run the classic-mode regression suite (AC-1.x to AC-18.x). The classic code paths were not changed, but this has not been verified.\n- The 20,000-tick and performance criteria belong to M20 and were not in scope.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 9,
+    "Edit": 8,
+    "Write": 2
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.12834337,
+  "cost_known": true,
+  "turns": 25,
+  "duration_s": 145,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is in place. The verifier's crash came from a missing `debug.clearDrones`, which I added. The rest of the endless mode was already implemented in `js/sim.js`, and my checks found no other M13 failures.\n\n**Change**\n- `js/sim.js`: added `debug.clearDrones()`. It removes all drones without events or score, and does nothing in the classic game. Since `main.js` wraps every `debug` key, it is now exposed as `SparkRun.debug.clearDrones`.\n\n**Checks** (scratch scripts in the scratchpad, not in the deliverable folders)\n- The chunk templates match SPEC §14.11 character for character.\n- Chunk 0 is `S`, and the chunk sequence matches the `mulberry32(seed + 1000)` rule for five seeds.\n- `tileAt` returns `null` for `y > 0`, for `x` outside 0–26 and for ungenerated rows.\n- Generation keeps `topRow ≤ player.y − 40`, starts at `topRow = −47` and logs `chunk` events.\n- Spark moves at 7.5 tiles/s in an open corridor, stops at walls, does not tunnel and reverses at once.\n- Eating a bit scores 10 at chain start and logs `bit` events with `value` and `chain`. Eating a core scores 50 and starts an overload.\n- Same seed and inputs give identical states; different seeds differ.\n- A 20,000-tick endless run with random input keeps the invariants.\n- In headless Chromium through `SparkRun`, the endless hook works with no page errors.\n\n**Not verified**\n- I did not run the verifier's hidden tests, and the workspace has no earlier-milestone test suite. The only change to the code is additive, so the M1–M12 behaviour should be unchanged, but I have not proven it.\n\n**Things to be aware of**\n- From (13, −2) moving north, Spark stops at y = −5 because the S template has a wall at (13, −6). This is correct under §5.6. A test that measures 60 ticks of northward travel from that start will see 3 tiles, not 7.5.\n- After an endless game, a classic `reset()` keeps the endless game's score in `highScore`. That follows §7.11, which makes `highScore` the maximum of the stored and current scores. Every other",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 11,
+    "Read": 6,
+    "Edit": 2,
+    "Write": 5
+  }
+}

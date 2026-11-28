@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.033334270000000006,
+  "cost_known": true,
+  "turns": 30,
+  "duration_s": 113,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "Spec line 187 says a paused game \"changes nothing except `tick`\", so the tick advancing is correct and my check was wrong. The glitch, Spark's position and the phase all held still.\n\n## Summary\n\nM19 (Endless shell) is implemented. Changes are in `js/sim.js` and `js/main.js`. `index.html`, `css/style.css` and the other JS files are unchanged.\n\n**`js/sim.js`**\n- `KeyE` in the `title` phase starts an endless game (seed 1, default loadout, phase `ready`), via a new `startEndless()`. Enter and Space still start the classic game.\n\n**`js/main.js`**\n- **Title:** shows `OVERFLOW` with a hint `Press E for OVERFLOW, the endless mode`, and `BEST DISTANCE n` when the best is above 0.\n- **Best distance persistence:** `sparkrun.bestDistance` is loaded at start-up. Only plain digit strings are accepted, so `abc`, `-5`, `NaN`, `1.5e3x` and empty strings are ignored. It is saved on endless game over and whenever it changes.\n- **Endless game over:** the overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`, and `#announcer` says `Distance n`. Enter returns to the title. The classic game-over text is unchanged.\n- **3D:** starting an endless game from the title snaps the camera to its targets, as `reset()` does.\n\n**Verification:** I wrote a headless Chromium script over `file://` (`/tmp/claude-0/-home-claude-sparkrun-runs-traj-4-lanes-T-v2-2/bf12e513-4243-4784-b6a8-6f25d3d6b59c/scratchpad/m19_check.js`). It passed 29 of 30 checks and no page errors occurred. The one failure was my check's mistake, not a game bug: `tick` advances while paused, as the spec requires. It covers:\n- title text and `KeyE` / Enter routing\n- real-time 2D and 3D play: Spark moves north, the glitch advances\n- pause freezing the glitch and Spark\n- d-pad and swipe steering\n- game-over overlay, announcer, save, return to title, reload restore\n- invalid stored values\n\n**Not verified:** I did not rerun the earlier milestones' criteria (no regression suite exists in this workspace). The changes touch the classic title a",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 5,
+    "Grep": 5,
+    "Read": 9,
+    "Edit": 9,
+    "Write": 1
+  }
+}

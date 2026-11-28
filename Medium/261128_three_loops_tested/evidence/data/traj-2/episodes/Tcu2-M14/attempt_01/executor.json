@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.02915948,
+  "cost_known": true,
+  "turns": 30,
+  "duration_s": 116,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is implemented in `js/sim.js`. All 30 node checks pass, and a long endless run ended in a glitch death with no exceptions. I did not run the browser page, since `main.js` and the renderers are unchanged.\n\nWhat changed, all in `js/sim.js`:\n- **Glitch movement:** `glitchStep()` runs in each endless `playing` tick, after Spark moves and collects, before `playTicks` increments. It moves the front by `v/60` per tick, where `v = min(6, 2 + 0.25·floor(playTicks/600))`, tripled while `glitchY − player.y > 20`. It does not move outside `playing`.\n- **Glitch contact:** when `glitchY − player.y < 0.5`, it calls `die('glitch')`. That gives `lives` 0 and a `death` event with `cause: 'glitch'`, and it ignores `invulnerable`. The existing `dying` → `gameOver` path handles the 90 ticks.\n- **Discarding:** rows with `y > glitchY + 2` are deleted from the grid each tick. `tileAt` already returned `null` for them, and `bottomRow` already followed the glitch.\n- **Hooks:** `debug.setGlitch(y)` sets `glitchY`, and `setFlags` accepts `freezeGlitch`. The freeze stops movement but not contact.\n- **Death cause:** `die()` now takes a cause. Drone deaths and `debug.kill` default to `cause: 'drone'`.\n- **Distance (14.5):** already implemented; my checks confirm it never decreases and `bestDistance` follows it.\n\nChoices and assumptions:\n- `glitchSpeed` reports the base `v`, not the ×3 catch-up value, because the spec defines `v` by the formula.\n- Discarded rows are deleted, not just hidden, so a later `setGlitch` cannot bring them back.\n- I did not add stored `bestDistance` loading (that is section 14.9, a later milestone).\n\nVerification: my node script is at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-2-lanes-T-cu-2/0acadae3-18c0-4345-beed-6bbd0e3b0585/scratchpad/m14.js`. It covers AC-14.1 to 14.6 and a classic-mode sanity check. One schedule check ran into the glitch killing Spark at tick 728, which is correct behaviour. I did not re-run the earlier milestones' test suites, since none ar",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Grep": 4,
+    "Bash": 6,
+    "Read": 4,
+    "Edit": 14,
+    "Write": 1
+  }
+}

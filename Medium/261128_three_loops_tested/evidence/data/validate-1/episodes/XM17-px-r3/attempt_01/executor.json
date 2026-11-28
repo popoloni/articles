@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.01670284,
+  "cost_known": true,
+  "turns": 17,
+  "duration_s": 55,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented and passes my checks, with a classic-mode regression run alongside. The verifier makes the final call.\n\nMost of the chain and overflow logic was already in `js/sim.js`: the bit bands, the chain-break on entering an empty tile, the 256 overflow, and `bestChain`. The one real gap was AC-17.5: nothing announced `Overflow`.\n\n**Changes**\n- `js/sim.js`: the overflow path now calls a new `hooks.onAnnounce('Overflow')` after emitting the `overflow` event.\n- `js/main.js`: passes `onAnnounce` to the sim, wired to the existing `announce()` function, so `#announcer` gets the text.\n\n**Checks run in headless Chromium on `file://…/index.html?test=1`**\n- **AC-17.1:** eating a bit at chain 64 gives value 20 and chain 65. The first bits of a chain are worth 10.\n- **AC-17.2:** moving onto an empty tile after eating emits `chainBroken` with the chain length. Separately, a 4000-tick random-input soak showed no `bestChain` below `chain`.\n- **AC-17.3:** with chain 255 and two drones present, eating a bit overflows. Chain goes to 0, `overflows` is 1, both drones are removed, and the score gain is 240 (2 × 100 + a 40 bit). The `overflow` event fires.\n- **AC-17.4:** `bestChain` reached 256 in that run, and a new game starts with both `chain` and `bestChain` at 0.\n- **AC-17.5:** `#announcer` reads `Overflow` and `#hud-chain` shows 0 after the overflow.\n- **Classic regression:** a 3000-tick classic soak ran to game over with no page errors. `gameMode` is `classic`, `endless` is null, and `#hud-chain` stays hidden.\n- **Static:** both JS files pass `node --check`. `Math.random`, `eval`, `new Function` and `http(s)://` do not appear in `index.html`, `css/` or `js/`.\n\nI did not rerun the full M1–M16 acceptance suites. The classic soak and the existing endless code paths are the only regression evidence.\n\nMy test script is in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-px-M17-r3/976c8f74-a8a6-48db-9e83-c35d59142125/scratchpad/m17.js`, and the cl",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 11,
+    "Edit": 2,
+    "Write": 2,
+    "Grep": 1
+  }
+}

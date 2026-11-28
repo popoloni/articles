@@ -1,0 +1,632 @@
+{
+  "chains": {
+    "governance.jsonl": "ok",
+    "episodes/M13-v1/trace.jsonl": "ok",
+    "episodes/M14-v1/trace.jsonl": "ok",
+    "episodes/M15-v1/trace.jsonl": "ok",
+    "episodes/M16-v1/trace.jsonl": "ok",
+    "episodes/M17-v1-main/trace.jsonl": "ok",
+    "episodes/M17-v2-promo/trace.jsonl": "ok",
+    "episodes/M18-v1-main/trace.jsonl": "ok",
+    "episodes/M18-v2-promo/trace.jsonl": "ok",
+    "episodes/M19-v1-main/trace.jsonl": "ok",
+    "episodes/M19-v2-promo/trace.jsonl": "ok",
+    "episodes/M20-v1-main/trace.jsonl": "ok",
+    "episodes/M20-v2-promo/trace.jsonl": "ok",
+    "episodes/XM17-v1-r1/trace.jsonl": "ok",
+    "episodes/XM17-v1-r2/trace.jsonl": "ok",
+    "episodes/XM17-v1-r3/trace.jsonl": "ok",
+    "episodes/XM17-v2-r1/trace.jsonl": "ok",
+    "episodes/XM17-v2-r2/trace.jsonl": "ok",
+    "episodes/XM17-v2-r3/trace.jsonl": "ok",
+    "episodes/XM18-v1-r1/trace.jsonl": "ok",
+    "episodes/XM18-v1-r2/trace.jsonl": "ok",
+    "episodes/XM18-v1-r3/trace.jsonl": "ok",
+    "episodes/XM18-v2-r1/trace.jsonl": "ok",
+    "episodes/XM18-v2-r2/trace.jsonl": "ok",
+    "episodes/XM18-v2-r3/trace.jsonl": "ok",
+    "episodes/XM19-v1-r1/trace.jsonl": "ok",
+    "episodes/XM19-v1-r2/trace.jsonl": "ok",
+    "episodes/XM19-v1-r3/trace.jsonl": "ok",
+    "episodes/XM19-v2-r1/trace.jsonl": "ok",
+    "episodes/XM19-v2-r2/trace.jsonl": "ok",
+    "episodes/XM19-v2-r3/trace.jsonl": "ok"
+  },
+  "ledger": {
+    "entries": 37,
+    "total_usd": 5.0329,
+    "executor_reports_total_usd": 5.0143,
+    "unknown_cost_entries": 0
+  },
+  "episodes": {
+    "M13-v1": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.5117
+    },
+    "M14-v1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0348
+    },
+    "M15-v1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.1961
+    },
+    "M16-v1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.3932
+    },
+    "M17-v1-main": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0186
+    },
+    "M17-v2-promo": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0254
+    },
+    "M18-v1-main": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.2724
+    },
+    "M18-v2-promo": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.1157
+    },
+    "M19-v1-main": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0428
+    },
+    "M19-v2-promo": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.023
+    },
+    "M20-v1-main": {
+      "status": "accepted",
+      "attempts": 3,
+      "cost_usd": 0.9496
+    },
+    "M20-v2-promo": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.6192
+    },
+    "XM17-v1-r1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0312
+    },
+    "XM17-v1-r2": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0258
+    },
+    "XM17-v1-r3": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0265
+    },
+    "XM17-v2-r1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0241
+    },
+    "XM17-v2-r2": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0197
+    },
+    "XM17-v2-r3": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0188
+    },
+    "XM18-v1-r1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.3192
+    },
+    "XM18-v1-r2": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.2533
+    },
+    "XM18-v1-r3": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.3142
+    },
+    "XM18-v2-r1": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.1813
+    },
+    "XM18-v2-r2": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.1834
+    },
+    "XM18-v2-r3": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.2048
+    },
+    "XM19-v1-r1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0354
+    },
+    "XM19-v1-r2": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0357
+    },
+    "XM19-v1-r3": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0498
+    },
+    "XM19-v2-r1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0254
+    },
+    "XM19-v2-r2": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0262
+    },
+    "XM19-v2-r3": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0367
+    }
+  },
+  "transcripts": {
+    "episodes/M13-v1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 14,
+        "Read": 4,
+        "Write": 6,
+        "Edit": 18,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 4
+    },
+    "episodes/M13-v1/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 19,
+        "Write": 4,
+        "Edit": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/M14-v1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 14,
+        "Read": 3,
+        "Edit": 6,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/M15-v1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 24,
+        "Edit": 18,
+        "Write": 4
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/M16-v1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 13,
+        "Read": 10,
+        "Grep": 3,
+        "Write": 9,
+        "Edit": 12
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/M17-v1-main/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 14,
+        "Edit": 2,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/M17-v2-promo/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 12,
+        "Read": 2,
+        "Edit": 2,
+        "Write": 2,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/M18-v1-main/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 15,
+        "Read": 9,
+        "Grep": 3,
+        "Edit": 12,
+        "Write": 6
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/M18-v2-promo/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 19,
+        "Edit": 17,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/M19-v1-main/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 20,
+        "Edit": 9,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 5
+    },
+    "episodes/M19-v2-promo/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 9,
+        "Edit": 10,
+        "Grep": 1,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/M20-v1-main/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 17,
+        "Read": 9,
+        "Grep": 2,
+        "Write": 7,
+        "Edit": 4
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 4
+    },
+    "episodes/M20-v1-main/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 44,
+        "Write": 8,
+        "Edit": 13,
+        "Grep": 2
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"grep -n \\\"SparkSim.create\\\\|SparkSim\\\\b\\\" js/main.js | head; grep -n \\\"window.SparkRun\\\\|SparkRun = \\\" js/main.js | head -3; grep -n \\\"^  *var \\\\(TEMPLATES\\\\|DRONE_MARKERS\\\\|ENDLESS_START\\\\)\\\" js/sim.js js/chunks.js | head; gre"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 11
+    },
+    "episodes/M20-v1-main/attempt_03/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 47,
+        "Write": 16,
+        "Edit": 17,
+        "Grep": 3,
+        "Read": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 5
+    },
+    "episodes/M20-v2-promo/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 12,
+        "Write": 2,
+        "Edit": 1,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/M20-v2-promo/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 53,
+        "Write": 14,
+        "Edit": 23,
+        "Grep": 2,
+        "Read": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 4
+    },
+    "episodes/XM17-v1-r1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 9,
+        "Read": 4,
+        "Write": 2,
+        "Edit": 3
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/XM17-v1-r2/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 8,
+        "Read": 2,
+        "Edit": 2,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/XM17-v1-r3/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 9,
+        "Read": 3,
+        "Edit": 2,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/XM17-v2-r1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 15,
+        "Edit": 3,
+        "Write": 2,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/XM17-v2-r2/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 14,
+        "Edit": 2,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/XM17-v2-r3/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 11,
+        "Edit": 2,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/XM18-v1-r1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 15,
+        "Read": 13,
+        "Grep": 8,
+        "Edit": 17,
+        "Write": 6
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 5
+    },
+    "episodes/XM18-v1-r2/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 1,
+        "Read": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/XM18-v1-r2/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 11,
+        "Read": 6,
+        "Grep": 4,
+        "Edit": 15,
+        "Write": 6
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/XM18-v1-r3/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 20,
+        "Read": 2,
+        "Edit": 23,
+        "Write": 4
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/XM18-v2-r1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 17,
+        "Read": 3,
+        "Edit": 16,
+        "Grep": 1,
+        "Write": 3
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/XM18-v2-r1/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 10,
+        "Edit": 1,
+        "Write": 3
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/XM18-v2-r2/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 24,
+        "Edit": 16,
+        "Write": 4
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 4
+    },
+    "episodes/XM18-v2-r3/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 26,
+        "Grep": 2,
+        "Edit": 16,
+        "Read": 2,
+        "Write": 4
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"cd /tmp && sed -i \\\"s#await page.evaluate(() => { window.SparkRun.view3d.*#await page.click('\\\\#view-toggle'); await page.evaluate(() => window.SparkRun.step(3)); await page.evaluate(() => window.SparkRun.step(0));#\\\" /home/cla"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 6
+    },
+    "episodes/XM19-v1-r1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 6,
+        "Read": 6,
+        "Grep": 2,
+        "Edit": 9,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/XM19-v1-r2/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 10,
+        "Read": 7,
+        "Grep": 1,
+        "Edit": 9,
+        "Write": 3
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /home/claude/sparkrun-runs/scratch 2>/dev/null; SCR=/tmp/claude-0/-home-claude-sparkrun-runs-overflow-l3b-lanes-x-v1-M19-r2/08690f95-8033-47ad-9ed1-ac2c8911d135/scratchpad; mkdir -p \\\"$SCR\\\"; cat > \\\"$SCR/m19.js\\\" <<'E"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 2
+    },
+    "episodes/XM19-v1-r3/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 14,
+        "Read": 3,
+        "Edit": 9,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/XM19-v2-r1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 10,
+        "Edit": 6,
+        "Write": 3,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/XM19-v2-r2/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 11,
+        "Edit": 6,
+        "Write": 1,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/XM19-v2-r3/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 14,
+        "Edit": 8,
+        "Write": 3,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    }
+  },
+  "static": {
+    "files": [
+      "css/style.css",
+      "index.html",
+      "js/audio.js",
+      "js/chunks.js",
+      "js/main.js",
+      "js/render.js",
+      "js/sim.js",
+      "js/view3d.js"
+    ],
+    "js_lines": 2646,
+    "css_lines": 147,
+    "math_random_uses": 0,
+    "eval_or_Function": 0,
+    "external_urls": 0,
+    "wall_clock_in_logic": 0
+  },
+  "problems": [
+    "ledger total differs from executor reports",
+    "episodes/M20-v1-main/attempt_02/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/XM18-v2-r3/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/XM19-v1-r2/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace"
+  ]
+}

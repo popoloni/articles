@@ -1,0 +1,1016 @@
+{
+  "frozen": {
+    "spec": "c30f614fb96c0f0a47464bc56f572ffe70b89f53e163c195f77e39914f47d7ae",
+    "acceptance": "09a702314de096d7846b23ec5ed5f34720a964f992c37f68df9cb0f3dd63ece3",
+    "charter": "d1a8db5b7f9dd0587a62220d65f21145a74bf68b16914eaf272140c3b5cd492a",
+    "catalogue": "597f24da87c5a3ac9b6ec77537a486cb4ad6a7358bea0c283eb38af53a04ae63",
+    "selfcheck": "6de850210c8ad7a43b45ab442f354b4a322474b32f96dc7ba66e1d8c3c4c0dd5"
+  },
+  "steps": {
+    "Tdl2-M13": {
+      "key": "Tdl2-M13",
+      "milestone": "M13",
+      "lane": "T-dl-2",
+      "policy": "dl2c0",
+      "policy_sha": "3a462ce6d84f069baa5f2989ad761a14e17c6036f8523f9379b515871d421e9a",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 2,
+      "best_passed": 123,
+      "cost_usd": 0.2395,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 120,
+          "total": 123,
+          "improved": true,
+          "new_failing": 3,
+          "turns": 17,
+          "duration_s": 248,
+          "failing": [
+            "AC-13.4",
+            "AC-13.5",
+            "AC-13.6"
+          ],
+          "failing_classes": [
+            "generation",
+            "movement",
+            "scoring"
+          ],
+          "regressions": [],
+          "fingerprint": "d0df5a705e183f94ac08d56a1b3193a92d752c94a9916fe66201910e3b9c47d1",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.15472358,
+          "evidence_sha": "1cef892d89c41d38434b3204b8283580ff13a537e2376548f9812d070cdc164d"
+        },
+        {
+          "attempt": 2,
+          "strategy": "build",
+          "passed": 123,
+          "total": 123,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 20,
+          "duration_s": 140,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.08480515,
+          "evidence_sha": "9b9403006355bae7ed6857adf019556c4c5adafc7ff1b6d6ed5f2ae2fb00bcda"
+        }
+      ]
+    },
+    "traj-dl2": {
+      "store": "mem_a543683d20162e78",
+      "log": [
+        {
+          "milestone": "M13",
+          "dream": "drm_b332910fc301bb48",
+          "status": "completed",
+          "store_in": null,
+          "store_out": "mem_b332910fc301bb48",
+          "review_passed": true,
+          "chars": 5231,
+          "files": [
+            "spec_details.md",
+            "workflow.md",
+            "pitfalls.md",
+            "codebase.md"
+          ],
+          "cost": 0.0076247699999999995,
+          "lint_flags": 1,
+          "lint_cost": 0.01218656,
+          "store_used": "mem_b332910fc301bb48f",
+          "removed": 1,
+          "unmatched": 0,
+          "chars_used": 5112
+        },
+        {
+          "milestone": "M14",
+          "dream": "drm_87d01b5f0cf6b682",
+          "status": "completed",
+          "store_in": "mem_b332910fc301bb48f",
+          "store_out": "mem_87d01b5f0cf6b682",
+          "review_passed": true,
+          "chars": 7615,
+          "files": [
+            "spec_details.md",
+            "workflow.md",
+            "pitfalls.md",
+            "codebase.md"
+          ],
+          "cost": 0.008608320000000001,
+          "lint_flags": 1,
+          "lint_cost": 0.01290465,
+          "store_used": "mem_87d01b5f0cf6b682f",
+          "removed": 1,
+          "unmatched": 0,
+          "chars_used": 7500
+        },
+        {
+          "milestone": "M15",
+          "dream": "drm_bdc3039a2073a24e",
+          "status": "completed",
+          "store_in": "mem_87d01b5f0cf6b682f",
+          "store_out": "mem_bdc3039a2073a24e",
+          "review_passed": true,
+          "chars": 9474,
+          "files": [
+            "spec_details.md",
+            "workflow.md",
+            "pitfalls.md",
+            "codebase.md"
+          ],
+          "cost": 0.013775330000000002,
+          "lint_flags": 0,
+          "lint_cost": 0.01398745
+        },
+        {
+          "milestone": "M16",
+          "dream": "drm_761eceb2155c2bd3",
+          "status": "completed",
+          "store_in": "mem_bdc3039a2073a24e",
+          "store_out": "mem_761eceb2155c2bd3",
+          "review_passed": true,
+          "chars": 11344,
+          "files": [
+            "spec_details.md",
+            "workflow.md",
+            "pitfalls.md",
+            "codebase.md"
+          ],
+          "cost": 0.01103089,
+          "lint_flags": 1,
+          "lint_cost": 0.021057489999999998,
+          "store_used": "mem_761eceb2155c2bd3f",
+          "removed": 1,
+          "unmatched": 0,
+          "chars_used": 11236
+        },
+        {
+          "milestone": "M17",
+          "dream": "drm_4fff2c30b279e2d7",
+          "status": "completed",
+          "store_in": "mem_761eceb2155c2bd3f",
+          "store_out": "mem_4fff2c30b279e2d7",
+          "review_passed": true,
+          "chars": 13632,
+          "files": [
+            "spec_details.md",
+            "workflow.md",
+            "pitfalls.md",
+            "codebase.md"
+          ],
+          "cost": 0.01238029,
+          "lint_flags": 1,
+          "lint_cost": 0.013724760000000003,
+          "store_used": "mem_4fff2c30b279e2d7f",
+          "removed": 1,
+          "unmatched": 0,
+          "chars_used": 13513
+        },
+        {
+          "milestone": "M18",
+          "dream": "drm_b00bc54439ee17d2",
+          "status": "completed",
+          "store_in": "mem_4fff2c30b279e2d7f",
+          "store_out": "mem_b00bc54439ee17d2",
+          "review_passed": true,
+          "chars": 14853,
+          "files": [
+            "spec_details.md",
+            "workflow.md",
+            "pitfalls.md",
+            "codebase.md"
+          ],
+          "cost": 0.013825790000000001,
+          "lint_flags": 0,
+          "lint_cost": 0.01606904
+        },
+        {
+          "milestone": "M19",
+          "dream": "drm_18030596553659ca",
+          "status": "completed",
+          "store_in": "mem_b00bc54439ee17d2",
+          "store_out": "mem_18030596553659ca",
+          "review_passed": true,
+          "chars": 8974,
+          "files": [
+            "spec_details.md",
+            "workflow.md",
+            "pitfalls.md",
+            "codebase.md"
+          ],
+          "cost": 0.02591195,
+          "lint_flags": 1,
+          "lint_cost": 0.015022660000000002,
+          "store_used": "mem_18030596553659caf",
+          "removed": 1,
+          "unmatched": 0,
+          "chars_used": 8878
+        },
+        {
+          "milestone": "M20",
+          "dream": "drm_a543683d20162e78",
+          "status": "completed",
+          "store_in": "mem_18030596553659caf",
+          "store_out": "mem_a543683d20162e78",
+          "review_passed": true,
+          "chars": 9685,
+          "files": [
+            "spec_details.md",
+            "workflow.md",
+            "pitfalls.md",
+            "codebase.md"
+          ],
+          "cost": 0.018776710000000002,
+          "lint_flags": 0,
+          "lint_cost": 0.01377167
+        }
+      ]
+    },
+    "Tdl3-M13": {
+      "key": "Tdl3-M13",
+      "milestone": "M13",
+      "lane": "T-dl-3",
+      "policy": "dl3c0",
+      "policy_sha": "97ab2a6c5964a026632fbcfb3bf1a76087dc5929f3b36b73b003978ce8136c55",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 2,
+      "best_passed": 123,
+      "cost_usd": 0.3008,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 120,
+          "total": 123,
+          "improved": true,
+          "new_failing": 3,
+          "turns": 35,
+          "duration_s": 259,
+          "failing": [
+            "AC-13.4",
+            "AC-13.5",
+            "AC-13.6"
+          ],
+          "failing_classes": [
+            "generation",
+            "movement",
+            "scoring"
+          ],
+          "regressions": [],
+          "fingerprint": "d0df5a705e183f94ac08d56a1b3193a92d752c94a9916fe66201910e3b9c47d1",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.19595606,
+          "evidence_sha": "d1f6cd104c07dd591ff8e25e24e9faf1038f7ea5767f51d8aec6d9f9aabeb6a4"
+        },
+        {
+          "attempt": 2,
+          "strategy": "build",
+          "passed": 123,
+          "total": 123,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 21,
+          "duration_s": 117,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.1048193,
+          "evidence_sha": "d312b1d4a1e5dbce8d7eccddaac14bd54de613d2605f4a6d613e31f4da9b217f"
+        }
+      ]
+    },
+    "traj-dl3": {
+      "store": "mem_b484820951583218f",
+      "log": [
+        {
+          "milestone": "M13",
+          "dream": "drm_b484820951583218",
+          "status": "completed",
+          "store_in": null,
+          "store_out": "mem_b484820951583218",
+          "review_passed": true,
+          "chars": 4758,
+          "files": [
+            "workflow.md",
+            "pitfalls.md",
+            "codebase.md"
+          ],
+          "cost": 0.00816858,
+          "lint_flags": 1,
+          "lint_cost": 0.01053016,
+          "store_used": "mem_b484820951583218f",
+          "removed": 1,
+          "unmatched": 0,
+          "chars_used": 4625
+        }
+      ]
+    },
+    "Tdl1-M13": {
+      "key": "Tdl1-M13",
+      "milestone": "M13",
+      "lane": "T-dl-1",
+      "policy": "dl1c0",
+      "policy_sha": "8786b34ad154713cc02afa5309b1961d373f6788b37982b59c49727196a6c6d3",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 2,
+      "best_passed": 123,
+      "cost_usd": 0.391,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 120,
+          "total": 123,
+          "improved": true,
+          "new_failing": 3,
+          "turns": 46,
+          "duration_s": 314,
+          "failing": [
+            "AC-13.4",
+            "AC-13.5",
+            "AC-13.6"
+          ],
+          "failing_classes": [
+            "generation",
+            "movement",
+            "scoring"
+          ],
+          "regressions": [],
+          "fingerprint": "d0df5a705e183f94ac08d56a1b3193a92d752c94a9916fe66201910e3b9c47d1",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.33285134,
+          "evidence_sha": "e7dea4204858668475595516236c9531343e01e3d508568c73caabac41e9bfe5"
+        },
+        {
+          "attempt": 2,
+          "strategy": "build",
+          "passed": 123,
+          "total": 123,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 16,
+          "duration_s": 114,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.05810999,
+          "evidence_sha": "f618dbf32735187537bccb2992af4f994733fee71b764825fba1d4d7811779d8"
+        }
+      ]
+    },
+    "traj-dl1": {
+      "store": "mem_e7ee7fea7f3b78e5f",
+      "log": [
+        {
+          "milestone": "M13",
+          "dream": "drm_e7ee7fea7f3b78e5",
+          "status": "completed",
+          "store_in": null,
+          "store_out": "mem_e7ee7fea7f3b78e5",
+          "review_passed": true,
+          "chars": 6790,
+          "files": [
+            "workflow.md",
+            "pitfalls.md",
+            "codebase.md",
+            "spec_notes.md"
+          ],
+          "cost": 0.008735060000000001,
+          "lint_flags": 2,
+          "lint_cost": 0.011109360000000002,
+          "store_used": "mem_e7ee7fea7f3b78e5f",
+          "removed": 2,
+          "unmatched": 0,
+          "chars_used": 6616
+        }
+      ]
+    },
+    "Tdl2-M14": {
+      "key": "Tdl2-M14",
+      "milestone": "M14",
+      "lane": "T-dl-2",
+      "policy": "dl2c1",
+      "policy_sha": "a897363d97e676d2d2fb0c9dfe6a4da45bbf2ae3b45908c5166b27564e64493d",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 129,
+      "cost_usd": 0.035,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 129,
+          "total": 129,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 24,
+          "duration_s": 118,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.03501038,
+          "evidence_sha": "669a1309c94bd8afc257ce07cb1bc3731beb762095b26aaf7271fda5c0a5744d"
+        }
+      ]
+    },
+    "Tdl2-M15": {
+      "key": "Tdl2-M15",
+      "milestone": "M15",
+      "lane": "T-dl-2",
+      "policy": "dl2c2",
+      "policy_sha": "96b070ba4952061b5c17f95e5cedc3665bff6783dc3cdee9a16bee3f43b83a6c",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 136,
+      "cost_usd": 0.2015,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 136,
+          "total": 136,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 52,
+          "duration_s": 281,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.20148028999999995,
+          "evidence_sha": "73495cfd332ca69be337939094f63718d1f21e25048f577a7f082e4925409354"
+        }
+      ]
+    },
+    "Tdl3-M14": {
+      "key": "Tdl3-M14",
+      "milestone": "M14",
+      "lane": "T-dl-3",
+      "policy": "dl3c1",
+      "policy_sha": "cd40721efde3c97dcf5ab59084285ec51fc3be4fc000beb81119bfa0cd8cb5e5",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "status": "escalated",
+      "reason": "stagnation",
+      "attempts": 3,
+      "best_passed": 128,
+      "cost_usd": 0.0712,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 128,
+          "total": 129,
+          "improved": true,
+          "new_failing": 1,
+          "turns": 28,
+          "duration_s": 103,
+          "failing": [
+            "AC-14.2"
+          ],
+          "failing_classes": [
+            "glitch"
+          ],
+          "regressions": [],
+          "fingerprint": "729039146247fc42eb8ee250969a77c6cd87ba64885e9e0aeaa9fdb968060a75",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.02916272999999999,
+          "evidence_sha": "645060ae19fd7d53c7213b10fb6901c59f8a0035f00c177e1edff01d07634520"
+        },
+        {
+          "attempt": 2,
+          "strategy": "build",
+          "passed": 128,
+          "total": 129,
+          "improved": false,
+          "new_failing": 1,
+          "turns": 22,
+          "duration_s": 97,
+          "failing": [
+            "AC-14.2"
+          ],
+          "failing_classes": [
+            "glitch"
+          ],
+          "regressions": [],
+          "fingerprint": "729039146247fc42eb8ee250969a77c6cd87ba64885e9e0aeaa9fdb968060a75",
+          "repeat_count": 2,
+          "plateau": 1,
+          "cost_usd": 0.02396292,
+          "evidence_sha": "12d6cae15cdc29959d855f2e46dc3ac5224d8cc856cfc3f5cfbee8c620da8bb5"
+        },
+        {
+          "attempt": 3,
+          "strategy": "repair",
+          "passed": 128,
+          "total": 129,
+          "improved": false,
+          "new_failing": 1,
+          "turns": 22,
+          "duration_s": 75,
+          "failing": [
+            "AC-14.2"
+          ],
+          "failing_classes": [
+            "glitch"
+          ],
+          "regressions": [],
+          "fingerprint": "729039146247fc42eb8ee250969a77c6cd87ba64885e9e0aeaa9fdb968060a75",
+          "repeat_count": 3,
+          "plateau": 2,
+          "cost_usd": 0.0180531,
+          "evidence_sha": "ed1d642c55b3be135068fc8da65f0fbf759bf4f30d2bebfc0fea42c3f3f5cf5e"
+        }
+      ]
+    },
+    "Tdl1-M14": {
+      "key": "Tdl1-M14",
+      "milestone": "M14",
+      "lane": "T-dl-1",
+      "policy": "dl1c1",
+      "policy_sha": "1de12df87b7aa789b4fa55e0bd84bc3dfad70cf9359216c8252abea187f4be16",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "status": "escalated",
+      "reason": "stagnation",
+      "attempts": 3,
+      "best_passed": 128,
+      "cost_usd": 0.0918,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 128,
+          "total": 129,
+          "improved": true,
+          "new_failing": 1,
+          "turns": 33,
+          "duration_s": 109,
+          "failing": [
+            "AC-14.2"
+          ],
+          "failing_classes": [
+            "glitch"
+          ],
+          "regressions": [],
+          "fingerprint": "729039146247fc42eb8ee250969a77c6cd87ba64885e9e0aeaa9fdb968060a75",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.031660680000000004,
+          "evidence_sha": "0557557e7133f9b3483ba0625a510545438269c1212942877b609f2b3362cb68"
+        },
+        {
+          "attempt": 2,
+          "strategy": "build",
+          "passed": 128,
+          "total": 129,
+          "improved": false,
+          "new_failing": 1,
+          "turns": 18,
+          "duration_s": 120,
+          "failing": [
+            "AC-14.2"
+          ],
+          "failing_classes": [
+            "glitch"
+          ],
+          "regressions": [],
+          "fingerprint": "729039146247fc42eb8ee250969a77c6cd87ba64885e9e0aeaa9fdb968060a75",
+          "repeat_count": 2,
+          "plateau": 1,
+          "cost_usd": 0.02630741,
+          "evidence_sha": "f122acd791c319ec3362fdc9d5605d0b3f8645b41c38be8b67bbd66b6acf5807"
+        },
+        {
+          "attempt": 3,
+          "strategy": "repair",
+          "passed": 128,
+          "total": 129,
+          "improved": false,
+          "new_failing": 1,
+          "turns": 36,
+          "duration_s": 139,
+          "failing": [
+            "AC-14.2"
+          ],
+          "failing_classes": [
+            "glitch"
+          ],
+          "regressions": [],
+          "fingerprint": "729039146247fc42eb8ee250969a77c6cd87ba64885e9e0aeaa9fdb968060a75",
+          "repeat_count": 3,
+          "plateau": 2,
+          "cost_usd": 0.033873320000000005,
+          "evidence_sha": "4a44591db4e2a61fd29c300e3d3a441ced7de032bed58eb5b311438c49e7e444"
+        }
+      ]
+    },
+    "Tdl2-M16": {
+      "key": "Tdl2-M16",
+      "milestone": "M16",
+      "lane": "T-dl-2",
+      "policy": "dl2c3",
+      "policy_sha": "745d56857f6d795f48a5471db90e696e1a858052189bffb98b1965d88f22f656",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 142,
+      "cost_usd": 0.1654,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 142,
+          "total": 142,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 27,
+          "duration_s": 254,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.16541888000000002,
+          "evidence_sha": "88b57e6f87148552bcb538268550dbad76349596465c574077e2831be8376260"
+        }
+      ]
+    },
+    "Tdl2-M17": {
+      "key": "Tdl2-M17",
+      "milestone": "M17",
+      "lane": "T-dl-2",
+      "policy": "dl2c4",
+      "policy_sha": "748571a4db946d44c35d88b345bb7b96cfc1613c79bb387894a58c270b40c4a2",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "M17"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 147,
+      "cost_usd": 0.0378,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 147,
+          "total": 147,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 26,
+          "duration_s": 112,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.037818620000000004,
+          "evidence_sha": "b7f586ef7513db70277ec49a90081e8e02feb145ba87a6e40a5cfd0acd31b25d"
+        }
+      ]
+    },
+    "Tdl2-M18": {
+      "key": "Tdl2-M18",
+      "milestone": "M18",
+      "lane": "T-dl-2",
+      "policy": "dl2c5",
+      "policy_sha": "d23e03716c83808e35e0ec9641524a3edff8a1f6b3a536809abadef2623c94c9",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "M17",
+        "M18"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 154,
+      "cost_usd": 0.1664,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 154,
+          "total": 154,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 34,
+          "duration_s": 231,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.16636812,
+          "evidence_sha": "f401e2b72427afbaaecac68877a79934611635de27d1358de7eacf0304f2711a"
+        }
+      ]
+    },
+    "Tdl2-M19": {
+      "key": "Tdl2-M19",
+      "milestone": "M19",
+      "lane": "T-dl-2",
+      "policy": "dl2c6",
+      "policy_sha": "8f0287539b5429840f09e1e4f71a16793816ec9b1471cc3bc6d64a10d6b9e394",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "M17",
+        "M18",
+        "M19"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 160,
+      "cost_usd": 0.0283,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 160,
+          "total": 160,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 25,
+          "duration_s": 116,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.028313919999999996,
+          "evidence_sha": "b77e3ab4043b3b667f07830b47357ee7d0844ce10cd066a495e100a896402c28"
+        }
+      ]
+    },
+    "Tdl2-M20": {
+      "key": "Tdl2-M20",
+      "milestone": "M20",
+      "lane": "T-dl-2",
+      "policy": "dl2c7",
+      "policy_sha": "b37ab3566dadb80c32eb5c0a28739a1007b93ff7700bc4c1567e893f9a864c4f",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "M17",
+        "M18",
+        "M19",
+        "M20"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 165,
+      "cost_usd": 0.0404,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 165,
+          "total": 165,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 41,
+          "duration_s": 186,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.0403901,
+          "evidence_sha": "d2d7b33204dd77b83ece6e72b05f3c5fc6d67062011024a3a7de570d3b6e06b2"
+        }
+      ]
+    }
+  },
+  "baseline_policy": {
+    "version": "v1",
+    "brief_rules": []
+  },
+  "active_policy": {
+    "version": "v1",
+    "brief_rules": []
+  },
+  "active_lane": "main",
+  "policies": {
+    "v1": {
+      "version": "v1",
+      "brief_rules": []
+    }
+  }
+}

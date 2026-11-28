@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.030029490000000013,
+  "cost_known": true,
+  "turns": 23,
+  "duration_s": 98,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented. Most of it was already in `js/sim.js` from earlier work, so I made two targeted fixes and then checked every criterion in a headless Chromium run over file://.\n\n**Changes**\n- `js/sim.js`: the overflow now announces `Overflow` through a new `onAnnounce` hook. Before this, nothing announced it, so AC-17.5 failed.\n- `js/sim.js`: `setChain(n)` now also raises `bestChain` when `n` is higher, so the best chain tracks the largest chain reached.\n- `js/main.js`: passes `onAnnounce` to the sim, routed to the existing `announce()`.\n\n**Self-check results** (scratch script at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-4-lanes-T-v2-2/e68cf3ed-6966-4b74-8ce8-c2910f57af8d/scratchpad/check.js`)\n- AC-17.1: a bit at chain 1 is worth 10. Chain 64 gives 10 and chain 65 gives 20.\n- AC-17.2: a space tile after chain 7 gives `chainBroken` with length 7 and chain 0. Eating a core at chain 7 leaves the chain intact.\n- AC-17.3: the bit that reaches 256 is worth 40, and the overflow fires with `overflows` 1, chain 0, all 3 drones removed and +300 for them (340 total with the bit). The announcer reads `Overflow`.\n- AC-17.4: a new endless game starts with `chain` and `bestChain` at 0, and `bestChain` tracks the maximum (256 after the overflow).\n- AC-17.5: `#hud-chain` shows the chain in endless and is hidden in classic.\n- No page errors.\n\n**Not verified:** I did not rerun the full classic and earlier-milestone regression suite. The only edits touch the overflow path, `setChain` and an announce callback, and the classic run produced no page errors.\n\nThe `pair` check in my script was a harness artifact (no two adjacent space tiles near the start), so I verified chain breaks through a different route. Nothing in the repo was committed, since this is not a git repository.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 15,
+    "Edit": 5,
+    "Write": 2
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.03346875999999999,
+  "cost_known": true,
+  "turns": 29,
+  "duration_s": 181,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented. Every criterion passes in my checks, but I ran them myself and the verifier decides.\n\n**What changed**\n\n- **`js/sim.js`**: `KeyE` on the title starts an endless game (seed 1, default loadout, phase `ready`). Enter and Space still start the classic game.\n- **`js/main.js`**:\n  - The title overlay shows `OVERFLOW` with an `E` hint, and `BEST DISTANCE n` when the best is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`, and Enter returns to the title.\n  - `#announcer` says `Distance n` when an endless game ends. Classic game over still says `Game over`.\n  - `bestDistance` loads from `sparkrun.bestDistance` at start-up. Only plain non-negative integers are accepted, and anything else is ignored. It is saved whenever it grows and again at game over.\n  - The overlay now re-renders whenever its HTML changes, so a title/game-over overlay can't show stale text.\n\n**Checks (Playwright, from `file://`)**\n\n- Test mode: the title, `KeyE` start, pause freezing the glitch, d-pad input, game over with overlay text and announcer, storage, reload restore, and invalid storage ignored all pass.\n- Real time, 2D and 3D: `KeyE` starts, the glitch advances, and there are no console errors.\n- Classic regression: Enter starts a classic game, the HUD distance stays hidden, and game over shows `Game over` with no distance text.\n\n**Not verified**\n\n- The earlier milestones (M1–M16) have no test suite in this workspace, so I only ran the classic-game check above, not all their criteria.\n- My test's \"Spark moves north\" check failed because it expected Spark to keep climbing while ArrowUp was held. Spark does move north from the start (distance reaches 3), then stops at a wall as the maze requires. I did not change the engine for this.\n\nScratch test scripts are in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-mp-M19-r3/a2e5b525-9969-45a2-b5c8-1113228311f7/scratchpad/` (`m19.js`, `classic.js`, `probe.js`). Not",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 16,
+    "Grep": 1,
+    "Edit": 8,
+    "Write": 3
+  }
+}

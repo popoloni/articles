@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.029198880000000003,
+  "cost_known": true,
+  "turns": 25,
+  "duration_s": 108,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is done. Only one real gap was left: the `Overflow` announcement (AC-17.5). The chain and overflow logic was already in `js/sim.js` and matched SPEC §14.6 on inspection.\n\n**What I changed**\n- `js/sim.js`: `emit()` now also calls a new `hooks.onEvent(ev)` callback, which is optional, so the classic path is unchanged.\n- `js/main.js`: the sim is created with `onEvent`, which announces `Overflow` in `#announcer` when an `overflow` event fires.\n\n**Checks (headless Chromium on `file://…/index.html?test=1`)**\n- All five AC-17.x behaviours pass:\n  - Bit values follow the chain bands: 10 at chain 64, 20 at chain 128, 30 beyond.\n  - A `chainBroken` event with the right length fires only when Spark steps onto an empty tile after eating bits.\n  - Overflow at 256 destroys every drone, adds +100 per drone, sets `overflows` to 1 and `chain` to 0, and emits `overflow`.\n  - `bestChain` tracks the maximum, and a new game starts with both at 0.\n  - `#announcer` reads `Overflow` and `#hud-chain` follows `chain`.\n- Both files are syntax-clean, and the shipped JS has no `https?://`, `Math.random`, `eval` or `new Function`.\n- Soak: 4 endless games and 2 classic games with random input, with no page errors and no classic state leak.\n\n**Not verified:** I did not re-run the earlier milestones' acceptance criteria (M1–M16) individually, since I don't have their test suites. I only ran the soak, which covers the shared code paths these changes touch.\n\nMy check scripts are in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-dr-M17-r3/8928de47-8514-4be7-8fca-feddf73e9f89/scratchpad/m17.js` and `.../soak.js`, outside the deliverable directories. SPEC.md is unchanged.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 19,
+    "Edit": 2,
+    "Write": 2,
+    "Grep": 1
+  }
+}

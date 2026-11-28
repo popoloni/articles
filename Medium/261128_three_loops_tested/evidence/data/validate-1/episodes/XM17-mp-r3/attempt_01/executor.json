@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.021637320000000005,
+  "cost_known": true,
+  "turns": 17,
+  "duration_s": 65,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is in place: the overflow announcement was the only real gap, and the rest of the chain logic was already implemented and checks out.\n\n**What I changed**\n- `js/sim.js`: `emit()` now also calls a new optional `hooks.onEvent(type, details)` callback. This is additive and does not change any event data.\n- `js/main.js`: passes `onEvent` to the sim so that an `overflow` event makes `#announcer` say `Overflow`.\n\n**What I verified** (Playwright against `index.html?test=1`, scratch script in the scratchpad directory)\n- AC-17.1: bit values are 10 for the first bit of a chain, and 20 for the 66th bit (`chain` 66).\n- AC-17.2: entering an empty tile with `chain` 10 emits `chainBroken` with `length` 10 and resets `chain` to 0.\n- AC-17.3: at chain 255, eating a bit triggers one `overflow` event, `overflows` 1, `chain` back to 0, and all spawned drones removed (2 drones, +100 each).\n- AC-17.4: `bestChain` reached 256 in that game. A new endless game starts with `chain` and `bestChain` at 0.\n- AC-17.5: `#announcer` reads `Overflow` and `#hud-chain` shows the current chain.\n- Regression smoke: the classic game runs `step(3600)` in about 22 ms, is deterministic for the same seed and inputs, and reports `gameMode` `classic` with `endless` null. No page errors or console errors. `node --check` passes on the JS files, and there are no `http(s)://` URLs outside the SVG namespace.\n\n**Not verified**\n- I did not run the earlier milestones' acceptance tests, because they aren't in this workspace. The regression check above is only a smoke test.\n- The exact score after overflow (310 in my run) depends on earlier bits in the same test, so I checked it only for plausibility.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 12,
+    "Edit": 2,
+    "Write": 2
+  }
+}

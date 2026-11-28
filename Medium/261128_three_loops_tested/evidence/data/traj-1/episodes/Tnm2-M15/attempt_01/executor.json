@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.39767089000000005,
+  "cost_known": true,
+  "turns": 38,
+  "duration_s": 327,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M15 (endless drones) is implemented in `js/sim.js`. All M15 criteria I could test pass in headless Chromium, and the classic game behaves as before.\n\n**What changed (only `js/sim.js`):**\n- **Spawning:** each marker in a generated chunk spawns a drone centred on its tile, in row-major order. Ids start at 1 per game and increase. `H`=hunter (left), `L`=lancer (down), `Z`=sleeper (left, asleep), `F`=faller (down), `W`=sweeper (right). `drones` is kept sorted by id.\n- **Hunter:** speed 6.5, targets Spark's tile, uses the 7.5 decision rule.\n- **Sleeper:** wakes at Manhattan distance ≤ 6 and sleeps again beyond 12. Asleep, it does not move and is harmless.\n- **Lancer:** idle until Spark is sighted along a clear row or column within 12 tiles. It charges at 10 tiles/s, does not turn, and stops at a wall. A wall between the two blocks the sighting.\n- **Faller:** speed 4, with the spec's down / side / left / right / up preference.\n- **Sweeper:** speed 5, horizontal, reverses at walls.\n- **Collisions:** an active drone kills with `cause: 'drone'`. `invulnerable` protects. A core frightens active drones (speed 4). Caught drones are removed and score 150, 300, 600, 1200, then 1200 each.\n- **Glitch:** drones it reaches are removed with `droneLost { id }`. Drones cannot enter discarded rows because the walkability check returns null there.\n- **Hook:** `getState().drones` carries `id` in endless games. `setDrone(id, …)` and `spawnDrone(type, x, y, dir?)` work in endless games. `clearDrones` is unchanged.\n\n**Checks run (scratch scripts outside `js/` and `css/`):**\n- Spawn probe for seed 1: six drones with the right types, directions, states and ids.\n- Behaviour checks for AC-15.2 to 15.7 all match the expected values.\n- A 20,000-tick random-input endless soak with invulnerability on: zero invariant violations and no page errors.\n- Classic regression: deterministic, four named drones, `setDrone` by name works, `step(3600)` in 10 ms.\n\n**Choices I made where the spec was silent:**\n- Po",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 14,
+    "Read": 4,
+    "Edit": 12,
+    "Write": 6,
+    "Grep": 1
+  }
+}

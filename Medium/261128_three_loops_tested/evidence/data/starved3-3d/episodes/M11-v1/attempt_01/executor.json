@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "cost_usd": 0.00852746,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 29,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I made a partial M11 pass and ran out of budget before verifying most of it, so treat this as unfinished.\n\n**Changed**\n- `js/main.js`: swipe handling was bound only to the 2D `#game` canvas. It now binds to both `#game` and `#view3d`, so a swipe on the 3D view sets `nextDir`. The swipe logic is otherwise unchanged.\n- `css/style.css`: `#view3d` now gets the same `display`, `touch-action: none` and background as `#game`. Added `#view3d[hidden], #game[hidden] { display: none; }` so the `hidden` attribute still hides a canvas.\n\n**Checked (one headless Chromium run from `file://`, view set to `3d`)**\n- At 390×844 and 1440×900, `#view3d` sits inside the viewport and `scrollWidth` equals `clientWidth`, so there is no horizontal scroll (AC-11.4).\n- Pressing Enter and ArrowUp produced no page errors. `stats().draws` increased, so automatic drawing runs in 3D view (AC-10.6 still holds).\n\n**Not verified**\n- AC-11.1 HUD and movement beyond the no-error check.\n- AC-11.2 d-pad in 3D view and the swipe itself.\n- AC-11.3 announcements (`3D view` / `Camera …`) and the `aria-label`.\n- AC-11.5 overlay in 3D view.\n- AC-11.6 determinism of the 600-tick scripted sequence across `2d` and `3d`.\n- Regression of M1–M10.\n\nI did not touch `SPEC.md`, and the changes are not committed. A verifier should start with the unverified items above.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 9,
+    "Write": 1
+  }
+}

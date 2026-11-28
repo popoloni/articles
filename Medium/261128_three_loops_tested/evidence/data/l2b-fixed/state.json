@@ -1,0 +1,314 @@
+{
+  "frozen": {
+    "spec": "c30f614fb96c0f0a47464bc56f572ffe70b89f53e163c195f77e39914f47d7ae",
+    "acceptance": "ab035333d74cdfc1cf32e888a2bb1ce44573aa86e37d19ce581bfd5b33d6a436",
+    "charter": "079e3b5f2c89497c4eecae3a1b10e59ab3df2c4930ae334ff3866600ff61c00c",
+    "catalogue": "597f24da87c5a3ac9b6ec77537a486cb4ad6a7358bea0c283eb38af53a04ae63",
+    "selfcheck": "6de850210c8ad7a43b45ab442f354b4a322474b32f96dc7ba66e1d8c3c4c0dd5"
+  },
+  "steps": {
+    "Rc14h-plain-r1": {
+      "key": "Rc14h-plain-r1",
+      "milestone": "M14",
+      "lane": "c14h-r1",
+      "policy": "plain",
+      "policy_sha": "57109151424053cf4d6f47a89abfa1ba6d59750d81133ce306612dd407e0d6b0",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 129,
+      "cost_usd": 0.0158,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 129,
+          "total": 129,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 13,
+          "duration_s": 57,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.01583677,
+          "evidence_sha": "208715ce24daf46ba58d9b5e9f6377ff5a51c5658b5473fbfb498f2fa11b0b33"
+        }
+      ]
+    },
+    "Rc14g-plain-r1": {
+      "key": "Rc14g-plain-r1",
+      "milestone": "M14",
+      "lane": "c14g-r1",
+      "policy": "plain",
+      "policy_sha": "57109151424053cf4d6f47a89abfa1ba6d59750d81133ce306612dd407e0d6b0",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 129,
+      "cost_usd": 0.0265,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 129,
+          "total": 129,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 22,
+          "duration_s": 91,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.026503790000000003,
+          "evidence_sha": "f8b08e06b2b6c168e79fd21e5972fb1c12a3614c22f45d7cfbec862c63873ff2"
+        }
+      ]
+    },
+    "Rc14g-plain-r2": {
+      "key": "Rc14g-plain-r2",
+      "milestone": "M14",
+      "lane": "c14g-r2",
+      "policy": "plain",
+      "policy_sha": "57109151424053cf4d6f47a89abfa1ba6d59750d81133ce306612dd407e0d6b0",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 129,
+      "cost_usd": 0.0259,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 129,
+          "total": 129,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 21,
+          "duration_s": 69,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.025881329999999994,
+          "evidence_sha": "15020e5f8166573786aa3de582fefb86913b51e0f5f735d651d1f5f38dae6843"
+        }
+      ]
+    },
+    "Rc14h-plain-r2": {
+      "key": "Rc14h-plain-r2",
+      "milestone": "M14",
+      "lane": "c14h-r2",
+      "policy": "plain",
+      "policy_sha": "57109151424053cf4d6f47a89abfa1ba6d59750d81133ce306612dd407e0d6b0",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 129,
+      "cost_usd": 0.0259,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 129,
+          "total": 129,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 17,
+          "duration_s": 71,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.025901410000000003,
+          "evidence_sha": "420d977ee47b96ce8694fdc105a7f1bc07738c9c211b09c44276a8a5a07a3c61"
+        }
+      ]
+    },
+    "Rc14g-plain-r3": {
+      "key": "Rc14g-plain-r3",
+      "milestone": "M14",
+      "lane": "c14g-r3",
+      "policy": "plain",
+      "policy_sha": "57109151424053cf4d6f47a89abfa1ba6d59750d81133ce306612dd407e0d6b0",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 129,
+      "cost_usd": 0.0304,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 129,
+          "total": 129,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 27,
+          "duration_s": 107,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.030374909999999998,
+          "evidence_sha": "e2e3e247dfd362f01a111c83992c23d6ee9a2a78b3ea9592c145322f63dbd671"
+        }
+      ]
+    },
+    "Rc14h-plain-r3": {
+      "key": "Rc14h-plain-r3",
+      "milestone": "M14",
+      "lane": "c14h-r3",
+      "policy": "plain",
+      "policy_sha": "57109151424053cf4d6f47a89abfa1ba6d59750d81133ce306612dd407e0d6b0",
+      "scope": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 129,
+      "cost_usd": 0.0221,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 129,
+          "total": 129,
+          "improved": true,
+          "new_failing": 0,
+          "turns": 17,
+          "duration_s": 55,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.02206144,
+          "evidence_sha": "9544ec86063b48e45bfd63c9c66b2e60c68dc32e35da2422e1d8301010e107c5"
+        }
+      ]
+    }
+  },
+  "baseline_policy": {
+    "version": "v1",
+    "brief_rules": []
+  },
+  "active_policy": {
+    "version": "v1",
+    "brief_rules": []
+  },
+  "active_lane": "main",
+  "policies": {
+    "v1": {
+      "version": "v1",
+      "brief_rules": []
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.0199714,
+  "cost_known": true,
+  "turns": 18,
+  "duration_s": 101,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M20 already passes in the current code, so I made no changes to the project. I wrote the check scripts only in the session scratchpad.\n\nResults from my own Playwright runs on `file://` with `?test=1`:\n\n- **AC-20.1 (invariants):** 20,000 ticks of endless play, invulnerable, with random input and power-ups granted every 400 ticks. Spark and drones stayed on walkable live tiles, `topRow ≤ player.y − 40` held, discarded rows were `null`, and score never decreased. No page or console errors. The run restarted 8 times after the glitch caught Spark, which the check handled by starting a new endless game.\n- **AC-20.2 (determinism):** two fresh pages running the same 3,000-tick endless script with power-ups and the 3D view produced identical state and camera hashes.\n- **AC-20.3 (timing):** `step(3600)` in endless mode took about 14 ms. A 3,600-tick run with Spark driving north took about 220 ms. The 3D `render()` averaged about 1.4 ms over 200 calls. All are well under the limits.\n- **AC-20.4 (classic after endless):** a classic run after three endless games matched a fresh-page classic run state for state across 1,500 ticks.\n- **AC-20.5 (static rules):** grep finds no `Math.random`, `eval(`, `new Function` or `http(s)://` in `js/*.js`, `index.html` or `css/`.\n\nI did not re-run the earlier milestones' criteria (M1–M19), since I changed no code. The AC-20.4 check covers classic determinism only. The verifier decides the final result.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 14,
+    "Read": 1,
+    "Write": 2
+  }
+}

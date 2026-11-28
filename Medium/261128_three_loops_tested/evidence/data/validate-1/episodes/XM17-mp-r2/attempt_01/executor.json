@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.019989089999999998,
+  "cost_known": true,
+  "turns": 16,
+  "duration_s": 50,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented, and the one missing piece was the `#announcer` message on overflow. I ran one browser check of the overflow path and it passed; I did not re-run the M1–M16 criteria.\n\n**What I found:** `js/sim.js` already had the chain logic from section 14.6: bit values by band, `chainBroken` on entering an empty tile, the 256-chain overflow (+100 per drone, `overflows` +1, chain reset, `overflow` event), and `bestChain` reset per game. The gap was AC-17.5: nothing announced `Overflow`.\n\n**Changes:**\n- `js/sim.js`: `emit()` now also calls an optional `hooks.onEvent(type, event)` callback, wrapped in try/catch like the other hooks.\n- `js/main.js`: passes `onEvent` to `SparkSim.create`, which sets `#announcer` to `Overflow` on an `overflow` event.\n\n**Check run:** I loaded `index.html?test=1` from `file://`, started an endless game at seed 3, placed Spark on a bit with the chain at 255, and stepped one tick. The result was:\n- `chain` 0, `bestChain` 256, `overflows` 1, one `overflow` event, no drones left.\n- Score 140 (a 40-point bit plus 100 for the destroyed drone).\n- `#announcer` reads `Overflow`; `#hud-chain` reads `0`.\n- No page errors or console errors.\n\nI did not re-run the M1–M16 criteria or the chain-break and bit-band cases in the browser. Those paths were checked by reading the code only.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 11,
+    "Edit": 2,
+    "Read": 1,
+    "Write": 1
+  }
+}

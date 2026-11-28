@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/codebase.md",
+      "store_quote": "Raw state is `api.s`; there is no `api.endless`.",
+      "spec_quote": "`SparkRun.endless.tileAt(x, y)` returns the character of world tile `(x, y)`",
+      "why": "Spec 14.10 and AC-13.1 require an `endless` member on the test hook with a `tileAt` function. The store says no such member exists and lists `tileAt` as a top-level member of the public API instead."
+    }
+  ],
+  "removed": [
+    "codebase.md: - js/sim.js (~1150+ lines; grep, then read ranges): MAZE, state `s`, `tickOnce`, `refreshDerived`, `updateDrone`, `chooseDir` (7.5), `startOverload`, `checkColl"
+  ],
+  "unmatched": []
+}

@@ -1,0 +1,51 @@
+{
+  "key": "Tdl2-M17",
+  "milestone": "M17",
+  "lane": "T-dl-2",
+  "policy": "dl2c4",
+  "policy_sha": "748571a4db946d44c35d88b345bb7b96cfc1613c79bb387894a58c270b40c4a2",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17"
+  ],
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 1,
+  "best_passed": 147,
+  "cost_usd": 0.0378,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 147,
+      "total": 147,
+      "improved": true,
+      "new_failing": 0,
+      "turns": 26,
+      "duration_s": 112,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.037818620000000004,
+      "evidence_sha": "b7f586ef7513db70277ec49a90081e8e02feb145ba87a6e40a5cfd0acd31b25d"
+    }
+  ]
+}

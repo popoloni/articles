@@ -1,0 +1,865 @@
+{
+  "chains": {
+    "governance.jsonl": "ok",
+    "episodes/Tcd1-M13/trace.jsonl": "ok",
+    "episodes/Tcd1-M14/trace.jsonl": "ok",
+    "episodes/Tcd1-M15/trace.jsonl": "ok",
+    "episodes/Tcd1-M16/trace.jsonl": "ok",
+    "episodes/Tcd1-M17/trace.jsonl": "ok",
+    "episodes/Tcd1-M18/trace.jsonl": "ok",
+    "episodes/Tcd1-M19/trace.jsonl": "ok",
+    "episodes/Tcd1-M20/trace.jsonl": "ok",
+    "episodes/Tcd2-M13/trace.jsonl": "ok",
+    "episodes/Tcd2-M14/trace.jsonl": "ok",
+    "episodes/Tcd2-M15/trace.jsonl": "ok",
+    "episodes/Tcd2-M16/trace.jsonl": "ok",
+    "episodes/Tcd2-M17/trace.jsonl": "ok",
+    "episodes/Tcd2-M18/trace.jsonl": "ok",
+    "episodes/Tcd2-M19/trace.jsonl": "ok",
+    "episodes/Tcd2-M20/trace.jsonl": "ok",
+    "episodes/Tcd3-M13/trace.jsonl": "ok",
+    "episodes/Tcd3-M13.aborted-1795882139/trace.jsonl": "ok",
+    "episodes/Tcd3-M14/trace.jsonl": "ok",
+    "episodes/Tnm1-M13/trace.jsonl": "ok",
+    "episodes/Tnm1-M14/trace.jsonl": "ok",
+    "episodes/Tnm2-M13/trace.jsonl": "ok",
+    "episodes/Tnm2-M14/trace.jsonl": "ok",
+    "episodes/Tnm2-M15/trace.jsonl": "ok",
+    "episodes/Tnm2-M16/trace.jsonl": "ok",
+    "episodes/Tnm2-M17/trace.jsonl": "ok",
+    "episodes/Tnm2-M18/trace.jsonl": "ok",
+    "episodes/Tnm2-M19/trace.jsonl": "ok",
+    "episodes/Tnm2-M20/trace.jsonl": "ok",
+    "episodes/Tnm3-M13/trace.jsonl": "ok",
+    "episodes/Tnm3-M14/trace.jsonl": "ok",
+    "episodes/Tnm3-M15/trace.jsonl": "ok",
+    "episodes/Tnm3-M16/trace.jsonl": "ok",
+    "episodes/Tnm3-M17/trace.jsonl": "ok",
+    "episodes/Tnm3-M17.aborted-1795882139/trace.jsonl": "ok",
+    "episodes/Tnm3-M18/trace.jsonl": "ok",
+    "episodes/Tnm3-M19/trace.jsonl": "ok",
+    "episodes/Tnm3-M20/trace.jsonl": "ok"
+  },
+  "ledger": {
+    "entries": 69,
+    "total_usd": 6.6962,
+    "executor_reports_total_usd": 6.456,
+    "unknown_cost_entries": 0
+  },
+  "episodes": {
+    "Tcd1-M13": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.5217
+    },
+    "Tcd1-M14": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.031
+    },
+    "Tcd1-M15": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0949
+    },
+    "Tcd1-M16": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.1139
+    },
+    "Tcd1-M17": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0214
+    },
+    "Tcd1-M18": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.1496
+    },
+    "Tcd1-M19": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0294
+    },
+    "Tcd1-M20": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0435
+    },
+    "Tcd2-M13": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.5782
+    },
+    "Tcd2-M14": {
+      "status": "accepted",
+      "attempts": 3,
+      "cost_usd": 0.0732
+    },
+    "Tcd2-M15": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.1586
+    },
+    "Tcd2-M16": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.1852
+    },
+    "Tcd2-M17": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0273
+    },
+    "Tcd2-M18": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.1865
+    },
+    "Tcd2-M19": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0383
+    },
+    "Tcd2-M20": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0425
+    },
+    "Tcd3-M13": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.4404
+    },
+    "Tcd3-M14": {
+      "status": "escalated",
+      "attempts": 3,
+      "cost_usd": 0.0989
+    },
+    "Tnm1-M13": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.3994
+    },
+    "Tnm1-M14": {
+      "status": "escalated",
+      "attempts": 3,
+      "cost_usd": 0.0871
+    },
+    "Tnm2-M13": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.3987
+    },
+    "Tnm2-M14": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0314
+    },
+    "Tnm2-M15": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.3977
+    },
+    "Tnm2-M16": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.3243
+    },
+    "Tnm2-M17": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0351
+    },
+    "Tnm2-M18": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.047
+    },
+    "Tnm2-M19": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0354
+    },
+    "Tnm2-M20": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.2194
+    },
+    "Tnm3-M13": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.2019
+    },
+    "Tnm3-M14": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0684
+    },
+    "Tnm3-M15": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.2743
+    },
+    "Tnm3-M16": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.3976
+    },
+    "Tnm3-M17": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0184
+    },
+    "Tnm3-M18": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.1528
+    },
+    "Tnm3-M19": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0362
+    },
+    "Tnm3-M20": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0062
+    }
+  },
+  "transcripts": {
+    "episodes/Tcd1-M13/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 14,
+        "Read": 2,
+        "Write": 3,
+        "Edit": 29
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 4
+    },
+    "episodes/Tcd1-M13/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 9,
+        "Read": 5,
+        "Edit": 3,
+        "Write": 3,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tcd1-M14/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 4,
+        "Grep": 6,
+        "Read": 8,
+        "Edit": 5,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/Tcd1-M15/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 16,
+        "Edit": 11,
+        "Write": 2,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tcd1-M16/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 13,
+        "Write": 5,
+        "Edit": 5,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tcd1-M16/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 10,
+        "Edit": 1,
+        "Read": 1,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcd1-M17/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 16,
+        "Edit": 2,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcd1-M18/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 8,
+        "Read": 6,
+        "Grep": 3,
+        "Edit": 11,
+        "Write": 3
+      },
+      "outside_references": [
+        {
+          "tool": "Write",
+          "input": "{\"file_path\": \"/home/claude/sparkrun-runs/traj-1/../../scratchpad/m18_check.js\", \"content\": \"// Scratch check for M18 power-ups (run with node). Not part of the deliverable.\\nconst fs = require('fs');\\nconst vm = require('vm');\\nconst DIR ="
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 2
+    },
+    "episodes/Tcd1-M19/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 9,
+        "Read": 5,
+        "Edit": 11,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcd1-M20/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 12,
+        "Grep": 8,
+        "Read": 7,
+        "Write": 6,
+        "Edit": 3,
+        "Glob": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tcd2-M13/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 17,
+        "Read": 4,
+        "Write": 4,
+        "Edit": 17
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 4
+    },
+    "episodes/Tcd2-M13/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 7,
+        "Read": 5,
+        "Edit": 2,
+        "Write": 3
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcd2-M14/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 13,
+        "Edit": 8,
+        "Grep": 2,
+        "Read": 1,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tcd2-M14/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 17,
+        "Write": 6
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tcd2-M14/attempt_03/transcript.jsonl": {
+      "tool_calls": {
+        "Grep": 5,
+        "Read": 5,
+        "Write": 2,
+        "Bash": 7,
+        "Edit": 4
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/Tcd2-M15/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 19,
+        "Edit": 15,
+        "Write": 3,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tcd2-M16/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 10,
+        "Grep": 4,
+        "Read": 4,
+        "Write": 4,
+        "Edit": 7
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcd2-M17/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 13,
+        "Edit": 6,
+        "Read": 1,
+        "Write": 3
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcd2-M18/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 18,
+        "Edit": 13,
+        "Write": 5,
+        "Grep": 1
+      },
+      "outside_references": [
+        {
+          "tool": "Write",
+          "input": "{\"file_path\": \"/home/claude/sparkrun-runs/traj-1/lanes/T-cd-2/../../scratch_m18_check.js\", \"content\": \"// Scratch harness (not a deliverable): loads js/endless.js then js/sim.js into a vm context.\\nconst vm = require('vm');\\nconst fs = requ"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 1
+    },
+    "episodes/Tcd2-M19/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 6,
+        "Read": 8,
+        "Grep": 4,
+        "Edit": 12,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/Tcd2-M20/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 20,
+        "Grep": 2,
+        "Read": 1,
+        "Write": 3,
+        "Edit": 10
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tcd3-M13/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 20,
+        "Read": 2,
+        "Write": 6,
+        "Edit": 27,
+        "Grep": 3
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 6
+    },
+    "episodes/Tcd3-M13/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 4,
+        "Read": 4,
+        "Grep": 1,
+        "Edit": 1,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcd3-M14/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 13,
+        "Edit": 8,
+        "Write": 3,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcd3-M14/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 13,
+        "Write": 3,
+        "Edit": 1,
+        "Grep": 4,
+        "Read": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/Tcd3-M14/attempt_03/transcript.jsonl": {
+      "tool_calls": {
+        "Grep": 7,
+        "Read": 6,
+        "Write": 5,
+        "Bash": 7,
+        "Glob": 1,
+        "Edit": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tnm1-M13/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 13,
+        "Read": 5,
+        "Grep": 2,
+        "Write": 5,
+        "Edit": 19
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 4
+    },
+    "episodes/Tnm1-M13/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 6,
+        "Read": 4,
+        "Grep": 1,
+        "Edit": 2,
+        "Write": 1
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /home/claude/sparkrun-runs/scratch 2>/dev/null; S=$(echo $TMPDIR); cat > \\\"/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-nm-1/a16c38eb-cd63-4f29-80d7-1f700487fab2/scratchpad/m13.js\\\" <<'EOF'\\nconst { chromium"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 1
+    },
+    "episodes/Tnm1-M14/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 11,
+        "Read": 3,
+        "Grep": 1,
+        "Edit": 8,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tnm1-M14/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 21,
+        "Write": 7
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"cat > /tmp/x 2>/dev/null; mkdir -p /home/claude/scratch_none 2>/dev/null; cat > \\\"$(echo $TMPDIR)/x\\\" 2>/dev/null; cat > /tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-nm-1/e18076ac-1257-4056-b788-11ce6a42d0db/scratchp"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 4
+    },
+    "episodes/Tnm1-M14/attempt_03/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 26,
+        "Write": 5,
+        "Edit": 1
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /tmp/claude-0/scratch 2>/dev/null; S=/home/claude/sparkrun-runs/traj-1/lanes/T-nm-1/../../../../../../tmp; SP=/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-nm-1/f5544ec4-04ae-4ee5-b359-1b0ab2f98edd/scratchpad"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 4
+    },
+    "episodes/Tnm2-M13/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 12,
+        "Read": 3,
+        "Write": 4,
+        "Edit": 24,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 4
+    },
+    "episodes/Tnm2-M13/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 13,
+        "Read": 3,
+        "Edit": 1,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tnm2-M14/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 8,
+        "Read": 3,
+        "Edit": 6,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tnm2-M15/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 14,
+        "Read": 4,
+        "Edit": 12,
+        "Write": 6,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tnm2-M16/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 7,
+        "Read": 11,
+        "Grep": 1,
+        "Edit": 7,
+        "Write": 5
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tnm2-M17/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 16,
+        "Read": 2,
+        "Edit": 6,
+        "Write": 2
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /tmp/claude-0/x 2>/dev/null; S=/home/claude/sparkrun-runs/traj-1/scratchpad_m17; mkdir -p \\\"$S\\\" 2>/dev/null; cat > \\\"$S/check.js\\\" <<'EOF'\\nconst { chromium } = require('playwright');\\n(async () => {\\n  const url = 'f"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 4
+    },
+    "episodes/Tnm2-M18/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 16,
+        "Read": 1,
+        "Edit": 17,
+        "Write": 3
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 4
+    },
+    "episodes/Tnm2-M19/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 11,
+        "Read": 2,
+        "Edit": 10,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tnm2-M20/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 12,
+        "Read": 2,
+        "Write": 5,
+        "Edit": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 4
+    },
+    "episodes/Tnm2-M20/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 14,
+        "Read": 16,
+        "Grep": 4,
+        "Write": 8,
+        "Edit": 4
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/Tnm3-M13/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 9,
+        "Read": 2,
+        "Write": 2,
+        "Edit": 22
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/Tnm3-M13/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 12,
+        "Read": 3,
+        "Edit": 7,
+        "Write": 1,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/Tnm3-M14/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 9,
+        "Read": 9,
+        "Edit": 4,
+        "Write": 3
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /home/claude/sparkrun-runs/traj-1/scratch 2>/dev/null; SP=/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-nm-3/1801a35f-aff5-4fb4-9842-352517455a32/scratchpad; mkdir -p \\\"$SP\\\"; cat > \\\"$SP/m14.js\\\" <<'EOF'\\nco"
+        },
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"rmdir /home/claude/sparkrun-runs/traj-1/scratch 2>/dev/null; echo \\\"$TMPDIR\\\"; ls /tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-nm-3/1801a35f-aff5-4fb4-9842-352517455a32/scratchpad 2>&1 | head -3\", \"description\": \"Rem"
+        },
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"rmdir /home/claude/sparkrun-runs/traj-1/scratch; ls -la /home/claude/sparkrun-runs/traj-1/\", \"description\": \"Remove stray directory and list parent folder\"}"
+        },
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"rmdir /home/claude/sparkrun-runs/traj-1/scratch\", \"description\": \"Remove the empty stray directory\"}"
+        }
+      ],
+      "n_outside": 4,
+      "permission_denials": 4
+    },
+    "episodes/Tnm3-M15/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 11,
+        "Read": 3,
+        "Edit": 12,
+        "Write": 2,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/Tnm3-M16/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 21,
+        "Read": 11,
+        "Write": 6,
+        "Edit": 5
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 5
+    },
+    "episodes/Tnm3-M17/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 6,
+        "Read": 4,
+        "Grep": 1,
+        "Edit": 4,
+        "Write": 1
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /tmp/claude-0/x 2>/dev/null; S=/home/claude/sparkrun-runs/traj-1/lanes/T-nm-3/../../../../../../tmp; SC=/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-nm-3/621e2000-5136-4792-b28a-77a4c00fa3a7/scratchpad; mkdi"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 1
+    },
+    "episodes/Tnm3-M18/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 7,
+        "Read": 8,
+        "Edit": 14,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tnm3-M19/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 8,
+        "Grep": 3,
+        "Read": 8,
+        "Edit": 13,
+        "Write": 3
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tnm3-M20/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 1,
+        "Read": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    }
+  },
+  "static": {},
+  "problems": [
+    "ledger total differs from executor reports",
+    "episodes/Tcd1-M18/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/Tcd2-M18/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/Tnm1-M13/attempt_02/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/Tnm1-M14/attempt_02/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/Tnm1-M14/attempt_03/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/Tnm2-M17/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/Tnm3-M14/attempt_01/transcript.jsonl: 4 tool call(s) reference paths outside the workspace",
+    "episodes/Tnm3-M17/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace"
+  ]
+}

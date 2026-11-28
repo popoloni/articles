@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.14958509000000003,
+  "cost_known": true,
+  "turns": 32,
+  "duration_s": 247,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 power-ups are implemented in `js/sim.js`, and all of M18's acceptance criteria pass in my own checks. The independent verifier hasn't run, so that's the real acceptance signal.\n\n**What changed (all in `js/sim.js`)**\n- **Pickups (AC-18.1, 18.2):** collecting a `P` activates its power-up for 360 ticks and emits `powerup` with the announcer text (e.g. `Freeze`). A further pickup while one is active is a big bit: +60 ticks (cap 600), +50 score, chain +1, event `bigBit`. The timer counts only `playing` ticks and ends with `powerEnd`.\n- **Laser (AC-18.3):** `beam` runs from Spark along its direction for up to 12 tiles and stops at walls. Drones in it are destroyed (`zapped`, +100).\n- **Freeze (AC-18.4):** every drone's speed is multiplied by 0.25.\n- **Bomb (AC-18.4):** an active drone touching Spark sets off an explosion instead of killing it. The blast destroys every drone within Chebyshev distance 4 (`blast`, +100 each), then `powerEnd`. It also explodes when its time runs out.\n- **Stealth (AC-18.5):** active drones don't kill on contact, lancers are never sighted, and hunters aim 4 tiles ahead of themselves.\n- **Fire (AC-18.5):** the tile Spark leaves burns for 120 ticks and is listed in `fire`. Drones on burning tiles are destroyed (`burned`, +100), and so are active drones that touch Spark.\n- **Magnet (AC-18.6):** every tick, bits within Manhattan distance 3 are eaten in row-major order, using the normal bit rules.\n- **Hook:** added `debug.givePower(type)`, which activates a power-up as if collected.\n- **Drone decisions:** the hunter's movement decision now steers toward the drone's own `target`. With no power-up active this is the same tile as before, so existing behaviour is unchanged.\n- **AC-18.7:** `view3d.js` already drew pickups at `(x, 0.3, y)` in their type colours, so I didn't change it.\n\n**Verification**\n- A node harness (`scratchpad/m18_check.js`) covers each criterion and classic and endless regressions, and everything passes.\n- A headless Chromium sm",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 8,
+    "Read": 6,
+    "Grep": 3,
+    "Edit": 11,
+    "Write": 3
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.07654676,
+  "cost_known": true,
+  "turns": 31,
+  "duration_s": 168,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented and my own Playwright checks pass, but the independent verifier still decides acceptance. I checked a subset of the earlier milestones, not all of M1–M16.\n\nMost of the endless engine (sim, world, drones, glitch, views) was already in place. The gaps were in the shell, so I changed three files:\n\n- **`js/sim.js`**\n  - `key('KeyE')` on the title starts an endless game (seed 1, default loadout, phase `ready`). `Enter` and `Space` still start the classic game.\n  - `getState()` gains a top-level `bestDistance`, so the stored value can be read from the hook as well as from `endless.bestDistance`.\n- **`js/main.js`**\n  - Startup loads `sparkrun.bestDistance`. Only plain non-negative integers are accepted; anything else is ignored.\n  - The title overlay shows `OVERFLOW`, a hint to press E, and `BEST DISTANCE n` when it is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`. The classic game-over overlay is unchanged.\n  - On an endless game over, `#announcer` says `Distance n` and the best distance is saved to `localStorage`. The best distance is also saved live when it rises.\n  - The overlay now rebuilds only when its HTML changes, so the endless text updates correctly.\n\nChecks run with Playwright against `file://` (scratch scripts are in the scratchpad, not in `css/` or `js/`):\n\n- **M19 suite (19 checks):** all pass. This covers the title text, the E and Enter starts, real-time endless play in 2D and 3D (north movement, glitch advancing), pause freezing the glitch, the game-over overlay and announcer, persistence across reload, invalid stored values ignored, and Enter returning to the title. The d-pad and keyboard steering are also covered, and the test-mode pause check passes.\n- **Errors:** no page errors or console errors in any of these runs.\n- **Classic regression:** the game-over overlay (`GAME OVER` / `Press ENTER…`), the `Game over` announcement and the `sparkrun.highScore` save all still behave as before.\n- **St",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 11,
+    "Read": 5,
+    "Grep": 1,
+    "Edit": 10,
+    "Write": 3
+  }
+}

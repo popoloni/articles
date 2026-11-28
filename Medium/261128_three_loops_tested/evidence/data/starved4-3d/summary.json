@@ -1,0 +1,63 @@
+{
+  "status": "completed",
+  "note": "all milestones accepted",
+  "active_policy": "v1",
+  "active_lane": "main",
+  "spent_usd": 0.1162,
+  "final_acceptance": {
+    "total": 116,
+    "passed": 116,
+    "failed": 0
+  },
+  "episodes": {
+    "M7-v1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 4,
+      "cost_usd": 0.0503,
+      "policy": "v1"
+    },
+    "M8-v1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 2,
+      "cost_usd": 0.023,
+      "policy": "v1"
+    },
+    "M9-v1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0118,
+      "policy": "v1"
+    },
+    "M10-v1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.009,
+      "policy": "v1"
+    },
+    "M10-v2": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 2,
+      "cost_usd": 0.0073,
+      "policy": "v2"
+    },
+    "M11-v1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0093,
+      "policy": "v1"
+    },
+    "M12-v1": {
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "cost_usd": 0.0054,
+      "policy": "v1"
+    }
+  }
+}

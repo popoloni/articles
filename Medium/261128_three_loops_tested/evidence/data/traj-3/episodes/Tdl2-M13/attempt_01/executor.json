@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.15472358,
+  "cost_known": true,
+  "turns": 17,
+  "duration_s": 248,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is implemented and checked in headless Chromium. I did not run the earlier milestones' criteria (M1–M12) as a suite, since no test files exist in this workspace. The classic-mode paths I touched were covered by a classic-start check and a classic-after-endless equality check.\n\n**What changed**\n\n- **`js/sim.js`**: adds the endless mode as a branch inside the existing simulation.\n  - `reset({ mode: 'endless', seed, phase, loadout })` gives `gameMode: 'endless'`, `lives` 1, `level` 1, `bitsRemaining` −1, and the full `endless` object from 14.10. A classic `reset()` gives `gameMode: 'classic'` and `endless: null`.\n  - Chunks: chunk 0 is `S`, and later chunks use `'ABCDEF'[floor(gen()*6)]` with `gen = mulberry32(seed + 1000)`. Templates are read from SPEC.md at build time, so they match the spec exactly. Chunks are generated after reset and after every tick while `topRow > player.y − 40`, each logging a `chunk` event. Drone markers become `.`.\n  - `tileAt` returns template characters for generated live rows and `null` for `y > 0`, `x` outside 0–26, ungenerated rows and discarded rows.\n  - Spark starts at (13,−2) facing up, moves north at 7.5 tiles/s with no tunnel, and follows the 5.6 turning rules. `P` tiles are walkable.\n  - Bits score 10 × (1 + ⌊(chain−1)/64⌋) and increment `chain`, `bitsEaten` and `bitsRemaining` is untouched. Chain breaks on entering an empty tile. Overflow at 256. Cores score 50 and start a 360-tick overload.\n  - Glitch movement, contact death (`cause: 'glitch'`) and `distance` / `bestDistance` are implemented.\n- **`js/main.js`**: exposes `SparkRun.endless.tileAt`.\n\n**Verified in headless Chromium**\n\n- Initial endless state, `tileAt` nulls and template characters, and chunk events at reset.\n- Spark stops at the wall at (13,−5). Score goes to 10 on the first bit, with `chain` 1.\n- The template sequences for seeds 1, 2, 5 and 99 match an independent node implementation of the spec's mulberry32 rule.\n- Same seed and inputs give identical state. Di",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 3,
+    "Write": 3,
+    "Edit": 1
+  }
+}

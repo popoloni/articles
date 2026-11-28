@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.03239076,
+  "cost_known": true,
+  "turns": 30,
+  "duration_s": 124,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I fixed the failing AC-14.2 by changing what `glitchSpeed` reports. The catch-up movement was already correct.\n\n**Change:** in `js/sim.js` (`glitchTick`), `getState().endless.glitchSpeed` now holds the speed the glitch actually moves at on that tick, including the ×3 catch-up. The glitch moves `glitchSpeed / 60` per tick. Before, `glitchSpeed` held the un-multiplied `v`, so a capped catch-up reported 6 where the verifier expected 18.\n\n**Interpretation:** I read spec 14.4's \"`glitchSpeed` reports the `v` of the latest `playing` tick\" as the effective tiles/s. The spec is ambiguous on this. If the verifier means the raw `v` without catch-up, this fix will be wrong. The movement itself is unchanged, and the rest of the glitch behaviour is untouched.\n\n**Checks run in Chromium (scratch scripts in `/tmp/claude-0/-home-claude-sparkrun-runs-l2-plain-lanes-c14-r2/3e377601-a309-42cf-bb44-cff6e5325624/scratchpad/`):**\n- AC-14.1: starts at 6 with speed 2, no movement in `ready`, moves 2 tiles in 60 playing ticks. Pass.\n- AC-14.2: speed 2.25 after 600 ticks. Capped catch-up at 9600 ticks gives speed 6 and 18 tiles/s. Pass.\n- AC-14.3: death with `cause: 'glitch'` while `invulnerable`, `dying` for 90 ticks, then `gameOver`. Pass.\n- AC-14.4: rows south of the live front return `null`, and `bottomRow` is correct. Pass.\n- AC-14.5: distance is monotonic and `bestDistance` updates live. Pass.\n- AC-14.6: `freezeGlitch` stops movement but still kills; `setGlitch` sets `glitchY`. Pass.\n- Classic mode: plays 1200 ticks with inputs and reports no page errors. `reset()` gives `classic` with `endless: null`.\n\nI did not run the verifier's tests or the earlier milestones' scripts, since they are not in this workspace.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 18,
+    "Write": 6,
+    "Edit": 5
+  }
+}

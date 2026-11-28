@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.02510523,
+  "cost_known": true,
+  "turns": 26,
+  "duration_s": 93,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 (Endless shell) is implemented. My Playwright checks from `file://` pass, and I made no changes to earlier-milestone behaviour. The independent verifier makes the final call on the acceptance criteria.\n\n**Changes**\n\n- **`js/sim.js`**: `KeyE` on the title starts an endless game (`reset({mode:'endless', seed:1, phase:'ready'})`) through a new `newEndlessGame()`. `Enter`/`Space` still start the classic game.\n- **`js/main.js`**:\n  - Loads `sparkrun.bestDistance` at start-up. Values that are not clean positive integers are ignored.\n  - Saves it when an endless game enters `gameOver`.\n  - Announces `Distance n` for an endless game end. The classic `Game over` announcement is unchanged.\n  - The title shows `OVERFLOW`, a hint to press `E`, and `BEST DISTANCE n` when above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n`, `SCORE n`, and the existing title hint.\n  - The overlay cache now compares rendered HTML, so the classic and endless overlays can't show stale content.\n\n**Verification** (Playwright, `file://`, scratch scripts in the scratchpad):\n- Title shows `OVERFLOW`. `KeyE` gives phase `ready` with `gameMode` `endless`. Playing begins after 120 ticks.\n- Real-time loop (no `?test=1`): arrow keys move Spark north and the glitch advances from 6 to about 3.6 in about a second.\n- Pause freezes the glitch and Spark's position.\n- Game over shows the endless text and `Distance 9`. `sparkrun.bestDistance` is stored as `9`, and after a reload the title shows `BEST DISTANCE 9`. Stored `abc` and `-4` are ignored.\n- `Enter` from endless game over returns to the title, and the chain/distance HUD is hidden again. Classic game-over overlay and announcer are unchanged.\n- No page errors or console errors in either run.\n- Banned-literal grep is clean, and `node --check` passes on the edited files.\n\n**Not verified:** the d-pad and swipe paths were not exercised directly. They call the same `sim.input` as the keyboard, which the arrow-key test covered. The 3D view w",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 15,
+    "Edit": 8,
+    "Write": 2
+  }
+}

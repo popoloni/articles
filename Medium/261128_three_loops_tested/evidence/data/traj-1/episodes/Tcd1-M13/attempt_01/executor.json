@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.38671156000000007,
+  "cost_known": true,
+  "turns": 49,
+  "duration_s": 373,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 (endless world) is in place. All 32 checks in my headless-Chromium script pass, covering every M13 criterion plus spot checks of the classic rules. An independent verifier still decides acceptance, and I could not run the full earlier-milestone suite, so the classic regression coverage is partial.\n\n**What changed**\n- **`js/sim.js`**: endless mode runs inside the existing simulation.\n  - `reset({ mode: 'endless' })` gives `gameMode: 'endless'`, one life, level 1, `bitsRemaining` −1 and the full `endless` object. A classic `reset()` gives `gameMode: 'classic'` and `endless: null`.\n  - Chunks are generated from `mulberry32(seed + 1000)` (chunk 0 is `S`). Generation runs after every tick and reset, and logs `chunk` events.\n  - Spark starts at (13, −2) facing up, moves at classic speed, and uses the same turning rules. There is no tunnel.\n  - Bits score 10 × (1 + ⌊(chain−1)/64⌋) and log `bit` events with `value` and `chain`. A core scores 50 and starts a 360-tick overload.\n- **`js/endless-data.js`** (new): the seven chunk templates, copied programmatically from SPEC 14.11 and checked to be 27×16.\n- **`js/main.js`** and **`index.html`**: `SparkRun.endless.tileAt` is exposed, and the data script is loaded before the simulation.\n\n**Choices to review**\n- **Endless games don't update the stored high score.** I kept it out so a classic `reset()` after an endless game matches a fresh page exactly, as AC-13.7 asks. This is a judgement call, and it's the first thing to check if the verifier expects endless scores to count toward the high score.\n- **`bitsEaten` counts only bits in endless**, per 14.3. Cores are not counted.\n- **Some later-milestone pieces are in, because they were needed for the bit rules.** Chain breaking (`chainBroken`) and the 256-bit overflow are implemented. Power-up tiles (`P`) are walkable but not collected yet. Drone markers become bits, and no drones spawn yet.\n- **The glitch is fixed at row 6 and does not move yet**, and endless `drones` is an empty ",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 14,
+    "Read": 2,
+    "Write": 3,
+    "Edit": 29
+  }
+}

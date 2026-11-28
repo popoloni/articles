@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.03167389,
+  "cost_known": true,
+  "turns": 22,
+  "duration_s": 79,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The AC-15.3 failure is fixed. The one-line change is in `js/sim.js`.\n\n**Cause:** `freezeDrones` was honoured in classic play but not in the endless drone update. The verifier's sequence sets `freezeDrones: true`, spawns a sleeper on Spark's tile, and steps 5 ticks. The sleeper woke (Manhattan distance 0 ≤ 6) and killed Spark. The spec says `freezeDrones` stops drones from moving or changing state.\n\n**Change:** in `endlessPlayingTick()`, the drone update (`endlessUpdateDrones()`, which covers sleeper wake/sleep and movement) now runs only when `!s.flags.freezeDrones`. Collisions and the glitch still run.\n\n**Verification:**\n- The verifier's exact AC-15.3 step sequence, run in headless Chromium through `index.html?test=1`, now ends in phase `playing` with the sleeper still `asleep` and no page errors.\n- A smoke test covered drone ids and ordering, hunter speed 6.5 and target = Spark's tile, lancer charge at 10 tiles/s, and 4,000 ticks of random input with no page errors or `console.error`.\n\nI did not re-run the full acceptance suite for M1–M14. The change only touches the endless branch, which the classic game doesn't use. The rest of the M15 code was already present and I only checked it by reading, so the verifier's result is the real test.\n\nScratch test scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-l2-trace-lanes-c15-r3/83bf2fd2-2594-4329-8176-5f55fc8405b3/scratchpad/`, not in `css/` or `js/`. `SPEC.md` was not modified.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 8,
+    "Read": 6,
+    "Grep": 2,
+    "Edit": 3,
+    "Write": 2
+  }
+}

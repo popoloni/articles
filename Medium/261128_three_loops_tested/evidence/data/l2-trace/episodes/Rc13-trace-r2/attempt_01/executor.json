@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.03201519,
+  "cost_known": true,
+  "turns": 27,
+  "duration_s": 101,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 now passes my checks. The three failing hidden criteria were all caused by one missing debug member, and I added it.\n\n**Root cause:** `SparkRun.debug` had no `clearDrones`, so the test setup step threw before any assertion ran (AC-13.4, 13.5, 13.6).\n\n**Changes (all in `js/sim.js`):**\n- `debug.clearDrones()`: removes all drones without events or score, per 14.10.\n- `debug.setFlags` now accepts `freezeGlitch`. The flag is stored, but the glitch is not implemented yet (M14), so it has no effect.\n- `debug.setChain(n)` and `debug.setGlitch(y)`: small 14.10 hooks that set endless-only state.\n\n**Verification (Chromium via Playwright, scripts in my scratchpad, not in the deliverable folders):**\n- AC-13.1: `reset({mode:'endless'})` gives `gameMode` endless, `lives` 1, `level` 1, `bitsRemaining` −1, and an `endless` object with all 17 fields of 14.10. `SparkRun.endless.tileAt` exists. Classic `reset()` gives `gameMode` classic and `endless` null.\n- AC-13.2: chunk 0 is `S`. For seeds 1, 2, 3, 7, 42 and 99 the template sequence matches an independent `mulberry32(seed+1000)` implementation written from the spec.\n- AC-13.3: `tileAt` returns template characters, `null` for `y > 0`, for `x` outside 0–26 and for ungenerated rows. All seven templates match section 14.11 exactly.\n- AC-13.4: `topRow` stays at −47 at the start and the generation invariant holds over 400 ticks. `chunk` events are logged.\n- AC-13.5: Spark starts at (13, −2) facing up at 7.5 tiles/s, stops at a wall, reverses immediately on `down`, and turns left at a centre.\n- AC-13.6: a bit scores 10 with `bitsEaten` and `bit` events carrying `value` and `chain`. A core scores 50 and starts an overload.\n- AC-13.7: the same seed and inputs give identical states, different seeds differ, and a classic `reset()` after an endless game matches a fresh classic reset.\n- No page errors. A classic 600-tick smoke run is fine.\n\nI did not run the hidden verifier, so its result is the real test. The M1–M12 code is unchanged apart ",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 20,
+    "Edit": 2,
+    "Write": 4
+  }
+}

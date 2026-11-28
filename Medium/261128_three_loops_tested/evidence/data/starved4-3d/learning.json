@@ -1,0 +1,47 @@
+{
+  "candidate": {
+    "version": "v2",
+    "brief_rules": [
+      "R-CAM",
+      "R-DOM",
+      "R-HOOK",
+      "R-PROJ",
+      "SELF-CHECK"
+    ]
+  },
+  "evidence": {
+    "classes_by_milestone": {
+      "camera": [
+        "M8"
+      ],
+      "dom": [
+        "M7"
+      ],
+      "hook-contract": [
+        "M7"
+      ],
+      "input": [
+        "M7"
+      ],
+      "persistence": [
+        "M7"
+      ],
+      "projection": [
+        "M8"
+      ],
+      "quality": [
+        "M7"
+      ]
+    },
+    "recurring": [
+      "camera",
+      "dom",
+      "hook-contract",
+      "input",
+      "persistence",
+      "projection",
+      "quality"
+    ],
+    "training_sha": "af28118fc4a26ff97c7350864dbd56becdfd3fa224eed29dfc05978e46c5b269"
+  }
+}

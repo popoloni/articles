@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "cost_usd": 0.15676432,
+  "cost_known": true,
+  "turns": 33,
+  "duration_s": 232,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M15 is implemented in `js/sim.js`, and all my node checks pass. I did not run a browser check, and I did not modify `SPEC.md`.\n\n**What changed (`js/sim.js` only):**\n- **Spawning (AC-15.1):** Each `H`/`L`/`Z`/`F`/`W` marker in a generated chunk spawns a drone centred on it, in row-major order, with ids starting at 1. Types are hunter, lancer, sleeper, faller and sweeper, with their start `dir` and state. `spawnDrone` returns the id. `setDrone(id, …)` works in endless mode, and `clearDrones` already existed.\n- **Movement (AC-15.2 to 15.5):** Hunter and awake sleeper move at 6.5 and steer toward Spark's tile using the 7.5 rule. Sleepers wake at Manhattan distance ≤ 6 and sleep again beyond 12. Lancers are sighted along a clear row or column within 12 tiles, charge at 10 tiles/s, and stop at a wall. Fallers move at 4 with their side rule. Sweepers move at 5 and reverse at walls.\n- **Collisions (AC-15.6):** An active drone kills Spark with `cause: 'drone'` unless `invulnerable` is set. Asleep drones are harmless. A core frightens active drones at speed 4 and reverses them. Caught drones are removed and score 150, 300, 600, 1200, then 1200 each.\n- **Glitch (AC-15.7):** Any drone the glitch reaches is removed with a `droneLost` event. Drones stay on walkable live tiles.\n- **Output:** `getState().drones` in endless mode includes `id`, and `spawnDrone` is exposed through the existing debug wrapper.\n\n**Choices I made where the spec was open:**\n- `target` is set only for active hunters and awake sleepers. Lancers, fallers and sweepers report `null`.\n- The `droneEaten` event carries `{ id, points }`.\n- A drone collision that kills Spark returns before the tick counter increments, which mirrors how the glitch death is handled.\n\n**Verification:** A node harness that loads the real `endless.js` and `sim.js` passes every M15 check. A 3,000-tick random-input soak over six endless seeds had zero drones on non-walkable tiles and zero exceptions. A classic-mode smoke run is unchanged: ",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Grep": 3,
+    "Glob": 1,
+    "Read": 7,
+    "Edit": 14,
+    "Bash": 4,
+    "Write": 3
+  }
+}

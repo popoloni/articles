@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "cost_usd": 0.02630741,
+  "cost_known": true,
+  "turns": 18,
+  "duration_s": 120,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I made no code changes. The catch-up rule already matches SPEC §14.4 as written, and I could not find a spec-consistent scenario that gives the verifier's 18.\n\n**What I checked (node, `sim.js` only):**\n- **Catch-up:** with `playing` ticks, `glitchY` 40 and Spark at −2, 60 ticks moves the glitch 6 tiles. That is `v = 2`, times 3, per second, as the spec says. The 180-tick case moves 18 tiles.\n- **Verifier's 6 vs 18:** the most likely explanation is a test that steps from `ready` (120 ticks, during which the glitch must not move) and then counts 180 ticks. Only 60 of those are `playing`, so 6 is correct. Base speed 6 would need 9,600 `playing` ticks, so 18 in a 60-tick window cannot come from the schedule.\n- **Other criteria (not flagged):** the glitch does not move in `ready`; it starts at 6; `bottomRow` is 0 and `tileAt` returns `null` for rows south of the glitch; the glitch kills through `invulnerable` with `lives` 0, `dying` then `gameOver` after 90 ticks; `freezeGlitch` still kills; `setGlitch` sets `glitchY`; `distance` and `bestDistance` update.\n\n**Open question:** `glitchSpeed` reports the base `v` (2 during catch-up), not the tripled 6. If the verifier reads speed through that field, the spec's wording \"reports the v\" is ambiguous. I left it as written. If you can share the exact scenario behind the 18, or confirm whether `glitchSpeed` should show the tripled value, I can make that change.\n\nScratch scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-traj-3-lanes-T-dl-1/acd1d572-7a44-4dd9-8512-d963be1bc71b/scratchpad/` (g.js to g5.js), outside the deliverable folders.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 12,
+    "Write": 5
+  }
+}

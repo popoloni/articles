@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.036714079999999996,
+  "cost_known": true,
+  "turns": 27,
+  "duration_s": 143,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 (Endless shell) is implemented. All six acceptance criteria pass in my Playwright checks, which ran from `file://`. The 2D real-time check ran on a page loaded without `?test=1`. I did not run a 3D real-time check.\n\n**Changes**\n\n- **`js/sim.js`:** `KeyE` in the title phase starts an endless game (seed 1, default loadout, phase `ready`). Enter and Space still start the classic game.\n- **`js/main.js`:**\n  - Title overlay shows `OVERFLOW` with a hint to press E, plus `BEST DISTANCE n` when it is above 0.\n  - Endless game-over overlay shows `GAME OVER`, `DISTANCE n`, `SCORE n`. Enter still returns to the title.\n  - `#announcer` says `Distance n` when an endless game ends. Classic game-over still says `Game over`.\n  - `bestDistance` loads from `sparkrun.bestDistance` on start-up. It is saved on game-over and whenever it grows.\n  - Stored values are accepted only if they are plain digit strings (up to 9 digits). Anything else, such as `abc`, `-5`, `12abc`, `1.5`, `NaN` or empty, is ignored.\n\n**Checks**\n\n- The 27-check Playwright suite passes: title text, KeyE and Enter starts, game-over overlay and announcer, persistence across reload, invalid-value handling, real-time start and glitch advance in 2D, pause freezing the glitch, and `input()` steering.\n- All scripts pass `node --check`. The shipped files contain no `https?://`, `Math.random`, `eval` or `new Function`.\n- A classic soak of 4,000 random-input ticks and an endless soak of 3,000 ticks both ran with no page errors. The classic soak showed no endless state leaking in.\n\n**Notes**\n\n- The verifier's 3D real-time check is not covered by my own run.\n- `#announcer` reads exactly `Distance n`, with no extra words.\n- The workspace has no earlier-milestone test suite, so I did not rerun those criteria beyond the classic soak.\n- My test scripts are in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-overflow-l3b-lanes-x-v2-M19-r3/9863a9f2-4749-446c-87b9-387249371116/scratchpad/`. None were added to the delive",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 14,
+    "Edit": 8,
+    "Write": 3,
+    "Grep": 1
+  }
+}

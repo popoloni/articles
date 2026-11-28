@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.13496827,
+  "cost_known": true,
+  "turns": 22,
+  "duration_s": 126,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is in place. The verifier's crash was a missing `debug.clearDrones`, which I added to `js/sim.js`. The rest of the endless code was already there, and my own checks found no other gaps.\n\n**Change:** `js/sim.js` now has `debug.clearDrones()`. In an endless game it empties the drone list with no events or score. In a classic game it does nothing, because the four classic drones are fixed. `main.js` exposes every `sim.debug` key on `SparkRun.debug`, so the function is reachable from the page.\n\n**Checks** (headless Chromium, test mode, no page errors):\n- **AC-13.1:** endless reset gives `gameMode` endless, `lives` 1, `level` 1, `bitsRemaining` −1, and all 17 `endless` fields with the initial values. `endless.tileAt` exists. Classic reset gives `classic` and `endless: null`.\n- **AC-13.2:** the template sequence matches an independent `mulberry32(seed + 1000)` for seeds 1, 2, 7 and 12345. Chunk 0 is `S`.\n- **AC-13.3:** all 1,296 tiles of the first three chunks match the templates, with markers shown as `.`. `null` for `y > 0`, `x < 0`, `x > 26`, and ungenerated rows.\n- **AC-13.4:** `topRow > player.y − 40` never holds after a tick, including after jumps to y = −200. One `chunk` event is logged per chunk and generation stops at the minimum.\n- **AC-13.5:** Spark starts at (13, −2) facing up, and moves 7.5 tiles in 60 ticks in an open row. Walls stop it at (13, −5), and a turn at (10, −5) works.\n- **AC-13.6:** eight bits in a row score 10 each, with `bitsEaten` incremented and `bit` events carrying `value` and `chain`. A core scores 50 and starts a 359-tick overload after one step.\n- **AC-13.7:** the same seed and inputs give identical states, different seeds differ, and classic reset after an endless game matches a fresh classic reset.\n- **Classic regression (spot checks):** AC-2.1 (Spark moves 7.5 tiles left, stays on row 4) and AC-1.7 (`ready` until 120 ticks) still hold.\n\n**Not done:** I did not run the full suite for M1–M12. The verifier's failures were only the thr",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 5,
+    "Edit": 3,
+    "Write": 3,
+    "Grep": 1
+  }
+}

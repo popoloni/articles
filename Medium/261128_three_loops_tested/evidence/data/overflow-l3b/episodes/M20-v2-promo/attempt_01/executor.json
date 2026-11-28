@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.01693546,
+  "cost_known": true,
+  "turns": 17,
+  "duration_s": 520,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M20 already passes on the current code, so I made no changes to the game. I wrote checks in the scratchpad and ran them against `index.html?test=1` over `file://`.\n\n**Results**\n\n- **AC-20.1 (invariants):** A 20,000-tick endless soak with random input, pickup-seeking steering and invulnerability passed. Power-ups were collected (laser, freeze, bomb, magnet), chains reached 24, and there were 16 games. No invariant failed: Spark and drones stayed on walkable live tiles, `topRow ≤ player.y − 40` held, discarded rows returned `null`, score never decreased, and there were no console or page errors. Script: `/tmp/claude-0/-home-claude-sparkrun-runs-overflow-l3b-lanes-promo/173ed476-b43e-4840-a7dd-ea2282d0575a/scratchpad/soak.js`.\n- **AC-20.2 (determinism):** Two fresh pages running the same endless script with power-ups, a chain of 200 and the 3D top camera gave identical states and camera data (`highScore` and `bestDistance` excluded).\n- **AC-20.3 (timing):** Endless `step(3600)` took about 49 ms, against the 1.5 s limit. The 3D `render()` averaged about 2 ms, against the 60 ms limit.\n- **AC-20.4 (classic after endless):** A classic game run after four endless games matched a fresh page's classic states for the same seed and inputs.\n- **AC-20.5 (static rules):** `js/*.js` contain no `Math.random`, `eval`, `new Function` or `http(s)://`. All six scripts pass `node --check`.\n\n**Gaps**\n\n- The soak never reached an overflow (256-chain). The 200-chain check did not trigger it.\n- I did not rerun the full M1–M19 suites. I only spot-checked the classic path through AC-20.4.\n- Scratch checks: `/tmp/claude-0/-home-claude-sparkrun-runs-overflow-l3b-lanes-promo/173ed476-b43e-4840-a7dd-ea2282d0575a/scratchpad/checks.js`.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 12,
+    "Write": 2,
+    "Edit": 1,
+    "Grep": 1
+  }
+}

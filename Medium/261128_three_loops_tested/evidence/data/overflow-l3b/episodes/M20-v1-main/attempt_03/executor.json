@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.49266294000000005,
+  "cost_known": true,
+  "turns": 85,
+  "duration_s": 583,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M20's timeout is fixed. The cause was rendering cost, not the simulation: the endless game took about 4.5 ms per `step(1)` call, so 20,000 calls ran past 60 s. A 20,000-tick endless soak now finishes in about 17 s in my headless Chromium. I have not seen the verifier's run, so the final verdict is theirs.\n\n**What changed (all in `js/render.js`; `sim.js` is untouched):**\n\n- **Wall strokes cached per block.** The endless walls were re-stroked with a glow every frame. They are now cached in 8-row blocks, and only the blocks on screen are kept. Walls in a generated row never change, and rows the glitch has discarded are drawn under the glitch noise, so the picture is the same.\n- **Whole-pixel block placement.** Blocks are drawn at rounded pixel offsets. A fractional offset forced the browser to resample every block; the rounding moves walls by under half a pixel.\n- **Bits batched.** All visible bits go into one path and one fill instead of one `fillRect` each. This also sped up the classic game.\n- **Glitch noise via patterns.** The glitch no longer builds a full-size `ImageData` and writes every pixel in JavaScript each frame. It uses eight precomputed red noise tiles, still red-dominant and still chosen by tick.\n\n**Checks I ran (scratch scripts outside the project):**\n\n- **AC-20.1:** 20,000 endless ticks, random input, invulnerable, power-ups given along the way, with the game restarted after each glitch death. No violations of the invariants I checked: no score decrease, `topRow ≤ player.y − 40`, Spark and drones on live walkable tiles, no console errors.\n- **AC-20.2:** the same scripted endless run in two fresh pages gives identical state and camera (60 samples).\n- **AC-20.3:** `step(3600)` in the endless game takes 5–12 ms. 3D `render()` in the endless game averages 1–3.5 ms in chase, first-person and top cameras at 1000×1075.\n- **AC-20.4:** a classic game after four endless games matches a fresh page sample for sample.\n- **AC-20.5 / AC-12.5:** no `Math.random`, `ev",
+  "permission_denials": 5,
+  "tool_calls": {
+    "Bash": 47,
+    "Write": 16,
+    "Edit": 17,
+    "Grep": 3,
+    "Read": 1
+  }
+}

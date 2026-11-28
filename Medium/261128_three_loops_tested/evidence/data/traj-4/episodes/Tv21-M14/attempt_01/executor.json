@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.031044160000000005,
+  "cost_known": true,
+  "turns": 30,
+  "duration_s": 114,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is implemented in `js/sim.js`. My own checks pass, but the verifier decides acceptance.\n\n**What changed (all in `js/sim.js`):**\n- **Glitch movement (AC-14.1, 14.2):** each `playing` tick the glitch moves north by `v/60` tiles, where `v = min(6, 2 + 0.25·floor(playTicks/600))`, tripled while `glitchY − player.y > 20`. It does not move in `ready` or `paused`.\n- **Contact kill (AC-14.3):** when `glitchY − player.y < 0.5`, the sim calls `die('glitch')`. That gives a `death` event with `cause: 'glitch'`, `lives` 0, and the 90-tick `dying` phase before `gameOver`. It ignores `invulnerable`.\n- **Discarding (AC-14.4):** rows south of `glitchY + 2` return `null` from `tileAt` and count as walls. Discarding is permanent: a `setGlitch` that moves the front back does not revive those rows. `bottomRow` uses the same limit.\n- **Freeze and debug hooks (AC-14.6):** `freezeGlitch` is a new flag that stops the glitch moving but not the kill. `debug.setGlitch(y)` sets `glitchY`. `main.js` already wraps every `sim.debug` key, so `SparkRun.debug.setGlitch` is available.\n- **Distance (AC-14.5):** I left the existing logic alone. It already never decreases and updates `bestDistance` live.\n\n**Verification:**\n- A Node harness in the scratchpad checks each M14 criterion against `sim.js`: 26 of 27 checks pass.\n- The one failure is my own expectation. After exactly 600 `playing` ticks, `glitchSpeed` is still 2, and 2.25 first appears on tick 601. That follows the spec's rule that `playTicks` counts only the ticks before the current one. If the verifier reads \"after 600\" as the reported value after 600 ticks, this will fail.\n- Headless Chromium from `file://` loads with no page errors, and `setGlitch` is exposed.\n- I did not run the earlier milestones' tests, since none are in the workspace. The classic path (`playingTick`) is untouched, and a classic smoke run is clean.\n\n**Not done:** drones destroyed by the glitch (AC-15.7) and the 2D/3D glitch rendering (AC-16.x) belong to later mileston",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 15,
+    "Edit": 11,
+    "Write": 3
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.30496835,
+  "cost_known": true,
+  "turns": 41,
+  "duration_s": 254,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented. I checked it with a Node test script against the sim, a headless Chromium run over `file://`, and a classic-mode soak. None of this is the verifier's suite, so treat the results as my own checks only.\n\n**What changed**\n\n- **`js/sim.js`** (most of the work):\n  - **Loadout and pickups:** each `P` in a generated chunk gets type `loadout[(j+k)%3]`. Invalid or missing loadouts fall back to `['laser','freeze','bomb']`. `pickups` lists uncollected pickups on live rows in generation order.\n  - **Collecting:** the first pickup activates the power-up for 360 playing ticks and emits `powerup`. A pickup while one is active is a big bit: +60 ticks (capped at 600), +50 score, chain +1, `bigBit`. The timer ends with `powerEnd`.\n  - **Laser:** `beam` follows Spark's direction for up to 12 walkable tiles. Drones in it are destroyed (`zapped`, +100).\n  - **Freeze:** drone speeds ×0.25.\n  - **Bomb:** contact with an active drone explodes instead of killing Spark. The blast (Chebyshev radius 4) destroys drones with `blast`, then the bomb ends. The bomb also explodes when its timer runs out.\n  - **Stealth:** active drones don't kill on contact. Hunters aim at their own tile + 4×dir. Lancers are never sighted.\n  - **Fire:** the tile Spark leaves burns for 120 ticks and is exposed in `fire`. Drones on burning tiles are destroyed (`burned`), and so are active drones that touch Spark.\n  - **Magnet:** every tick, all bits within Manhattan distance 3 are eaten in row-major order.\n  - Tick order follows 14.4. Endless death now sets `lives` to 0, as 14.5 specifies (it previously went to −1).\n- **`js/view3d.js`**: pickups are drawn at `(x, 0.3, y)` in their type colours.\n- **`js/render.js`**: 2D pickup rings use the same type colours.\n- **`js/main.js`**: a pickup announces its type name, e.g. `Laser`.\n\n**Choices I made where the spec was silent**\n\n- `invulnerable` takes precedence over stealth, fire and bomb contact (no effect, no explosion).\n- A fire contact and ",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 15,
+    "Read": 5,
+    "Edit": 17,
+    "Write": 3
+  }
+}

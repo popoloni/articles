@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.014428060000000001,
+  "cost_known": true,
+  "turns": 22,
+  "duration_s": 54,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The AC-14.2 fix is in `js/sim.js`, and I added the missing `setChain` hook. My Node checks pass, but I have not run the full M1–M13 regression or a browser run.\n\n**What changed**\n- **`glitchSpeed` now reports the effective speed.** The glitch's per-tick rate is `v × 3` while `glitchY − player.y > 20`, and that same value is stored in `glitchSpeed` and used to move the glitch. This matches what the verifier failure needed: at the speed cap, catch-up reports 18 instead of 6.\n- **Added the `setChain(n)` debug hook** (§14.10). It sets `chain` in endless mode only, and it does nothing in classic mode. It emits no events and changes no score.\n\n**What I checked** (Node harness in the scratchpad, loading `js/sim.js` only)\n- AC-14.1: glitch starts at 6 with speed 2, holds still through `ready`, and moves 2 tiles in the first 60 `playing` ticks.\n- AC-14.2: after 9600 `playing` ticks the base speed is 6, and catch-up gives an effective 18 with a per-tick move of 18/60. Without catch-up it reports 6.\n- AC-14.3 and AC-14.6: with `freezeGlitch` and `invulnerable` both on, the glitch still kills (`dying`, `lives` 0).\n- Classic game runs 600 ticks with no errors, and the classic debug hooks change nothing.\n- `setChain` sets the chain with no score or event change.\n- No banned tokens (`Math.random`, `Date.now`, and the others) in `js/` or `index.html`.\n\n**Not done**\n- The debug hooks `givePower` and `spawnDrone` from §14.10 are still missing. I left them out because they depend on the power-up and drone systems, which come in later milestones. If the verifier calls them in M14, they will fail.\n- I did not check AC-14.4 (discarded rows) or AC-14.5 (distance) directly, and I did not run the Playwright or 3D checks.\n\nThe harness scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-l2b-mem-lanes-c14h-r3/42f66080-e4f2-462d-932b-fc920b2384ed/scratchpad/` (`glitch_check.js` and `classic_check.js`). I wrote them there, outside `js/` and `css/`.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 10,
+    "Read": 3,
+    "Edit": 4,
+    "Write": 2,
+    "Grep": 2
+  }
+}

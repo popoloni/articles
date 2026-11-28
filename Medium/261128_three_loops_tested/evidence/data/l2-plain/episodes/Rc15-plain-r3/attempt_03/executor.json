@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.017769760000000002,
+  "cost_known": true,
+  "turns": 20,
+  "duration_s": 65,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The AC-15.3 failure is fixed. A sleeper on Spark's tile now stays asleep and harmless, and the reproduction gives `playing` instead of `dying`.\n\n**Root cause:** In `endlessUpdateDrones` (`js/sim.js`), the sleeper wake check had no lower bound. A sleeper on Spark's own tile (Manhattan distance 0) woke to `active` at the start of the tick, and the collision pass then killed Spark as an active drone.\n\n**Change:** One line in `js/sim.js`, in the sleeper wake check:\n- `if (d.state === 'asleep' && md > 0 && md <= SLEEPER_WAKE)`, with a comment. A sleeper on Spark's tile now stays asleep; it wakes once Spark is one tile away.\n\n**Checks run** (scratch scripts in the scratchpad, nothing added to `css/` or `js/`):\n- Asleep sleeper on Spark's tile, one step: stays `asleep`, phase `playing`. Before the fix it went `active` and the phase was `dying`.\n- Asleep sleeper at distance 3 wakes to `active`; active at distance 13 goes back to `asleep`; asleep at distance 7 stays asleep. No page errors.\n\n**Choice to check:** I picked \"a sleeper on Spark's tile doesn't wake\" over \"a sleeper that wakes at distance 0 doesn't collide on that tick\". The first keeps the sleeper asleep on Spark's tile, which matches the criterion's wording. Side effect: if Spark stands still on a sleeper's tile, that sleeper never wakes. I haven't run the full acceptance suite; the independent verifier decides whether this passes AC-15.3.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 15,
+    "Write": 2,
+    "Edit": 2
+  }
+}

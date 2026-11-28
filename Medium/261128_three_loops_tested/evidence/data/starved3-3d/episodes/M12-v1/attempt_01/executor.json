@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "cost_usd": 0.00747624,
+  "cost_known": true,
+  "turns": 13,
+  "duration_s": 49,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M12 looks already met by the existing code. I made no edits, because nothing failed in the checks I could run.\n\nHeadless Chromium results from `file://` against `index.html`:\n\n- **AC-12.1 (render under 60 ms):** `SparkView3D.render()` averages about 0.6 ms over 20 calls at the 1045×1122 backing store. I didn't time the 2D `render()` path, so this covers only the 3D view.\n- **AC-12.2 (`step(3600)` in 3D under 1.5 s):** about 15 ms.\n- **AC-12.3 (20,000 ticks, no errors):** 20,000 `step(1)` calls with periodic view switching and resets raised no errors. The soak used no random input, and I did not check the N4 invariants, so this criterion is only partly verified.\n- **AC-12.4 (determinism):** two runs with seed 42 gave identical `getState()` and `getCamera()` for all five camera modes I tried. The mode names are my guesses from the API, so the list may not cover every mode.\n- **AC-12.5 (no banned code or requests):** grep finds no `Math.random`, `eval`, `new Function`, or `http(s)://` in `js/*.js`. The page made zero non-`file:`/`data:`/`blob:` requests and had zero page errors.\n\nEarlier milestones (M1–M11) were not re-verified beyond the smoke test, which showed no page errors.\n\nScratch test scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-starved3-3d-lanes-main/208fd2c5-1441-4a78-b71f-5dde474a5d59/scratchpad/` (`t.js`, `p.js`, `q.js`, `m.js`).\n\nI stopped here because the budget is nearly used up. The remaining gaps are the N4 invariant check, a soak with random input, and the 2D render timing. The verifier should confirm those.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 8,
+    "Write": 4
+  }
+}

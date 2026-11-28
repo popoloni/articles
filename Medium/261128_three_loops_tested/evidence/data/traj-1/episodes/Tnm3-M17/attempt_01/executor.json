@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.018435590000000005,
+  "cost_known": true,
+  "turns": 17,
+  "duration_s": 2626,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented in the endless mode, where the chain already lived, so the change was small. I checked the overflow path in headless Chromium; I did not run the earlier milestones' checks.\n\n**What changed**\n\n- **`js/sim.js`**\n  - New `overflow()`. When a bit brings `chain` to 256, it destroys every drone for +100 each (emitting `droneEaten` per drone), increments `overflows`, resets `chain` to 0, and emits an `overflow` event. It runs after the bit is scored.\n  - `emit()` now calls an optional `hooks.onEvent` callback so the shell can react to events.\n- **`js/main.js`**: passes `onEvent`, which writes `Overflow` to `#announcer` on an `overflow` event.\n\n**What was already there and I left alone**\n\n- The bit value formula (10/20/30/40 by chain band), the `chainBroken` event, `bestChain` tracking, and the reset to 0 for `chain`/`bestChain` were already in place.\n- `#hud-chain` is already refreshed from `chain` every frame.\n\n**Check run**\n\nI started an endless game at seed 3, placed Spark on a bit, set `chain` to 255, and stepped one tick. Result: `bestChain` 256, `overflows` 1, `chain` 0, `#announcer` = `Overflow`, `#hud-chain` = `0`, a bit event with value 40, and no page or console errors.\n\n**Not verified**\n\n- I did not test the case with drones actually on the board, so the +100-per-drone path is unexercised.\n- I did not re-run the M1–M16 checks, though the edits only touch endless-mode code and the event hook.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 6,
+    "Read": 4,
+    "Grep": 1,
+    "Edit": 4,
+    "Write": 1
+  }
+}

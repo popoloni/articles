@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0306246,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 91,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is in place. Most of the chain and overflow logic was already in the code from earlier groundwork. The one real gap was the announcer, so that is what I changed.\n\n**Changes**\n- `js/sim.js`: `emit` now calls an optional `hooks.onEvent(ev, s)` after each event is logged.\n- `js/main.js`: the `onEvent` hook announces `Overflow` when an `overflow` event fires.\n\n**Checked in headless Chromium over `file://` (`?test=1`), no page errors:**\n- **AC-17.1:** bits add 10 each at the start of a chain, and `chain` counts them.\n- **AC-17.2:** stepping from a bit tile onto an empty tile logs `chainBroken` with `length` 1, and `chain` resets to 0. Cores and pickups are not involved yet, since pickups are M18.\n- **AC-17.3:** `setChain(255)` followed by one bit gives one `overflow` event, `overflows` 1 and `chain` back to 0. The drones are removed and +100 is added for each (six drones gave +600 in my run).\n- **AC-17.4:** `bestChain` tracks the longest chain, and a new endless game starts with `chain` and `bestChain` at 0.\n- **AC-17.5:** `#announcer` reads `Overflow` after the overflow, and `#hud-chain` shows the current chain.\n- **Regression spot checks:** a classic game plays from `ready` into `playing` and runs to `gameOver` with no page errors. A 1,500-tick endless run keeps its chain invariants. No `http(s)://` URLs, `Math.random`, `eval` or `new Function` appear in `js/`.\n\nI did not re-run the full M1–M16 acceptance suite, only these spot checks. My Playwright scripts are in the scratchpad directory (`/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-rw-M17-r1/47863060-3496-40d5-90a7-b77dae4c4f3d/scratchpad/`), not in the project.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 3,
+    "Edit": 2,
+    "Write": 4
+  }
+}

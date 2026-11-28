@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "cost_usd": 0.22615301999999998,
+  "cost_known": true,
+  "turns": 45,
+  "duration_s": 360,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented and passes my own checks. I did not re-run the earlier milestones' acceptance checks as a full suite; the workspace has no test suite for them.\n\n**What changed**\n\n- **`js/sim.js`**\n  - **Loadout:** `reset({ loadout })` accepts three distinct valid power-up names. Missing or invalid input falls back to `['laser','freeze','bomb']`.\n  - **Pickup placement:** each `P` in a generated chunk gets `loadout[(j + k) % 3]`, and `pickups` lists the live, uncollected ones.\n  - **Collecting:** the first pickup starts a 360-tick power-up (`powerup` event). A pickup while one is active is a big bit: +60 ticks up to 600, +50 score, chain +1, `bigBit` event.\n  - **Per-tick power step:** runs after the drones move and collide, and before the overload and glitch steps. It ends with `powerEnd`, and the bomb explodes when its timer runs out.\n  - **Effects:**\n    - Laser: `beam` follows Spark's direction up to 12 tiles and stops at walls; drones in it are destroyed (+100, `zapped`).\n    - Freeze: drone speeds are multiplied by 0.25.\n    - Bomb: a deadly contact explodes everything within Chebyshev 4 (`blast`), then the power-up ends.\n    - Stealth: active drones do not kill on contact; hunters and awake sleepers target 4 tiles ahead of themselves.\n    - Fire: the tile Spark leaves burns for 120 ticks; drones on burning tiles are destroyed (`burned`), and an active drone touching Spark is destroyed instead of killing it.\n    - Magnet: eats bits within Manhattan distance 3 each tick.\n  - **Debug and state:** `debug.givePower(type)` added; `getState().endless` now reports `pickups`, `beam`, `fire` and `power`.\n- **`js/main.js`:** a new `onEvent` hook announces `Laser`, `Freeze`, etc. when a power-up is collected, and `Overflow` on overflow events.\n- **`js/view3d.js`:** pickups are drawn at `(x, 0.3, y)` in their type colours (AC-18.7).\n\n**Verification**\n\n- A Playwright script in the scratchpad checked loadout (default, invalid, custom), the pickup pattern, acti",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 14,
+    "Read": 6,
+    "Grep": 1,
+    "Edit": 20,
+    "Write": 2,
+    "Monitor": 1
+  }
+}

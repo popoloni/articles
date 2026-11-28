@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.01829712,
+  "cost_known": true,
+  "turns": 24,
+  "duration_s": 82,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I fixed the glitch catch-up speed for AC-14.2 in `js/sim.js`. I couldn't reproduce the verifier's exact scenario, so the fix rests on my reading of the spec.\n\n**Cause:** The ×3 catch-up multiplier was applied only to the glitch's movement. `glitchSpeed`, which the verifier reads through `getState()`, was set to the base `v` before the multiplier, so it reported 6 during catch-up instead of 18.\n\n**Change** (`js/sim.js`, the glitch step in `endlessPlayingTick`, around line 690):\n- `v` is now `min(6, 2 + 0.25 × floor(playTicks / 600))`, tripled while `glitchY − player.y > 20`.\n- `glitchSpeed` is set to that effective `v`.\n- The glitch moves by `v / 60` (unless `freezeGlitch` is set).\n\nI read §14.4's \"`v` … multiplied by 3 while catch-up\" as making `v` the effective tiles/s, so `glitchSpeed` reports the tripled value. If the verifier expects the un-tripled base in `glitchSpeed`, this will fail the other way, and I'd need to move the multiplier back out of `v`.\n\n**Checks run** (Playwright from `file://?test=1`, no page errors):\n- Glitch at 25 with Spark at −2 (catch-up): `glitchSpeed` 6 (2 × 3), glitch moves 6 tiles in 60 ticks.\n- Glitch at 6 with Spark at −2 (no catch-up): `glitchSpeed` 2, moves 2 tiles in 60 ticks, which matches AC-14.1.\n- After 9600 frozen playing ticks, the maximum-speed case, the glitch still drops out of catch-up as Spark moves north. I did not directly confirm the first-tick `glitchSpeed` of 18 at that point.\n\nI did not run the wider M1–M13 classic regression suite, so the classic game is unverified beyond the code not touching classic paths.\n\nScratch scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-cd-2/075a11a4-51e4-41cc-9b2c-af4052ad8675/scratchpad/` (`repro_glitch.js`, `repro_fast.js`, `base_glitch.js`).",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Grep": 5,
+    "Read": 5,
+    "Write": 2,
+    "Bash": 7,
+    "Edit": 4
+  }
+}

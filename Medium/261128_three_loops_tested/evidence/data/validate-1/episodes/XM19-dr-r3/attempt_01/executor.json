@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.029992200000000004,
+  "cost_known": true,
+  "turns": 27,
+  "duration_s": 106,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented and my checks pass, but the verifier decides acceptance. I did not run the full earlier-milestone suite, only the checks below plus a classic soak.\n\n**Changes**\n\n- **`js/sim.js`:** `KeyE` on the title starts an endless game (seed 1, default loadout, phase `ready`). `Enter` still starts the classic game.\n- **`js/main.js`:**\n  - The title shows `OVERFLOW: endless mode, press E` and, when `bestDistance > 0`, `BEST DISTANCE n`.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`. The classic game-over text is unchanged.\n  - `#announcer` says exactly `Distance n` when an endless game ends. Classic still says `Game over`.\n  - `bestDistance` loads from `sparkrun.bestDistance` on start-up. Only plain digit strings are accepted, so `abc`, `-5`, `1.5` and empty are ignored. It is saved on game over and whenever it changes.\n  - The overlay refresh key now includes the game mode, so the endless and classic game-over screens cannot be confused.\n\n**Checks run** (Playwright script in the scratchpad, `m19.js`, all 25 pass):\n\n- AC-19.1 to 19.6 checked from the hook and from real-time `file://` play in 2D and 3D.\n- Pause freezes the glitch.\n- Steering works in the endless game.\n- No console or page errors.\n\nAlso checked: JS syntax, no banned literals in the shipped files, and a classic 3600-tick soak with no errors. The classic game's HUD stays hidden.\n\n**Choice I made:** the announcer text is exactly `Distance n` for endless game over, as AC-19.4 reads. The spec's general rule says `Game over` for that phase, so I followed the more specific AC.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 14,
+    "Edit": 8,
+    "Grep": 2,
+    "Write": 2
+  }
+}

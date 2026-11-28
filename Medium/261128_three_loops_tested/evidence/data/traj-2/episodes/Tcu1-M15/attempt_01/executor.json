@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.12614415,
+  "cost_known": true,
+  "turns": 31,
+  "duration_s": 256,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M15 is implemented in `js/sim.js`, and my own checks pass. The independent verifier has not run.\n\n**What changed (all in `js/sim.js`, endless block and drone hooks):**\n- **Spawning (AC-15.1):** each `H`, `L`, `Z`, `F`, `W` marker spawns a drone when its chunk is generated, in row-major order. Ids start at 1 per endless game and increase. `drones` stays ordered by id. `spawnDrone(type, x, y, dir?)` returns the new id (or `null` outside endless). `setDrone(id, …)` addresses endless drones by id. `clearDrones` was already in place.\n- **Movement (AC-15.2 to 15.5):**\n  - Hunter: 6.5 tiles/s, chases Spark's tile with rule 7.5.\n  - Sleeper: wakes at Manhattan ≤ 6 and sleeps again beyond 12.\n  - Lancer: sighted along a clear row or column within 12 tiles, charges at 10 tiles/s, stops at a wall.\n  - Faller: 4 tiles/s with the spec's side rule.\n  - Sweeper: 5 tiles/s, reverses at walls.\n  - Drones can only step onto live maze tiles, so they never enter discarded rows.\n- **Collisions and glitch (AC-15.6, 15.7):** an active drone kills Spark (`cause: 'drone'`) unless invulnerable. Asleep drones are harmless. A core frightens active drones at 4 tiles/s. A caught drone is removed, scores 150/300/600/1200 and emits `droneEaten`. The existing glitch code emits `droneLost`.\n\n**Choices I made:**\n- The lancer's reported `speed` is 10 only while it is charging or moving to a centre, and 0 while idle.\n- `droneEaten` carries `id`, `name` and `points`, not just `id`.\n- Endless drones run their own movement code. Classic drone logic is unchanged.\n- One guard: once a drone kills Spark, the glitch check is skipped for that tick. This stops a second `death` event.\n\n**Verification:**\n- A node script in the scratchpad, `m15.js`, runs 30 checks covering each M15 criterion. All pass.\n- Classic sanity: the 4-drone start, `clearDrones` as a no-op, and Spark stopping at a real maze wall (row 22, col 8) all behave.\n- A Playwright run over `file://?test=1` reports no page errors and the `tileAt` hook ",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 16,
+    "Edit": 11,
+    "Write": 3
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.02916272999999999,
+  "cost_known": true,
+  "turns": 28,
+  "duration_s": 103,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is implemented in `js/sim.js`. My Node checks pass for all six criteria (AC-14.1 to 14.6), and the file loads from `file://` with no page errors.\n\n**What changed (all in `js/sim.js`):**\n- **Glitch movement (14.1, 14.2):** each endless `playing` tick moves `glitchY` by `v/60`, where `v = min(6, 2 + 0.25 × floor(playTicks/600))`. The step is ×3 while `glitchY − player.y > 20`. It does not move in `ready` or `paused`.\n- **Glitch contact (14.3):** when `glitchY − player.y < 0.5`, Spark dies with `cause: 'glitch'`, `lives` 0, and phase `dying`, then `gameOver` after 90 ticks. `invulnerable` does not protect against it. `die()` now accepts an optional cause.\n- **Drones (14.4):** drones the glitch reaches are removed with a `droneLost` event. Endless drones don't exist yet (they come with a later milestone), so this path is untested.\n- **Discarding (14.4):** the existing `tileAt` already returns `null` below `glitchY + 2`, so rows are discarded without new code.\n- **Distance (14.5):** `distance` and `bestDistance` update on every tick, on `setPlayer`, and when the state is read. Both only increase.\n- **Hooks (14.6):** `debug.setGlitch(y)` is new. `setFlags` accepts `freezeGlitch`, which stops movement but not contact. `main.js` already wraps every `debug` key, so `setGlitch` is exported through `window.SparkRun` automatically.\n\n**Verification:**\n- A Node script with 30 checks passes: `ALL PASS`. The script is in my scratchpad, not in `js/` or `css/`.\n- A Playwright smoke test from `file://` with `?test=1` shows no page errors, and the hooks are present.\n- A static grep found no `Math.random`, `eval(`, `new Function` or `http(s)://` in `js/` or `index.html`.\n\n**Choices and limits:**\n- `glitchSpeed` reports the base `v` without the ×3 catch-up. The spec is ambiguous here, and no M14 criterion tests it directly.\n- I did not run regression checks for M1–M13 beyond a classic-mode check (`endless` is `null`, phases work). The workspace has no test suite, so those criteria ar",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 14,
+    "Edit": 10,
+    "Write": 2,
+    "Grep": 1
+  }
+}

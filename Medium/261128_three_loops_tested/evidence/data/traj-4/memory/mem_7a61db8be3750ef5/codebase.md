@@ -1,0 +1,26 @@
+# SPARK RUN codebase map (relative to game root)
+
+- `index.html`: loads `css/style.css`, then `js/sim.js` (defer), `audio.js`, `render.js`, `view3d.js`, `main.js`. HUD: `#hud-chain`, `#hud-distance` (endless only). `[hidden]` hides them (CSS uses !important).
+- `js/sim.js`: one IIFE closure, no DOM, no wall-clock time. Find code by name, not line number:
+  - `MAZE`, `CHUNK_TEMPLATES` (after `var W = 27, H = 29;`). Chunk templates carry `P` pickup tiles.
+  - `DEFAULT_LOADOUT`, `POWER_TYPES`: near `ENDLESS_START`. Loadout validation lives here.
+  - `PHASES`; `s.flags = {invulnerable, freezeDrones, freezeGlitch}`.
+  - `isEndless()`, `endlessTileAt` / `endlessChar`, `ensureChunks()`, `die(cause)`, `emit`, `sfx`.
+  - `emit(type, details)` pushes to `s.events` (capped at 50) and calls `hooks.onEvent(type, ev)` from `create`. The sim never touches the DOM.
+  - Endless distance: `updateProgress()`, called from `endlessPlayingTick`. Holds `distance` and `bestDistance` in `s.endless`.
+  - Endless collecting (`endlessEat`): bit value, chain, `bestChain`, overflow at chain 256, `chainBroken`.
+  - Power-ups (M18): grep `power|pickup|beam|givePower`.
+  - `setStoredBestDistance(n)` (M19, exported): endless starts `bestDistance` from it. Non-integer, negative or non-numeric input becomes 0.
+  - `tickOnce` dispatches by phase. `ready` lasts 120 ticks.
+  - `var debug = {...}` (~line 1263 on): all test hooks. Endless-only hooks guard on `s.endless`.
+- Endless state (`s.endless`, from `reset({ mode: 'endless' })`): topRow -47, glitchY 6, glitchSpeed 2, playTicks 0, liveLimit 8, bottomRow 0, viewTop -22, 3 chunks, `chain`, `bestChain`, `distance`, `bestDistance`.
+- Drones (M15): markers `H L Z F W` spawn in row-major order, ids from 1 per game. Hooks: `spawnDrone` (returns the id), `clearDrones`, `setDrone`.
+- `js/main.js`: builds `window.SparkRun` (~line 290). Wraps every `sim.debug` key as `SparkRun.debug.*`, so a new hook needs no main.js edit. Owns loop, input, HUD, overlay and announcer (`announce(text)`).
+  - `SparkRun.key(...)` returns nothing. Read state with `getState()` after a key press.
+  - Sim is created with `onEvent`. `overflow` calls `announce('Overflow')`. Power events announce their name (e.g. `Magnet`).
+  - Storage (M19): `lsGet`/`lsSet` wrap localStorage. `sparkrun.bestDistance` is read at start-up and accepted only as a plain digit string.
+  - Overlay (M19): the title, endless hint and best line are HTML. The cache compares rendered HTML, so text changes always repaint. Endless game over shows `GAME OVER`, `DISTANCE n`, `SCORE n`, saves the best and announces `Distance n`.
+- `render.js` (2D) and `view3d.js` (3D): classic reads `s.tiles`. Endless reads walls and pickups through `tileAt`. The glitch overlay is drawn last.
+- `reset()` gives classic with `endless: null`. `reset({ mode: 'endless' })` gives lives 1, level 1, bitsRemaining -1.
+- Endless has no column wrap and no tunnel.
+- Keep main.js edits to hook exposure, HUD, overlay and announcer wiring. Game logic goes in sim.js.

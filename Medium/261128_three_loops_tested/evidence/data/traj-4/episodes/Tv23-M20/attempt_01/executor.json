@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.023859589999999996,
+  "cost_known": true,
+  "turns": 23,
+  "duration_s": 102,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M20 needed no code changes: the existing endless code already meets all five criteria, and I left `js/`, `css/`, `index.html` and `SPEC.md` untouched. My Playwright harness is in the scratchpad (`/tmp/claude-0/-home-claude-sparkrun-runs-traj-4-lanes-T-v2-3/d4453ee7-6817-4875-9204-b730b6d62010/scratchpad/m20.js`), not in the workspace.\n\n| Criterion | Result |\n|---|---|\n| AC-20.1 soak | 20,000 ticks, invulnerable, power-up-seeking input. 13 game-over resets, 23 power-up pickups (freeze, bomb, laser). No violations of the tile, topRow or discarded-row rules. Score never dropped. No page errors. |\n| AC-20.2 determinism | A fresh page reproduces the same per-tick state and camera hashes for seed 5 (flat) and seed 9 (chase camera). Same-page repeat runs differ at tick 0 of the second run, which I expect is `bestDistance` carrying across resets, as the spec requires. I did not verify that cause directly. |\n| AC-20.3 timing | `step(3600)` in an endless game took about 101 ms (limit 1.5 s). 3D `render()` averaged about 1.1 ms (limit 60 ms). |\n| AC-20.4 classic after endless | Four endless games then a 3,000-tick classic run matched a fresh page exactly. |\n| AC-20.5 static rules | No `Math.random`, `eval`, `new Function`, or `http(s)://` in `js/`. A request check found no external requests. |\n\nI did not rerun the earlier milestones' full suites, since their criteria were not changed. I only ran the classic-after-endless comparison and the static greps.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 5,
+    "Grep": 8,
+    "Read": 5,
+    "Write": 1,
+    "Edit": 3
+  }
+}

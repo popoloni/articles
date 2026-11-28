@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.01841668,
+  "cost_known": true,
+  "turns": 21,
+  "duration_s": 68,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I fixed the failing AC-14.2 check, which was `glitchSpeed` under catch-up. I haven't run the earlier milestones' criteria, and the workspace has no test suite to run.\n\n**Cause:** The catch-up ×3 was applied to the glitch's movement, so the glitch did move at the tripled speed. But `glitchSpeed` reported the untripled base speed, so under catch-up it read 6 where the verifier expects 18. SPEC §14.4 defines `v` as the speed in tiles/s, with the ×3 applied to it, and AC-14.2 says catch-up \"triples the speed\", so the reported value should be the tripled one.\n\n**Change** (`js/sim.js`, `endlessPlayingTick`): `base = min(6, 2 + 0.25 × floor(playTicks / 600))`, then `v = base × 3` while `glitchY − player.y > 20`, else `v = base`. `glitchSpeed` is set to `v`, and `glitchY -= v / 60` unless `freezeGlitch` is set. The movement is the same as before; only the reported speed changed.\n\n**Checks** (node scripts in my scratchpad, not in the deliverable folders):\n- After 9600 playing ticks, with the glitch frozen to reach the cap, setting Spark 36 rows north and the glitch at 6 gives an 18-tile move over 60 ticks and `glitchSpeed` 18.\n- With Spark near the glitch (no catch-up), the move over 60 ticks is 6 and `glitchSpeed` is 6.\n- At the start, the glitch moves 2 tiles per 60 ticks with no catch-up (AC-14.1), as before.\n\n**Ambiguity:** SPEC's `glitchSpeed` sentence says it \"reports the `v`\", and I read `v` as already including the catch-up multiplier. If the verifier means the untripled base for `glitchSpeed`, this change would conflict with it; the movement behaviour is unaffected either way.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 12,
+    "Read": 3,
+    "Grep": 1,
+    "Write": 3,
+    "Edit": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "cost_usd": 0.00993677,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 29,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I've run out of budget, so M7 is not finished. The workspace is in a partial state and the verifier's failing criteria will still fail.\n\n**Done (`index.html` only):**\n- Loads `js/view3d.js` as a classic script, before `main.js`.\n- Adds `<canvas id=\"view3d\" role=\"img\" aria-label=\"SPARK RUN 3D view: …\" hidden>` in the stage, next to `#game`.\n- Adds `#view-toggle` (`aria-pressed=\"false\"`) and `#camera-cycle` (`data-camera=\"chase\"`) buttons to the controls row.\n\n**Not done:**\n- **`css/style.css`:** `#view3d` is not sized like `#game` yet, so AC-7.7 is unmet. I did not add the `[hidden]` rule.\n- **`js/main.js`:** nothing calls `SparkView3D.create(...)` yet. That leaves `SparkRun.view3d` undefined, which is why the verifier's AC-7.1 to AC-7.7 failures persist. The wiring still needs:\n  - create the view with the canvas, the two buttons, `getState`, `announce`, `lsGet` and `lsSet`;\n  - expose `view3d: view.api` on `SparkRun`;\n  - call `afterStep` after `step()` and `onReset` after `reset()`;\n  - route `KeyV`/`KeyC` through `key()`, including `SparkRun.key`;\n  - call `resize(cssW, cssH, dpr)` from `layout()` and `frame()` from the loop.\n- **Verification:** I did not run any tests, so M1–M6 regressions are unchecked.\n\nA Python-based edit to `main.js` and CSS was blocked by the sandbox and I did not retry it. `js/view3d.js` (304 lines) is a substantial draft I only partly reviewed. Its `draw`, `project` and `glide` internals are unchecked.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 6,
+    "Edit": 3
+  }
+}

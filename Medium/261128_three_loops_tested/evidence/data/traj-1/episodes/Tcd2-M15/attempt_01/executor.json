@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.15861999,
+  "cost_known": true,
+  "turns": 39,
+  "duration_s": 270,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M15 is implemented in `js/sim.js`, with small draw-guards in `js/render.js` and `js/view3d.js`. My checks pass, but the independent verifier decides acceptance, and I did not run the full M1–M14 criteria.\n\n**What changed**\n- **Spawning (AC-15.1):** generating a chunk spawns a drone on each `H`, `L`, `Z`, `F`, `W` marker, in row-major order. Ids start at 1 per game and increase. `getState().drones` is sorted by id and reports `id`, `name`, position, `dir`, `state`, `target`, `speed`. Added `debug.spawnDrone(type, tileX, tileY, dir?)`, which returns the id. `setDrone(id, …)` and `clearDrones()` work in endless games. Classic hooks are unchanged.\n- **Behaviour (AC-15.2–15.5):**\n  - Hunter and awake sleeper chase Spark's tile at 6.5 using rule 7.5.\n  - Sleeper wakes at Manhattan distance ≤ 6 and sleeps again beyond 12.\n  - Lancer is sighted along a clear row or column within 12 tiles, charges at 10 in a straight line, and stops at a wall.\n  - Faller (speed 4) and sweeper (speed 5) follow the rules in §14.5.\n- **Collisions (AC-15.6):** an active drone kills with `cause: 'drone'` unless invulnerable. Asleep drones are harmless. Frightened drones are caught for 150, 300, 600, 1200, then 1200 per further catch in the same overload. Drones are frightened at speed 4 when a core is eaten.\n- **Glitch (AC-15.7):** the existing `droneLost` rule now applies to real drones. Walkability checks keep drones out of discarded rows.\n\n**Choices I made where the spec was silent**\n- A drone that kills Spark ends that tick early and skips the glitch step.\n- Drone deaths carry `cause` only in endless games, so classic events are unchanged.\n- The lancer reports speed 10 while charging or moving to a tile centre, and 0 when idle.\n- A hunter's target is Spark's tile only while it is active.\n\n**Verification (scratch scripts in the scratchpad, not in `js/` or `css/`)**\n- Node harness: all M15 checks pass, including the glitch removal test after I fixed a placement mistake in the test.\n- Soak: six ",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 19,
+    "Edit": 15,
+    "Write": 3,
+    "Grep": 1
+  }
+}

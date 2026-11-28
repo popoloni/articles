@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.03850827,
+  "cost_known": true,
+  "turns": 31,
+  "duration_s": 109,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is in place: the chain and overflow rules were already mostly implemented, and the one gap was the `Overflow` announcement. My checks cover AC-17.1 to AC-17.5 and pass, plus a spot-check of the classic game. I did not run the full acceptance suite for M1–M16.\n\n**What I changed**\n- `js/sim.js`: `overflow()` now calls a new optional `hooks.onOverflow(s)` after emitting the `overflow` event. Its comment is updated to cite 14.6.\n- `js/main.js`: passes `onOverflow` into `SparkSim.create`, which announces `Overflow` through `#announcer`.\n\n**What I verified** (headless Chromium over `file://` in `?test=1`, scripts in the scratchpad, not the workspace)\n- **AC-17.1:** the 64th, 65th and 129th bits score 10, 20 and 30 with `chain` 64, 65 and 129.\n- **AC-17.2:** moving from one empty tile to another emits `chainBroken` with `length` 5 and resets `chain` to 0. Eating a core leaves `chain` at 7.\n- **AC-17.3:** a bit that reaches chain 256 emits `overflow`, sets `chain` to 0, increments `overflows`, and clears the drones. Score rises by the band-4 bit value (40) plus 100 per drone.\n- **AC-17.4:** `bestChain` is 256 after the overflow, and a new endless game starts with `chain` and `bestChain` at 0.\n- **AC-17.5:** `#announcer` reads `Overflow`, and `#hud-chain` follows `chain` (0, then 9 after a `setChain`).\n- **Regression spot-checks:** classic reset state, the 233-bit maze, the ready→playing timing, AC-2.1 (Spark moves 7.5 tiles in 60 ticks), `step(3600)` in under 1.5 s, the endless start state, and no page errors on the title screen.\n\n**What I did not verify**\n- The full acceptance criteria of M1–M16 beyond the spot-checks above.\n- Determinism and the 20,000-tick soak.\n- Real-time play and the 3D view with the new hook.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 6,
+    "Grep": 6,
+    "Edit": 6,
+    "Write": 3
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.08351794000000001,
+  "cost_known": true,
+  "turns": 25,
+  "duration_s": 116,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is done. The only real defect was the missing `debug.clearDrones`, which crashed the three failing criteria. My own checks now pass for all seven M13 criteria, and I didn't see any regressions.\n\n**What changed**\n- `js/sim.js`: added `debug.clearDrones()`. In endless mode it empties `drones` and refreshes derived state, with no events and no score. In classic mode it does nothing, because classic always keeps its four drones (spec 6).\n\nEverything else for M13 was already in place from earlier work. I checked it against SPEC.md section 14 and it matches: the endless state fields, chunk generation and `chunk` events, `tileAt`, the bit and core scoring, the chain values, and the classic reset after an endless game.\n\n**What I checked (my own Playwright scripts, outside the workspace)**\n- AC-13.1 to 13.7 all pass. The endless state reports `topRow` −47 at start, and the chunk sequences match `mulberry32(seed + 1000)` for seeds 1, 2, 7 and 99.\n- A core scores 50 and starts a 360-tick overload. Spark turns right at (13, −5), which is open.\n- No page errors. Syntax checks pass on all `js/*.js` files, with no `Math.random`, `eval`, `new Function` or `http(s)://` in the deliverables.\n\n**Judgement calls to know about**\n- AC-13.5: a plain 60-tick run from (13, −2) stops at (13, −5). Row −6 of chunk 0 is a wall, so Spark halts there, as spec 5.6 requires. The verifier's movement test should measure within the first few ticks or use open ground.\n- AC-13.7: a classic `reset()` keeps `highScore` at its stored maximum, as spec 7.11 says it should. So \"exactly the classic starting state\" holds for everything except `highScore`.\n\nI did not build the M14–M20 groundwork (glitch speed, drone spawning, power-ups); M13 doesn't need it.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 13,
+    "Read": 4,
+    "Write": 2,
+    "Edit": 4,
+    "Grep": 1
+  }
+}

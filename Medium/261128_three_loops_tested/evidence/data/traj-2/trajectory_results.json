@@ -1,0 +1,554 @@
+{
+  "cu1": {
+    "milestones": {
+      "M13": {
+        "status": "accepted",
+        "attempts": 2,
+        "cost": 0.5161,
+        "first_fail": 3
+      },
+      "M14": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.0276,
+        "first_fail": 0
+      },
+      "M15": {
+        "status": "accepted",
+        "attempts": 2,
+        "cost": 0.1374,
+        "first_fail": 1
+      },
+      "M16": {
+        "status": "accepted",
+        "attempts": 3,
+        "cost": 0.147,
+        "first_fail": 1
+      },
+      "M17": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.037,
+        "first_fail": 0
+      },
+      "M18": {
+        "status": "accepted",
+        "attempts": 2,
+        "cost": 0.2282,
+        "first_fail": 0
+      },
+      "M19": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.0215,
+        "first_fail": 0
+      },
+      "M20": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.02,
+        "first_fail": 0
+      }
+    },
+    "completed": true,
+    "attempts": 13,
+    "cost": 1.1348,
+    "dreams": [
+      {
+        "milestone": "M13",
+        "dream": "drm_cb25f2400812456c",
+        "status": "completed",
+        "store_in": null,
+        "store_out": "mem_cb25f2400812456c",
+        "review_passed": true,
+        "chars": 4729,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md"
+        ],
+        "cost": 0.00805921
+      },
+      {
+        "milestone": "M14",
+        "dream": "drm_9da642ff6c53646c",
+        "status": "completed",
+        "store_in": "mem_cb25f2400812456c",
+        "store_out": "mem_9da642ff6c53646c",
+        "review_passed": true,
+        "chars": 6445,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md"
+        ],
+        "cost": 0.00834975
+      },
+      {
+        "milestone": "M15",
+        "dream": "drm_fac41cdcc195f957",
+        "status": "completed",
+        "store_in": "mem_9da642ff6c53646c",
+        "store_out": "mem_fac41cdcc195f957",
+        "review_passed": true,
+        "chars": 8300,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md"
+        ],
+        "cost": 0.012982790000000001
+      },
+      {
+        "milestone": "M16",
+        "dream": "drm_dde19d663b877d52",
+        "status": "completed",
+        "store_in": "mem_fac41cdcc195f957",
+        "store_out": "mem_dde19d663b877d52",
+        "review_passed": true,
+        "chars": 9882,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md"
+        ],
+        "cost": 0.01276027
+      },
+      {
+        "milestone": "M17",
+        "dream": "drm_1362e5626fcc30a8",
+        "status": "completed",
+        "store_in": "mem_dde19d663b877d52",
+        "store_out": "mem_1362e5626fcc30a8",
+        "review_passed": true,
+        "chars": 12960,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md"
+        ],
+        "cost": 0.011249160000000001
+      },
+      {
+        "milestone": "M18",
+        "dream": "drm_5ff6f4cc75e03817",
+        "status": "completed",
+        "store_in": "mem_1362e5626fcc30a8",
+        "store_out": "mem_5ff6f4cc75e03817",
+        "review_passed": true,
+        "chars": 8526,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md"
+        ],
+        "cost": 0.026963649999999995
+      },
+      {
+        "milestone": "M19",
+        "dream": "drm_2893046aab0a286b",
+        "status": "completed",
+        "store_in": "mem_5ff6f4cc75e03817",
+        "store_out": "mem_2893046aab0a286b",
+        "review_passed": true,
+        "chars": 10123,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md"
+        ],
+        "cost": 0.008283770000000001
+      },
+      {
+        "milestone": "M20",
+        "dream": "drm_2483d68fc49b88b1",
+        "status": "completed",
+        "store_in": "mem_2893046aab0a286b",
+        "store_out": "mem_2483d68fc49b88b1",
+        "review_passed": true,
+        "chars": 9028,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md"
+        ],
+        "cost": 0.013397280000000001
+      }
+    ]
+  },
+  "cu2": {
+    "milestones": {
+      "M13": {
+        "status": "accepted",
+        "attempts": 2,
+        "cost": 0.284,
+        "first_fail": 3
+      },
+      "M14": {
+        "status": "accepted",
+        "attempts": 2,
+        "cost": 0.0427,
+        "first_fail": 1
+      },
+      "M15": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.2369,
+        "first_fail": 0
+      },
+      "M16": {
+        "status": "accepted",
+        "attempts": 2,
+        "cost": 0.2574,
+        "first_fail": 1
+      },
+      "M17": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.0413,
+        "first_fail": 0
+      },
+      "M18": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.139,
+        "first_fail": 0
+      },
+      "M19": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.0301,
+        "first_fail": 0
+      },
+      "M20": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.1832,
+        "first_fail": 0
+      }
+    },
+    "completed": true,
+    "attempts": 11,
+    "cost": 1.2146,
+    "dreams": [
+      {
+        "milestone": "M13",
+        "dream": "drm_9602ff1066db2e6a",
+        "status": "completed",
+        "store_in": null,
+        "store_out": "mem_9602ff1066db2e6a",
+        "review_passed": true,
+        "chars": 5523,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md",
+          "spec.md"
+        ],
+        "cost": 0.00845863
+      },
+      {
+        "milestone": "M14",
+        "dream": "drm_fd9831bb6fa03050",
+        "status": "completed",
+        "store_in": "mem_9602ff1066db2e6a",
+        "store_out": "mem_fd9831bb6fa03050",
+        "review_passed": true,
+        "chars": 8611,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md",
+          "spec.md"
+        ],
+        "cost": 0.00971822
+      },
+      {
+        "milestone": "M15",
+        "dream": "drm_d235438cb27323d6",
+        "status": "completed",
+        "store_in": "mem_fd9831bb6fa03050",
+        "store_out": "mem_d235438cb27323d6",
+        "review_passed": true,
+        "chars": 8903,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md",
+          "spec.md",
+          "drones.md"
+        ],
+        "cost": 0.01880312
+      },
+      {
+        "milestone": "M16",
+        "dream": "drm_ec2a8a50fe646ba8",
+        "status": "completed",
+        "store_in": "mem_d235438cb27323d6",
+        "store_out": "mem_ec2a8a50fe646ba8",
+        "review_passed": true,
+        "chars": 9488,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md",
+          "spec.md",
+          "drones.md"
+        ],
+        "cost": 0.01989624
+      },
+      {
+        "milestone": "M17",
+        "dream": "drm_0270a72954f5682f",
+        "status": "completed",
+        "store_in": "mem_ec2a8a50fe646ba8",
+        "store_out": "mem_0270a72954f5682f",
+        "review_passed": true,
+        "chars": 10517,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md",
+          "spec.md",
+          "drones.md"
+        ],
+        "cost": 0.017124880000000002
+      },
+      {
+        "milestone": "M18",
+        "dream": "drm_22d6735ad1541bf1",
+        "status": "completed",
+        "store_in": "mem_0270a72954f5682f",
+        "store_out": "mem_22d6735ad1541bf1",
+        "review_passed": true,
+        "chars": 8664,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md",
+          "spec.md",
+          "drones.md"
+        ],
+        "cost": 0.01882476
+      },
+      {
+        "milestone": "M19",
+        "dream": "drm_5be1dbdb5b210fc0",
+        "status": "completed",
+        "store_in": "mem_22d6735ad1541bf1",
+        "store_out": "mem_5be1dbdb5b210fc0",
+        "review_passed": true,
+        "chars": 10635,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md",
+          "spec.md",
+          "drones.md"
+        ],
+        "cost": 0.01037109
+      },
+      {
+        "milestone": "M20",
+        "dream": "drm_d7d1c7fb072dbe5d",
+        "status": "completed",
+        "store_in": "mem_5be1dbdb5b210fc0",
+        "store_out": "mem_d7d1c7fb072dbe5d",
+        "review_passed": true,
+        "chars": 11254,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md",
+          "spec.md",
+          "drones.md"
+        ],
+        "cost": 0.02026843
+      }
+    ]
+  },
+  "cu3": {
+    "milestones": {
+      "M13": {
+        "status": "accepted",
+        "attempts": 2,
+        "cost": 0.299,
+        "first_fail": 3
+      },
+      "M14": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.0326,
+        "first_fail": 0
+      },
+      "M15": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.1568,
+        "first_fail": 0
+      },
+      "M16": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.2292,
+        "first_fail": 0
+      },
+      "M17": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.031,
+        "first_fail": 0
+      },
+      "M18": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.1397,
+        "first_fail": 0
+      },
+      "M19": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.0278,
+        "first_fail": 0
+      },
+      "M20": {
+        "status": "accepted",
+        "attempts": 1,
+        "cost": 0.0274,
+        "first_fail": 0
+      }
+    },
+    "completed": true,
+    "attempts": 9,
+    "cost": 0.9435,
+    "dreams": [
+      {
+        "milestone": "M13",
+        "dream": "drm_8fb06f234172409a",
+        "status": "completed",
+        "store_in": null,
+        "store_out": "mem_8fb06f234172409a",
+        "review_passed": true,
+        "chars": 5009,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md"
+        ],
+        "cost": 0.00765678
+      },
+      {
+        "milestone": "M14",
+        "dream": "drm_b9529cfda7c0c4f3",
+        "status": "completed",
+        "store_in": "mem_8fb06f234172409a",
+        "store_out": "mem_b9529cfda7c0c4f3",
+        "review_passed": true,
+        "chars": 8257,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md",
+          "milestones.md"
+        ],
+        "cost": 0.0090563
+      },
+      {
+        "milestone": "M15",
+        "dream": "drm_56efddd611ac4ee1",
+        "status": "completed",
+        "store_in": "mem_b9529cfda7c0c4f3",
+        "store_out": "mem_56efddd611ac4ee1",
+        "review_passed": true,
+        "chars": 10812,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md",
+          "milestones.md"
+        ],
+        "cost": 0.01453964
+      },
+      {
+        "milestone": "M16",
+        "dream": "drm_7a8d05fa6ac4cf0b",
+        "status": "completed",
+        "store_in": "mem_56efddd611ac4ee1",
+        "store_out": "mem_7a8d05fa6ac4cf0b",
+        "review_passed": true,
+        "chars": 7533,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md",
+          "milestones.md"
+        ],
+        "cost": 0.01530973
+      },
+      {
+        "milestone": "M17",
+        "dream": "drm_952c3d5fc49a891e",
+        "status": "completed",
+        "store_in": "mem_7a8d05fa6ac4cf0b",
+        "store_out": "mem_952c3d5fc49a891e",
+        "review_passed": true,
+        "chars": 11138,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md",
+          "milestones.md"
+        ],
+        "cost": 0.012450680000000002
+      },
+      {
+        "milestone": "M18",
+        "dream": "drm_af23bb69095e8925",
+        "status": "completed",
+        "store_in": "mem_952c3d5fc49a891e",
+        "store_out": "mem_af23bb69095e8925",
+        "review_passed": true,
+        "chars": 14063,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md",
+          "milestones.md"
+        ],
+        "cost": 0.013429370000000001
+      },
+      {
+        "milestone": "M19",
+        "dream": "drm_0e8ec646295724bc",
+        "status": "completed",
+        "store_in": "mem_af23bb69095e8925",
+        "store_out": "mem_0e8ec646295724bc",
+        "review_passed": true,
+        "chars": 9070,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md",
+          "milestones.md"
+        ],
+        "cost": 0.022233890000000003
+      },
+      {
+        "milestone": "M20",
+        "dream": "drm_f4e172ff66081328",
+        "status": "completed",
+        "store_in": "mem_0e8ec646295724bc",
+        "store_out": "mem_f4e172ff66081328",
+        "review_passed": true,
+        "chars": 11201,
+        "files": [
+          "workflow.md",
+          "pitfalls.md",
+          "codebase.md",
+          "milestones.md"
+        ],
+        "cost": 0.01077747
+      }
+    ]
+  }
+}

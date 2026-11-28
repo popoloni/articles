@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.3755613200000001,
+  "cost_known": true,
+  "turns": 40,
+  "duration_s": 499,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I checked M20 against a headless Chromium run on `file://`. The only code change is one behaviour fix in `js/sim.js`, so the verifier will still need to confirm the rest.\n\n**Change made**\n- Endless scores no longer raise `highScore`. The high score is classic-only (7.11), so a classic game after endless games matches a fresh page. Before this change the comparison failed on `highScore` alone (490 vs 0 in a fresh page). `reset()` now sets `gameMode` before it updates the high score, so classic resets still record their score.\n\n**Results**\n- **AC-20.1:** 20,000 ticks with random input and invulnerable Spark, in 40 endless games with the glitch live, gave no violations. Spark and drones stayed on walkable live tiles, `topRow ≤ player.y − 40` held, discarded rows were `null`, the score never dropped, and there were no page errors. A single 20,000-tick game with the glitch frozen also passed, with power-ups collected along the way.\n- **AC-20.2:** Two fresh pages with the same seed, power-ups (`magnet`, `fire`, `stealth`) and camera switching gave identical `getState()` and `getCamera()`.\n- **AC-20.3:** `step(3600)` took about 6 ms in 2D and 15 ms in 3D on a heavy state. 3D `render()` averaged about 1.3 ms on a 1904×2044 backing store.\n- **AC-20.4:** After four endless games, a classic run matched a fresh page on all 400 steps.\n- **AC-20.5:** `js/` and `css/` contain no `Math.random`, `eval`, `new Function` or `http(s)://`.\n\n**Checked along the way**\n- All seven chunk templates match SPEC.md 14.11.\n- Each power-up pickup grants its own type with a 360-tick timer, and the laser beam is computed.\n\n**Not done**\n- I did not re-run the earlier milestones (M1–M19) through a full regression. My change touches only the high-score rule and the order of two lines in `reset()`.\n\nScratch harnesses are in `/tmp/claude-0/-home-claude-sparkrun-runs-overflow-l3b-lanes-main/27c0bad3-dccf-486c-9a1b-04f02fe56767/scratchpad/` (`m20_test.js`, `m20_b.js`, `m20_c.js`, `timing2.js`, `diff4.js`).",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 17,
+    "Read": 9,
+    "Grep": 2,
+    "Write": 7,
+    "Edit": 4
+  }
+}

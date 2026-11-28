@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.03021308,
+  "cost_known": true,
+  "turns": 27,
+  "duration_s": 110,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented. I checked it in headless Chromium from `file://`, and the page reported no errors.\n\n**Changes**\n\n- **`js/sim.js`**: `KeyE` on the title starts an endless game (seed 1, default loadout, phase `ready`). `Enter`/`Space` still start the classic game.\n- **`js/main.js`**:\n  - The title overlay shows `OVERFLOW`, a hint to press E, and `BEST DISTANCE n` when it is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n`, `SCORE n`, and the Enter-to-title hint.\n  - `#announcer` says exactly `Distance n` when an endless game ends. I used that exact text because the spec gives no other wording for endless games.\n  - `bestDistance` loads from `sparkrun.bestDistance` at start-up. Only plain non-negative integers are accepted, so other values are ignored. It is saved whenever it rises during play, and again at game over.\n  - The overlay now rebuilds only when its HTML changes, so the title and game-over text can update.\n\n**Checks run**\n\n- AC-19.1: the title shows `OVERFLOW`, and `KeyE` starts an endless game in `ready`.\n- AC-19.5: real-time endless play runs from `file://`. Spark moves north and the glitch advances. The 3D view also runs in the endless game.\n- AC-19.2 and AC-19.4: forcing a glitch contact gives the endless game-over overlay with `DISTANCE 3` and `SCORE 60`, and the announcer reads `Distance 3`. Enter returns to the title.\n- AC-19.3: the best distance is stored, survives a reload, and shows on the title. A stored value of `abc` is ignored.\n- AC-19.6: pause freezes the glitch and Spark. Swipe and d-pad input set Spark's next direction (the swipe was verified while paused).\n- Classic start via Enter still works. No page errors.\n\n**Not verified**\n\nI did not run a full regression suite for M1–M16 or the M20 criteria. I only checked the shell paths above. I also did not run the 2D maze-drawing check for the glitch pixels.",
+  "permission_denials": 5,
+  "tool_calls": {
+    "Bash": 15,
+    "Edit": 8,
+    "Write": 3
+  }
+}

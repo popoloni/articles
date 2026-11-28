@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.025327770000000006,
+  "cost_known": true,
+  "turns": 20,
+  "duration_s": 62,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is in place: the sim already had the chain and overflow logic, and the one missing piece was the `Overflow` announcement, which I added.\n\n**What changed**\n- `js/sim.js`: `emit()` now also calls an optional `hooks.onEvent(type, ev)`, wrapped in try/catch like the existing hooks. The sim stays free of DOM code.\n- `js/main.js`: passes `onEvent` to the sim, which calls `announce('Overflow')` when an `overflow` event fires.\n\n**What I checked**\n- The existing code already covers the rest of M17: bit value `10 × (1 + floor((chain−1)/64))`, `chainBroken` on entering an empty tile, overflow at 256 with +100 per drone, `overflows`, `bestChain`, and `#hud-chain` updating in the endless game.\n- I ran a headless Chromium script (in the scratchpad, not the workspace) on `?test=1` in endless mode, in `playing` phase:\n  - First bit: value 10, chain 1, score 10.\n  - Bit number 65 in a chain: value 20.\n  - Chain of 255, then one more bit: `overflow` event, chain 0, `overflows` 1, `bestChain` 256, 8 drones destroyed for +800, score delta 840 (the 40-point bit plus 800), `#announcer` reads `Overflow`, `#hud-chain` reads `0`.\n  - Stepping off a chain of 12 bits produced `chainBroken` with `length: 12`.\n  - A new game starts with `chain` and `bestChain` at 0.\n  - No page errors or console errors.\n\n**Not verified**\n- I did not re-run the criteria of M1–M16 or the 3D view. The only change outside M17 is the additive, guarded `onEvent` hook, which fires only on `overflow`.\n- I did not test a scenario where the overflow happens on a tick that also kills Spark, or the `#announcer` text after the overflow is followed by other phase changes.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 8,
+    "Read": 3,
+    "Grep": 3,
+    "Edit": 4,
+    "Write": 1
+  }
+}

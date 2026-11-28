@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.27237461,
+  "cost_known": true,
+  "turns": 46,
+  "duration_s": 358,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented in the endless mode. I checked it with Playwright scripts outside the project; the independent verifier decides acceptance.\n\n**What changed**\n\n- **`js/sim.js`** (endless code only; the classic path is untouched):\n  - Chunk generation assigns each `P` pickup `loadout[(j + k) % 3]` and keeps a list for `pickups`.\n  - Collecting a pickup with no active power-up starts it for 360 ticks and emits `powerup`. Collecting one while a power-up is active is a big bit: +60 ticks (cap 600), +50 score, chain +1, `bigBit` event.\n  - Each playing tick runs the power effects, then counts down the power-up and fire timers. `powerEnd` fires at zero, and a bomb explodes then.\n  - Effects implemented: laser beam (12 tiles, stops at walls, zaps drones for +100), freeze (drone speeds ×0.25), bomb (contact or timeout explodes radius 4), stealth (no death on contact, hunters aim 4 tiles ahead of themselves, lancers not sighted), fire (trail for 120 ticks, burns drones, contact destroys drones), magnet (eats bits within Manhattan 3, row-major).\n  - `getState()` now fills `pickups`, `beam` and `fire`. `debug.givePower(type)` added.\n- **`js/view3d.js`**: pickups are drawn at `(x, 0.3, y)` in per-type colours.\n- **`js/main.js`**: announces the capitalised power-up name on `powerup`.\n\n**Checks run**\n\n- Loadout default, custom and invalid; pickup types follow the rule.\n- Collection event and announcement, the 360-tick timer, the big bit, and `powerEnd` on the last tick.\n- Laser beam length and zap, freeze speed, bomb contact and timeout, stealth, fire contact and trail.\n- 20,000 ticks of random input with no page errors. Walkability, tunnel-top and pickup invariants held; the only flagged \"violations\" were my test script's own score resets after game-over. `step(3600)` took about 5 ms. Replays of the same script gave identical state.\n- No `Math.random`, `eval` or external URLs in `js/`.\n\n**Choices where the spec was silent or ambiguous**\n\n- A big bit adds 1 to the c",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 15,
+    "Read": 9,
+    "Grep": 3,
+    "Edit": 12,
+    "Write": 6
+  }
+}

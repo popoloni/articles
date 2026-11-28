@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.30857648000000004,
+  "cost_known": true,
+  "turns": 40,
+  "duration_s": 450,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented. My Playwright checks pass for AC-18.1 to AC-18.7, and a 20,000-tick endless soak runs with no errors.\n\n**What changed**\n\n- **`js/sim.js`:**\n  - **Loadout and pickups:** each `P` gets its type when its chunk is generated, using `loadout[(j + k) % 3]`. `pickups` lists the live, uncollected ones.\n  - **Collecting:** the first pickup activates a power-up for 360 ticks and emits `powerup`. A pickup during an active power-up is a big bit: +60 ticks (capped at 600), +50 score, `chain` +1, and a `bigBit` event.\n  - **Effects, in the §14.4 order:** laser beam and zap, magnet, and burning tiles run in step 4, then the overload, power and fire timers. Freeze scales drone speed by 0.25. Stealth stops active drones killing on contact, and hunters aim 4 tiles ahead of themselves. Fire leaves a 120-tick trail. Bomb takes the contact or explodes at timeout, with a radius-4 blast.\n  - **State:** `pickups`, `beam` and `fire` are now filled in `getState()`. `givePower(type)` is added to the debug hook.\n- **`js/view3d.js`:** pickups are drawn at `(x, 0.3, y)` in their type colours.\n- **`js/main.js`:** a new `onEvent` hook makes the announcer say the power-up name (e.g. `Laser`). It also says `Overflow`, which the M17 announcer criterion needed and was missing.\n\n**Choices where the spec was open**\n\n- The power-up timer also ticks on the tick that collects it. So `ticksLeft` reads 359 right after pickup, following the §14.4 order. If the verifier expects 360 at that moment, this is the place to change.\n- A big bit adds chain and score but not `bitsEaten`, because §14.7 lists only those effects for it.\n- Fire contact destroys an active drone with a `burned` event and +100, and Spark survives.\n\n**Checks**\n\n- I ran the checks in headless Chromium over `file://`. Two of my own check expectations were wrong and I corrected them. The game code did not change for either fix.\n- Classic determinism still holds, and the endless soak keeps the invariants with no page",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 10,
+    "Read": 5,
+    "Grep": 3,
+    "Edit": 19,
+    "Write": 2
+  }
+}

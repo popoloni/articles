@@ -1,0 +1,211 @@
+{
+  "baseline": "v1",
+  "candidate": "v2",
+  "changed_fields": [
+    "memory_store"
+  ],
+  "pairs": 9,
+  "wins": 8,
+  "losses": 1,
+  "ties": 0,
+  "sign_test_p_one_sided": 0.0195,
+  "mean_attempts": {
+    "baseline": 1.111,
+    "candidate": 1.111
+  },
+  "mean_first_attempt_failures": {
+    "baseline": 0.778,
+    "candidate": 0.111
+  },
+  "mean_cost_usd": {
+    "baseline": 0.1212,
+    "candidate": 0.08
+  },
+  "accepted": {
+    "baseline": 9,
+    "candidate": 9
+  },
+  "per_pair": {
+    "M17-r1": {
+      "baseline": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.0312,
+        "turns": 19,
+        "seconds": 79
+      },
+      "candidate": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.0241,
+        "turns": 22,
+        "seconds": 125
+      },
+      "outcome": 1
+    },
+    "M17-r2": {
+      "baseline": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.0258,
+        "turns": 15,
+        "seconds": 163
+      },
+      "candidate": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.0197,
+        "turns": 19,
+        "seconds": 74
+      },
+      "outcome": 1
+    },
+    "M17-r3": {
+      "baseline": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.0265,
+        "turns": 17,
+        "seconds": 69
+      },
+      "candidate": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.0188,
+        "turns": 16,
+        "seconds": 108
+      },
+      "outcome": 1
+    },
+    "M18-r1": {
+      "baseline": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.3192,
+        "turns": 60,
+        "seconds": 302
+      },
+      "candidate": {
+        "accepted": true,
+        "attempts": 2,
+        "first_fail": 1,
+        "cost": 0.1813,
+        "turns": 56,
+        "seconds": 323
+      },
+      "outcome": -1
+    },
+    "M18-r2": {
+      "baseline": {
+        "accepted": true,
+        "attempts": 2,
+        "first_fail": 7,
+        "cost": 0.2533,
+        "turns": 46,
+        "seconds": 264
+      },
+      "candidate": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.1834,
+        "turns": 45,
+        "seconds": 272
+      },
+      "outcome": 1
+    },
+    "M18-r3": {
+      "baseline": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.3142,
+        "turns": 50,
+        "seconds": 372
+      },
+      "candidate": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.2048,
+        "turns": 51,
+        "seconds": 283
+      },
+      "outcome": 1
+    },
+    "M19-r1": {
+      "baseline": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.0354,
+        "turns": 25,
+        "seconds": 119
+      },
+      "candidate": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.0254,
+        "turns": 21,
+        "seconds": 80
+      },
+      "outcome": 1
+    },
+    "M19-r2": {
+      "baseline": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.0357,
+        "turns": 31,
+        "seconds": 110
+      },
+      "candidate": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.0262,
+        "turns": 20,
+        "seconds": 92
+      },
+      "outcome": 1
+    },
+    "M19-r3": {
+      "baseline": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.0498,
+        "turns": 29,
+        "seconds": 151
+      },
+      "candidate": {
+        "accepted": true,
+        "attempts": 1,
+        "first_fail": 0,
+        "cost": 0.0367,
+        "turns": 27,
+        "seconds": 143
+      },
+      "outcome": 1
+    }
+  },
+  "checks": {
+    "only_learnable_fields_changed": true,
+    "rules_only_added_from_catalogue": true,
+    "memory_review_passed": true,
+    "no_acceptance_regression": true,
+    "more_wins_than_losses": true,
+    "material_improvement": true
+  },
+  "recommended": true,
+  "caveat": "significant at 0.05 (one-sided sign test)"
+}

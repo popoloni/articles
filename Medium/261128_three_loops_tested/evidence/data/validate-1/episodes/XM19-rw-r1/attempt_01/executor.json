@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.03733714999999999,
+  "cost_known": true,
+  "turns": 28,
+  "duration_s": 120,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented. My Playwright checks pass for AC-19.1 to AC-19.6, but I only ran a classic smoke test rather than the full M1–M16 suite.\n\n**What changed**\n\n- **`js/sim.js`**: `KeyE` in phase `title` starts an endless game (seed 1, default loadout, phase `ready`). `Enter` and `Space` still start the classic game. The key path works through `SparkRun.key('KeyE')` as well as the keyboard.\n- **`js/main.js`**:\n  - **Title overlay:** shows `OVERFLOW` and an `E` hint, keeps `SPARK RUN` and `ENTER`, and shows `BEST DISTANCE n` when the best is above 0.\n  - **Game-over overlay (endless only):** shows `GAME OVER`, `DISTANCE n` and `SCORE n`. The classic game-over text is unchanged.\n  - **Announcer:** says `Distance n` when an endless game ends.\n  - **Persistence:** `sparkrun.bestDistance` is saved when an endless game enters `gameOver`. It is loaded at start-up, and only plain digit strings are accepted, so `abc`, `-5`, `1e3x`, `NaN` and empty values are ignored.\n- Pause, the d-pad, swipes and the 2D/3D views already worked in the endless game through the existing code, so I changed nothing there.\n\n**Verification**\n\nMy Playwright script is in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-rw-M19-r1/405a7a62-cae8-456c-9afd-1ae9e8573a88/scratchpad/m19_check.js`. All checks pass with no page errors or console errors:\n- Title shows OVERFLOW; `KeyE` starts endless; `Enter` starts classic.\n- Endless game-over shows the overlay, the announcer, and the saved `bestDistance`. The best distance is restored after a reload and shown on the title.\n- Invalid stored values are ignored and a valid `42` is shown.\n- Pause freezes the glitch and the tick still advances.\n- Real-time from `file://` in 2D and 3D: `KeyE` starts, Spark moves north with the arrow keys, and the glitch advances.\n\n**Notes**\n\n- Spark stops at y=-5 when it presses up at column 13, because row -6 of chunk `S` is a wall there. That follows section 5.6, so the real-time check steers left be",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 6,
+    "Grep": 3,
+    "Read": 9,
+    "Edit": 8,
+    "Write": 1
+  }
+}

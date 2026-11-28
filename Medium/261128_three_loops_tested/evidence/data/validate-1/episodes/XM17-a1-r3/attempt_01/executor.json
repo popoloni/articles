@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.031163790000000004,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 83,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented. Most of the chain and overflow logic was already in `js/sim.js` from earlier work, so the change was small.\n\n**What changed**\n- `js/sim.js`: `emit()` now calls an optional `onEvent` hook. The `overflow` event carries a `destroyed` count (the number of drones cleared).\n- `js/main.js`: the simulation's `onEvent` hook announces `Overflow` in `#announcer` when an overflow happens.\n\n**Checked with Playwright** (`file://`, `?test=1`, scratch script in the session scratchpad):\n- **AC-17.1:** bit values are 10 at chain 64, then 20 at 65 and 66.\n- **AC-17.2:** entering an empty tile with a chain of 9 logs `chainBroken` with `length: 9` and resets `chain`.\n- **AC-17.3:** the bit that reaches 256 scores 40, and each of the 4 drones adds 100. Result: score +440, `overflows` 1, `chain` 0, event `overflow`.\n- **AC-17.4:** `bestChain` reached 256 in that run. A new endless game starts with `chain` and `bestChain` at 0.\n- **AC-17.5:** `#announcer` reads `Overflow` and `#hud-chain` shows `0` after the overflow. `#hud-chain` is hidden in the classic game.\n- A classic 3600-tick run with varied input and a 20,000-tick-cap endless run both produced no page errors or `console.error` output.\n\n**Not verified:** I did not re-run the earlier milestone acceptance criteria one by one. The only change to shared code is the optional event hook, which does nothing except for `overflow`. I also did not time `step(3600)` on its own (N2); the 1.9 s I measured includes per-call HUD redraws in my loop.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 10,
+    "Read": 2,
+    "Edit": 4,
+    "Write": 2
+  }
+}

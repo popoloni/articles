@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.42931159,
+  "cost_known": true,
+  "turns": 40,
+  "duration_s": 447,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented. In my own headless-Chromium checks over `file://`, all M18 criteria pass, along with a 20,000-tick endless soak and a classic-game check. I have not run the earlier milestones' own tests, so the M1–M16 regression claim is based only on those checks and on reading the code. The verifier makes the final call.\n\n**What changed**\n\n- **`js/sim.js`:**\n  - **Loadout and pickups (AC-18.1):** each `P` gets type `loadout[(j + k) % 3]` at chunk generation. `getState().endless.pickups` lists the uncollected pickups on live rows.\n  - **Collection (AC-18.2):** a pickup with no active power sets `power = { type, ticksLeft: 360 }`, emits `powerup`, and announces the name. A pickup during an active power is a big bit: +60 ticks capped at 600, +50 score, chain +1, `bigBit` event. The timer counts down only in `playing`, and it ends with `powerEnd`.\n  - **Laser (AC-18.3):** `beam` is the walkable tiles ahead of Spark, up to 12, and stops at walls. Drones on it are destroyed (`zapped`, +100).\n  - **Freeze and bomb (AC-18.4):** freeze multiplies drone speed by 0.25. A bomb turns an active drone's contact into an explosion (`blast`, radius 4, +100 each), and the bomb also explodes at timeout.\n  - **Stealth and fire (AC-18.5):** stealth stops contact deaths, sets hunter and sleeper targets to their tile + 4×dir, and the lancer sighting already stops. Fire leaves a 120-tick burning trail, destroys drones on it (`burned`), and destroys active drones on contact instead of killing Spark.\n  - **Magnet (AC-18.6):** every tick, bits within Manhattan distance 3 are eaten in row-major order.\n  - **Hooks:** `debug.givePower(type)`, `SparkRun.endless.pickupAt`-style lookup via `endlessPickupAt`, and an announce hook. I also made the `Overflow` announcement that M17 specified.\n- **`js/view3d.js`:** pickups are drawn at `(x, 0.3, y)` in their type colours.\n- **`js/main.js`:** wires the announce hook and the pickup-type lookup into the 3D view.\n\n**Choices I made where the",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 10,
+    "Grep": 3,
+    "Read": 5,
+    "Edit": 17,
+    "Write": 4
+  }
+}

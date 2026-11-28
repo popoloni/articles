@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.20148028999999995,
+  "cost_known": true,
+  "turns": 52,
+  "duration_s": 281,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M15 (endless drones) is implemented in `js/sim.js`. My own Node and headless-Chromium checks pass; I have not run the independent verifier, so its result is still pending.\n\n**What changed (all in `js/sim.js`, endless branches only):**\n- **Drone behaviour per type (AC-15.2 to 15.5):**\n  - Hunter: speed 6.5, targets Spark's tile, uses the 7.5 decision rule.\n  - Sleeper: wakes at Manhattan distance ≤ 6, sleeps again beyond 12.\n  - Lancer: idle until sighted along a clear row or column within 12 tiles, charges at 10 tiles/s, stops at a wall.\n  - Faller: speed 4, follows its down-first side rule.\n  - Sweeper: speed 5, reverses at walls.\n- **Movement and collisions (AC-15.6):** drones move at tile centres and never enter non-walkable tiles, including discarded rows. An active drone kills Spark with `cause: 'drone'` unless invulnerable. Asleep drones are harmless. Frightened drones are caught for 150, 300, 600, 1200 and are removed with `droneEaten`.\n- **Overload:** a core frightens active endless drones at speed 4 and reverses them; they return to active when it ends.\n- **Speed reporting:** `speed` in `getState` now follows the state (lancers report 0 when idle and 10 when moving).\n- **Tick order:** drones update and collide after Spark moves and eats, before the glitch moves.\n\n**Choices I made where the spec was open:**\n- A sleeper that wakes during an overload becomes `frightened`, not `active`.\n- A frightened drone that is already frightened is not reversed again if a second core is eaten. The spec says \"every active drone\" reverses, so I followed that literally.\n- `freezeDrones` stops endless drones from moving or changing state, but targets are still computed.\n\n**Checks run (scratch scripts in the scratchpad folder, not in the workspace):**\n- AC-15.1 to 15.7 behaviour checks in Node: all pass.\n- Soak: 12 endless games with random input, 4000 ticks each, with no invariant violations (no drone in a discarded row, ids ordered, drone-lost events fire).\n- Determinism: sam",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 18,
+    "Read": 15,
+    "Grep": 4,
+    "Edit": 7,
+    "Write": 7
+  }
+}

@@ -1,0 +1,11 @@
+# Workflow that worked
+
+- **Start with the verdict.** Read the failures, then the relevant code. Fix only what the verdict names when the rest passes. M14 attempt 2 took 16 turns by changing one line. M17 passed 147/147 on attempt 1 with an `onEvent` hook in sim.js and an announcer call in main.js.
+- **Full milestone on attempt 1 (M18, 36 turns, 154/154).** Groundwork (chunk `P` tiles, renderer pickup drawing) already existed. Grep for the missing logic, add it to sim.js, wire one announcer line in main.js, then test.
+- **Check for partial work first.** Grep e.g. `grep -n "glitch\|endless\|debug\|drone\|hud\|chain\|power\|pickup" js/sim.js js/main.js index.html`.
+- **Fix the harness before the sim.** Most failures were harness errors: glitch placed to kill at once, one-tick-early expectations, stale positions, hard-coded ids, short waits, off-canvas pixels, null `endless` reads, wrong bit or chain expectations, walls at test positions. Confirm phase, position, tick count and ids with `getState()` before blaming the sim.
+- **Re-read after scripted edits.** A script rewrite changed sim.js on disk.
+- **Harness shape.** Node: load `js/sim.js` in a `vm` context with `window: {}`, then `window.SparkSim.create()`; drive with `step(n)`, `setPlayer`, `setGlitch`, `getState()`. Page: load `index.html` from file:// in headless Chromium and read `SparkRun.debug`. Keep scripts in the scratchpad.
+- **Tool limits.** `sed -i`, heredocs with braces and quotes, multi-part bash (`;`, `$(...)`, `cd` in compound commands) and `VAR=... && node -e` needed approval or were refused. Use Edit for source, Write for scratch scripts, Grep for search, then run `node <file>` as one command.
+- **Self-checks that caught real issues:** classic reset vs endless field diff; file:// load with no page errors, hooks as functions, and on-screen announcer text (M18: `Magnet`); random-input soak (M14 20000 ticks, M17 14795 ticks with overflows, M18 all power types, 0 errors); determinism check; grep `Math.random` and `https?://` in js/; syntax check of each js file; chunk templates verified by script; HUD text and visibility per mode.
+- **Re-test classic after shared changes** (movement, tunnel wrap, bit counts, drones, renderers, HUD).

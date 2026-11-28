@@ -1,0 +1,47 @@
+{
+  "key": "Rc13-plain-r1",
+  "milestone": "M13",
+  "lane": "c13-r1",
+  "policy": "plain",
+  "policy_sha": "57109151424053cf4d6f47a89abfa1ba6d59750d81133ce306612dd407e0d6b0",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13"
+  ],
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 1,
+  "best_passed": 123,
+  "cost_usd": 0.0981,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 123,
+      "total": 123,
+      "improved": true,
+      "new_failing": 0,
+      "turns": 32,
+      "duration_s": 133,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.09814266,
+      "evidence_sha": "a33861c10fe3f7294a45a6d255b6d76e576f48e263fea6142b4afbdcade85bfe"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.014283599999999999,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 57,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 AC-14.2 now passes in my harness, and the change is confined to endless mode.\n\n**Change (`js/sim.js`, `glitchStep`, ~lines 810–822):** the effective speed `v` is now computed as the base speed, times 3 while `glitchY − player.y > 20`. `glitchSpeed` reports that effective `v`, and the glitch moves by `v / 60` tiles per tick (`4·v` units of 1/240). The old code reported the base speed even though catch-up already moved the glitch at ×3. That is the mismatch the verifier flagged.\n\n**Checks** (a Node harness in the scratchpad, loading only `sim.js`, since `index.html` doesn't load `endless.js`):\n- Starts at 6 with speed 2, and moves exactly 2 tiles in the first 60 playing ticks (AC-14.1).\n- At the cap (playTicks 9661), speed is 6 without catch-up and 18 with catch-up, moving 0.3 tiles per tick (AC-14.2).\n- The 18 is only reached after about 9600 playing ticks. Early in the game, catch-up gives 2 × 3 = 6, which is correct.\n\nI did not run the full classic regression, the 3D checks, or the verifier's suite. The edit only touches the endless-only `glitchStep` path, and `getState` already reads `e.glitchSpeed` directly, so I don't expect classic regressions, but that is unverified. The workspace also has no `js/endless.js`, which the memory notes mention; `sim.js` doesn't need it, so I left it alone.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 10,
+    "Read": 3,
+    "Edit": 3,
+    "Write": 2
+  }
+}

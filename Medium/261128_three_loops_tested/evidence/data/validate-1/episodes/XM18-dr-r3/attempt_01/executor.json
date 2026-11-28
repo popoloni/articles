@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.36071316999999997,
+  "cost_known": true,
+  "turns": 51,
+  "duration_s": 353,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented and passes my checks. The verifier decides acceptance, and I could not run the earlier milestones' own tests (they aren't in this directory), so the regression evidence is limited to a classic soak.\n\n**What changed**\n\n- **`js/sim.js`**\n  - Pickups are typed at chunk generation as `loadout[(j+k)%3]`, and `pickups` lists the uncollected ones on live rows.\n  - Collecting a pickup starts a 360-tick power-up (`powerup` event, announcer text such as \"Laser\"). A further pickup is a big bit: +60 ticks up to 600, +50 score, chain +1, `bigBit` event.\n  - A new power-up step runs in tick phase (4), before the overload and fire timers:\n    - **laser:** `beam` up to 12 tiles, stopped by walls, destroys drones in it (`zapped`, +100).\n    - **freeze:** drone speeds ×0.25.\n    - **bomb:** contact explodes instead of killing; the blast destroys drones within Chebyshev 4 (`blast`); it also explodes on timeout.\n    - **stealth:** active drones don't kill on contact; hunter/sleeper target is 4 tiles ahead of their own tile; lancers are never sighted.\n    - **fire:** the tile Spark leaves burns for 120 ticks (`fire`, `burned` destroys drones on it); contact destroys active drones instead of killing Spark.\n    - **magnet:** eats bits within Manhattan 3, row-major.\n  - Added the `givePower(type)` debug helper (listed in §14.10) and the `Overflow` announcement from §14.6.\n- **`js/main.js`:** passes the announcer hook to the sim.\n- **`js/render.js`, `js/view3d.js`:** pickups drawn in the §14.8 colours by type.\n\n**Choices I made where the spec is silent**\n\n- Fire contact destroys the drone without emitting an event; the spec defines no event for it.\n- Under `invulnerable`, bomb and fire still act, since they replace the kill.\n- The `powerup` announcement reads \"Freeze\"-style names, which I took to match the spec's \"Laser\" example.\n- The collecting tick counts as the first active tick, so `ticksLeft` reads 359 right after collection.\n- There is no power-up HUD i",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 29,
+    "Edit": 16,
+    "Write": 4,
+    "Read": 1
+  }
+}

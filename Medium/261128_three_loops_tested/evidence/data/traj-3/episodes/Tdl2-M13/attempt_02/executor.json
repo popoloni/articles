@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.08480515,
+  "cost_known": true,
+  "turns": 20,
+  "duration_s": 140,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is in place. The verifier's crash came from the missing `debug.clearDrones`, which now exists, and the other M13 criteria check out against my own Playwright run.\n\n**What I changed (all in `js/sim.js`):**\n- **Drone spawning from chunk markers (14.5):** when a chunk is generated, each `H`/`L`/`Z`/`F`/`W` marker spawns an endless drone with an id, type, start `dir` and state. Markers still become bits in `tileAt`.\n- **Debug hooks:** added `debug.clearDrones()`, `debug.spawnDrone(type, x, y, dir?)` returning the new id, and id-based `debug.setDrone(id, props)` for endless games. Classic `setDrone(name, …)` is unchanged.\n- **`getState().drones`:** in endless games it lists the endless drones with `id`, `name`, position, `dir`, `state`, `target` and `speed`. Classic output is unchanged.\n- **Classic reset:** a classic `reset()` now also clears any leftover endless drones.\n\nThe endless logic that was already there (chunk generation, `tileAt`, the glitch, chains, state fields) needed no changes for M13.\n\n**What I checked (my own Playwright run on `index.html?test=1`; the hidden verifier has not been run):**\n- **AC-13.1:** endless reset gives `gameMode` endless, `lives` 1, `level` 1, `bitsRemaining` −1, all 17 `endless` fields, and `tileAt` exists. Classic reset gives `endless: null`.\n- **AC-13.2:** the chunk sequences for seeds 1, 2, 7, 99 and 12345 match an independent `mulberry32(seed + 1000)` computation in Node.\n- **AC-13.3:** every row of chunk 0 matches template `S`. `tileAt` returns `null` for `y > 0`, for `x` outside 0–26 and for ungenerated rows.\n- **AC-13.4:** over 3,000 ticks of random input, `topRow > player.y − 40` never became true, and chunk events were logged.\n- **AC-13.5:** Spark starts at (13, −2) facing up, moves at 7.5 tiles/s, and stops at (13, −5). Row −6 is a wall at column 13 in template `S`, so the stop is correct by the spec.\n- **AC-13.6:** bits score 10 at the start of a chain, with `bit` events carrying `value` and `chain`. Cores are handled ",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 7,
+    "Read": 2,
+    "Edit": 8,
+    "Write": 2
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.16636812,
+  "cost_known": true,
+  "turns": 34,
+  "duration_s": 231,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented in `js/sim.js` and `js/view3d.js`. My own checks pass, but the independent verifier has not run, so the acceptance result is pending.\n\n**What changed**\n- **sim.js, generation:** each `P` tile in a generated chunk gets a type from `loadout[(j + k) % 3]`, where `k` counts the `P`s in that chunk. `getState().endless.pickups` lists the uncollected pickups on live rows in generation order.\n- **sim.js, collecting:** the first pickup sets `power = { type, ticksLeft: 360 }`, emits `powerup`, and announces the capitalised name (e.g. `Laser`). A pickup while a power is active is a big bit: +60 ticks (capped at 600), +50 score, chain +1, event `bigBit`.\n- **sim.js, tick order:** follows 14.4. Movement and collection, then drones, then contacts, then power effects and the power, overload and fire timers, then the glitch, then generation.\n- **sim.js, effects:**\n  - Laser: `beam` follows Spark's direction for up to 12 walkable tiles; drones in it are destroyed for +100.\n  - Freeze: all drone speeds are multiplied by 0.25.\n  - Bomb: an active drone touching Spark triggers a radius-4 blast and ends the power. The blast also fires at timeout.\n  - Stealth: no death on contact, hunters and awake sleepers target 4 tiles ahead of themselves, lancers are never sighted.\n  - Fire: the tile Spark leaves burns for 120 ticks; drones on burning tiles, and active drones touching Spark, are destroyed for +100.\n  - Magnet: eats the bits within Manhattan distance 3 each tick, in row-major order.\n- **sim.js, hooks:** `debug.givePower(type)` added. The other debug hooks named in the spec already existed.\n- **view3d.js:** pickups are drawn at `(x, 0.3, y)`, radius 0.3, in the type colours from 14.8.\n\n**Checks run**\n- A Node harness covering AC-18.1 to 18.7 passes all checks. It also includes a 20,000-tick random soak with no exceptions, no score decrease, and Spark always on a walkable live tile. A classic smoke run also passes.\n- Headless Chromium on `file://…/index.ht",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 4,
+    "Edit": 18,
+    "Write": 2
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.02416739,
+  "cost_known": true,
+  "turns": 23,
+  "duration_s": 76,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 (endless shell) is in place and passes my checks; I have not run the full regression suite for M1–M16, only a classic start check.\n\n**What changed**\n- `js/sim.js`: `KeyE` in the title phase starts an endless game (seed 1, default loadout, phase `ready`). `Enter`/`Space` still start the classic game.\n- `js/main.js`:\n  - Title overlay shows `OVERFLOW`, a `Press E for OVERFLOW` hint, and `BEST DISTANCE n` when the best is above 0.\n  - Endless game-over overlay shows `GAME OVER`, `DISTANCE n`, `SCORE n`. The classic game-over text is unchanged.\n  - `#announcer` says `Distance n` when an endless game ends. Classic still says `Game over`.\n  - `bestDistance` loads from `sparkrun.bestDistance` on start-up, accepting only digit-only strings, so invalid values are ignored. It is saved live when it changes and again at game over.\n  - The overlay cache key now includes the game mode and best distance, so the classic and endless game-over screens cannot be confused.\n\n**Verification**\n- Playwright from `file://`, with the hook: title text, `KeyE` start (endless, one life, `bitsRemaining` −1), Spark moves north, glitch moves 2 tiles/s, pause freezes tick, play ticks and glitch, `debug.kill` leads to game over with `Distance 3` announced, `Enter` returns to title, the value `3` is stored and shown as `BEST DISTANCE 3` after reload.\n- Real-time play with no stepping: `KeyE`, `ArrowUp`, 2.5 s, phase `playing`, glitch advanced, `KeyV` switches to 3D without errors.\n- Classic: `Enter` starts a classic game, the distance HUD stays hidden, no page errors.\n- `node --check` passes on `js/main.js` and `js/sim.js`. The grep for `Math.random`, `eval`, `new Function` and `http(s)://` in the shipped files found nothing.\n\n**Not verified**\n- I did not check the d-pad or swipe steering in the endless game, or the 3D endless view beyond switching to it. The d-pad and swipes route through the same `sim.input` path that the existing code already uses.\n- The `bestDistance` check of the invalid val",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 12,
+    "Edit": 7,
+    "Write": 2,
+    "Grep": 1
+  }
+}

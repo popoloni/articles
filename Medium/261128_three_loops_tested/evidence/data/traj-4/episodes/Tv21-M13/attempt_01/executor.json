@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.34733694,
+  "cost_known": true,
+  "turns": 52,
+  "duration_s": 315,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is implemented in `js/sim.js`, with a one-line hook addition in `js/main.js`. I checked it in Node and in headless Chromium, and the classic game still passes my spot checks. The independent verifier will make the final call.\n\n**What changed**\n- **Endless mode in `reset`:** `reset({ mode: 'endless' })` sets `gameMode: 'endless'`, `lives` 1, `level` 1, `bitsRemaining` −1 and the full `endless` object from 14.10. A classic `reset()` gives `gameMode: 'classic'` and `endless: null`.\n- **World generation:** chunk 0 is `S` and later chunks follow the `mulberry32(seed + 1000)` rule. Chunks are generated after every tick while `topRow > player.y − 40`, and each one logs a `chunk` event. The templates were extracted from SPEC.md by script and checked: 7 templates, 16 rows of 27 characters each.\n- **Tiles:** `SparkRun.endless.tileAt(x, y)` returns template characters, with drone markers shown as `.`. It returns `null` for rows `y > 0`, for `x` outside 0–26, for rows not yet generated, and outside the endless game.\n- **Movement:** Spark starts at (13, −2) facing up and moves at 7.5 tiles/s with the 5.6 turning rules. There is no column wrap and no tunnel in the endless world.\n- **Scoring:** bits score 10, 20, 30 or 40 by chain band and log `bit` events with `value` and `chain`. Cores score 50 and start a 360-tick overload. Entering a space breaks the chain. A chain of 256 triggers an overflow.\n- **Hook extras:** `KeyE` from the title starts an endless game. `debug` calls that only apply to the classic maze do nothing in the endless game.\n\n**Verified**\n- Node checks against `sim.js`: AC-13.1 through AC-13.7 pass. The template sequence matches the spec's generator for seeds 0, 1, 2, 3, 42, 777 and −5.\n- Headless Chromium from `file://` with `?test=1`: no page errors and no external requests. The endless hook values match the spec.\n- Classic spot checks (AC-2.1, AC-2.5, AC-2.10, AC-3.10, and a 20,000-tick random-input soak) pass.\n- No `Math.random`, no `eval`, no `http(s)://`",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 17,
+    "Read": 3,
+    "Write": 5,
+    "Edit": 25,
+    "Grep": 1
+  }
+}

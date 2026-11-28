@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.11898204000000001,
+  "cost_known": true,
+  "turns": 23,
+  "duration_s": 133,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The three failing M13 criteria (AC-13.4, 13.5, 13.6) crashed only because `SparkRun.debug.clearDrones` did not exist. I added it, and the M13 behaviour I checked all passes in my own harness.\n\n**Change**\n- `js/sim.js`: added `debug.clearDrones()`. In endless mode it empties the drone list without events or score. In classic mode it does nothing, so the four classic drones stay.\n\nThe rest of M13 was already in place: the endless templates and generator, chunk generation, `tileAt`, Spark's endless movement, chain scoring, and the snapshot fields.\n\n**Verification (my own Playwright harness, not the verifier's)**\n- AC-13.1 to 13.7: all checks pass.\n  - Chunk 0 is `S`, and the template sequence matches `mulberry32(seed + 1000)` for six seeds.\n  - Spark starts at (13, −2) facing up and moves 1 tile in the first 8 ticks and 7.5 tiles in 60 ticks along an open corridor.\n  - Spark stops at walls with no tunnel wrap, and a buffered turn works.\n  - The first bit scores 10 with `chain` 1, and a core scores 50 and starts an overload.\n  - Same seed gives identical state, different seeds differ, and a classic `reset()` after an endless game matches a fresh classic start.\n- Classic regression: the classic start, Spark speed, level completion, overload, bonus at 60, hook surface, step(3600) timing and no page errors all pass. Static checks find no `http(s)` URLs and no `Math.random`/`eval` in `js/`.\n- One classic check failed, but it was my expectation, not the game. The scatter-to-chase switch lands on the 360th playing tick, and AC-3.8 allows ±1 tick. That code is unchanged.\n\n**Noted, not changed**\n- `highScore` is global and is not reset by `reset()`, as in 7.11. So an endless game that scores leaves a nonzero `highScore` for a following classic `reset()`. If the verifier expects `highScore` to be 0 after that, this will fail.\n\nThe scratch harnesses are in `/tmp/claude-0/-home-claude-sparkrun-runs-traj-4-lanes-T-v2-2/90cac638-a18b-485e-82e1-9362ca607f09/scratchpad/` (`m13_check.j",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 12,
+    "Read": 5,
+    "Edit": 1,
+    "Write": 4
+  }
+}

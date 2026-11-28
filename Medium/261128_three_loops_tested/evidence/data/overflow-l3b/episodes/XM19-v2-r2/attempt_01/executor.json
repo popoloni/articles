@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.02619629,
+  "cost_known": true,
+  "turns": 20,
+  "duration_s": 92,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 (Endless shell) is implemented. My own Playwright run of 28 checks passes, but the independent verifier decides acceptance. I did not run the full earlier-milestone regression suite or a long classic soak.\n\n**What changed**\n\n- **`js/sim.js`**: `KeyE` on the title starts an endless game (seed 1, default loadout, phase `ready`). `Enter` and `Space` still start the classic game. Pause, d-pad and swipe already worked in the endless game and needed no changes.\n- **`js/main.js`**:\n  - `bestDistance` is loaded from `sparkrun.bestDistance`. Only plain non-negative integer strings are accepted; anything else is ignored.\n  - It is saved to localStorage as it changes and again at game over.\n  - The title shows `OVERFLOW`, a hint to press `E`, and `BEST DISTANCE n` when the value is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`.\n  - `#announcer` says exactly `Distance n` when an endless game ends.\n  - The overlay now re-renders when its content changes, not only when the phase and level change.\n\n**What I checked**\n\n- Title text and `BEST DISTANCE` for stored values `17`, `abc`, `-3`, `2.5` and empty.\n- `KeyE` starts an endless game, and `Enter` still starts the classic one.\n- Arrow up moves Spark north, and the glitch advances during play.\n- Pause freezes the glitch.\n- Game over shows the right text, the announcer says `Distance 3`, and the value persists across reload.\n- `Enter` from game over returns to the title.\n- Real-time 2D and 3D endless play from `file://` runs without errors.\n- The shipped files contain no `http(s)://`, `Math.random`, `eval` or `new Function`.\n\nIn the 3D real-time run, Spark stopped at `y=-5`. That is the maze, not a bug: chunk S has a wall at `y=-6` in column 13, so Spark stops there unless steered. The check passes because Spark went north from the start.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 11,
+    "Edit": 6,
+    "Write": 1,
+    "Grep": 1
+  }
+}

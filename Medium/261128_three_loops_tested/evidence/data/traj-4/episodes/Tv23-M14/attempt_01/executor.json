@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.0203622,
+  "cost_known": true,
+  "turns": 14,
+  "duration_s": 71,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 already passes; I made no changes to the project.\n\nThe glitch logic was already in `js/sim.js` (the endless tick around lines 720–741, the `die('glitch')` path, `freezeGlitch`, and the `setGlitch` debug hook). I checked each acceptance criterion against the real `endless.js` and `sim.js` in a Node harness, which passed 22 of 22:\n\n- **AC-14.1:** starts at 6 with speed 2, holds still in `ready` and `paused`, and moves 2 tiles over the first 60 playing ticks.\n- **AC-14.2:** speed is 2.25 from playing tick 601 and capped at 6; catch-up gives ×3 when the glitch is more than 20 tiles behind Spark's row.\n- **AC-14.3:** the glitch kills with `cause: 'glitch'` even when `invulnerable` is set, then `dying` for 90 ticks and `gameOver`.\n- **AC-14.4:** `tileAt` returns null for rows more than 2 south of the glitch, and `bottomRow` follows the formula.\n- **AC-14.5:** `distance` never decreases and `bestDistance` tracks it live.\n- **AC-14.6:** `freezeGlitch` stops movement but not the kill; `setGlitch` sets `glitchY`.\n\nEarlier milestones still hold on the M13 checks: endless reset state, chunk generation, `tileAt` bounds, and a classic reset after endless play matching a fresh classic reset. A 20,000-tick endless stress run threw no exceptions. The static greps found no `Math.random`, external URLs, or `eval`.\n\nMy first run had 6 failures, all from my harness: Spark hits a wall near y=-5 and the glitch caught it during long runs, and my kill setup assumed Spark stayed at y=-2. Fixed by freezing the glitch for the long runs and placing it just behind Spark's real position.\n\nOne ambiguity I left alone: SPEC says discarded rows are gone \"for good\", but `tileAt` derives discarding from the current `glitchY`, so a `setGlitch` moving the front south would bring rows back. The spec's movement rules never do this, so I kept the simpler formula.\n\nThe checks ran in Node, not in a browser. I did not run the Playwright check against `index.html`.\n\nThe harness is at `/tmp/claude-0/-home-cl",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 10,
+    "Write": 2,
+    "Grep": 1
+  }
+}

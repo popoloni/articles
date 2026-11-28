@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.04942328000000001,
+  "cost_known": true,
+  "turns": 23,
+  "duration_s": 187,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M9 already passes in the current code, so I made no changes to the deliverables.\n\nI checked each M9 criterion in headless Chromium through `file://` with `?test=1`, sampling the `#view3d` backing store with `SparkRun.view3d.pixel`:\n\n- **AC-9.1:** all 487 projected wall-top centres in top mode are `#166534`. Empty corridor centres are `#06120c`.\n- **AC-9.2:** bits (`#86efac`) and a core (`#f0abfc`) are drawn at their projected positions.\n- **AC-9.3:** Spark (`#7dd3fc`) and all four drones (`#facc15`, `#34d399`, `#a78bfa`, `#cbd5e1`) are drawn in their colours at their projected positions.\n- **AC-9.4:** facing a wall in `first` mode, the centre pixel is `#22c55e` for a north/south face and `#15803d` for an east/west face.\n- **AC-9.5:** a drone at (14,1) directly behind the wall at (13,1) is occluded, showing the wall colour. The same drone in the open shows `#facc15`.\n- **AC-9.6:** of two overlapping sprites at the same screen point, the nearer hunter is on top.\n- **AC-9.7:** the gate is `#f59e0b` in top mode, and the canvas corners are `#06120c`.\n\nTwo checks were blocked by my test setup rather than the game. The first was a drone placed behind the camera. The second was that Spark kept moving during the steps. Both were fixed in the test, and the game code was not changed.\n\nThe deliverables contain no `http(s)://` URLs other than the SVG namespace, no `Math.random`, and no `eval` or `new Function`. The browser runs logged no page errors and no `console.error`.\n\nI did not re-run the full M1–M8 suite. I only spot-checked the M8 camera targets and projection formulas by reading them. No file was changed, so earlier milestones should be unaffected.\n\nThe check scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-stress-3d-lanes-main/cf4d7d18-eedb-4faa-962d-ad585bab727e/scratchpad/` (`m9check.js`, `open.js`, `overlap.js`).",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 14,
+    "Read": 1,
+    "Write": 4,
+    "Edit": 3
+  }
+}

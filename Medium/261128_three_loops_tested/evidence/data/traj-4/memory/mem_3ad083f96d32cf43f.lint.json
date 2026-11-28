@@ -1,0 +1,21 @@
+{
+  "contradictions": [
+    {
+      "file": "store/codebase.md",
+      "store_quote": "debug object: test hooks such as `setGlitch`, `setPlayer`, `clearDrones`, `freezeDrones`.",
+      "spec_quote": "`freezeDrones`: drones do not move or change state, but targets are still computed.",
+      "why": "SPEC defines freezeDrones as a flag key passed to debug.setFlags(flags), not as a debug function or hook. The store lists it as a debug hook alongside functions."
+    },
+    {
+      "file": "store/spec_readings.md",
+      "store_quote": "**Glitch movement units are unresolved.** M14 attempt 1 moved the glitch by `v/60` tiles per tick.",
+      "spec_quote": "During `playing` ticks only it moves north: `glitchY −= v / 60`, where `v` (tiles/s) = `min(6, 2 + 0.25 × Math.floor(playTicks / 600))`",
+      "why": "SPEC explicitly defines the glitch movement per tick as glitchY −= v / 60. The store calls this unresolved, which misstates a rule SPEC defines."
+    }
+  ],
+  "removed": [
+    "codebase.md: - `debug` object: test hooks such as `setGlitch`, `setPlayer`, `clearDrones`, `freezeDrones`.",
+    "spec_readings.md: - **Glitch movement units are unresolved.** M14 attempt 1 moved the glitch by `v/60` tiles per tick. M14 attempt 2 described it as moving \"by that same value\" e"
+  ],
+  "unmatched": []
+}

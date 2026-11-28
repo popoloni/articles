@@ -1,0 +1,51 @@
+{
+  "key": "XM17-v1-r2",
+  "milestone": "M17",
+  "lane": "x-v1-M17-r2",
+  "policy": "v1",
+  "policy_sha": "471f29555383871dd6ac4a4bae8ecd6823d2540e31fb3afb1f94018ffd7e17fc",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17"
+  ],
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 1,
+  "best_passed": 147,
+  "cost_usd": 0.0235,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 147,
+      "total": 147,
+      "improved": true,
+      "new_failing": 0,
+      "turns": 21,
+      "duration_s": 59,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.02354733,
+      "evidence_sha": "91932546a5b21e47370f7e4e6f573ebbee65f4f31c4e06cdb3999f3903456a31"
+    }
+  ]
+}

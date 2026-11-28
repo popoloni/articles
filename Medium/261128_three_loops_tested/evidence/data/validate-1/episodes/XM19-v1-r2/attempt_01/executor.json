@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.08984147,
+  "cost_known": true,
+  "turns": 38,
+  "duration_s": 182,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 (Endless shell) is implemented. All 19 of my M19 checks pass, along with a few earlier-milestone spot checks. I didn't run a full regression of M1–M18; the spot checks cover only a handful of criteria.\n\n**What changed**\n\n- **`js/sim.js`**\n  - `KeyE` on the title starts an endless game (seed 1, default loadout, phase `ready`). `Enter` still starts the classic game.\n  - The glitch-kill path now updates `distance` before the game ends, so the final distance includes that tick.\n  - The high score is now classic-only. Endless scores no longer raise `highScore`, so a classic game after endless games matches a fresh page (AC-20.4). The spec only defines the high score for the classic game (7.11), so this is my reading.\n- **`js/main.js`**\n  - `bestDistance` loads from `sparkrun.bestDistance`. Only a plain non-negative integer is accepted; anything else is ignored.\n  - On an endless `gameOver`, `bestDistance` is saved and `#announcer` says exactly `Distance n`. Classic game-over still says `Game over`.\n  - The title shows `OVERFLOW`, the hint `Press E for OVERFLOW, the endless run`, and `BEST DISTANCE n` when it is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`.\n  - The overlay now re-renders by comparing its HTML rather than a phase/level key, so it can't go stale between game modes.\n\n**What I checked** (Playwright against `file://`, script in `/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-v1-M19-r2/cad72038-5ff0-4bd8-a83e-ec1b8b9cc689/scratchpad/m19.js`)\n\n- Title text, `KeyE`, `Enter`, and the endless game-over overlay and announcer.\n- `bestDistance` saved, shown after reload, and invalid values (`abc`, `-5`, `12.5`, empty, `1e9x`) ignored.\n- Real-time endless play in 2D and 3D from `file://`: `KeyE` starts, Spark moves north, the glitch advances, pause freezes everything, and the d-pad sets `nextDir`. No page or console errors and no external requests.\n- Spot checks of earlier criteria: AC-1.7, AC-2.1, AC-6.7 (hi",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 10,
+    "Read": 10,
+    "Edit": 15,
+    "Write": 2
+  }
+}

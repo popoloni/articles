@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.03045314,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 90,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M8 already passes, so I made no changes to the deliverable files. The M8 code was already in `js/view3d.js` and the glide hook in `js/sim.js`.\n\nI checked each criterion in headless Chromium against the page in test mode, with an independent reference implementation of the 13.3 formulas:\n\n- **AC-8.1** `project` matches the 13.3 formulas in all three camera modes, with zero error across 32 non-null points.\n- **AC-8.2** `project` returns `null` behind the camera and at depth 0.04. It returns a value at depth 0.0505.\n- **AC-8.3** After `reset()`, the camera equals each mode's targets for Spark at (13, 22) facing left. Chase gives (16.2, 4.2, 22), yaw −π/2, pitch 0.75, fov 60.\n- **AC-8.4** The glide matches the formula exactly for one tick in `chase`, `first` and `top`.\n- **AC-8.5** With Spark stopped at a wall, all modes are within 1e-4 of their targets after 200 ticks.\n- **AC-8.6** Yaw from `left` to `down` goes through −π and never through 0.\n- **AC-8.7** With reduced motion on, the camera reaches its targets in one tick.\n\nThe page raised no errors in these runs. The source has no `http(s)://` URLs (other than the SVG namespace, which I did not check), no `Math.random`, and no `eval`.\n\nI did not re-verify M1–M7 beyond the error-free runs above and the source grep, so earlier milestones are unconfirmed by a full run.\n\nThe check script is at `/tmp/claude-0/-home-claude-sparkrun-runs-stress-3d-lanes-main/78933482-a0e4-4947-8a3e-52ddcc248fdc/scratchpad/m8.js`.",
+  "permission_denials": 5,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 5,
+    "Write": 1,
+    "Edit": 2,
+    "Grep": 1
+  }
+}

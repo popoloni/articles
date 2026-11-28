@@ -1,0 +1,29 @@
+{
+  "key": "M4-v1",
+  "milestone": "M4",
+  "lane": "main",
+  "policy": "v1",
+  "policy_sha": "471f29555383871dd6ac4a4bae8ecd6823d2540e31fb3afb1f94018ffd7e17fc",
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 1,
+  "best_passed": 52,
+  "cost_usd": 0.7706,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 52,
+      "total": 52,
+      "improved": true,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.7705757999999999,
+      "evidence_sha": "fbe9d6a7bf311d4c999501cca0536e1d6d911377b52d921c07bb1796a600dbd2"
+    }
+  ]
+}

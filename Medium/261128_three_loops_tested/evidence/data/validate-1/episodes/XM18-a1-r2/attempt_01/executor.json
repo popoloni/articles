@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.25937566,
+  "cost_known": true,
+  "turns": 51,
+  "duration_s": 302,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented and my Playwright checks pass for all seven acceptance criteria. I did not run the earlier milestones' criteria as a separate suite. I ran one 6,000-tick endless smoke test with random input (no invariant breaks, no page errors) and confirmed the classic-mode code paths are untouched.\n\n**What changed**\n\n- **`js/sim.js`**\n  - **Loadout and pickups:** each `P` tile gets `loadout[(j + k) % 3]` at chunk generation. `pickups` lists live, uncollected pickups in generation order.\n  - **Collecting:** activates the power-up for 360 ticks with a `powerup` event and an announcement. A pickup while one is active is a big bit: +60 ticks capped at 600, +50 score, chain +1.\n  - **Timer:** counts down on playing ticks only and ends with `powerEnd`.\n  - **Laser:** `beam` runs up to 12 tiles along Spark's direction and stops at walls. Drones in it are destroyed for 100 with `zapped`.\n  - **Freeze:** multiplies all endless drone speeds by 0.25.\n  - **Bomb:** explodes on contact or at timeout, destroying drones within Chebyshev distance 4 (`blast`), then ends.\n  - **Stealth:** active drones don't kill on contact. Hunters and awake sleepers target their own tile plus 4 × their direction.\n  - **Fire:** the tile Spark leaves burns for 120 ticks, reported in `fire`. Drones on burning tiles are destroyed (`burned`), and active drones that touch Spark are destroyed instead of killing it.\n  - **Magnet:** eats bits within Manhattan distance 3 each tick, row-major, as if by Spark.\n  - **Tick order:** power effects run in step 4, then the power and fire timers.\n  - **Debug:** `givePower(type)` added.\n  - **Announcer hook:** `Overflow` is now announced too. That was an M17 gap (AC-17.5).\n- **`js/main.js`**: wires the announce hook to `#announcer`.\n- **`js/render.js` / `js/view3d.js`**: pickups drawn in their type colours (AC-18.7 in 3D).\n\n**Interpretations to check**\n\n- A big bit does not increment `bitsEaten`, since the spec only ties that counter to bits.\n- Fire-c",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 14,
+    "Grep": 2,
+    "Read": 5,
+    "Edit": 26,
+    "Write": 3
+  }
+}

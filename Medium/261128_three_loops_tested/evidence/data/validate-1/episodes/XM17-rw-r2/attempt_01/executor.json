@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.02311472,
+  "cost_known": true,
+  "turns": 24,
+  "duration_s": 80,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is in place. The chain logic was already in `js/sim.js`; the one real gap was the announcer, which I fixed. I checked the criteria in headless Chromium over `file://` and found no page errors.\n\n**Changes**\n- `js/sim.js`: `emit()` now also calls an optional `hooks.onEvent(ev)` synchronously, the same way phase changes reach the shell through `onPhase`.\n- `js/main.js`: the sim is created with `onEvent`, which announces `Overflow` when an `overflow` event fires. I used a synchronous hook rather than polling in the frame loop, so the announcer updates even when a test drives the game with `step()`.\n\n**Checks**\n- AC-17.1: every bit event matches 10 × (1 + floor((chain − 1) / 64)). The band boundaries come out as 10 at chain 64, 20 at 65, 20 at 128, 30 at 129, 30 at 192, 40 at 193.\n- AC-17.2: reversing onto an eaten tile emits `chainBroken` with the correct length (8) and resets `chain`.\n- AC-17.3: at chain 255 the next bit triggers `overflow`, resets `chain` to 0, and sets `overflows` to 1.\n- AC-17.4: `bestChain` reached 256 and stayed there. A new endless game starts with `chain` and `bestChain` at 0.\n- AC-17.5: `#announcer` reads `Overflow` after the overflow, and `#hud-chain` is visible with the chain value.\n\n**Not verified**\n- The +100 per drone at overflow is in the code, but I did not run it with drones present.\n- I did not re-run the M1–M16 criteria in full. The only changes are the event hook and the announcer line, and both are inert unless an overflow happens. The one page-level check I ran showed no page errors.\n\nScratch scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-rw-M17-r2/06b51567-f7dd-4e11-8285-287f0765c0c5/scratchpad/`. Nothing was added to `css/` or `js/`, and `SPEC.md` is unchanged.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 12,
+    "Read": 5,
+    "Grep": 1,
+    "Edit": 2,
+    "Write": 3
+  }
+}

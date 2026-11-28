@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.23694713,
+  "cost_known": true,
+  "turns": 39,
+  "duration_s": 341,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M15 (endless drones) is implemented in `js/sim.js`, and all 37 of my own checks pass. No other file changed. The independent verifier still decides acceptance.\n\n**What changed (all in `js/sim.js`)**\n- **Spawning (AC-15.1):** each drone marker in a generated chunk spawns a drone, in row-major order, with ids starting at 1 each game. Start states and `dir`s follow 14.5; sleepers start asleep. `drones` is ordered by id. Added `spawnDrone(type, x, y, dir?)`, which returns the new id. `setDrone` accepts an id in endless mode and still accepts a name in classic mode. `clearDrones` works as before.\n- **Behaviour (AC-15.2 to 15.5):** hunter (6.5, targets Spark, rule 7.5). Sleeper wakes at Manhattan distance ≤ 6 and sleeps beyond 12. Lancer is sighted along a clear row or column within 12 tiles, charges at 10 tiles/s, and stops at a wall. Faller (4, prefers down) and sweeper (5, reverses at walls) follow 14.5.\n- **Rules (AC-15.6):** an active drone kills with `cause: 'drone'` unless invulnerable. Asleep drones are harmless. A core frightens active drones (speed 4). Caught drones are removed and score 150, 300, 600, 1200 (`droneEaten` with `{ id }`).\n- **Glitch (AC-15.7):** drones the glitch reaches are removed with `droneLost`. Drones only move onto walkable live tiles.\n\n**Judgement calls you may want to check**\n- The overload countdown still runs before the eat within a tick, so `ticksLeft` reads 360 after one core. I kept this to protect the earlier-milestone pitfall, even though 14.4 lists the timers after collisions.\n- Frightening in endless mode reverses only *active* drones, as 14.5 says. Classic mode is unchanged.\n- A lancer reads speed 10 while charging or moving off-centre, and 0 when idle.\n- Drones only collide when on Spark's tile or within 0.6 tiles, the same rule as classic.\n\n**Checks run**\n- Node script covering each AC, all 37 passing. The script is in the scratchpad, not in the project.\n- Classic regression: four drones, classic `clearDrones` is a no-op, 3000",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 13,
+    "Read": 4,
+    "Grep": 1,
+    "Edit": 16,
+    "Write": 4
+  }
+}

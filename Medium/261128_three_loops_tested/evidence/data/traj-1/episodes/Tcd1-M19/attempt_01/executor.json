@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.029438069999999997,
+  "cost_known": true,
+  "turns": 27,
+  "duration_s": 158,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 (endless shell) is implemented. My own Playwright run passed 27/27 checks covering AC-19.1 to AC-19.6 and a classic regression. The independent verifier has not run, so this is not acceptance yet.\n\n**What changed**\n\n- **`js/sim.js`**\n  - `KeyE` on the title starts an endless game (seed 1, default loadout, phase `ready`). `Enter` and `Space` still start the classic game.\n  - Added a top-level `bestDistance` to the sim state. Each endless game starts from it, and `updateDistance` raises it live.\n- **`js/main.js`**\n  - Loads `sparkrun.bestDistance` on start-up. Only a plain non-negative integer is accepted, so `abc`, `-5`, `1.5x` and empty strings are ignored.\n  - Saves the best distance whenever it rises and again on endless game-over.\n  - The title shows `OVERFLOW` with the `E` hint, plus `BEST DISTANCE n` when the best is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`. The announcer says `Distance n`. The classic game-over text is unchanged.\n  - The overlay cache key now includes the mode and the best distance, so the title and game-over text refresh correctly.\n\n**Checks run**\n\n- `node --check` passes on `sim.js` and `main.js`.\n- No `Math.random`, no `http(s)://` URLs, and no stray files in `js/` or `css/`.\n- The Playwright script is in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-cd-1/c7b29a09-5b25-47fd-a080-6b33e0752bb4/scratchpad/m19.js`. It runs from `file://` and covers the title, endless start, pause freezing the glitch, the d-pad, game-over and persistence, real-time 2D and 3D play, and the classic start. No page errors.\n\n**Notes**\n\n- In real-time play Spark starts moving north as soon as play begins. Column 13 hits a wall at distance 3, so the test holding ArrowUp stays at 3. That is correct behaviour, and the check now asserts progress north from the start tile.\n- I did not change any debug hooks. M19 needs none beyond the existing `SparkRun.key`.\n- I did not re-run the M1–M18 suite",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 5,
+    "Edit": 11,
+    "Write": 1
+  }
+}

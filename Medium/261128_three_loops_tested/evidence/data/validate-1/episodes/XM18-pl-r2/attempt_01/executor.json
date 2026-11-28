@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.4934479,
+  "cost_known": true,
+  "turns": 52,
+  "duration_s": 350,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented in the game files. Everything I could check passes, but my checks are not the verifier's: I did not run the full earlier-milestone suite.\n\n**What changed**\n\n- **`js/sim.js`**\n  - **Pickups (AC-18.1):** each `P` gets its type at chunk generation as `loadout[(j + k) % 3]`. `pickups` lists the live, uncollected ones in generation order. Loadout validation was already in place and I left it as is.\n  - **Collection and timer (AC-18.2):** collecting activates the power-up for 360 playing ticks, with a `powerup` event. A further pickup while one is active is a big bit: +60 ticks capped at 600, +50 score, `bigBit` event. Timer expiry emits `powerEnd`.\n  - **Laser (AC-18.3):** `beam` follows Spark's direction up to 12 tiles and stops at walls. Drones in the beam are destroyed for 100 each (`zapped`).\n  - **Freeze (AC-18.4):** drone speeds are multiplied by 0.25.\n  - **Bomb (AC-18.4):** contact with an active drone explodes it instead of killing Spark. The explosion destroys drones within Chebyshev radius 4 (`blast`) and ends the power-up. It also explodes at timeout.\n  - **Stealth (AC-18.5):** contact with active drones does nothing, hunters aim 4 tiles ahead of themselves, and lancers are never sighted.\n  - **Fire (AC-18.5):** each tile Spark leaves burns for 120 ticks (`fire` in state). Drones on burning tiles are destroyed (`burned`). An active drone touching Spark is destroyed instead of killing Spark.\n  - **Magnet (AC-18.6):** every tick, bits within Manhattan distance 3 are eaten in row-major order through the normal chain logic.\n  - **State and hooks:** `getState()` now fills `pickups`, `beam` and `fire`. Added `debug.givePower`, and an `onEvent` hook.\n- **`js/view3d.js` (AC-18.7):** pickups are drawn at `(x, 0.3, y)` with radius 0.3, coloured by type.\n- **`js/main.js`:** the announcer says the power-up name (e.g. \"Freeze\") on `powerup`. I also added `Overflow` on the `overflow` event, which AC-17.5 asks for and which was missing.\n\n**Che",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 16,
+    "Read": 5,
+    "Edit": 26,
+    "Write": 4
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "cost_usd": 0.0,
+  "cost_known": true,
+  "turns": 1,
+  "duration_s": 1,
+  "model": "",
+  "stop": "success",
+  "summary": "You've hit your 5-hour limit · resets 5:50pm (Europe/Rome)",
+  "permission_denials": 0,
+  "tool_calls": {}
+}

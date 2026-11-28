@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.02975575,
+  "cost_known": true,
+  "turns": 16,
+  "duration_s": 80,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is done. Most of the chain logic was already in `js/sim.js`, so the one real gap was the `Overflow` announcement.\n\n**What I changed**\n- `js/sim.js`: `emit()` now also calls an optional `hooks.onEvent(ev)`, wrapped in try/catch like the other hooks.\n- `js/main.js`: the sim is created with an `onEvent` hook that sets `#announcer` to `Overflow` on the `overflow` event (AC-17.5).\n\n**What was already present and checked**\n- AC-17.1: bit value is `10 × (1 + floor((chain − 1) / 64))`. Checked at chains 0, 63, 64, 127, 128, 191 and 192, giving 10, 10, 20, 20, 30, 30 and 40.\n- AC-17.2: entering a space tile emits `chainBroken` with the length and resets `chain`. Eating a core keeps the chain unchanged, with no break.\n- AC-17.3: at 256 the overflow fires, `overflows` goes to 1, `chain` to 0, and the `overflow` event is logged. Drones are cleared and scored +100 each.\n- AC-17.4: `bestChain` tracks the longest chain, and a new game starts with 0 for both.\n- AC-17.5: `#hud-chain` follows `chain` (checked at 42).\n\n**How I checked it**\n- A Playwright script (`/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-pl-M17-r3/58e76a3b-ab1d-45fa-bd66-bea6e2d722b3/scratchpad/m17.js`) loads `index.html?test=1` over `file://`. All 22 checks pass, with no page or console errors. It also confirms the classic reset has `endless` null and the chain HUD is hidden in classic.\n\n**Not verified**\n- The overflow scoring check had only one drone on the field (a second spawn did not register), so the \"+100 per drone\" total was tested with one drone, not several.\n- I did not re-run a full M1–M16 regression beyond the chain checks and the no-errors check. My changes only add an optional hook and one announcement, so I don't expect regressions, but I have not proven it.\n- The bigBit and magnet chain paths belong to M18 and are not implemented yet.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 6,
+    "Read": 6,
+    "Edit": 2,
+    "Write": 1
+  }
+}

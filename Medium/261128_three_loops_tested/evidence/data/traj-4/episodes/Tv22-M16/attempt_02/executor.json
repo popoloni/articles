@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.00720298,
+  "cost_known": true,
+  "turns": 7,
+  "duration_s": 21,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I added the missing `setChain` hook, and AC-16.6 now runs without the crash the verifier reported.\n\n**Change:** `js/sim.js`, in `sim.debug`, next to `setGlitch`. `setChain(n)` sets `s.endless.chain` to `max(0, floor(n))` and refreshes derived state. It does nothing outside the endless game, so classic behaviour is unchanged.\n\n**Checked:** A headless Chromium run over `file://` showed:\n- Classic: `#hud-chain` and `#hud-distance` are hidden.\n- Endless: `setChain(7)` shows `7` in `#hud-chain`, `#hud-distance` is visible, and `getState().endless.chain` is 7.\n- A negative value clamps to 0.\n- Returning to classic hides the HUD again.\n- No page errors.\n\n**Not checked:** I did not re-run the full M1–M15 regression pass or the other M16 criteria (2D view, 3D camera, drone colours, glitch quad). The verifier reported those as passing, and I left them alone. The hook is the only change, so they should be unaffected, but the verifier decides acceptance.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Edit": 1,
+    "Write": 1
+  }
+}

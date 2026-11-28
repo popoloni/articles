@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.037130399999999994,
+  "cost_known": true,
+  "turns": 26,
+  "duration_s": 87,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is in place. Most of the chain and overflow logic already existed in `js/sim.js`; the one gap was the announcer, which never said `Overflow`.\n\n**Changes**\n- `js/sim.js`: `emit()` now calls an optional `hooks.onEvent(type, ev)` callback after logging each event. Nothing else changed.\n- `js/main.js`: passes an `onEvent` hook to the sim that announces `Overflow` on an `overflow` event, so `#announcer` reads `Overflow`.\n\n**What I checked in headless Chromium (`?test=1`)**\n- Bit values: 10 on the 1st bit of a chain and 20 on the 65th (AC-17.1).\n- Walking onto an empty tile emits `chainBroken` with the chain length (4 in my test) and resets `chain` (AC-17.2).\n- Overflow at chain 255 → 256 destroys every drone for +100 each (+840 with 8 drones plus a 40-point bit), gives `overflows` 1, resets `chain` to 0, emits `overflow`, sets `bestChain` to 256, and the announcer reads `Overflow` (AC-17.3, AC-17.5).\n- A fresh endless game starts with `chain` and `bestChain` at 0 (AC-17.4).\n- The `#hud-chain` text followed `chain` after the overflow (reset to `0`).\n- Classic `reset()` still reports `gameMode: 'classic'` with 233 bits, and a 3600-tick run raised no page errors.\n- Static check: no `http(s)://` URLs and no `Math.random` in `js/`.\n\n**Not checked**\n- I did not run the earlier-milestone acceptance criteria as a full suite, and there is no test suite in the workspace. Only the classic sanity run above touches earlier code.\n- `debug.setPlayer` does not count as a tile change (per 14.10), so chain breaks have to be tested by moving Spark. I tested them that way.\n\nMy test scripts are in the scratchpad (`/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-a1-M17-r1/13960baa-7f85-4908-ac6f-7f72240e8286/scratchpad/`), not in the deliverable folders. The verifier makes the final call.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 16,
+    "Read": 2,
+    "Edit": 2,
+    "Write": 5
+  }
+}

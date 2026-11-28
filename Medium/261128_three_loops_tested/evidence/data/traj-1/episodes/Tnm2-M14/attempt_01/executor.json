@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.03137324,
+  "cost_known": true,
+  "turns": 20,
+  "duration_s": 98,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is in place: all six acceptance criteria pass in my own Playwright checks, and the earlier-milestone spot checks still pass. Most of the glitch was already implemented, so the change is small.\n\n**What I changed (all in `js/sim.js`):**\n- **Discarded rows stay discarded.** Before, `tileAt` and `bottomRow` were computed from the current `glitchY`, so `setGlitch` moving the front back south would bring discarded rows back. The sim now tracks the lowest glitch front seen (`lowGlitch`) and uses that as the discard limit, so rows discarded by the glitch never return. `bottomRow` uses the same limit, so it always matches `tileAt`.\n\n**Checks I ran** (scratch scripts in the scratchpad, not in the project):\n- **AC-14.1:** starts at 6 with speed 2; `glitchY` stays at 6 in `ready` and does not change while paused; it moves exactly 2 tiles in the first 60 `playing` ticks.\n- **AC-14.2:** speed reads 2.25 after 600+ playing ticks; catch-up gives speed 6 (2 × 3) when Spark is more than 20 tiles ahead of the glitch.\n- **AC-14.3:** with `invulnerable` on, the glitch still kills with `cause: 'glitch'` and `lives` 0; it is `dying` for 90 ticks, then `gameOver`.\n- **AC-14.4:** with `setGlitch(-5)`, `tileAt(13, -2)` is `null`, `tileAt(13, -3)` is a tile, and `bottomRow` is −3. Raising the glitch back to 6 does not bring row −2 back.\n- **AC-14.5:** `distance` is 8 after moving Spark to row −10, stays 8 when Spark moves back south, and `bestDistance` follows it.\n- **AC-14.6:** `freezeGlitch` holds `glitchY` at 6 over 200 ticks; `setGlitch` sets `glitchY` exactly.\n- **Regression:** the classic movement check (AC-2.1) and the ready-phase timing (AC-1.7) pass. A 20,000-tick random-input endless soak had no page errors and no invariant violations, and `topRow` stayed within the spec limit.\n\n**Not verified:** I did not run the full M1–M13 suite; the regression checks above are spot checks only.\n\n**Not done (outside M14):** the glitch is not drawn in the 2D or 3D views (AC-16.2, AC-16.5), and",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 8,
+    "Read": 3,
+    "Edit": 6,
+    "Write": 2
+  }
+}

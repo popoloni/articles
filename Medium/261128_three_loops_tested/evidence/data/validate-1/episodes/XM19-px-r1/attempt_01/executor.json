@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.02172495,
+  "cost_known": true,
+  "turns": 23,
+  "duration_s": 71,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented. My headless Chromium checks from `file://` pass, but I did not run a full regression across M1–M16, so treat the earlier criteria as unverified.\n\n**What changed**\n\n- **`js/sim.js`**: `KeyE` in the title phase starts an endless game (seed 1, phase `ready`). `Enter` and `Space` still start the classic game.\n- **`js/main.js`**:\n  - **Startup:** loads `sparkrun.bestDistance`. Only a plain digit string is accepted, so `abc`, `-4` and `12.5` are ignored.\n  - **Title:** shows `OVERFLOW`, a hint to press E, and `BEST DISTANCE n` when the best is above 0.\n  - **Game over (endless):** shows `GAME OVER`, `DISTANCE n` and `SCORE n`.\n  - **Persistence:** saves `bestDistance` live when it rises, and again on entering `gameOver`.\n  - **Announcer:** says exactly `Distance n` when an endless game ends. The classic `Game over` announcement is unchanged.\n  - **Overlay cache:** the key now includes the game mode, so the endless and classic game-over overlays don't reuse each other's cached HTML.\n\n**What I checked** (Playwright script in the scratchpad, `file://` with `?test=1`)\n\n- `OVERFLOW` and the E hint appear on the title; `BEST DISTANCE 37` appears after a reload with 37 stored, and nothing appears when the stored value is `abc`.\n- Real `KeyE` starts an endless game in `ready`. Arrow Up moves Spark north, and distance reaches 1.\n- Pause holds `glitchY` steady over 60 ticks.\n- A forced glitch contact gives `GAME OVER` with `DISTANCE 1`, the announcer says `Distance 1`, and `sparkrun.bestDistance` stays at 37 because the new distance is lower. `Enter` returns to the title.\n- Classic `Enter` start works with `gameMode` `classic`, and the distance HUD stays hidden.\n- 3D view in an endless game: the glitch advances over 300 ticks and no page or console errors appear.\n- All six JS files pass `node --check`.\n\n**Not verified**\n\n- D-pad and swipe steering in the endless game (AC-19.6). I did not change the input code, but I did not test it.\n- The full earlier-milestone ",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 8,
+    "Read": 5,
+    "Grep": 1,
+    "Edit": 6,
+    "Write": 2
+  }
+}

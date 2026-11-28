@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.00902643,
+  "cost_known": true,
+  "turns": 12,
+  "duration_s": 30,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The fix is in `js/sim.js`, and the specific failing case now passes. I did not run the full M1–M15 check suite.\n\n**What was wrong:** In endless mode, `endlessTick` ran the drone wake and move updates even when `freezeDrones` was set. A sleeper on Spark's tile woke (distance 0 is within 6), became active, and killed him. SPEC §6 says frozen drones neither move nor change state.\n\n**Change (`js/sim.js`, `endlessTick`):** The wake and move loop now runs only when `s.flags.freezeDrones` is false. Collision checks still run, so a frozen active drone can still kill and a frozen asleep drone stays harmless. Targets are still computed as before. Classic mode is unaffected because it does not use `endlessTick`.\n\n**Verified:** A scratch Playwright run on `index.html` (in the scratchpad, outside the deliverable folders) resets endless mode with `phase: 'playing'`, spawns a sleeper on Spark's tile with `freezeDrones` on, and steps 5 ticks. The phase stays `playing`, the sleeper stays `asleep`, and there are no page errors.\n\n**Not verified:** The rest of the M15 criteria and the earlier milestones, which the independent verifier will decide. I did not change anything else. `SPEC.md` is untouched.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 8,
+    "Edit": 2,
+    "Write": 1
+  }
+}

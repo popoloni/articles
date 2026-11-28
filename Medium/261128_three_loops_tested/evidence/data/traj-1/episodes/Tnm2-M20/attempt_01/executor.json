@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.027793900000000007,
+  "cost_known": true,
+  "turns": 22,
+  "duration_s": 1101,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The M20 acceptance criteria already pass on the existing code, so I made no changes to the deliverable files. I wrote probe scripts in the scratchpad and ran them in headless Chromium against `index.html` over `file://`.\n\n- **AC-20.1 (invariants):** Over 20,000 ticks of random input with invulnerability, Spark and drones stayed on walkable live tiles, `topRow ≤ player.y − 40` held, and the score never decreased. I also ran 12 games (19,200 ticks) that teleport Spark onto pickups and cover all six power-up types, with no invariant violations. Neither run reached an overflow.\n- **AC-20.2 (determinism):** Two fresh pages running the same scripted endless game with power-ups, chains and the 3D camera (all three modes) produced identical state and camera values.\n- **AC-20.3 (timing):** Endless `step(3600)` took about 18 ms. 3D `render()` in the endless game averaged about 2 ms (chase), 3 ms (first) and 12 ms (top), at a 929×997 backing store.\n- **AC-20.4 (classic after endless):** A classic game run after four endless games matched a fresh page tick for tick, ignoring `highScore`, which is shared localStorage.\n- **AC-20.5 (static rules):** A grep of `js/*.js`, `index.html` and `css/style.css` finds no `Math.random`, `eval`, `new Function` or `http(s)://` URLs.\n\nI did not re-run the full suites for M1–M19, so earlier criteria are unverified by me beyond the classic-mode checks above. The probes are in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-nm-2/7589df50-8274-4472-8daf-09059e9a4478/scratchpad/` (`m20.js`, `m20b.js`, `m20c.js`, `m20e.js`).",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 12,
+    "Read": 2,
+    "Write": 5,
+    "Edit": 2
+  }
+}

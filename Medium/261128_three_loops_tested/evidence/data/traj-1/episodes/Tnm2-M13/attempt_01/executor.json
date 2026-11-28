@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.3347391800000001,
+  "cost_known": true,
+  "turns": 45,
+  "duration_s": 356,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 (endless world) is in place. I checked every M13 criterion against the real page in headless Chromium, and all of them pass. I did not re-run the full M1–M12 acceptance suite. I only smoke-tested classic movement, the mode timer and step timing, so the earlier criteria are checked lightly, not fully.\n\n**What changed**\n\n- **`js/sim.js`**\n  - The seven chunk templates (S, A–F) are transcribed from SPEC 14.11. I verified them against SPEC.md row by row.\n  - `reset({ mode: 'endless' })` sets up the endless game: lives 1, level 1, `bitsRemaining` −1, the endless state with every 14.10 field, and the Spark start at (13, −2) facing up. Any other `reset` returns the classic game with `endless: null`.\n  - Chunk generation uses `mulberry32(seed + 1000)`, with chunk 0 as `S`. Chunks are generated only while `topRow > player.y − 40` and each logs a `chunk` event.\n  - `tileAt` returns template characters (drone markers as `.`) and `null` for rows `y > 0`, columns outside 0–26, ungenerated rows and discarded rows.\n  - Spark moves north at 7.5 tiles/s with no tunnel and follows the 5.6 turning rules.\n  - Bits score 10 × chain band, increment `bitsEaten`, and log `bit` events with `value` and `chain`. Cores score 50 and start a 360-tick overload.\n  - Debug helpers for the endless game: `setPlayer`, `kill`, `setChain`, `setGlitch`, `givePower`, and a `freezeGlitch` flag.\n- **`js/main.js`**: exposes `SparkRun.endless.tileAt`.\n\n**Choices I made where the spec was open**\n\n- **High score:** endless games do not update the classic high score. AC-20.4 needs a classic game after endless play to match a fresh page, so the high score has to stay independent.\n- **Overload timing:** the overload countdown runs before Spark moves, so a core eaten this tick reads `ticksLeft` 360 rather than 359.\n- **Beyond M13, as groundwork:** the glitch moves and kills on contact (M14), and chain overflow and power-up pickup state are implemented (M17/M18). Power-up effects are not implemented.\n- **Not yet",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 12,
+    "Read": 3,
+    "Write": 4,
+    "Edit": 24,
+    "Grep": 1
+  }
+}

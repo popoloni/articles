@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.02425329,
+  "cost_known": true,
+  "turns": 14,
+  "duration_s": 66,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented and passes my checks, but I only verified it with a targeted script, not the full M1–M16 suite.\n\nMost of the chain logic was already in `js/sim.js`. The one gap was that the overflow never reached `#announcer`. I fixed that and verified the rest.\n\n**Changes**\n- `js/sim.js`: `overflow()` now calls a new `onOverflow` hook after it emits the `overflow` event.\n- `js/main.js`: the sim is created with `onOverflow`, which calls `announce('Overflow')`.\n\n**Verified in headless Chromium over `file://` with `?test=1`** (script at `/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-v1-M17-r1/4ff27841-b782-4f83-96bb-a9ee85d24127/scratchpad/m17.js`)\n- AC-17.1: a bit at chain 64 scores 10 and a bit at chain 65 scores 20.\n- AC-17.2: entering a space tile with an active chain logs `chainBroken` with the length (6).\n- AC-17.3: at chain 255, eating a bit triggers `overflow`, resets `chain` to 0, sets `overflows` to 1, empties `drones`, and adds 40 for the bit plus 100 per drone destroyed. `#announcer` reads `Overflow`.\n- AC-17.4: `bestChain` reaches 256 after the overflow, and a new endless game starts with `chain` and `bestChain` at 0.\n- AC-17.5: `#hud-chain` reads `0` after the overflow.\n- No page errors or console errors.\n\nI did not rerun the earlier milestones' checks. The change is confined to the overflow path and an extra callback, so the risk to them is low.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 8,
+    "Read": 2,
+    "Edit": 2,
+    "Write": 1
+  }
+}

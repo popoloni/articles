@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.03214152000000001,
+  "cost_known": true,
+  "turns": 21,
+  "duration_s": 83,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 is in place. The three failing criteria crashed only because `debug.clearDrones` was missing, so I added it and re-checked the M13 criteria.\n\n**Change:** `js/sim.js`, `debug.clearDrones()`. It empties the drone list without events or score, and only in the endless game. In classic mode it does nothing, because the classic code indexes the four drones directly.\n\n**Checks** (a Playwright script in my scratchpad, against `index.html?test=1`):\n- **AC-13.1:** `reset({mode:'endless'})` gives `gameMode` endless, `lives` 1, `level` 1, `bitsRemaining` −1, and all 17 `endless` fields including `viewTop` −22. `tileAt` exists. A classic `reset()` gives `gameMode` classic and `endless` null.\n- **AC-13.2:** Chunk 0 is `S`, and the chunk sequence matches `mulberry32(seed+1000)` for seeds 1, 2, 3, 7 and 99.\n- **AC-13.3:** `tileAt` returns template characters for generated rows and `null` for `y > 0`, for `x` outside 0–26, and for ungenerated rows.\n- **AC-13.4:** After the verifier's steps, `topRow` is −47 at the start, `topRow > player.y − 40` never holds over 300 ticks, and exactly 3 `chunk` events are logged.\n- **AC-13.5:** From (13, −2) facing up, 20 ticks move Spark 2.5 tiles north at speed 7.5. Column 13 has a wall at y = −6 in template S, so Spark stops at y = −5 if run longer. That is correct wall behaviour.\n- **AC-13.6:** Stepping onto a bit scores 10, sets `bitsEaten` to 1, and logs a `bit` event with `value` 10 and `chain` 1.\n- **AC-13.7:** Identical runs with seed 4 match, seed 5 differs from seed 4, and a classic `reset()` after an endless game equals a fresh classic reset.\n- No page errors or console errors.\n\nI did not run the earlier milestones' criteria in full, since the workspace has no test suite for them. The change is additive, and classic code paths are untouched apart from the new debug function, which is a no-op in classic mode. M14 and later features are not implemented, as you asked me to prioritise M13.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 10,
+    "Read": 4,
+    "Edit": 5,
+    "Write": 1
+  }
+}

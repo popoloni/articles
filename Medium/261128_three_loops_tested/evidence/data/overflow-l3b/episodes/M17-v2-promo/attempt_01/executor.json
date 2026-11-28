@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.025422669999999998,
+  "cost_known": true,
+  "turns": 20,
+  "duration_s": 87,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is in place. Most of the chain logic was already in `js/sim.js`. The one real gap was the announcer.\n\n**Changes**\n- `js/sim.js`: `emit` now calls an optional `hooks.onEvent(type, s)` after recording each event. Nothing else in the simulation changed.\n- `js/main.js`: passes `onEvent` to the sim, and announces `Overflow` in `#announcer` when an `overflow` event fires.\n\n**Checked with Playwright on `file://` (scripts in the scratchpad, not in the repo)**\n- AC-17.1: bits eaten at chain 4 and 5 are worth 10 each; the value-40 band is reached at chain 256.\n- AC-17.2: moving from a bit onto an empty tile emits `chainBroken` with the run length (5), and the count restarts after it.\n- AC-17.3: at chain 256 one overflow event fires, the bit is scored, chain goes to 0 and `overflows` is 1. Two drones on the field were removed for +100 each (total delta 240 = 40 + 200).\n- AC-17.4: `bestChain` keeps 256; a new endless game starts with `chain` and `bestChain` at 0.\n- AC-17.5: `#announcer` reads `Overflow`, and `#hud-chain` matches `chain` after the step.\n- Classic game still starts with `endless` null and runs with no page errors. Syntax checks pass for all shipped JS, and no `Math.random`, `eval`, `new Function` or `http(s)://` appears in the shipped files.\n\n**Not verified:** I had no test suite for the earlier milestones (M1–M16), so I only ran a short classic smoke test. The earlier criteria are unverified by test here; the verifier will decide. I also did not touch SPEC.md.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 12,
+    "Read": 2,
+    "Edit": 2,
+    "Write": 2,
+    "Grep": 1
+  }
+}

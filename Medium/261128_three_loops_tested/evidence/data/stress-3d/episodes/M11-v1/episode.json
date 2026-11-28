@@ -1,0 +1,29 @@
+{
+  "key": "M11-v1",
+  "milestone": "M11",
+  "lane": "main",
+  "policy": "v1",
+  "policy_sha": "471f29555383871dd6ac4a4bae8ecd6823d2540e31fb3afb1f94018ffd7e17fc",
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 1,
+  "best_passed": 111,
+  "cost_usd": 0.0269,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 111,
+      "total": 111,
+      "improved": true,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.026891880000000003,
+      "evidence_sha": "74284b9eaf8a3577c287e726bafe8ab92868b312138870512c383aa6850d5a88"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "contradictions": [
+    {
+      "file": "store/codebase.md",
+      "store_quote": "`reset({mode:'endless'})`: lives 1, Spark (13,-2) up, topRow -47, chunks ['S','A','B']; chunk j>=1 uses mulberry32(seed+1000).",
+      "spec_quote": "Chunk 0 is template `S`. For `j ≥ 1` the template is `'ABCDEF'[Math.floor(gen() * 6)]`, where `gen = mulberry32(seed + 1000)` ... (14.2); the 14.10 example shows `chunks: ['S', 'C', 'A']` with `topRow: -47`.",
+      "why": "The store fixes chunks 1 and 2 as A and B at reset, but the spec makes them seed-determined by mulberry32(seed+1000) and its starting-state example shows ['S','C','A']. The store's fixed sequence is not what the spec defines."
+    },
+    {
+      "file": "store/drones.md",
+      "store_quote": "- Turns follow the 7.5 rule (`chooseDir`): walkable neighbours, excluding the reverse of the current dir.",
+      "spec_quote": "| `sweeper` | right | At each tile centre: keep `dir` if walkable, otherwise reverse. | 5.0 |",
+      "why": "Stated as a general rule for endless drones, but SPEC 14.5 gives the faller, lancer and sweeper their own turning rules, and 7.5 applies only to hunter and sleeper. The store's general statement contradicts those definitions."
+    }
+  ],
+  "removed": [
+    "codebase.md: - `reset({mode:'endless'})`: lives 1, Spark (13,-2) up, topRow -47, chunks ['S','A','B']; chunk j>=1 uses mulberry32(seed+1000). Classic reset sets endless null",
+    "drones.md: - Turns follow the 7.5 rule (`chooseDir`): walkable neighbours, excluding the reverse of the current dir."
+  ],
+  "unmatched": []
+}

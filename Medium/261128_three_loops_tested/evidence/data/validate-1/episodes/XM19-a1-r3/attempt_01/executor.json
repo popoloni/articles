@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.03349888,
+  "cost_known": true,
+  "turns": 17,
+  "duration_s": 103,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented. I checked it with a Playwright script run from `file://`, and the page reported no errors.\n\n**What changed**\n- **`js/sim.js`**: `KeyE` on the title starts an endless game (seed 1, default loadout, phase `ready`). `Enter` and `Space` still start the classic game.\n- **`js/main.js`**:\n  - The title overlay shows `OVERFLOW` with an `E` hint and `BEST DISTANCE n` when the best is above 0.\n  - `bestDistance` loads from `sparkrun.bestDistance` at start-up. Only plain digit strings are accepted, so invalid values are ignored.\n  - When an endless game reaches `gameOver`, it saves `bestDistance` and sets `#announcer` to `Distance n`. The overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`.\n  - The overlay cache key now includes the game mode and the distance, so an endless game-over is not mistaken for a classic one.\n\n**What I verified**\n- **AC-19.1:** the title shows `OVERFLOW`. `KeyE` gives an endless game in `ready`, and `Enter` gives a classic game.\n- **AC-19.2 / 19.4:** the endless game-over overlay shows `GAME OVER`, `DISTANCE 3`, `SCORE 30`. The announcer reads `Distance 3`. `Enter` returns to the title.\n- **AC-19.3:** `sparkrun.bestDistance` is stored as `3`. After a reload the title shows `BEST DISTANCE 3`. A stored value of `abc` is ignored.\n- **AC-19.5:** real-time endless play from `file://` works in 2D and 3D. Spark moves north and the glitch advances (for example 5.33 → 3.30 in one second). There are no page errors.\n- **AC-19.6:** pause freezes the glitch in both views. I did not test the d-pad or swipes in the endless game, though they call the same `input` path as the keyboard.\n\nI did not re-run the earlier milestones' suites. The changes touch only the title and game-over paths, and the classic game-over flow still produces `GAME OVER` and `Game over`.\n\nThe verification script is at `/tmp/claude-0/-home-claude-sparkrun-runs-validate-1-lanes-x-a1-M19-r3/2f264a45-bb2f-42b3-9097-5b361e689486/scratchpad/m19.js`. It is outside the deliverable",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 7,
+    "Read": 2,
+    "Edit": 6,
+    "Write": 1
+  }
+}

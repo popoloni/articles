@@ -1,0 +1,48 @@
+{
+  "key": "Tv22-M14",
+  "milestone": "M14",
+  "lane": "T-v2-2",
+  "policy": "v22c1",
+  "policy_sha": "ed3bc31e1eb53993265a86b515d1df16e6f184a88b418081cd6a01e9fc4676b2",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14"
+  ],
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 1,
+  "best_passed": 129,
+  "cost_usd": 0.0363,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 129,
+      "total": 129,
+      "improved": true,
+      "new_failing": 0,
+      "turns": 27,
+      "duration_s": 133,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.03628026,
+      "evidence_sha": "281e8d87e9275f4352a1f88b3dbbf79e5e4c7ed043292661f3fc6d2e34603152"
+    }
+  ]
+}

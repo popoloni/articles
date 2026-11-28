@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.02354733,
+  "cost_known": true,
+  "turns": 21,
+  "duration_s": 59,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented, but I only made one change and spot-checked it. The rest of the chain and overflow logic was already in `js/sim.js` from earlier work.\n\n**What I changed:**\n- **`js/sim.js`**: `emit()` now calls an optional `hooks.onEvent(ev)` after logging each event. Failures in the hook are caught and ignored, as the other hooks are.\n- **`js/main.js`**: passes `onEvent` to the sim so that an `overflow` event sets `#announcer` to `Overflow`. This was the missing piece for AC-17.5.\n\n**What I checked with Playwright (`?test=1`, no page errors):**\n- **Overflow (AC-17.3, AC-17.5):** with chain at 255, eating one more bit gives a `bit` event with value 40 and chain 256, then an `overflow` event. Afterwards chain is 0, `overflows` is 1, `bestChain` is 256, the score rose by 600 from the six endless drones, and `#announcer` reads `Overflow`.\n- **Bit bands (AC-17.1):** eating the 65th bit of a chain gives value 20.\n- **Chain counting and HUD (AC-17.2, AC-17.5):** consecutive bits increment `chain` as expected, and `#hud-chain` is visible in the endless game.\n- **Classic regression (partial):** a classic game run for 3600 ticks produced no errors and ended in `gameOver`, and `endless` is `null` there.\n\n**Not verified:** I did not see a `chainBroken` event fire when Spark enters an empty tile. The code path exists, but my test route only crossed bits. I also did not re-run the full M1–M16 acceptance criteria, so earlier milestones are unverified beyond the spot check above.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 6,
+    "Read": 6,
+    "Grep": 3,
+    "Edit": 2,
+    "Write": 3
+  }
+}

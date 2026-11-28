@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.43054936000000005,
+  "cost_known": true,
+  "turns": 48,
+  "duration_s": 361,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented, and every M18 criterion passes in my own headless-Chromium checks. The verifier makes the final call, and I did not run a full regression pass over M1–M17.\n\n**What changed**\n\n- **`js/sim.js`** (main work):\n  - Each `P` pickup gets its type from `loadout[(j + k) % 3]` when its chunk is generated. Invalid, short or duplicate loadouts fall back to the default.\n  - Collecting a pickup activates its power-up for 360 ticks, emits `powerup`, and counts down only on `playing` ticks. A pickup during an active power-up is a big bit (+60 ticks up to 600, +50 score, chain +1, `bigBit`).\n  - Laser beam (12 tiles, stops at walls), freeze (speed ×0.25), bomb (contact or timeout explosion, radius 4), stealth (no contact death, hunters aim at own tile + 4·dir, lancers not sighted), fire (tile left burns 120 ticks, destroys drones), and magnet (eats bits within Manhattan 3 each tick).\n  - Every power-up destruction scores +100 and emits `zapped`, `blast` or `burned`.\n  - `pickups`, `beam` and `fire` are populated in `getState()`, and `debug.givePower(type)` is added.\n- **`js/view3d.js`**: pickups are drawn at `(x, 0.3, y)` in their type colours.\n- **`js/render.js`**: 2D pickup markers use the same type colours.\n- **`js/main.js`**: the announcer says the power-up name (for example `Laser`) on pickup. I also wired `Overflow` to the announcer on overflow, which AC-17.5 asks for.\n\n**Interpretation choices**\n\n- The power timer counts down on the same tick the pickup is collected, following the §14.4 order. So right after collecting, `ticksLeft` is 359, not 360.\n- A deadly contact with an active drone is blocked (no death) by invulnerable and stealth. Bomb and fire turn it into an explosion or a burn instead.\n- Beam and fire are not drawn in either view, since the spec does not require it.\n\n**Verification (my own checks, not the verifier's)**\n\n- 27 M18 checks against the real page in test mode all pass with no page errors.\n- An 8-game endless soak with rando",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 16,
+    "Read": 4,
+    "Edit": 24,
+    "Write": 3
+  }
+}

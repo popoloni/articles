@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.13897848999999998,
+  "cost_known": true,
+  "turns": 37,
+  "duration_s": 252,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented in `js/sim.js` and `js/main.js`. My own checks pass, but the independent verifier decides acceptance.\n\n**What changed**\n- **Pickups (AC-18.1):** the loadout was already validated. Pickups are now recorded at chunk generation as `loadout[(j + k) % 3]`, listed in `pickups` for uncollected pickups on live rows, and pruned when rows are discarded.\n- **Collecting (AC-18.2):** the first pickup activates the power for 360 playing ticks and emits `powerup` (which `main.js` announces with a capital letter). A pickup during an active power is a big bit: +60 ticks capped at 600, +50 score, chain +1, `bigBit` event. Expiry emits `powerEnd`.\n- **Laser (AC-18.3):** `beam` follows Spark's direction up to 12 walkable tiles. Drones on it are destroyed (`zapped`, +100).\n- **Freeze (AC-18.4):** drone speed is multiplied by 0.25. **Bomb:** contact with an active drone explodes instead of killing Spark, and so does timeout. The blast destroys drones within Chebyshev distance 4 (`blast`), then `powerEnd`.\n- **Stealth (AC-18.5):** active drones do not kill on contact, hunters target a point 4 tiles ahead along their `dir`, and lancers are never sighted. **Fire:** the tile Spark leaves burns for 120 ticks, drones on burning tiles are destroyed (`burned`), and contact destroys active drones.\n- **Magnet (AC-18.6):** every tick, bits within Manhattan distance 3 are eaten in row-major order.\n- **Hook:** added `debug.givePower(type)` in `sim.js`.\n- **Render (AC-18.7):** the 3D and 2D views already drew `s.endless.pickups` at `(x, 0.3, y)` in type colours. Now that pickups are populated, they appear with no view changes.\n\n**Checks run**\n- A 40-check headless Node script (in the scratchpad) covers every M18 criterion, plus a classic regression. All pass.\n- Headless Chromium on `index.html?test=1`: no page errors, and `givePower` and pickups work.\n- An unfrozen 5-seed, 600-tick endless soak ran without exceptions.\n\n**Choices where the spec was open**\n- Fire contact d",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 17,
+    "Read": 3,
+    "Edit": 12,
+    "Write": 3,
+    "Grep": 1
+  }
+}

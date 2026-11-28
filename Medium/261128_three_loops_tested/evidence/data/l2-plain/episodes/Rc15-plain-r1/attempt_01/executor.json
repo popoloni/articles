@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.022428020000000003,
+  "cost_known": true,
+  "turns": 13,
+  "duration_s": 2504,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The AC-15.3 failure is fixed. A sleeper that is asleep on Spark's tile no longer wakes onto her, so the game stays in `playing`.\n\n**Change (`js/sim.js`, `endlessUpdateDrones`):** a sleeper wakes only when its Manhattan distance to Spark is 1 to 6 (`md > 0 && md <= SLEEPER_WAKE`). Before, distance 0 also woke it, so it became `active` and killed Spark in the same tick. Sleep and wake behaviour at other distances is unchanged.\n\n**Checked in headless Chromium (`?test=1`, endless seed 3):**\n- Asleep sleeper on Spark's tile, one `step(1)`: phase `playing`, sleeper stays `asleep`.\n- Sleeper asleep at distance 5: becomes `active` after one tick.\n- Active sleeper at distance 13: becomes `asleep` after one tick.\n- No page errors or console errors.\n\nI did not re-run the full M1–M14 or M15 suite, and the verifier has not re-run it. The edit touches only the sleeper wake condition.\n\nOne judgement call to check: this reads the spec's \"asleep drones are harmless\" as taking precedence over the literal \"wakes at distance ≤ 6\" at distance 0. A sleeper that is woken by Spark walking onto it will still kill her once it is active.\n\nI also created an empty directory at `/home/claude/sparkrun-runs/scratch` by accident. It is outside the workspace, and my attempt to remove it was blocked, so it is still there. It is harmless. The scratch script is in the session scratchpad, not in `js/` or `css/`.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 7,
+    "Read": 3,
+    "Edit": 1,
+    "Write": 1
+  }
+}

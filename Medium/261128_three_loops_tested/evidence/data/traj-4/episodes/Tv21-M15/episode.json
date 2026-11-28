@@ -1,0 +1,49 @@
+{
+  "key": "Tv21-M15",
+  "milestone": "M15",
+  "lane": "T-v2-1",
+  "policy": "v21c2",
+  "policy_sha": "b1ff5768faf64ec9271a25963e5a1bd3bd6acf61aa887e9e49691d13514148ee",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15"
+  ],
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 1,
+  "best_passed": 136,
+  "cost_usd": 0.2792,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 136,
+      "total": 136,
+      "improved": true,
+      "new_failing": 0,
+      "turns": 39,
+      "duration_s": 306,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.27915045000000005,
+      "evidence_sha": "d44e057273a56d9ebd000e89ebffba8deaa119701b0442f700af4f3931e1e2da"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.12076549000000002,
+  "cost_known": true,
+  "turns": 44,
+  "duration_s": 232,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented in the endless mode. My checks pass, but I have not run the earlier milestones' acceptance suites, so AC-M1..M16 regressions are unverified beyond a classic soak.\n\n**What changed**\n- **`js/sim.js`**\n  - Pickups get their type when a chunk is generated: the k-th `P` of chunk j holds `loadout[(j + k) % 3]`. The loadout validation was already in place.\n  - Collecting a pickup activates it (360 ticks, `powerup` event, announcement). A further pickup is a big bit: +60 ticks up to 600, +50 score, +1 chain, `bigBit` event.\n  - Each playing tick runs power effects after the drone and collision steps, then counts the power and fire timers down. Effects by type:\n    - **laser:** beam up to 12 tiles, stops at walls; zaps drones in it for 100.\n    - **freeze:** every drone's speed × 0.25.\n    - **bomb:** contact or timeout explodes within Chebyshev 4 and ends the power.\n    - **stealth:** no contact death; hunters aim 4 tiles ahead of themselves.\n    - **fire:** the tile Spark leaves burns for 120 ticks, and drones on burning tiles are destroyed.\n    - **magnet:** eats bits within Manhattan 3 each tick, in row-major order.\n  - `getState().endless` now reports `pickups`, `beam` and `fire`. New `givePower(type)` debug helper and `endlessPickupAt(x, y)` accessor.\n- **`js/render.js`, `js/view3d.js`:** pickups are drawn in their type colours (3D at `(x, 0.3, y)`).\n- **`js/main.js`:** passes the pickup accessor to both views and wires the announcer.\n\n**Choices I made where the spec was open**\n- The collecting tick counts down in the same tick, so `ticksLeft` reads 359 right after collection. The power is active for 360 playing ticks in total.\n- Fire contact destroys the drone and emits `burned`, since the spec lists no event for it.\n- Big bits also run the overflow check at 256 chain.\n- `powerup`, `bigBit` and `powerEnd` carry `{ power }` (plus `ticksLeft` and `chain` on `bigBit`).\n\n**Verification**\n- A Node `vm` test covering each AC passes after I fix",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 21,
+    "Edit": 18,
+    "Write": 3,
+    "Grep": 1
+  }
+}

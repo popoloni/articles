@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.24784984000000002,
+  "cost_known": true,
+  "turns": 53,
+  "duration_s": 306,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented, and all seven of its acceptance criteria pass in my own checks. I did not run the earlier milestones' full acceptance suites, since none exists in this workspace. I only ran a classic soak and an endless soak to catch regressions.\n\n**What changed**\n\n- **`js/sim.js`**\n  - Loadout validation (default, custom, invalid) and pickup types from `loadout[(j + k) % 3]`, recorded when each chunk is generated.\n  - Pickup collection: the first pickup starts a 360-tick power-up. A pickup during an active power-up is a big bit (+60 ticks, cap 600, +50 score, +1 chain).\n  - Laser beam, zapping, freeze, bomb (contact explosion and timeout), stealth, fire trails, and magnet.\n  - Power-up effects run in the tick order from §14.4.\n  - `getState().endless` now reports `pickups`, `beam`, and `fire`.\n  - New `debug.givePower(type)` helper.\n  - Overflow now announces `Overflow`, which §14.6 requires and was missing.\n- **`js/main.js`**: passes an `onAnnounce` hook so the announcer can show power-up names.\n- **`js/view3d.js`**: pickups are drawn at `(x, 0.3, y)` in their type colours.\n\n**Verification**\n\n- A Node `vm` test covers every M18 criterion (41 checks, all passing). It also includes an endless soak of about 1,750 ticks and a classic soak of 4,000 ticks, with no exceptions.\n- A Chromium check on `index.html?test=1` confirms that the 3D pixel at each pickup's projection matches its type colour for the fire and stealth pickups. Those were the only two in the seed-1 view.\n- No `https?://`, `Math.random`, or `eval` in the shipped files.\n\n**Choices you may want to check**\n\n- **Pickup order:** §14.7 says `pickups` is in generation order, so chunk 0 comes first. The memory note says north-first. SPEC wins, so I followed generation order. Those two orders differ across chunks.\n- **Event details:** `powerup`, `bigBit`, and `powerEnd` carry `{ power: type }`.\n- **Fire touch-kill:** an active drone touching Spark under fire is destroyed and emits `burned`. The sp",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 25,
+    "Read": 2,
+    "Edit": 16,
+    "Write": 7,
+    "Grep": 2
+  }
+}

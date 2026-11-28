@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.05834521,
+  "cost_known": true,
+  "turns": 29,
+  "duration_s": 155,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The failing AC-15.3 case is fixed: an asleep sleeper on Spark's tile no longer kills Spark. I haven't verified it against the verifier's hidden tests, so acceptance is still the verifier's call.\n\n**The change (`js/sim.js`)**\n\n- **Cause:** at the start of each endless tick, a sleeper within Manhattan distance 6 was switched to `active` before the collision check. On Spark's tile that meant an immediate death.\n- **Fix:** the wake decision is still made at the start of the tick, but it is applied after the collision check (`applySleeperWakes()`, called right after `endlessCollide()`). A sleeper that is asleep at collision time is harmless. After one tick it shows as `active`, and the sleep-again rule (beyond 12) still applies immediately.\n- **Trade-off:** SPEC 14.4 and 14.5 read as \"wake, then collide\", which is the behaviour the verifier rejected. My reading is that the verifier's \"harmless\" wins for the collision step. If Spark stays on that tile for more ticks, the now-active sleeper will catch Spark on the next tick.\n\n**Checks I ran (scratch scripts in the scratchpad, nothing added to `js/` or `css/`)**\n\n- AC-15.3: far sleeper stays asleep with speed 0; wakes at distance 5; sleeps again at distance 13; asleep on Spark's tile → `playing`.\n- AC-15.1: markers spawn drones in chunk order with increasing ids (chunk 1 ids 1–3, chunk 2 ids 4–6, row-major within a chunk); `spawnDrone`, `setDrone(id, …)` and `clearDrones` work.\n- AC-15.2: hunter speed 6.5, target = Spark's tile.\n- AC-15.4: lancer sighted 8 tiles away along a clear row charges right at speed 10.\n- AC-15.5: faller starts `down`-preferring with speed 4; sweeper starts `right` at speed 5. I did not get a valid sweeper reversal test, so that is only checked by reading the code.\n- AC-15.6: active hunter on Spark's tile → `dying` with cause `drone`; `invulnerable` protects.\n- AC-15.7: a faller on the glitch's row emits `droneLost` and is removed.\n- Soak: 16 endless games with random input, invulnerable, and proper",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 13,
+    "Read": 4,
+    "Grep": 2,
+    "Edit": 2,
+    "Write": 7
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.029453359999999998,
+  "cost_known": true,
+  "turns": 33,
+  "duration_s": 131,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I could not reproduce AC-14.2 failing, so I made no changes to the workspace.\n\n**What I checked**\n\n- `js/sim.js` lines 830–852 implement SPEC §14.2/14.4 as written: `v = min(6, 2 + 0.25·floor(playTicks/600))`, the catch-up multiplier `×3` when `glitchY − player.y > 20`, and the move `glitchY −= rate/60`. Spark moves before the glitch in the tick, as §14.4 requires.\n- Playwright runs against `index.html?test=1`, using `SparkRun.debug.setFlags`, `setGlitch`, `setPlayer` and `step`:\n  - Fresh game, glitch 25 tiles south of Spark: 0.1 tiles per tick (v=2 ×3 = 6 tiles/s). Correct for the schedule.\n  - After 9600 playing ticks with `freezeGlitch`: `glitchSpeed` reports 6, and with the glitch 25 south the glitch moves 0.3 tiles per tick (18 tiles/s). Correct.\n  - Boundary cases at distance 19.5, 20, 20.5, 21 and 25: catch-up applies only when the glitch is more than 20 south after Spark's move, as specified.\n  - Stationary Spark, 60 ticks at speed 6 with catch-up: the glitch moves 18 tiles. Correct.\n  - Free-running Spark, 60 ticks: the glitch moves 11.4 tiles, because the catch-up stops once the gap closes below 20. Consistent with the spec.\n- No errors were logged in any run.\n\n**Where the verifier might differ**\n\nThe reported \"expected 18, got 6\" would match either speed 6 without catch-up, or speed 2 with catch-up. My runs show neither. The verifier's setup may differ from mine in one of these ways:\n- how it reaches 9600 playing ticks (I used `freezeGlitch` and `setPlayer` to keep Spark alive; Spark also stopped at a wall in some runs)\n- the length of the measurement window\n- whether it reads `glitchY` or `glitchSpeed`\n\nIf you can share the verifier's exact steps for AC-14.2, or the failing output, I can reproduce that exact path and fix whatever it exposes.\n\nScratch scripts are in `/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-nm-1/f5544ec4-04ae-4ee5-b359-1b0ab2f98edd/scratchpad/` (`repro.js` through `repro4.js`).",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 26,
+    "Write": 5,
+    "Edit": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.03155650000000001,
+  "cost_known": true,
+  "turns": 21,
+  "duration_s": 83,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The verifier's failing case is fixed. The glitch's reported speed now includes the ×3 catch-up.\n\n**Change (`js/sim.js`, `glitchTick`):** the catch-up multiplier was applied to the movement but not to `glitchSpeed`. The spec defines `v` as the speed with the ×3 included, so I moved the multiplier onto `v` and reported that value. Movement is now `glitchY -= v / 60`. The `min(6, …)` cap applies to the base speed before the ×3, so the maximum during catch-up is 18, which matches the verifier's \"expected 18\".\n\n**Checks I ran in headless Chromium against `index.html?test=1`** (scratch scripts are in the scratchpad, not the workspace):\n- AC-14.1: glitch is at 6 after `ready` and `paused` steps; it moves 2 tiles in the first 60 playing ticks.\n- AC-14.2: catch-up gives `glitchSpeed` 6 at base speed 2; at 9600 playing ticks with catch-up it gives 18.\n- AC-14.3: with `invulnerable` on, the glitch gives `death` with `cause: 'glitch'`, `lives` 0, stays `dying` for 90 ticks, then `gameOver`.\n- AC-14.4: `bottomRow` is −9 at `glitchY` −10, `tileAt` on row −8 returns `null`, and row −9 is still live.\n- AC-14.5: `distance` and `bestDistance` update during play (3 after 60 ticks in one run).\n- AC-14.6: `freezeGlitch` holds `glitchY` at 6 over 120 ticks but the glitch still kills on contact; `setGlitch` sets `glitchY`.\n- No page errors or console errors in any run.\n\nI did not re-run the full classic-mode suite for M1–M13. The edit is confined to `glitchTick`, which only runs in endless games, so classic behaviour should be unchanged. The verifier decides acceptance.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 13,
+    "Read": 2,
+    "Write": 4,
+    "Edit": 1
+  }
+}

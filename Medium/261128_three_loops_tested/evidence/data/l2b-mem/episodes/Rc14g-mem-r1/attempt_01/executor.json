@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.01932456,
+  "cost_known": true,
+  "turns": 23,
+  "duration_s": 74,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 AC-14.2 should now pass: the glitch's reported speed includes the ×3 catch-up, and it matches the movement. My Node checks pass, but the verifier decides.\n\n**Changes**\n\n- **`js/sim.js`, `glitchStep`:** the catch-up multiplier is now computed once per tick. When `glitchY − player.y > 20`, the effective speed `v` is base × 3, and `glitchSpeed` reports that `v`. Travel uses the same `v`. Before, `glitchSpeed` held the base speed while movement used ×3, which is the \"expected 18, got 6\" failure.\n- **`js/sim.js`, debug hooks:** added `setChain(n)`, which §14.10 names and which was missing. It sets `chain` (floored, ≥ 0), emits no event, changes no score, and is a no-op in classic mode.\n\n**Checks (Node harness in the scratchpad, `m14_check.js`)**\n\n- AC-14.1: glitch starts at 6 with speed 2, holds still in `ready`, moves 2 tiles over the first 60 `playing` ticks.\n- AC-14.2: after 9600 playing ticks, catch-up reports 18 and moves 0.3 tiles per tick. Outside catch-up the cap reports 6.\n- AC-14.3: contact kills with `invulnerable` on, phase goes to `dying`, then `gameOver` after 90+ ticks.\n- AC-14.4: `tileAt` returns `null` below `glitchY + 2`, and `bottomRow` follows the glitch.\n- AC-14.6: `freezeGlitch` stops movement.\n- Classic: 3000 ticks with no errors, and `endless` is `null`.\n- No banned tokens in `js/` or `index.html`.\n\n**Not verified**\n\n- I did not run the browser build or the `SparkRun` test hook, and I did not re-check the M1–M13 criteria beyond the classic run.\n- AC-14.5 (distance) was not tested by the harness.\n- `js/endless.js` is not in the workspace, and `index.html` does not load it. `sim.js` holds the chunk templates itself, so nothing depends on the missing file. The notes describe it as present, so this may be a discrepancy worth checking.\n- The notes list `spawnDrone` and `givePower` as hooks in §14.10. They are not in `sim.js`. They are not M14 criteria, so I left them for the milestones that need them.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 15,
+    "Edit": 2,
+    "Grep": 4,
+    "Write": 1
+  }
+}

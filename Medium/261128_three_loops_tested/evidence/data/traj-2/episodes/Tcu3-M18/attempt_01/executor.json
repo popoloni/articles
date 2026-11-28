@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "cost_usd": 0.13965595,
+  "cost_known": true,
+  "turns": 46,
+  "duration_s": 256,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented in `js/sim.js` and `js/main.js`. My node harness passes 50/50 on the real sim, and a Playwright run from `file://` shows no page errors.\n\n**What changed**\n- **`js/sim.js`**\n  - **Pickups:** stepping onto a `P` tile collects it. The first pickup activates the power-up for 360 ticks and emits `powerup`. A pickup while one is active is a big bit: +60 ticks (capped at 600), +50 score, chain +1, `bigBit` event.\n  - **Timer:** the power-up acts in step 4 of each playing tick, then counts down. At 0 it ends with `powerEnd`; a bomb explodes first.\n  - **Laser:** `beam` follows Spark's direction up to 12 tiles and stops at walls. Drones in it are destroyed (`zapped`, +100).\n  - **Freeze:** drone speed × 0.25.\n  - **Bomb:** a touching active drone triggers an explosion instead of a death. The explosion destroys drones within Chebyshev 4 (`blast`, +100 each) and ends the power-up.\n  - **Stealth:** no death on contact, hunter target is 4 tiles ahead along its own direction, and lancers are never sighted.\n  - **Fire:** the tile Spark leaves burns for 120 ticks (`fire` in state). Drones on burning tiles are destroyed (`burned`, +100), and so are active drones touching Spark.\n  - **Magnet:** eats every bit within Manhattan distance 3 each tick, in row-major order.\n  - **State and debug:** `endlessState` now reports real `power`, `beam` and `fire`. Added `debug.givePower(type)`.\n  - **Hook:** `onPowerup(type)` in the hooks object.\n- **`js/main.js`:** `onPowerup` announces the capitalised type (for example `Freeze`).\n- **Unchanged:** `index.html`, CSS and SPEC.md. The loadout and pickup assignment (AC-18.1), and the 3D pickups at `(x, 0.3, y)` (AC-18.7), already existed and still hold.\n\n**Interpretation choices**\n- The collecting tick also runs step 4, so a freshly collected power-up reads `ticksLeft` 359 after that tick. It ends 360 ticks after collection.\n- A big bit that reaches 256 chain triggers an overflow, consistent with other chain increments.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Grep": 9,
+    "Glob": 1,
+    "Read": 10,
+    "Edit": 17,
+    "Mcp__claude-in-chrome__javascript_tool": 1,
+    "Bash": 5,
+    "Write": 2
+  }
+}

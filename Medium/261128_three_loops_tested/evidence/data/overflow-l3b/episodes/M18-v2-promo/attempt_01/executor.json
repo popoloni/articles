@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.11569213,
+  "cost_known": true,
+  "turns": 39,
+  "duration_s": 232,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented in the sim, shell and both views. My headless checks pass (35/35), and the page loads from `file://` with no console errors. The independent verifier decides acceptance, not me.\n\n**What changed**\n\n- **`js/sim.js`**\n  - **Loadout and pickups (AC-18.1):** `P` tiles get their type from `loadout[(j + k) % 3]`, and `getState().endless.pickups` lists the live, uncollected ones in generation order. The existing loadout fallback to `['laser','freeze','bomb']` was already correct.\n  - **Collect and big bit (AC-18.2):** the first pickup activates the power-up for 360 ticks (`powerup` event). While one is active, a pickup gives +60 ticks (capped at 600), +50 score, +1 chain, and a `bigBit` event. The timer runs only in `playing`, and ends with `powerEnd`.\n  - **Laser (AC-18.3):** `beam` is the walkable tiles ahead of Spark, up to 12, stopping at walls. Drones on the beam are destroyed (`zapped`, +100).\n  - **Freeze (AC-18.4):** drone speed is multiplied by 0.25. **Bomb:** a deadly contact explodes it instead, and it also explodes at timeout. The blast destroys drones within Chebyshev distance 4 (`blast`, +100 each), then `powerEnd`.\n  - **Stealth (AC-18.5):** no death on contact. Hunters and awake sleepers target their own tile + 4 × dir. Lancers are never sighted (this was already in place).\n  - **Fire (AC-18.5):** the tile Spark leaves burns for 120 ticks (`fire` in state). Drones on burning tiles are destroyed (`burned`, +100), and so are drones that touch Spark.\n  - **Magnet (AC-18.6):** every tick, bits within Manhattan distance 3 are eaten in row-major order, through the normal bit path.\n  - Added `debug.givePower(type)`.\n- **`js/main.js`:** the announcer shows the capitalised type on `powerup` (e.g. \"Freeze\").\n- **`js/view3d.js`** (AC-18.7): pickups are drawn at `(x, 0.3, y)` in per-type colours from SPEC §14.8.\n- **`js/render.js`:** 2D pickup rings use the same per-type colours.\n\n**Choices I made where the spec is open**\n\n- The collecting",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 19,
+    "Edit": 17,
+    "Write": 2
+  }
+}

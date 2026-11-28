@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "cost_usd": 0.013310530000000001,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 51,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I made the M9 changes, but I have not run any tests, so none of the M9 criteria are verified. My budget is almost used up, and I stopped before a browser check.\n\n**What changed**\n\n- **`js/view3d.js`**: `render()` now draws the scene as one list sorted farthest-first. The list holds wall boxes, bits (`.`), cores (`o`), the bonus, Spark and the four drones. Sprites are circles with radius `radius · f / depth`, colours follow the spec, and frightened and returning drones use their special colours. Spark shrinks during `dying`. Wall top faces flash white during `levelComplete` unless reduced motion is on. The gate floor quad and the `#06120c` background were already there and are unchanged.\n- **`js/main.js`**: the read-only adapter passed to the 3D view now also exposes `drones`, `bonus`, `overload`, `phase`, `tick` and `events`. Before, it only exposed `tiles`, `player` and `reducedMotion`.\n\n**Not verified**\n\n- I did not check whether `sim.getState()` actually returns `events`. If it doesn't, the `dying` and `levelComplete` timing will fall back to defaults and those effects will not work.\n- I did not run Playwright or check any of AC-9.1 to AC-9.7, and I did not re-check the earlier milestones.\n- Spark's colour, drone colours and wall colours follow the spec as I read it, but none of it has been sampled from a rendered canvas.\n\nThe next step is a headless Chromium check: load `index.html` from `file://`, switch to `3d`, and sample `#view3d` pixels for the criteria above.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 8,
+    "Edit": 2
+  }
+}

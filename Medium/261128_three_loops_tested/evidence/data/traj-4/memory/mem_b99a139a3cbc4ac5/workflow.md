@@ -1,0 +1,10 @@
+# Workflow that worked
+
+- **Start with the verdict.** Read the failures, then the relevant code. Fix only what the verdict names when the rest passes. M14 attempt 2 took 16 turns by changing one line. M16 attempt 2 took 7 turns (19 s) by adding one hook, after attempt 1 had rewritten render.js and view3d.js in full (35 turns, 336 s) and left 141/142.
+- **Check for partial work first.** The workspace carries over. Grep e.g. `grep -n "glitch\|endless\|debug\|drone\|hud" js/sim.js js/main.js index.html`.
+- **Fix the harness before the sim.** Most M14 attempt 1 failures were harness errors (glitch placed to kill at once, a one-tick-early expectation, a stale position). M15 had a hard-coded id, a short wait, and assertions ignoring new drones. M16 had off-canvas pixel samples and null `endless` reads in classic. Confirm phase, position, tick count and ids with `getState()` before blaming the sim.
+- **Re-read after scripted edits.** A script rewrite changed sim.js on disk; re-read before editing code that depends on it.
+- **Harness shape.** Node: load `js/sim.js` in a `vm` context with `window: {}`, then `window.SparkSim.create()`; drive with `step(n)`, `setPlayer`, `setGlitch`, `getState()`. Page: load `index.html` from file:// in headless Chromium and read `SparkRun.debug`. Keep scripts in the scratchpad.
+- **Tool limits (M14–M16).** `sed -i`, heredocs with braces, multi-part bash (`;`, `head`, `$(...)`) and `cd` in compound commands needed approval or were refused. Use Edit for source, Write for scratch scripts, then run `node <file>` as one command.
+- **Self-checks that caught real issues:** classic reset vs endless fields diff; file:// page load with no page errors and hooks exposed; random-input soak (M14 20000 ticks, M15 6000, M16 10 games with direct draw calls); determinism check; grep `Math.random` and `https?://` in js/; chunk templates verified by script; HUD text and visibility per mode.
+- **Test classic after shared changes** (movement, tunnel wrap, bit counts, drones, renderers, HUD).

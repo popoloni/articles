@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.024131,
+  "cost_known": true,
+  "turns": 22,
+  "duration_s": 125,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented and I verified all five acceptance criteria in a browser; the one code change needed was the announcer hook.\n\nMost of the chain and overflow logic was already in `js/sim.js`: bit values by band, chain break on entering an empty tile, the 256 overflow, and `bestChain`. The gap was that the `Overflow` announcement never fired.\n\n**Changes**\n- `js/sim.js`: `emit()` now also calls an optional `hooks.onEvent(ev)`, wrapped in try/catch like the other hooks.\n- `js/main.js`: `createSim` gets an `onEvent` callback that announces `Overflow` when an `overflow` event fires.\n\n**Verification**\n- A Playwright run on `file://…/index.html?test=1` checked each criterion through the hook:\n  - **AC-17.1:** bits at chain 65 score 20, and values step 10→20→40 across the bands.\n  - **AC-17.2:** entering a blank tile at chain 7 emits `chainBroken` with `length: 7`, and eating a core leaves the chain intact.\n  - **AC-17.3:** the bit that reaches 256 scores 40, two drones add 200, `overflows` is 1, `chain` resets to 0, and the `overflow` event fires.\n  - **AC-17.4:** `bestChain` holds 256, and a new game starts with `chain` and `bestChain` at 0.\n  - **AC-17.5:** `#announcer` reads `Overflow`, and `#hud-chain` matches `chain`.\n- A soak of 6000 classic ticks and 8000 endless ticks with random input showed no page errors and no invariant breaks. Classic `endless` stayed `null` and the classic chain HUD stayed hidden.\n- All JS files pass `node --check`. The only banned literals (`http(s)://`, `Math.random`, `eval`, `new Function`) appear in SPEC.md, none in the shipped files.\n\nI did not re-run earlier milestones' acceptance suites, since none ship in this workspace. The soak and the endless and classic regressions above are the only regression evidence. The test scripts are in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-overflow-l3b-lanes-x-v2-M17-r1/a96a7e12-199d-4c1d-b266-d7330e9a8abf/scratchpad/m17test.js` and `soak.js`.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 15,
+    "Edit": 3,
+    "Write": 2,
+    "Grep": 1
+  }
+}

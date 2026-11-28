@@ -1,0 +1,74 @@
+{
+  "Rc15-trace-r1": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0506
+  },
+  "Rc14-trace-r1": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0235
+  },
+  "Rc13-trace-r1": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0989
+  },
+  "Rc15-trace-r2": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0203
+  },
+  "Rc14-trace-r2": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 2,
+    "cost": 0.0646
+  },
+  "Rc13-trace-r2": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.032
+  },
+  "Rc15-trace-r3": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0317
+  },
+  "Rc14-trace-r3": {
+    "status": "escalated",
+    "reason": "stagnation",
+    "attempts": 3,
+    "cost": 0.0653
+  },
+  "Rc13-trace-r3": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0724
+  },
+  "Rc15-trace-r4": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.021
+  },
+  "Rc14-trace-r4": {
+    "status": "escalated",
+    "reason": "stagnation",
+    "attempts": 3,
+    "cost": 0.08
+  },
+  "Rc13-trace-r4": {
+    "status": "accepted",
+    "reason": "all_acceptance_checks_passed",
+    "attempts": 1,
+    "cost": 0.0321
+  }
+}

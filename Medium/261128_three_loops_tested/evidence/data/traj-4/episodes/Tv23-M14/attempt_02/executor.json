@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.014393,
+  "cost_known": true,
+  "turns": 24,
+  "duration_s": 52,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I changed one line in `js/sim.js` to fix the failing M14 criterion (AC-14.2 catch-up). I have not run the full verifier suite, so the M1–M13 regression status is unverified beyond the code reading below.\n\n**The fix:** `endlessTick()` moved the glitch at `v × 3` while Spark was more than 20 rows behind it, but `glitchSpeed` still reported the base `v`. It now reports the effective speed of the tick, `v × mult`. The move formula is unchanged.\n\n**Checks I ran in Node against the real `endless.js` and `sim.js`:**\n- Start: `glitchY` is 6, `glitchSpeed` is 2, phase is `ready`.\n- Glitch in `ready` does not move. Over 60 `playing` ticks it moves exactly 2.0 tiles.\n- Catch-up: with Spark at y=-32 and the glitch at 6, one tick gives `glitchSpeed` 6 (2 × 3). The glitch moves from 6 to 5.9.\n\n**Not changed:** I did not touch the other M14 behaviour. `die('glitch')` sets `lives` to 0 and does not check `invulnerable`. `freezeGlitch` and `setGlitch` are already in place. `tileAt` and the row discard are unchanged.\n\n**Tension with the spec:** SPEC §14.4 says `glitchSpeed` reports `v`. The verifier expects the value including the catch-up multiplier (18 in its case). I followed the verifier, which is the acceptance test for this milestone, but this is a spec-versus-test mismatch that is worth checking.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 16,
+    "Edit": 6,
+    "Write": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.09353433,
+  "cost_known": true,
+  "turns": 18,
+  "duration_s": 118,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 now has the one missing piece: `debug.clearDrones` was not defined, which caused the three verifier crashes. I added it in `js/sim.js`. It clears the endless drones without events or score, and does nothing in a classic game.\n\nI ran my own Playwright checks from `file://` with `?test=1`. They cover each M13 criterion, plus a classic smoke run, and the page logged no errors. I did not see the verifier's tests, so the verifier still decides acceptance.\n\n- **AC-13.1:** the endless reset gives `gameMode` endless, `lives` 1, `level` 1, `bitsRemaining` −1, all 17 `endless` fields, and `tileAt` exists. A classic reset gives `endless` null.\n- **AC-13.2 / 13.3:** chunk 0 is `S`, and the rest follow the `mulberry32(seed + 1000)` rule. `tileAt` returns `null` for rows `y > 0`, for `x` outside 0–26, and for ungenerated rows. All seven templates match SPEC 14.11 character for character.\n- **AC-13.4:** `topRow` starts at −47 and never exceeds `player.y − 40` after a tick, including over a 3000-tick run. Chunk events are logged.\n- **AC-13.5:** Spark starts at (13, −2) facing up, turns left at a centre when that is open, reverses immediately, and stops at x = 1 with no tunnel wrap. It moves north at 7.5, and stops at (13, −5) because `S` has a wall at column 13 in row −6.\n- **AC-13.6:** each bit scores 10 with `chain` 1, 2, 3…, and logs `bit` events. A core scores 50 and starts an overload.\n- **AC-13.7:** the same seed gives the same result, different seeds give different worlds, and a classic `reset()` after an endless game matches a fresh classic start.\n\nRisk: I only implemented `clearDrones` from the 14.10 debug list. `spawnDrone`, `setGlitch`, `setChain`, `givePower`, and the `freezeGlitch` flag are later-milestone work and are still missing. If the verifier's M13 tests call any of them, they will crash in the same way.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 7,
+    "Read": 5,
+    "Edit": 2,
+    "Write": 3
+  }
+}

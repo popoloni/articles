@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.028313919999999996,
+  "cost_known": true,
+  "turns": 25,
+  "duration_s": 116,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented and my headless checks pass, with one caveat: I have not run the verifier, and no suite for M1–M18 exists in the workspace.\n\n**What changed**\n\n- **`js/sim.js`**: `key('KeyE')` in the title phase starts an endless game with seed 1, the default loadout, and phase `ready`. `Enter` still starts the classic game.\n- **`js/main.js`**:\n  - The title overlay shows `OVERFLOW` with the hint `E`, and `BEST DISTANCE n` when `bestDistance` is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`. The classic game-over overlay is unchanged.\n  - `#announcer` says `Distance n` when an endless game ends.\n  - `bestDistance` loads only when the stored value is a plain non-negative integer string, so values like `abc`, `-5`, `12x` or an empty string are ignored.\n  - The overlay cache key now includes the game mode, so an endless and a classic game-over do not reuse each other's overlay.\n\nNo changes were needed for pause, the d-pad, swipes or 3D. The `bestDistance` save on game over already existed.\n\n**Checks (headless Chromium, `file://`, scratch script at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-3-lanes-T-dl-2/bf37c0e7-6c88-49ec-b1db-501405e552bf/scratchpad/m19_check.js`)**\n\n- AC-19.1: the title shows OVERFLOW; `Enter` starts classic; `KeyE` starts endless. Pass.\n- AC-19.2: the endless game-over overlay shows GAME OVER, DISTANCE 3 and SCORE 30; `Enter` returns to the title. Pass.\n- AC-19.3: `sparkrun.bestDistance` is stored as `3`, restored after reload, shown as `BEST DISTANCE 3`; the four invalid stored values are ignored. Pass.\n- AC-19.4: `#announcer` reads `Distance 3`. Pass.\n- AC-19.5: real-time `KeyE` play from `file://` in 2D and 3D, with the glitch moving north and no page errors. Pass.\n- AC-19.6: the glitch is frozen while paused, and a right-then-up steer moves Spark north through an opening (to 21,-6). Pass.\n- No page errors in test mode.\n\n**Caveats**\n\n- The 2D and 3D real-time runs were not combined with a classic-",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 12,
+    "Read": 2,
+    "Edit": 8,
+    "Write": 2
+  }
+}

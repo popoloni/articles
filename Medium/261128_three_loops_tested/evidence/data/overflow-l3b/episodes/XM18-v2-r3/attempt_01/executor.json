@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.20482293000000001,
+  "cost_known": true,
+  "turns": 51,
+  "duration_s": 283,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented. All seven acceptance criteria pass in my own checks, and the classic game still runs cleanly. The independent verifier makes the final call.\n\n**What changed**\n\n- **`js/sim.js`**\n  - **Loadout and pickups:** each pickup gets its type from `loadout[(j + k) % 3]` when its chunk is generated. `pickups` lists the uncollected ones on live rows in generation order. Invalid loadouts fall back to the default.\n  - **Collecting:** the first pickup activates the power-up for 360 ticks and emits `powerup` and an announcement. A pickup collected while one is active is a big bit: +60 ticks (capped at 600), +50 score, +1 chain.\n  - **Timer:** counts down on `playing` ticks only. At zero it emits `powerEnd`, and a bomb explodes first.\n  - **Laser:** `beam` runs up to 12 walkable tiles in Spark's direction and stops at walls. Drones in it are destroyed for 100 (`zapped`).\n  - **Freeze:** multiplies every drone's speed by 0.25.\n  - **Bomb:** an active drone touching Spark explodes the bomb instead of killing Spark. The explosion also fires at timer end. Drones within Chebyshev distance 4 are destroyed (`blast`, +100 each), then `powerEnd`.\n  - **Stealth:** no death on contact. Hunters and awake sleepers aim 4 tiles ahead of themselves. Lancers are never sighted.\n  - **Fire:** the tile Spark leaves burns for 120 ticks and is listed in `fire`. Drones on burning tiles are destroyed (`burned`, +100).\n  - **Magnet:** each tick it eats bits within Manhattan distance 3 in row-major order, as Spark would.\n  - **Debug:** added `debug.givePower(type)`.\n- **`js/main.js`**: new `onAnnounce` hook writes to `#announcer`.\n- **`js/view3d.js`**: pickups are drawn at `(x, 0.3, y)` in their per-type colours.\n\n**Verification**\n\n- A Node harness of 32 checks loads `chunks.js` and `sim.js` directly and passes all 32. It covers the loadout rules, collection, the timer and pause behaviour, big bits, each power's effect, and a 40,000-tick random-input endless soak with no excep",
+  "permission_denials": 6,
+  "tool_calls": {
+    "Bash": 26,
+    "Grep": 2,
+    "Edit": 16,
+    "Read": 2,
+    "Write": 4
+  }
+}

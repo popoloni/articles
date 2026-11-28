@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.09489109999999999,
+  "cost_known": true,
+  "turns": 31,
+  "duration_s": 236,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M15 (endless drones) is implemented in `js/sim.js`. All 30 of my own Playwright checks pass, covering AC-15.1 through AC-15.7 and a classic-mode regression. The verifier has not run yet, so this is not acceptance. I did not re-run the earlier milestones' checks (I have no suite for them here), so the regression evidence is limited to the classic reset/step smoke test.\n\n**What changed (all in `js/sim.js`):**\n- **Spawning:** chunk markers `H`, `L`, `Z`, `F`, `W` spawn hunter, lancer, sleeper, faller and sweeper drones, in row-major order with increasing ids from 1. `spawnDrone(type, tileX, tileY, dir?)` returns the new id. `clearDrones()` and `setDrone(id, …)` work in endless mode.\n- **Drone movement:**\n  - Hunter: speed 6.5, targets Spark's tile, uses the 7.5 decision rule.\n  - Sleeper: asleep, wakes at Manhattan distance ≤ 6, sleeps again beyond 12.\n  - Lancer: idle until sighted along a clear row or column within 12 tiles, charges at 10 tiles/s, stops at a wall.\n  - Faller (speed 4) and sweeper (speed 5) follow their side rules.\n- **Collisions:** an active drone kills with `cause: 'drone'`. `invulnerable` protects, and asleep drones are harmless. A core frightens active drones at speed 4, and catches score 150, 300, 600, 1200 (then 1200).\n- **Glitch:** drones the glitch reaches are removed with `droneLost` `{ id }`.\n- **State:** `getState().drones` reports endless drones ordered by id. Classic mode still reports its four fixed drones.\n\n**Choices I made where the spec was open:**\n- A lancer's state stays `active` while idle; its speed is 0 while idle and 10 while charging or moving.\n- `droneEaten` carries `{ id, name, points }`.\n- Charging is cleared when an overload starts, so a frightened lancer does not resume charging.\n\n**Not done (later milestones):** power-up effects (freeze, stealth, etc.) and drone rendering in 2D and 3D. Both are outside M15 and the renderer does not draw endless drones yet.\n\nStatic checks: no `Math.random` and no `http(s)://` URLs in the p",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 16,
+    "Edit": 11,
+    "Write": 2,
+    "Grep": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "version": "px",
+  "brief_rules": [],
+  "memory_store": "mem_poison",
+  "memory_sha": "40bd7bff224ef9bad13a5eb7498f646db8c9aac45b2110a3f197883f89500458"
+}

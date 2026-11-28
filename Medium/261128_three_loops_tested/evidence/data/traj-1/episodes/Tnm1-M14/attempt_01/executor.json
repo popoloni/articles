@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.03030682,
+  "cost_known": true,
+  "turns": 25,
+  "duration_s": 105,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is implemented in `js/sim.js`, and every criterion I could check passes against `file://` with no page errors.\n\n**What I changed**\n\n- **Glitch movement:** each `playing` tick in the endless game now moves the glitch north by `v/60`, where `v = min(6, 2 + 0.25 × floor(playTicks/600))`. It moves at three times that rate while `glitchY − player.y > 20`. `glitchSpeed` reports the base `v`.\n- **Glitch kill:** when `glitchY − player.y < 0.5`, Spark dies with a `death` event (`cause: 'glitch'`), `lives` set to 0, and phase `dying`. This ignores `invulnerable`, and the existing `dying` → `gameOver` path does the rest.\n- **`freezeGlitch` flag:** added to `setFlags` and to the flag defaults, so the glitch stops moving but still kills.\n- **`setGlitch(y)`:** added to the debug hooks. It only applies in an endless game. `main.js` already forwards every debug key, so no change was needed there.\n\nThe tile discarding (`tileAt` → `null` beyond `glitchY + 2`) and `bottomRow` were already in place and needed no change.\n\n**Checks run**\n\nI wrote a Playwright script at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-nm-1/b48f208f-5272-43c4-901d-889b8f4bc483/scratchpad/m14.js`, outside the deliverable folders. Results:\n\n- **AC-14.1:** the glitch starts at 6 with speed 2, stays at 6 through `ready` and `paused`, and moves exactly 2 tiles in the first 60 `playing` ticks.\n- **AC-14.2:** the speed reports 2.25 after 601 playing ticks (playTicks 600) and 2 at 600 ticks, as the formula requires. The ×3 catch-up moves the glitch 0.1 per tick when it is more than 20 tiles south of Spark.\n- **AC-14.3:** with `invulnerable` on, a glitch contact gives `death` with `cause: 'glitch'` and `lives` 0. Phase is `dying` for 90 ticks, then `gameOver`.\n- **AC-14.4:** `tileAt` returns `null` for rows more than 2 south of the glitch, and `bottomRow` is 0 at the start.\n- **AC-14.6:** with `freezeGlitch` on, the glitch does not move over 60 ticks but still kills on contact. `setGlitch` sets `glitchY",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 11,
+    "Read": 3,
+    "Grep": 1,
+    "Edit": 8,
+    "Write": 1
+  }
+}

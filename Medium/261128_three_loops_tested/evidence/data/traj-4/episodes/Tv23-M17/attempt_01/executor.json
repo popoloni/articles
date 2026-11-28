@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.03246492,
+  "cost_known": true,
+  "turns": 26,
+  "duration_s": 114,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented and checked. Sim checks, a headless browser check and a stress run all pass. I didn't have the earlier milestones' test suites, so I only ran sanity checks against them.\n\n**Changes**\n\n- **`js/sim.js`**\n  - The chain counting and break logic for endless bits was already there, so I left it alone. It covers the 10/20/30/40 bands (AC-17.1), the `chainBroken` event (AC-17.2) and `bestChain` (AC-17.4).\n  - Added `endlessOverflow()`, called right after a bit that brings `chain` to 256 (AC-17.3). It removes every drone and adds +100 per drone, increments `overflows`, resets `chain` to 0, and emits an `overflow` event with `drones`, `points`, `ids` and `overflows`. It then calls a new `onOverflow` hook.\n  - `getState()` now also exposes top-level `chain`, `bestChain` and `overflows` (0 in classic). The existing `endless.*` copies are unchanged.\n- **`js/main.js`**: the sim's `onOverflow` hook calls `announce('Overflow')` (AC-17.5). The `#hud-chain` readout already followed `chain`.\n\n**Checks run** (scratch scripts in the session scratchpad, not in the game)\n\n- Node, against the real sim: bit values 10/10/20/30/40 at chain 1, 64, 65, 129, 193; chain break with the right length when Spark enters an empty tile; overflow at 256 (drones cleared, score +100 each, `overflows` 1, chain 0, `bestChain` 256); `bestChain` keeps its maximum; reset zeroes chain and bestChain. All pass.\n- Headless Chromium over file://: announcer text is `Overflow`, `#hud-chain` shows 5 after `setChain(5)` and 0 after the overflow, the HUD is hidden in classic, and there are no page errors.\n- Classic 3000-tick maze output is identical between a stepped run and a single batch run. 20,000 endless ticks ran with no exceptions.\n- Static greps: no `Math.random`, `eval`, `new Function` or external URLs.\n\n**Choices to check**\n\n- The chain is endless-only, following section 14.6, so classic bits do not build a chain.\n- \"Destroyed\" drones are removed from `drones`, not put into a returning state.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 16,
+    "Edit": 5,
+    "Write": 4
+  }
+}

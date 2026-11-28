@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "cost_usd": 0.02737271,
+  "cost_known": true,
+  "turns": 29,
+  "duration_s": 114,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I did not change any code. The catch-up rule already matches SPEC.md section 14.4, and I could not reproduce the failure the verifier reported.\n\n**What I checked** (scripts in `/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-nm-1/e18076ac-1257-4056-b788-11ce6a42d0db/scratchpad/`, run with node against `js/sim.js`):\n\n- **AC-14.2 catch-up, fresh game (playTicks 0, v = 2):** with the glitch at 30 and Spark at about −2, it moves 6 tiles in 60 ticks. That is 2 × 3 = 6, which is what the spec gives at v = 2.\n- **AC-14.2 catch-up, capped speed (playTicks ≥ 9600, v = 6):** with the glitch at 100, it moves 18 tiles in 60 ticks, matching the verifier's expected 18.\n- **AC-14.1:** the glitch does not move in `ready`. In `playing` it moves 2 tiles in the first 60 ticks, and `glitchSpeed` starts at 2.\n- **AC-14.3:** contact with `invulnerable` on gives `lives` 0, a `death` event with `cause: 'glitch'`, phase `dying`, then `gameOver` after 90 ticks.\n- **AC-14.4:** with the glitch at −3, rows south of −1 return `null` from `endlessTileAt`, and `bottomRow` is −1.\n- **AC-14.6:** `freezeGlitch` keeps the glitch still, and `setGlitch` sets `glitchY`.\n\n**Likely cause of the verifier's failure:** the 18 expectation only holds at the capped speed of 6, which a fresh game does not reach. A catch-up test in a fresh game, with the glitch far enough behind Spark, should expect 6, not 18. If the verifier's setup has a fresh game, its expected value conflicts with AC-14.1 and the spec's definition of `v`. If it does reach playTicks ≥ 9600 and the glitch is set far enough that the gap stays above 20 for the whole 60 ticks, the current code already gives 18.\n\nI did not change `glitchSpeed` to report the tripled value. The spec defines it as `v` before the catch-up multiplier.\n\nTo settle it, the verifier should report its playTicks and the glitch–Spark gap at the start of its 60-tick window. If the gap falls to 20 partway through, the expected value should be below 18.",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 21,
+    "Write": 7
+  }
+}

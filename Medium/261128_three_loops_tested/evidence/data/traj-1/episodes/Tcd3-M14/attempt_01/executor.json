@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.04129339,
+  "cost_known": true,
+  "turns": 26,
+  "duration_s": 144,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is implemented in `js/sim.js`. All 39 of my node checks pass, and the M13 checks I re-ran still pass.\n\n**What changed**\n- **Glitch position:** `glitchY` starts at 6. It moves only in `playing` ticks, at `v/60` tiles per tick, with `v = min(6, 2 + 0.25·floor(playTicks/600))`, tripled while `glitchY − player.y > 20`. Travel is tracked as an exact integer count, so 60 ticks land on exactly 4.\n- **Contact kill:** when `glitchY − player.y < 0.5` during play, `lives` becomes 0, the event is `death` with `cause: 'glitch'`, the phase goes to `dying`, and the game reaches `gameOver` after 90 ticks. `invulnerable` does not protect against it.\n- **Drones:** a drone with `glitchY − drone.y < 0.5` is removed with a `droneLost` event. No endless drones exist yet, so this path is untested.\n- **Hooks:** `debug.setGlitch(y)` sets `glitchY`. `setFlags({ freezeGlitch })` stops the glitch from moving but not from killing.\n- **Distance and discarding:** these were already in the M13 code. I checked them against the criteria and left them as they were.\n\n**Checks run**\n- Node harness covering AC-14.1 to 14.6, plus M13 and classic regressions: 39 of 39 pass. It lives in my scratchpad, not the project.\n- Fuzz run of 20 seeds in both modes: no exceptions, no distance or best-distance decrease, and no missed contacts.\n- Headless Chromium on `index.html?test=1`: no page or console errors, and the hooks are present.\n- Grep of `js/`, `css/` and `index.html` for `Math.random`, `eval(`, `new Function` and `http(s)://`: no hits outside the SVG namespace.\n\n**Choices and gaps**\n- If Spark dies from a drone earlier in the same tick, the glitch does not move that tick. The spec leaves this order open.\n- I did not add the glitch to the 2D or 3D drawing (14.8) or the stored best distance (14.9). Neither is among the M14 criteria, and both are sim-independent.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 13,
+    "Edit": 8,
+    "Write": 3,
+    "Grep": 1
+  }
+}

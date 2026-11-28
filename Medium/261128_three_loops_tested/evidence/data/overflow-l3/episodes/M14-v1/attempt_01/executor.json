@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.04160773999999999,
+  "cost_known": true,
+  "turns": 32,
+  "duration_s": 130,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M14 is implemented in `js/sim.js`. Every M14 criterion passes in my headless Chromium checks, and the classic game spot-checks still pass. Acceptance is up to the verifier.\n\n**What changed (all in `js/sim.js`):**\n- **Glitch movement (AC-14.1, 14.2):** the glitch moves only during `playing` ticks. Its base speed is `min(6, 2 + 0.25 × ⌊playTicks / 600⌋)`. It moves ×3 while `glitchY − player.y > 20`. The tick order matches 14.4: Spark moves first, then the glitch.\n- **Glitch kill (AC-14.3):** when `glitchY − player.y < 0.5`, Spark dies with `death` `{ cause: 'glitch' }`, lives 0, then `dying` for 90 ticks and `gameOver`. `invulnerable` does not protect against it.\n- **Hooks (AC-14.6):** added the `freezeGlitch` flag (stops movement, not kills) and `debug.setGlitch(y)`.\n- **Death events:** all deaths now carry a `cause` (`drone` for drone contact and `debug.kill`, `glitch` for the glitch).\n\nDiscarding (AC-14.4), `distance`/`bestDistance` (AC-14.5) and the `bottomRow` formula were already implemented and I left them alone.\n\n**Checks run (scratch scripts in the scratchpad, not in the deliverable):**\n- M14: start 6 at speed 2, no movement in `ready` or `paused`, 2 tiles in 60 ticks. Speed is 2.25 at 601 ticks and 2.5 at 1500. Catch-up moves at 6 tiles/s. Contact kills under `invulnerable`, and the phases run as specified. Discarded rows return `null`, `bottomRow` is −8 with `glitchY` at −10, distance never decreases, and `freezeGlitch` stops movement while the kill still fires.\n- Classic regression: Spark moves 7.5 tiles in 60 ticks, `ready` lasts 120 ticks, `debug.kill` still works, and a 4,000-tick random-input soak runs clean.\n- No page errors or `console.error` in any run.\n\n**Interpretation choices for you to check:**\n- `glitchSpeed` reports the base schedule `v`. The ×3 catch-up applies to movement only. Reporting the tripled value would make the field read 6 in most real runs.\n- Discarding follows the current `glitchY`, as the spec's `bottomRow` formula does. If `set",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 8,
+    "Read": 6,
+    "Grep": 2,
+    "Edit": 13,
+    "Write": 2
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.09628936,
+  "cost_known": true,
+  "turns": 25,
+  "duration_s": 219,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M16 is implemented. My own Playwright checks pass, but the independent verifier has not run yet, so treat that as the acceptance signal.\n\n**What changed**\n\n- **`js/render.js` (2D):** endless games now draw from `viewTop = player.y − 20`. Walls, bits, cores, drones and Spark are placed by world row. Every pixel below the glitch front is overwritten with red noise. The classic path is unchanged; the wall-outline code is shared between the two.\n- **`js/view3d.js` (3D):**\n  - Endless `top` camera target is `(13, 30, pz − 6)`, pitch π/2, fov 50.\n  - Endless walls, bits, cores and pickups are drawn within 30 rows of the camera.\n  - Drone colours cover all five types, and asleep sleepers use `#475569`.\n  - The glitch is a quad at `Z = glitchY` in `#ef4444`, sorted by its centre.\n  - Spark is not drawn in `first` mode (classic and endless).\n- **`js/main.js`:** passes `sim.endlessTileAt` to both renderers. The HUD updates `#hud-chain` and `#hud-distance` during endless games and hides them in classic.\n- **`index.html`:** adds the chain and distance HUD items, hidden by default.\n\n**What I checked (headless Chromium, `?test=1`)**\n\n- AC-16.1: Spark's centre pixel is `#7dd3fc` after Spark is moved to y = −40.\n- AC-16.2: a bit centre pixel is `#86efac`. All glitch-region pixels are red-dominant.\n- AC-16.3: after `reset`, the endless `top` camera matches the target. `first` mode draws no Spark pixels.\n- AC-16.4 (partly): wall tops are visible from above in endless `top` mode.\n- AC-16.5: `#ef4444` pixels are present when the glitch is in view.\n- AC-16.6: the HUD is visible with text `0` in endless and hidden in classic, including after switching back from endless.\n- Regressions: classic Spark pixel check passes, no page errors, no `Math.random` or network URLs in `js/`.\n\n**Not verified**\n\n- The earlier milestone suites (M1–M15) are not available here, so I ran only the smoke checks above.\n- The camera glide was not isolated: the snap already sat at the target, so the one-tick step ",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 13,
+    "Write": 5,
+    "Edit": 5,
+    "Grep": 1
+  }
+}

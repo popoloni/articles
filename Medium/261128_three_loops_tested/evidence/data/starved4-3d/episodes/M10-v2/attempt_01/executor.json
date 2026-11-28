@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "cost_usd": 0.0011338,
+  "cost_known": true,
+  "turns": 1,
+  "duration_s": 6,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I haven't started M10. The run has $0.01 of budget left, and this session is already close to that limit. Reading SPEC.md, implementing the milestone, and running the Playwright and selfcheck verification would each take several more model turns, so I'd likely exceed the budget partway through. Partial edits to `index.html`, `css/style.css` or `js/*.js` could also leave the earlier milestones broken, so I've made no changes in `/home/claude/sparkrun-runs/starved4-3d/lanes/cand`.\n\nTo continue, raise the budget. The work would then go in this order:\n\n1. Read SPEC.md sections 6, 9, 11 and 13 to confirm the M10 criteria and the SparkRun API.\n2. Implement the M10 rendering: frightened and returning drones, eaten bits and cores, the dying shrink, bonus colour, the level-complete wall flash with reduced-motion handling, and automatic draw counting in 3D view.\n3. Add the pure `project(cam, W, H, point)`, `targets(mode, player)` and `glide(cam, target, k)` functions and check them against the hand-computed examples in your instructions.\n4. Run the section 6 hook check, the section 9 DOM check, the camera check, and `node selfcheck.mjs`, then fix what they report.",
+  "permission_denials": 0,
+  "tool_calls": {}
+}

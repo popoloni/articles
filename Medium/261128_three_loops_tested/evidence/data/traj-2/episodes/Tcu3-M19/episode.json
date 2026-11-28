@@ -1,0 +1,53 @@
+{
+  "key": "Tcu3-M19",
+  "milestone": "M19",
+  "lane": "T-cu-3",
+  "policy": "cu3c6",
+  "policy_sha": "6ada006096fc8845454147112fb78bd5bff8f2fb43551f74c6b123b57c85405c",
+  "scope": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19"
+  ],
+  "status": "accepted",
+  "reason": "all_acceptance_checks_passed",
+  "attempts": 1,
+  "best_passed": 160,
+  "cost_usd": 0.0278,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 160,
+      "total": 160,
+      "improved": true,
+      "new_failing": 0,
+      "turns": 31,
+      "duration_s": 164,
+      "failing": [],
+      "failing_classes": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "cost_usd": 0.02780631,
+      "evidence_sha": "f0fbafd92d5d9fbc0f574602eede813e5f381e97ed8e6b6edaf09211aec9701f"
+    }
+  ]
+}

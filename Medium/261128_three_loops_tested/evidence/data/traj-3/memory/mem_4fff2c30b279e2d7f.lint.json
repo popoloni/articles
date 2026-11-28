@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/pitfalls.md",
+      "store_quote": "Wall-forced turns make distance-over-N-ticks smaller than speed x time (M15 read 4.5 tiles vs an expected 6.5).",
+      "spec_quote": "Movement therefore averages exactly `speed` tiles per second along any path.",
+      "why": "SPEC 5.5 says turns at wall-forced tile centres do not reduce average speed along the path; the store says they make distance over N ticks smaller than speed x time. This is a contradiction only if 'distance' means path length. If it means straight-line displacement, the spec is silent and this is not a contradiction."
+    }
+  ],
+  "removed": [
+    "pitfalls.md: 13. Wall-forced turns make distance-over-N-ticks smaller than speed x time (M15 read 4.5 tiles vs an expected 6.5)."
+  ],
+  "unmatched": []
+}

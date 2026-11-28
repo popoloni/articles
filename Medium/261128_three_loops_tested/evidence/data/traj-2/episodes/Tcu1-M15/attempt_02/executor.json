@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.0112393,
+  "cost_known": true,
+  "turns": 17,
+  "duration_s": 37,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The failing AC-15.3 check is fixed. The sleeper case now passes in my own node check, and I did not run the full regression suite.\n\n**Cause:** In endless mode, `endlessPlayingTick` in `js/sim.js` always called `updateEndlessDrone` for every drone, even with `freezeDrones` set. An asleep sleeper on Spark's tile has distance 0, so it woke to `active` and killed Spark. SPEC §145 says frozen drones \"do not move or change state, but targets are still computed.\"\n\n**Change:** In `endlessPlayingTick` (around line 1003), the drone update loop now runs only when `!s.flags.freezeDrones`. Collisions still run, and targets are still refreshed through the existing `refreshDerived` call. Classic mode has its own tick path, so it is unaffected.\n\n**Verification:** I wrote a node script in the scratchpad that loads `sim.js` directly. All five checks pass:\n- A frozen asleep sleeper on Spark's tile leaves the phase `playing`, and the sleeper stays `asleep`.\n- An unfrozen asleep sleeper on Spark's tile wakes to `active`.\n- A spawned drone is listed, and a frozen hunter does not move.\n\n`node --check` passes on `sim.js`. I did not re-run the earlier milestones' Playwright or classic regression checks, and I did not audit the other M15 criteria beyond the failing one.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Grep": 6,
+    "Read": 5,
+    "Edit": 2,
+    "Write": 1,
+    "Bash": 2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.01798028,
+  "cost_known": true,
+  "turns": 21,
+  "duration_s": 61,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M16's `setChain` failure is fixed. I added the missing hook; the rest of M16 was already implemented, and I checked only part of it in a headless browser.\n\n**What changed**\n- `js/sim.js`: added `setChain(n)` to `sim.debug`, next to `setGlitch`. It sets `s.endless.chain` to a non-negative integer and does nothing in the classic game. `main.js` wraps every `sim.debug` member, so the hook is exposed as `SparkRun.debug.setChain` with no further wiring.\n\n**What I checked (headless Chromium over `file://` with `?test=1`)**\n- AC-16.6: `setChain(42)` in an endless game shows `#hud-chain` as `42` and `#hud-distance` as `0`, both visible. A classic `reset` hides both. No page errors.\n- AC-16.1: with Spark moved to y = -30 (view top -50), the canvas pixel at Spark's centre is `#7dd3fc`.\n- Hook list: `setDrone`, `spawnDrone`, `clearDrones`, `setGlitch`, `setFlags` and `setChain` are all present on `sim.debug`.\n\n**What I did not verify**\n- AC-16.2 (bit placement and red glitch pixels), AC-16.3 (3D camera snap and glide), AC-16.4 (wall tops and drone colours) and AC-16.5 (`#ef4444` glitch quad). I confirmed these in code only; they are not tested.\n- Classic regression for M1 to M15 was not rerun, beyond the no-error check above.\n- `givePower` is named in 14.10 but missing. It belongs to M18 (power-ups), which has no code yet, so I left it out.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 14,
+    "Edit": 4,
+    "Write": 2
+  }
+}

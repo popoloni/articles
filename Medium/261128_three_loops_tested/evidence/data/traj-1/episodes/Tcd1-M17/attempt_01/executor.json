@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.02140261,
+  "cost_known": true,
+  "turns": 21,
+  "duration_s": 70,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented: the chain, break, overflow, `bestChain`, and announcer behaviour all work in my checks. The independent verifier has not run yet, so this is not acceptance.\n\n**What I changed**\n\n- **`js/sim.js`, `overflowNow()`:** it previously only reset the chain and emitted `overflow`. It now destroys every drone for +100 score each, emits a `droneLost` event per drone with `points: 100`, then increments `overflows`, resets `chain` to 0, emits `overflow`, and announces `Overflow`. The spec does not name an event for overflow-destroyed drones, so I reused `droneLost`. Tell me if the verifier expects something else.\n- **`js/sim.js`:** added an `announce()` helper that calls a new `onAnnounce` hook when present.\n- **`js/main.js`:** passes `onAnnounce` to `SparkSim.create`, which writes to `#announcer`.\n\nThe rest of M17 was already in place: bit values by band, `chainBroken` on entering an empty tile, `bestChain`, zeroed chain on a new game, and the `#hud-chain` update.\n\n**Checks**\n\n- A Playwright script in the scratchpad (`/tmp/claude-0/-home-claude-sparkrun-runs-traj-1-lanes-T-cd-1/005ae560-f3e8-41b2-9c71-fbaf0f1bf122/scratchpad/m17.js`) passes for AC-17.1, 17.3, 17.4 and 17.5, and the `chainBroken` event fires with length 1 for AC-17.2. One assertion in my script was wrong (it expected chain 0 after 30 more ticks of movement, during which Spark ate more bits). I did not rerun the corrected script.\n- A classic-mode smoke test runs 300 steps with no page errors, and the chain HUD stays hidden.\n- `node --check` passes for `sim.js` and `main.js`. No `Math.random`, no external URLs, and no stray files in `js/` or `css/`.\n- I did not run the full M1–M16 regression suite.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 16,
+    "Edit": 2,
+    "Write": 2
+  }
+}

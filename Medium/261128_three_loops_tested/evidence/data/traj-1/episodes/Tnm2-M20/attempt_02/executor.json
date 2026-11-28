@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.19159016999999998,
+  "cost_known": true,
+  "turns": 47,
+  "duration_s": 484,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The endless view renders correctly: walls join cleanly across chunk boundaries, and Spark, drones, cores and pickups are in place.\n\n## Summary\n\nThe AC-20.1 timeout was a rendering performance problem, not a simulation bug. The 20,000-tick soak passed its invariants but took about 72 s, over the verifier's 60 s limit. Every `step()` call redraws the 2D canvas, and the endless branch was the slow part.\n\n**Changes (all in `js/render.js`; the simulation and `SPEC.md` are untouched):**\n\n1. **Endless walls are cached per chunk.** The endless branch re-stroked every wall with `shadowBlur` on each redraw. Walls of a generated 16-row chunk never change, so each chunk's walls are now drawn once into an offscreen strip and blitted. Strips scroll out of the cache as the view moves on, which keeps memory small.\n2. **The glitch fill uses a cached noise tile.** It was a per-pixel JavaScript loop over the whole region below the glitch, on every redraw. It is now a 64×64 noise pattern built once and clipped to the glitch region. The colour range is unchanged (red 170–233, green and blue 0–31), so every pixel stays red-dominant, and the noise still moves each tick.\n\n**Measured on this machine (headless Chromium):**\n\n| Check | Before | After |\n|---|---|---|\n| 20,000 endless ticks, random input, invulnerable, `step(1)` | ~72 s | ~29 s |\n| Endless redraw per `step` | ~3.6 ms | ~1.2 ms (classic ~0.6 ms) |\n| `step(3600)` endless | — | ~20 ms (limit 1.5 s) |\n| 3D `render()` endless, chase / first / top | — | ≤ 9 ms (limit 60 ms) |\n\n**Other checks I ran:**\n- **Invariants (AC-20.1):** over 20,000 ticks with two seeds, power-ups handed out every 300 ticks, and invulnerability on: no walkability violations for Spark or drones, `topRow ≤ player.y − 40` held, discarded rows were `null`, and score never decreased. No page errors.\n- **Determinism (AC-20.2):** two identical endless runs with power-ups and 3D camera switching gave identical `getState()` and `getCamera()`.\n- **Classic after endless (",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 14,
+    "Read": 16,
+    "Grep": 4,
+    "Write": 8,
+    "Edit": 4
+  }
+}

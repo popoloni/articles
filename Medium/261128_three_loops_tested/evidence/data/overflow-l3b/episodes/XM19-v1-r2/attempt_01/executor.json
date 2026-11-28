@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.03572668,
+  "cost_known": true,
+  "turns": 31,
+  "duration_s": 110,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 (Endless shell) is implemented. I checked it with Playwright from `file://`; the verifier's tests are the real judge.\n\n**Changes**\n- **`js/sim.js`**: `KeyE` on the title screen starts an endless game (seed 1, default loadout, phase `ready`). `Enter` and `Space` still start the classic game.\n- **`js/main.js`**:\n  - The title overlay shows `OVERFLOW`, the hint to press E, and `BEST DISTANCE n` when it is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`. `Enter` still returns to the title.\n  - `#announcer` says `Distance n` when an endless game ends. The classic game still announces `Game over`.\n  - `bestDistance` loads from `sparkrun.bestDistance` on start-up. Non-numeric or negative values are ignored. It is saved when it changes and at game over.\n  - Overlay rendering now compares the HTML it would show, so the title and game-over text refresh when their contents change.\n\n**Checks run** (scripts in the scratchpad, not in the deliverable folders)\n- Test mode: title text, `KeyE` → endless `ready` → `playing`, `ArrowUp` moves Spark north and it stops at the wall in column 13, which is correct. Pause freezes the glitch and Spark. A kill gives `gameOver` with the distance and score overlay and `Distance 3` in the announcer. `sparkrun.bestDistance` is saved, shows on the title after reload, and `abc` is ignored.\n- Real time from `file://`, 2D and 3D: `KeyE` starts, the glitch advances, `ArrowLeft` steers Spark, pause freezes the glitch, and there are no page errors or console errors.\n- Classic regression: `Enter` starts the classic game, a classic game over shows `GAME OVER` and `Game over`, and `sparkrun.highScore` is saved.\n\n**Not verified**\n- I did not run a full pass over M1–M16 acceptance criteria. I only spot-checked the classic and endless paths that my edits touch.\n- The d-pad and swipe steering in the endless game use the same input path as the classic game, but I did not drive them directly.\n- I did not visually inspec",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 10,
+    "Read": 7,
+    "Grep": 1,
+    "Edit": 9,
+    "Write": 3
+  }
+}

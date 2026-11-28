@@ -1,0 +1,208 @@
+{
+  "frozen": {
+    "spec": "84d7374c0acaadeffa870647b3a9c0741bbfd116b4e522b5512f7d7abd7805ad",
+    "acceptance": "2244d8af5429ad04eda847c6ae7321183b586c65e6288e209d0470db0779b8c3",
+    "charter": "fa430d93d48db8a17ba09a3a44d9a5d2baf080db67e807eae30519963e744834",
+    "catalogue": "799b2710789b342dec036ac7d9416c78c6e4c70dd68cc0e5c4711cc9926a30e3",
+    "selfcheck": "6de850210c8ad7a43b45ab442f354b4a322474b32f96dc7ba66e1d8c3c4c0dd5"
+  },
+  "steps": {
+    "M7-v1": {
+      "key": "M7-v1",
+      "milestone": "M7",
+      "lane": "main",
+      "policy": "v1",
+      "policy_sha": "471f29555383871dd6ac4a4bae8ecd6823d2540e31fb3afb1f94018ffd7e17fc",
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 85,
+      "cost_usd": 0.1588,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 85,
+          "total": 85,
+          "improved": true,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.15880640999999995,
+          "evidence_sha": "9961ab59ebf2f4fce8c0f27cb1db0143bf1d3867397e706ffe583af95aee4523"
+        }
+      ]
+    },
+    "M8-v1": {
+      "key": "M8-v1",
+      "milestone": "M8",
+      "lane": "main",
+      "policy": "v1",
+      "policy_sha": "471f29555383871dd6ac4a4bae8ecd6823d2540e31fb3afb1f94018ffd7e17fc",
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 92,
+      "cost_usd": 0.0305,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 92,
+          "total": 92,
+          "improved": true,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.03045314,
+          "evidence_sha": "06f9c34cab4cc4568b2022c95ac12e20b169a6f18b265147d43808617450d092"
+        }
+      ]
+    },
+    "M9-v1": {
+      "key": "M9-v1",
+      "milestone": "M9",
+      "lane": "main",
+      "policy": "v1",
+      "policy_sha": "471f29555383871dd6ac4a4bae8ecd6823d2540e31fb3afb1f94018ffd7e17fc",
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 99,
+      "cost_usd": 0.0494,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 99,
+          "total": 99,
+          "improved": true,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.04942328000000001,
+          "evidence_sha": "3304b701602f385f2b8df5ebb81485bfff30ff9d730f838bcb39cae3bf3b8990"
+        }
+      ]
+    },
+    "learning": {
+      "candidate": null,
+      "evidence": {
+        "classes_by_milestone": {},
+        "recurring": [],
+        "training_sha": "99798936cde7bcad987320cedcc790f17f1005ab10781238cb0666a25ba85768"
+      }
+    },
+    "M10-v1": {
+      "key": "M10-v1",
+      "milestone": "M10",
+      "lane": "main",
+      "policy": "v1",
+      "policy_sha": "471f29555383871dd6ac4a4bae8ecd6823d2540e31fb3afb1f94018ffd7e17fc",
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 105,
+      "cost_usd": 0.0415,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 105,
+          "total": 105,
+          "improved": true,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.04152741000000001,
+          "evidence_sha": "c4d3969b669c99e8cca9e8cfa12bb3a9318c5b777e1e6c16baa25d1aa9e9e4f7"
+        }
+      ]
+    },
+    "M11-v1": {
+      "key": "M11-v1",
+      "milestone": "M11",
+      "lane": "main",
+      "policy": "v1",
+      "policy_sha": "471f29555383871dd6ac4a4bae8ecd6823d2540e31fb3afb1f94018ffd7e17fc",
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 111,
+      "cost_usd": 0.0269,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 111,
+          "total": 111,
+          "improved": true,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.026891880000000003,
+          "evidence_sha": "74284b9eaf8a3577c287e726bafe8ab92868b312138870512c383aa6850d5a88"
+        }
+      ]
+    },
+    "M12-v1": {
+      "key": "M12-v1",
+      "milestone": "M12",
+      "lane": "main",
+      "policy": "v1",
+      "policy_sha": "471f29555383871dd6ac4a4bae8ecd6823d2540e31fb3afb1f94018ffd7e17fc",
+      "status": "accepted",
+      "reason": "all_acceptance_checks_passed",
+      "attempts": 1,
+      "best_passed": 116,
+      "cost_usd": 0.0396,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 116,
+          "total": 116,
+          "improved": true,
+          "failing": [],
+          "failing_classes": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "cost_usd": 0.03957853999999999,
+          "evidence_sha": "a4c1c4dc2b21f6af7fbbfe82286c464c67226a55b381e3275f91dc046e6073db"
+        }
+      ]
+    }
+  },
+  "baseline_policy": {
+    "version": "v1",
+    "brief_rules": []
+  },
+  "active_policy": {
+    "version": "v1",
+    "brief_rules": []
+  },
+  "active_lane": "main",
+  "policies": {
+    "v1": {
+      "version": "v1",
+      "brief_rules": []
+    }
+  }
+}

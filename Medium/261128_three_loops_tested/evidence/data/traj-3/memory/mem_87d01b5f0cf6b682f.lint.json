@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/pitfalls.md",
+      "store_quote": "the glitch also takes drones north of it",
+      "spec_quote": "A drone with `glitchY − drone.y < 0.5` is destroyed",
+      "why": "SPEC 14.4 destroys a drone only when it is at or south of the glitch front (glitchY − drone.y < 0.5). It does not destroy drones north of the front, so the store's statement contradicts the spec's rule."
+    }
+  ],
+  "removed": [
+    "pitfalls.md: lost drone that matches the test id, not require exactly one loss: the glitch also takes drones north of it."
+  ],
+  "unmatched": []
+}

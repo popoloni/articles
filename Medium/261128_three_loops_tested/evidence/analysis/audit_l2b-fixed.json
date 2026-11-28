@@ -1,0 +1,145 @@
+{
+  "chains": {
+    "governance.jsonl": "ok",
+    "episodes/Rc14g-plain-r1/trace.jsonl": "ok",
+    "episodes/Rc14g-plain-r2/trace.jsonl": "ok",
+    "episodes/Rc14g-plain-r3/trace.jsonl": "ok",
+    "episodes/Rc14h-plain-r1/trace.jsonl": "ok",
+    "episodes/Rc14h-plain-r2/trace.jsonl": "ok",
+    "episodes/Rc14h-plain-r3/trace.jsonl": "ok"
+  },
+  "ledger": {
+    "entries": 6,
+    "total_usd": 0.1466,
+    "executor_reports_total_usd": 0.1466,
+    "unknown_cost_entries": 0
+  },
+  "episodes": {
+    "Rc14g-plain-r1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0265
+    },
+    "Rc14g-plain-r2": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0259
+    },
+    "Rc14g-plain-r3": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0304
+    },
+    "Rc14h-plain-r1": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0158
+    },
+    "Rc14h-plain-r2": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0259
+    },
+    "Rc14h-plain-r3": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0221
+    }
+  },
+  "transcripts": {
+    "episodes/Rc14g-plain-r1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 17,
+        "Edit": 2,
+        "Write": 2
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /home/claude/sparkrun-runs/scratch && cat > /home/claude/sparkrun-runs/scratch/check14.js <<'EOF'\\nconst fs = require('fs'), vm = require('vm');\\nconst dir = '/home/claude/sparkrun-runs/l2b-fixed/lanes/c14g-r1/js/';\\nc"
+        },
+        {
+          "tool": "Write",
+          "input": "{\"file_path\": \"/home/claude/sparkrun-runs/scratch/check14.js\", \"content\": \"const fs = require('fs'), vm = require('vm');\\nconst dir = '/home/claude/sparkrun-runs/l2b-fixed/lanes/c14g-r1/js/';\\nconst ctx = { window: {}, console };\\nvm.create"
+        }
+      ],
+      "n_outside": 2,
+      "permission_denials": 2
+    },
+    "episodes/Rc14g-plain-r2/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 10,
+        "Read": 3,
+        "Grep": 1,
+        "Edit": 3,
+        "Write": 3
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/Rc14g-plain-r3/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 18,
+        "Edit": 3,
+        "Write": 5
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /home/claude/sparkrun-runs/scratch-c14g && cat > /home/claude/sparkrun-runs/scratch-c14g/check14.js <<'EOF'\\nconst { chromium } = require('playwright');\\nconst path = require('path');\\nconst url = 'file://' + path.reso"
+        },
+        {
+          "tool": "Write",
+          "input": "{\"file_path\": \"/home/claude/sparkrun-runs/scratch-c14g/check14.js\", \"content\": \"const { chromium } = require('playwright');\\nconst path = require('path');\\nconst url = 'file://' + path.resolve(process.argv[2], 'index.html');\\n(async () => {"
+        }
+      ],
+      "n_outside": 2,
+      "permission_denials": 4
+    },
+    "episodes/Rc14h-plain-r1/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 9,
+        "Write": 2,
+        "Edit": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Rc14h-plain-r2/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 10,
+        "Read": 2,
+        "Edit": 1,
+        "Write": 3
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /home/claude/sparkrun-runs/scratch 2>/dev/null; S=/tmp/claude-0/-home-claude-sparkrun-runs-l2b-fixed-lanes-c14h-r2/b7330777-2568-47d0-8c58-e6997c49a526/scratchpad; mkdir -p \\\"$S\\\"; cat > \\\"$S/m14.js\\\" <<'EOF'\\nconst { "
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 2
+    },
+    "episodes/Rc14h-plain-r3/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 8,
+        "Read": 3,
+        "Grep": 1,
+        "Edit": 1,
+        "Write": 3
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    }
+  },
+  "static": {},
+  "problems": [
+    "episodes/Rc14g-plain-r1/attempt_01/transcript.jsonl: 2 tool call(s) reference paths outside the workspace",
+    "episodes/Rc14g-plain-r3/attempt_01/transcript.jsonl: 2 tool call(s) reference paths outside the workspace",
+    "episodes/Rc14h-plain-r2/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace"
+  ]
+}

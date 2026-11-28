@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.014739200000000003,
+  "cost_known": true,
+  "turns": 22,
+  "duration_s": 95,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I made two fixes for M11 and verified most of its behaviour in headless Chromium from `file://`. I ran out of budget before checking AC-11.6 and the earlier milestones, so those are unverified.\n\n**Changes**\n- `js/main.js`: swipes were bound only to the 2D `#game` canvas. Pointer handling now also covers `#view3d`, so a swipe there sets `nextDir` (AC-11.2).\n- `css/style.css`: added `#view3d` rules (`display: block`, `touch-action: none`, background `#06120c`) and `#view3d[hidden] { display: none; }`.\n\n**Verified in the browser (`file://`, 1440×900 unless noted)**\n- AC-11.1: `Enter` starts play, phase becomes `playing`, Spark eats bits and moves left on ArrowLeft, score updates, no page errors.\n- AC-11.2: a mouse swipe up on `#view3d` sets `player.nextDir` to `up`; the d-pad `right` pointerdown sets it to `right` in 3D view.\n- AC-11.3: `#announcer` reads `3D view`, `2D view`, `Camera first person`; `#view3d` keeps its `aria-label`.\n- AC-11.4: `#view3d` lies inside the viewport at 390×844 (right edge 386, scroll width 390) and 1440×900 (right edge 1103, bottom 862).\n- AC-11.5: the overlay shows `READY` and `PAUSED` in 3D view.\n\n**Not verified**\n- AC-11.6: I did not run the 600-tick scripted comparison between `2d` and `3d` for seeds 1–3.\n- Regressions for M1–M10: I did not run any checks.\n- The d-pad is hidden at 1440×900 and I did not check it at 390×844, so it was exercised by dispatching `pointerdown` directly rather than by a real tap.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 13,
+    "Write": 3,
+    "Edit": 4,
+    "Read": 1
+  }
+}

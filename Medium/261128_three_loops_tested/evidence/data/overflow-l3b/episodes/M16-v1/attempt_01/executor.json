@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.39316800000000013,
+  "cost_known": true,
+  "turns": 48,
+  "duration_s": 331,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M16 (endless views) is implemented, and my own browser checks for all six criteria pass. The independent verifier makes the final call.\n\n**What changed**\n\n- **`js/render.js` (2D):**\n  - The view scrolls to `viewTop = player.y − 20`. Walls, bits, cores, drones and Spark are drawn at their rows relative to that top.\n  - Every pixel whose world row is south of `glitchY` is painted with deterministic red noise (red 150–249, green and blue 0–31). It uses an integer hash, not `Math.random`.\n  - Classic drawing is unchanged.\n- **`js/view3d.js` (3D):**\n  - Endless `top` target is `(13, 30, pz − 6)`, fov 50. Chase and first targets are unchanged.\n  - The endless maze is read through `endlessTileAt`, limited to live rows within 30 rows of the camera. It draws wall boxes, bits, cores and power-up markers.\n  - The glitch is a `#ef4444` quad at `Z = glitchY`, sorted by its centre.\n  - Drone colours cover all five endless types. A sleeper that is asleep is darker.\n  - In `first` mode Spark is no longer drawn, in both classic and endless games.\n- **`index.html` and `js/main.js`:**\n  - Added `#hud-chain` and `#hud-distance`, with their wrappers. They show during an endless game and are hidden in the classic game.\n  - Both renderers receive `endlessTileAt`.\n  - The visible view is now redrawn after every hook call (`reset`, `step`, `input`, `key`, `debug.*`). Before this, pixels read straight after `step()` were stale.\n\n**Checks run (headless Chromium, `?test=1`)**\n\n- AC-16.1: Spark's centre pixel is `#7dd3fc` at `y = −100`, and `viewTop` is `player.y − 20`.\n- AC-16.2: a bit's centre pixel is `#86efac`. All glitch pixels are red-dominant.\n- AC-16.3: the endless camera snaps on reset and glides toward the endless `top` target. Spark is not drawn in `first` mode.\n- AC-16.4: wall tops are `#166534` from above. Drone colours are hunter `#facc15`, lancer `#fb7185`, sleeper `#475569` asleep, faller `#fb923c`, sweeper `#4ade80`.\n- AC-16.5: the glitch quad is `#ef4444`.\n- AC-16.6: the endle",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 13,
+    "Read": 10,
+    "Grep": 3,
+    "Write": 9,
+    "Edit": 12
+  }
+}

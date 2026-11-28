@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.5855224499999999,
+  "cost_known": true,
+  "turns": 63,
+  "duration_s": 342,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M18 (power-ups) is implemented in the endless mode, and every M18 criterion I could test passes. I did not run the full M1–M16 acceptance suite. I only spot-checked classic mode, which I didn't change much.\n\n**What changed**\n- **`js/sim.js`**\n  - Loadout: `reset({mode:'endless', loadout})` accepts three distinct valid power-ups. Anything else falls back to `laser, freeze, bomb`.\n  - Pickups are typed at chunk generation as `loadout[(j + k) % 3]`, and `pickups` lists the live, uncollected ones.\n  - Collecting activates a power-up for 360 ticks (`powerup` event). A further pickup while one is active is a big bit: +60 ticks up to 600, +50 score, chain +1, `bigBit` event.\n  - Laser: `beam` covers up to 12 walkable tiles in Spark's direction. Drones in it are destroyed for 100 (`zapped`).\n  - Freeze: drone speeds are multiplied by 0.25.\n  - Bomb: a contact with an active drone explodes instead of killing Spark. The blast destroys drones within Chebyshev 4 (`blast`). The bomb also explodes when its time runs out.\n  - Stealth: no contact deaths. The hunter's target is its own tile plus 4 × its direction. Lancers are never sighted.\n  - Fire: the tile Spark leaves burns for 120 ticks and keeps working after the power-up ends. Drones on burning tiles are destroyed (`burned`).\n  - Magnet: bits within Manhattan 3 are eaten every tick.\n  - Power effects run before the timers, following the 14.4 order.\n- **`js/main.js`**: the announcer says the power-up name (`Laser`, etc.) and `Overflow` on overflow.\n- **`js/render.js` and `js/view3d.js`**: pickups are drawn in their type colours. In 3D they sit at `(x, 0.3, y)` with radius 0.3.\n\n**Choices the spec left open**\n- A fire contact emits a `burned` event.\n- A bomb explodes on contact even when `invulnerable` is set.\n- Blasts and fire destruction hit drones in every state, including asleep.\n- Collecting a pickup plays the `bonus` sound.\n- A power-up's 360 ticks include the tick it was collected on.\n\n**Checks run** (scripts in the scra",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 22,
+    "Read": 5,
+    "Edit": 28,
+    "Write": 6,
+    "Grep": 1
+  }
+}

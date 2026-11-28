@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.02206144,
+  "cost_known": true,
+  "turns": 17,
+  "duration_s": 55,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The `glitchSpeed` fix is in place. The verifier's failing case now reports 18.\n\n**What was wrong:** In `endlessPlayingTick` (`js/sim.js`), the ×3 catch-up multiplier was applied to the glitch movement but `glitchSpeed` reported only the base speed `v`. Spark placed 30 rows north of the glitch therefore saw 6 instead of 18.\n\n**The change:** The catch-up rate is now computed once per tick, `rate = (glitchY − player.y > 20) ? v × 3 : v`. That same value is used for the movement and stored in `glitchSpeed`. Nothing else changed.\n\n**Checks run (Playwright, `?test=1`, scratch scripts in the scratchpad, not in the deliverable folders):**\n- After 9600 playing ticks (base speed 6), with the glitch at 6 and Spark at y = −24, one step gives `glitchSpeed` 18. The glitch then moves 0.3 tiles, as expected.\n- Frozen glitch (`freezeGlitch`) stays at 6 over 60 ticks.\n- AC-14.1 start values hold (6, speed 2, does not move in `ready`). After 60 playing ticks it sits at 4.0, i.e. 2 tiles moved.\n- AC-14.3: with `invulnerable` on and the glitch just under Spark, the phase goes to `dying` with `lives` 0 and cause `glitch`. After 90 ticks it reaches `gameOver`.\n- No page errors or console errors.\n\nI did not re-run the classic-mode checks. The edit only touches the endless tick path. The verifier decides acceptance.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 8,
+    "Read": 3,
+    "Grep": 1,
+    "Edit": 1,
+    "Write": 3
+  }
+}

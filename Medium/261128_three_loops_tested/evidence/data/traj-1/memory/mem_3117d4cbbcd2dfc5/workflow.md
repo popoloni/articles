@@ -1,0 +1,11 @@
+# Workflow that worked
+
+- Start by reading the milestone's spec section and acceptance criteria, then `sim.js`, `main.js`, `render.js`, `view3d.js`. Grep the milestone keywords (`endless`, `debug`, `gameMode`, `glitch`, `drone`, `chain`, `bestDistance`, `localStorage`) first; partial work may exist. Shell features (title, game-over, persistence) may be missing even when the sim is complete (M19).
+- Confirm helper behaviour and exact text before editing. Order that passed: flag plumbing, then the mechanic at its tick-order step, then debug hooks, then HUD/render, then shell (title, persistence).
+- Smallest fix first: adding a single missing hook after reading the verifier message took 15 turns, $0.018 (M16 attempt 2) and 22 turns, $0.135 (M13 attempt 2). A full rewrite took 49 turns, $0.387 (M13 attempt 1).
+- First-attempt passes: M14 25 turns, verifier 129/129. M15 31 turns, $0.095, verifier 136/136. M19 27 turns, $0.029, verifier 160/160. All used targeted Edits (M19: 7 edits across `sim.js` and `main.js`, no rewrites), one Playwright script with one check per AC plus classic regressions, and a syntax check.
+- Verify with headless Chromium (Playwright via `require('playwright')`) in `?test=1` mode. Check for page errors. Keep a small regression smoke test (classic reset/step, glitch, endless generation, classic HUD hidden) in the scratchpad.
+- Static self-checks before finishing: grep `Math.random` (must be seeded), `http(s)://` outside the SVG namespace, and stray files in `js/` and `css/` (M19 ran all three plus `node --check js/sim.js` and `js/main.js`; all clean). Re-run `node --check` after edits.
+- Keep scratch files in the scratchpad, never in the project.
+- Shell guard: a command that combined an env prefix with `$(npm root -g)`, `timeout`, and a pipe was blocked (M19); a plain `node <file>` ran. Heredocs with a brace next to a quote and `cd … && … > file` were also blocked (M16). Write scripts with the Write tool, run one simple command at a time, and use Edit for changes and Grep for searches.
+- Verifier results are the acceptance signal. An agent's own Playwright pass is not acceptance until the verifier runs; report failures faithfully and say when the verifier has not run.

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.03285724,
+  "cost_known": true,
+  "turns": 29,
+  "duration_s": 94,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17's acceptance criteria now pass in my headless Chromium checks. Most of the chain and overflow logic was already in `js/sim.js`. The one gap was the `Overflow` announcement, which nothing emitted.\n\n**Changes**\n- `js/sim.js`: `emit()` now calls an optional `hooks.onEvent(type, ev)` after logging each event. This is additive and does not change game state.\n- `js/main.js`: passes `onEvent` to `createSim`, so an `overflow` event sets `#announcer` to `Overflow`.\n\n**Checks** (`?test=1`, endless mode, scratch script outside the project)\n- **AC-17.1:** bits eaten from a chain of 1 score 10. At chain 65 the bit scores 20.\n- **AC-17.2:** walking from a corridor onto the empty tile at column 13 emits `chainBroken` with `length` 12. Cores and pickups are not checked.\n- **AC-17.3:** at chain 255, eating the next bit emits one `overflow` event, sets `overflows` to 1 and `chain` to 0, and destroys all drones for +100 each (6 drones, +600).\n- **AC-17.4:** `bestChain` tracks the longest chain (12, then 256). A new game starts with `chain` and `bestChain` at 0.\n- **AC-17.5:** `#announcer` reads `Overflow` after the overflow, and `#hud-chain` shows the chain value (12 in the check).\n\nA classic 3,720-tick run and three random-input endless games raised no page errors or `console.error` output. I did not re-run the earlier milestones' full acceptance suites, so the regression evidence is limited to that smoke run.\n\nSPEC.md is unchanged.",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 8,
+    "Grep": 5,
+    "Edit": 4,
+    "Write": 2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.04129404,
+  "cost_known": true,
+  "turns": 29,
+  "duration_s": 167,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is in place: all five acceptance criteria pass in my headless Chromium check (24 checks, no page errors). I did not re-run the M1–M16 suites, since I don't have them; I only smoke-tested a classic reset.\n\nMost of the chain logic already existed in `js/sim.js`, so the changes are small:\n\n- **`js/sim.js`, `emit`:** now calls a new `hooks.onEvent(type, ev)` hook, so the page can react to events. It is wrapped in try/catch like the other hooks.\n- **`js/sim.js`, `overflow()`:** counts the drones once, adds 100 per drone, and includes the count as `drones` in the `overflow` event details.\n- **`js/main.js`:** `sim.create` gets an `onEvent` handler that announces `Overflow` on the `overflow` event, which makes `#announcer` say it.\n\nChain values (10/20/30/40 per 64-bit band), the break on empty tiles, core neighbours not breaking the chain, the 256 overflow, `bestChain`, and the `#hud-chain` update were already correct and I left them alone.\n\nThe only hook M17 names is `setChain`, and it is already on `sim.debug`.\n\nThe check script is at `/tmp/claude-0/-home-claude-sparkrun-runs-traj-2-lanes-T-cu-2/38421ecc-0225-4367-92af-d50f3ef862b7/scratchpad/check_m17.js`, outside the deliverable folders.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 17,
+    "Edit": 10,
+    "Write": 1
+  }
+}

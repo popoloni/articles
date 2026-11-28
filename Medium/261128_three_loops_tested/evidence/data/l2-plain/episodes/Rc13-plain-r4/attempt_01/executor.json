@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.06477153000000001,
+  "cost_known": true,
+  "turns": 19,
+  "duration_s": 113,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M13 now passes my checks. The verifier's three failures all came from one missing function, `debug.clearDrones`.\n\n**Change made:** I added `debug.clearDrones()` in `js/sim.js`. In an endless game it removes all drones without events or score. In a classic game it does nothing, because the classic game always has its four drones (spec 6). The debug hook is exposed through `main.js` automatically.\n\n**Already in place, verified rather than changed:** the endless world, chunk generation, `tileAt`, chains, the overload and the endless `getState` fields were already implemented by earlier work.\n\n**Checks run in headless Chromium from `file://` in test mode, no page errors:**\n- **AC-13.1:** `reset({mode:'endless'})` gives `gameMode` endless, `lives` 1, `level` 1, `bitsRemaining` −1, and all 17 `endless` fields with the right starting values. `tileAt` exists, and a classic `reset()` gives `endless: null`.\n- **AC-13.2:** the chunk sequence matches the `mulberry32(seed + 1000)` rule for seeds 1, 2, 7, 42 and 999.\n- **AC-13.3:** `tileAt` returns `null` for `x` outside 0–26, for rows `y > 0`, and for ungenerated rows; drone markers read as `.`.\n- **AC-13.4:** `topRow` starts at −47 and stays `≤ player.y − 40` over 3,000 ticks. Chunks are generated only as needed, and `chunk` events are logged.\n- **AC-13.5:** Spark starts at (13, −2) facing up. A `left` input turns it and moves it 7.5 tiles/s. It stops at walls.\n- **AC-13.6:** a bit scores 10 with `chain` 1 and logs a `bit` event. A core scores 50 and starts a 360-tick overload.\n- **AC-13.7:** the same seed and inputs give identical states. A classic `reset()` after an endless game matches a fresh classic reset.\n\n**Caveats:**\n- Column 13 of template S is walled at y = −6, so a northward run from (13, −2) stops at (13, −5). That is correct per 5.6, but any hidden test that expects a long northward run must place Spark in a clear column first.\n- I did not run the full M1–M12 regression suite. The verifier reported only the three M",
+  "permission_denials": 3,
+  "tool_calls": {
+    "Bash": 13,
+    "Read": 2,
+    "Edit": 1,
+    "Write": 2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.04283185999999999,
+  "cost_known": true,
+  "turns": 32,
+  "duration_s": 169,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M19 is implemented. My Playwright check passes every M19 criterion from `file://`, in 2D and 3D, with no page errors or console errors. I didn't run a full regression suite for M1–M18, so earlier criteria are only spot-checked: classic `Enter` start, classic `GAME OVER`, and the 3D view still running.\n\n**What changed**\n\n- **`js/sim.js`**: `KeyE` on the title starts an endless game (seed 1, default loadout, phase `ready`). It is ignored in other phases. `Enter` still starts the classic game.\n- **`js/main.js`**:\n  - The title shows `OVERFLOW` with an `E` hint, and `BEST DISTANCE n` when the best is above 0.\n  - The endless game-over overlay shows `GAME OVER`, `DISTANCE n` and `SCORE n`. The classic game-over overlay is unchanged.\n  - `#announcer` says `Distance n` when an endless game ends.\n  - `bestDistance` loads from `sparkrun.bestDistance`, accepts only plain digit strings, and saves whenever it changes.\n  - The overlay is rebuilt only when its HTML changes, so score and distance updates show up.\n\n**Things to know**\n\n- The maze blocks column 13 at row −6, so holding ArrowUp from the start only takes Spark to row −5. To keep going north, Spark has to turn west to the column-1 gap. I kept the SPEC §14.11 template as written. A test that holds ArrowUp straight from the start will see Spark stop at row −5.\n- My check scripts are in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-overflow-l3b-lanes-main/3b488995-f0ed-4d90-b07f-f189d93b812b/scratchpad/m19_check.js`. Nothing was added to the workspace besides the two edited files.\n- The git attribution reminder doesn't apply here: this directory is not a git repo, and I did not commit anything.",
+  "permission_denials": 5,
+  "tool_calls": {
+    "Bash": 20,
+    "Edit": 9,
+    "Write": 2
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.39015616000000003,
+  "cost_known": true,
+  "turns": 41,
+  "duration_s": 310,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M15 is implemented in `js/sim.js`, the only file I changed. I checked it with my own scripts in Node and in headless Chromium. An independent verifier decides acceptance, so treat these as my checks, not a verdict.\n\n**What changed**\n- **Spawning (AC-15.1):** each `H/L/Z/F/W` marker spawns a drone when its chunk is generated, in row-major order. Ids come from a per-game counter. `drones` stays ordered by id. `spawnDrone(type, x, y, dir?)` returns the id and `setDrone(id, …)` works. `clearDrones` is unchanged.\n- **Hunter (AC-15.2):** speed 6.5, targets Spark's tile, follows the 7.5 decision rule.\n- **Sleeper (AC-15.3):** starts asleep with speed 0. Wakes at Manhattan distance ≤ 6 and sleeps again beyond 12.\n- **Lancer (AC-15.4):** idle until Spark is in a clear row or column within 12 tiles. Then it charges at 10 tiles/s and stops at a wall. A lancer that has stopped can charge again if Spark comes into view.\n- **Faller and sweeper (AC-15.5):** faller at speed 4 with the down-first side rule. Sweeper at speed 5 that reverses at walls.\n- **Collisions (AC-15.6):** an active drone kills with `cause: 'drone'`. `invulnerable` protects. Asleep drones are harmless. A core sets active drones to frightened at speed 4. A caught drone is removed and scores 150, 300, 600, 1200.\n- **Glitch (AC-15.7):** drones the glitch reaches are removed with `droneLost`. Drones never enter discarded rows.\n\n**Choices I made where the spec was silent**\n- An idle lancer reports `state: 'active'` with speed 0.\n- `droneEaten` carries `{ id, points }`.\n- Endless drones include an `id` field in `getState`. Classic drones are unchanged.\n- `spawnDrone` returns `null` outside an endless game.\n- A sleeper placed on Spark's tile wakes that tick and kills. This follows the spec's order: wake check first, then collisions.\n\n**Verification (my checks)**\n- Hunter moves 6.5 tiles per 60 ticks. Sleeper wake and sleep thresholds behave as specified.\n- Lancer charges at 10 tiles/s along the open row and stops at th",
+  "permission_denials": 4,
+  "tool_calls": {
+    "Bash": 18,
+    "Read": 2,
+    "Edit": 12,
+    "Write": 8
+  }
+}

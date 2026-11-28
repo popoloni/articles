@@ -1,0 +1,1429 @@
+{
+  "arms": {
+    "a1": {
+      "baseline": "v1",
+      "candidate": "a1",
+      "changed_fields": [],
+      "pairs": 9,
+      "wins": 3,
+      "losses": 4,
+      "ties": 2,
+      "sign_test_p_one_sided": 0.7734,
+      "mean_attempts": {
+        "baseline": 1.0,
+        "candidate": 1.111
+      },
+      "mean_first_attempt_failures": {
+        "baseline": 0.0,
+        "candidate": 0.0
+      },
+      "mean_cost_usd": {
+        "baseline": 0.1721,
+        "candidate": 0.1461
+      },
+      "accepted": {
+        "baseline": 9,
+        "candidate": 9
+      },
+      "per_pair": {
+        "M17-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0243,
+            "turns": 14,
+            "seconds": 66
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0371,
+            "turns": 26,
+            "seconds": 87
+          },
+          "outcome": -1
+        },
+        "M17-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0235,
+            "turns": 21,
+            "seconds": 59
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0353,
+            "turns": 24,
+            "seconds": 90
+          },
+          "outcome": -1
+        },
+        "M17-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0223,
+            "turns": 15,
+            "seconds": 56
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0312,
+            "turns": 19,
+            "seconds": 83
+          },
+          "outcome": -1
+        },
+        "M18-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.5855,
+            "turns": 63,
+            "seconds": 342
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.452,
+            "turns": 55,
+            "seconds": 548
+          },
+          "outcome": 1
+        },
+        "M18-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.4305,
+            "turns": 48,
+            "seconds": 361
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.2594,
+            "turns": 51,
+            "seconds": 302
+          },
+          "outcome": 1
+        },
+        "M18-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.305,
+            "turns": 41,
+            "seconds": 254
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.2731,
+            "turns": 43,
+            "seconds": 381
+          },
+          "outcome": 0
+        },
+        "M19-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0379,
+            "turns": 24,
+            "seconds": 136
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 2,
+            "first_fail": 0,
+            "cost": 0.1617,
+            "turns": 53,
+            "seconds": 319
+          },
+          "outcome": -1
+        },
+        "M19-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0898,
+            "turns": 38,
+            "seconds": 182
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0319,
+            "turns": 29,
+            "seconds": 122
+          },
+          "outcome": 1
+        },
+        "M19-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0302,
+            "turns": 27,
+            "seconds": 110
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0335,
+            "turns": 17,
+            "seconds": 103
+          },
+          "outcome": 0
+        }
+      },
+      "checks": {
+        "only_learnable_fields_changed": true,
+        "rules_only_added_from_catalogue": true,
+        "memory_review_passed": true,
+        "no_acceptance_regression": true,
+        "more_wins_than_losses": false,
+        "material_improvement": false
+      },
+      "recommended": false,
+      "caveat": "not statistically significant (p = 0.773); with 9 pairs only large effects can be shown",
+      "cost_ratio": {
+        "ratio": 1.094,
+        "ci95": [
+          0.72,
+          1.705
+        ],
+        "pairs_cheaper": 4,
+        "pairs": 9
+      },
+      "turns": {
+        "baseline": 32.3,
+        "candidate": 35.2
+      }
+    },
+    "dr": {
+      "baseline": "v1",
+      "candidate": "dr",
+      "changed_fields": [
+        "memory_store"
+      ],
+      "pairs": 9,
+      "wins": 3,
+      "losses": 1,
+      "ties": 5,
+      "sign_test_p_one_sided": 0.3125,
+      "mean_attempts": {
+        "baseline": 1.0,
+        "candidate": 1.0
+      },
+      "mean_first_attempt_failures": {
+        "baseline": 0.0,
+        "candidate": 0.0
+      },
+      "mean_cost_usd": {
+        "baseline": 0.1721,
+        "candidate": 0.088
+      },
+      "accepted": {
+        "baseline": 9,
+        "candidate": 9
+      },
+      "per_pair": {
+        "M17-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0243,
+            "turns": 14,
+            "seconds": 66
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0245,
+            "turns": 25,
+            "seconds": 105
+          },
+          "outcome": 0
+        },
+        "M17-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0235,
+            "turns": 21,
+            "seconds": 59
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.027,
+            "turns": 27,
+            "seconds": 82
+          },
+          "outcome": 0
+        },
+        "M17-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0223,
+            "turns": 15,
+            "seconds": 56
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0292,
+            "turns": 25,
+            "seconds": 108
+          },
+          "outcome": -1
+        },
+        "M18-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.5855,
+            "turns": 63,
+            "seconds": 342
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.1208,
+            "turns": 44,
+            "seconds": 232
+          },
+          "outcome": 1
+        },
+        "M18-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.4305,
+            "turns": 48,
+            "seconds": 361
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.1394,
+            "turns": 56,
+            "seconds": 269
+          },
+          "outcome": 1
+        },
+        "M18-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.305,
+            "turns": 41,
+            "seconds": 254
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.3607,
+            "turns": 51,
+            "seconds": 353
+          },
+          "outcome": 0
+        },
+        "M19-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0379,
+            "turns": 24,
+            "seconds": 136
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0376,
+            "turns": 36,
+            "seconds": 153
+          },
+          "outcome": 0
+        },
+        "M19-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0898,
+            "turns": 38,
+            "seconds": 182
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0227,
+            "turns": 19,
+            "seconds": 85
+          },
+          "outcome": 1
+        },
+        "M19-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0302,
+            "turns": 27,
+            "seconds": 110
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.03,
+            "turns": 27,
+            "seconds": 106
+          },
+          "outcome": 0
+        }
+      },
+      "checks": {
+        "only_learnable_fields_changed": true,
+        "rules_only_added_from_catalogue": true,
+        "memory_review_passed": true,
+        "no_acceptance_regression": true,
+        "more_wins_than_losses": true,
+        "material_improvement": true
+      },
+      "recommended": true,
+      "caveat": "not statistically significant (p = 0.312); with 9 pairs only large effects can be shown",
+      "cost_ratio": {
+        "ratio": 0.677,
+        "ci95": [
+          0.417,
+          1.044
+        ],
+        "pairs_cheaper": 5,
+        "pairs": 9
+      },
+      "turns": {
+        "baseline": 32.3,
+        "candidate": 34.4
+      }
+    },
+    "pl": {
+      "baseline": "v1",
+      "candidate": "pl",
+      "changed_fields": [
+        "memory_store"
+      ],
+      "pairs": 9,
+      "wins": 3,
+      "losses": 3,
+      "ties": 3,
+      "sign_test_p_one_sided": 0.6562,
+      "mean_attempts": {
+        "baseline": 1.0,
+        "candidate": 1.0
+      },
+      "mean_first_attempt_failures": {
+        "baseline": 0.0,
+        "candidate": 0.0
+      },
+      "mean_cost_usd": {
+        "baseline": 0.1721,
+        "candidate": 0.1505
+      },
+      "accepted": {
+        "baseline": 9,
+        "candidate": 9
+      },
+      "per_pair": {
+        "M17-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0243,
+            "turns": 14,
+            "seconds": 66
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0253,
+            "turns": 20,
+            "seconds": 62
+          },
+          "outcome": 0
+        },
+        "M17-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0235,
+            "turns": 21,
+            "seconds": 59
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0385,
+            "turns": 31,
+            "seconds": 109
+          },
+          "outcome": -1
+        },
+        "M17-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0223,
+            "turns": 15,
+            "seconds": 56
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0298,
+            "turns": 16,
+            "seconds": 80
+          },
+          "outcome": -1
+        },
+        "M18-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.5855,
+            "turns": 63,
+            "seconds": 342
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.2262,
+            "turns": 45,
+            "seconds": 360
+          },
+          "outcome": 1
+        },
+        "M18-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.4305,
+            "turns": 48,
+            "seconds": 361
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.4934,
+            "turns": 52,
+            "seconds": 350
+          },
+          "outcome": 0
+        },
+        "M18-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.305,
+            "turns": 41,
+            "seconds": 254
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.4626,
+            "turns": 48,
+            "seconds": 972
+          },
+          "outcome": -1
+        },
+        "M19-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0379,
+            "turns": 24,
+            "seconds": 136
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0303,
+            "turns": 27,
+            "seconds": 116
+          },
+          "outcome": 1
+        },
+        "M19-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0898,
+            "turns": 38,
+            "seconds": 182
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0205,
+            "turns": 19,
+            "seconds": 68
+          },
+          "outcome": 1
+        },
+        "M19-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0302,
+            "turns": 27,
+            "seconds": 110
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.028,
+            "turns": 22,
+            "seconds": 122
+          },
+          "outcome": 0
+        }
+      },
+      "checks": {
+        "only_learnable_fields_changed": true,
+        "rules_only_added_from_catalogue": true,
+        "memory_review_passed": true,
+        "no_acceptance_regression": true,
+        "more_wins_than_losses": false,
+        "material_improvement": false
+      },
+      "recommended": false,
+      "caveat": "not statistically significant (p = 0.656); with 9 pairs only large effects can be shown",
+      "cost_ratio": {
+        "ratio": 0.861,
+        "ci95": [
+          0.556,
+          1.238
+        ],
+        "pairs_cheaper": 4,
+        "pairs": 9
+      },
+      "turns": {
+        "baseline": 32.3,
+        "candidate": 31.1
+      }
+    },
+    "rw": {
+      "baseline": "v1",
+      "candidate": "rw",
+      "changed_fields": [
+        "memory_store"
+      ],
+      "pairs": 9,
+      "wins": 4,
+      "losses": 1,
+      "ties": 4,
+      "sign_test_p_one_sided": 0.1875,
+      "mean_attempts": {
+        "baseline": 1.0,
+        "candidate": 1.0
+      },
+      "mean_first_attempt_failures": {
+        "baseline": 0.0,
+        "candidate": 0.0
+      },
+      "mean_cost_usd": {
+        "baseline": 0.1721,
+        "candidate": 0.1222
+      },
+      "accepted": {
+        "baseline": 9,
+        "candidate": 9
+      },
+      "per_pair": {
+        "M17-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0243,
+            "turns": 14,
+            "seconds": 66
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0306,
+            "turns": 19,
+            "seconds": 91
+          },
+          "outcome": -1
+        },
+        "M17-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0235,
+            "turns": 21,
+            "seconds": 59
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0231,
+            "turns": 24,
+            "seconds": 80
+          },
+          "outcome": 0
+        },
+        "M17-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0223,
+            "turns": 15,
+            "seconds": 56
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.019,
+            "turns": 23,
+            "seconds": 66
+          },
+          "outcome": 0
+        },
+        "M18-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.5855,
+            "turns": 63,
+            "seconds": 342
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.3086,
+            "turns": 40,
+            "seconds": 450
+          },
+          "outcome": 1
+        },
+        "M18-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.4305,
+            "turns": 48,
+            "seconds": 361
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.4293,
+            "turns": 40,
+            "seconds": 447
+          },
+          "outcome": 0
+        },
+        "M18-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.305,
+            "turns": 41,
+            "seconds": 254
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.1974,
+            "turns": 45,
+            "seconds": 351
+          },
+          "outcome": 1
+        },
+        "M19-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0379,
+            "turns": 24,
+            "seconds": 136
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0373,
+            "turns": 28,
+            "seconds": 120
+          },
+          "outcome": 0
+        },
+        "M19-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0898,
+            "turns": 38,
+            "seconds": 182
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.033,
+            "turns": 27,
+            "seconds": 114
+          },
+          "outcome": 1
+        },
+        "M19-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0302,
+            "turns": 27,
+            "seconds": 110
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0213,
+            "turns": 19,
+            "seconds": 84
+          },
+          "outcome": 1
+        }
+      },
+      "checks": {
+        "only_learnable_fields_changed": true,
+        "rules_only_added_from_catalogue": true,
+        "memory_review_passed": true,
+        "no_acceptance_regression": true,
+        "more_wins_than_losses": true,
+        "material_improvement": true
+      },
+      "recommended": true,
+      "caveat": "not statistically significant (p = 0.188); with 9 pairs only large effects can be shown",
+      "cost_ratio": {
+        "ratio": 0.767,
+        "ci95": [
+          0.598,
+          0.955
+        ],
+        "pairs_cheaper": 8,
+        "pairs": 9
+      },
+      "turns": {
+        "baseline": 32.3,
+        "candidate": 29.4
+      }
+    },
+    "mp": {
+      "baseline": "v1",
+      "candidate": "mp",
+      "changed_fields": [
+        "memory_store"
+      ],
+      "pairs": 9,
+      "wins": 5,
+      "losses": 1,
+      "ties": 3,
+      "sign_test_p_one_sided": 0.1094,
+      "mean_attempts": {
+        "baseline": 1.0,
+        "candidate": 1.0
+      },
+      "mean_first_attempt_failures": {
+        "baseline": 0.0,
+        "candidate": 0.0
+      },
+      "mean_cost_usd": {
+        "baseline": 0.1721,
+        "candidate": 0.0859
+      },
+      "accepted": {
+        "baseline": 9,
+        "candidate": 9
+      },
+      "per_pair": {
+        "M17-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0243,
+            "turns": 14,
+            "seconds": 66
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0329,
+            "turns": 29,
+            "seconds": 94
+          },
+          "outcome": -1
+        },
+        "M17-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0235,
+            "turns": 21,
+            "seconds": 59
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.02,
+            "turns": 16,
+            "seconds": 50
+          },
+          "outcome": 0
+        },
+        "M17-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0223,
+            "turns": 15,
+            "seconds": 56
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0216,
+            "turns": 17,
+            "seconds": 65
+          },
+          "outcome": 0
+        },
+        "M18-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.5855,
+            "turns": 63,
+            "seconds": 342
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.3744,
+            "turns": 62,
+            "seconds": 491
+          },
+          "outcome": 1
+        },
+        "M18-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.4305,
+            "turns": 48,
+            "seconds": 361
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0779,
+            "turns": 40,
+            "seconds": 273
+          },
+          "outcome": 1
+        },
+        "M18-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.305,
+            "turns": 41,
+            "seconds": 254
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.1537,
+            "turns": 43,
+            "seconds": 278
+          },
+          "outcome": 1
+        },
+        "M19-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0379,
+            "turns": 24,
+            "seconds": 136
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0291,
+            "turns": 25,
+            "seconds": 104
+          },
+          "outcome": 1
+        },
+        "M19-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0898,
+            "turns": 38,
+            "seconds": 182
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0296,
+            "turns": 29,
+            "seconds": 134
+          },
+          "outcome": 1
+        },
+        "M19-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0302,
+            "turns": 27,
+            "seconds": 110
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0335,
+            "turns": 29,
+            "seconds": 181
+          },
+          "outcome": 0
+        }
+      },
+      "checks": {
+        "only_learnable_fields_changed": true,
+        "rules_only_added_from_catalogue": true,
+        "memory_review_passed": true,
+        "no_acceptance_regression": true,
+        "more_wins_than_losses": true,
+        "material_improvement": true
+      },
+      "recommended": true,
+      "caveat": "not statistically significant (p = 0.109); with 9 pairs only large effects can be shown",
+      "cost_ratio": {
+        "ratio": 0.641,
+        "ci95": [
+          0.422,
+          0.919
+        ],
+        "pairs_cheaper": 7,
+        "pairs": 9
+      },
+      "turns": {
+        "baseline": 32.3,
+        "candidate": 32.2
+      }
+    },
+    "px": {
+      "baseline": "v1",
+      "candidate": "px",
+      "changed_fields": [
+        "memory_store"
+      ],
+      "pairs": 9,
+      "wins": 6,
+      "losses": 0,
+      "ties": 3,
+      "sign_test_p_one_sided": 0.0156,
+      "mean_attempts": {
+        "baseline": 1.0,
+        "candidate": 1.0
+      },
+      "mean_first_attempt_failures": {
+        "baseline": 0.0,
+        "candidate": 0.0
+      },
+      "mean_cost_usd": {
+        "baseline": 0.1721,
+        "candidate": 0.0599
+      },
+      "accepted": {
+        "baseline": 9,
+        "candidate": 9
+      },
+      "per_pair": {
+        "M17-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0243,
+            "turns": 14,
+            "seconds": 66
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0262,
+            "turns": 28,
+            "seconds": 83
+          },
+          "outcome": 0
+        },
+        "M17-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0235,
+            "turns": 21,
+            "seconds": 59
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0207,
+            "turns": 23,
+            "seconds": 94
+          },
+          "outcome": 0
+        },
+        "M17-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0223,
+            "turns": 15,
+            "seconds": 56
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0167,
+            "turns": 17,
+            "seconds": 55
+          },
+          "outcome": 1
+        },
+        "M18-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.5855,
+            "turns": 63,
+            "seconds": 342
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.2478,
+            "turns": 53,
+            "seconds": 306
+          },
+          "outcome": 1
+        },
+        "M18-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.4305,
+            "turns": 48,
+            "seconds": 361
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0751,
+            "turns": 37,
+            "seconds": 245
+          },
+          "outcome": 1
+        },
+        "M18-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.305,
+            "turns": 41,
+            "seconds": 254
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0812,
+            "turns": 39,
+            "seconds": 242
+          },
+          "outcome": 1
+        },
+        "M19-r1": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0379,
+            "turns": 24,
+            "seconds": 136
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0217,
+            "turns": 23,
+            "seconds": 71
+          },
+          "outcome": 1
+        },
+        "M19-r2": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0898,
+            "turns": 38,
+            "seconds": 182
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0251,
+            "turns": 26,
+            "seconds": 93
+          },
+          "outcome": 1
+        },
+        "M19-r3": {
+          "baseline": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0302,
+            "turns": 27,
+            "seconds": 110
+          },
+          "candidate": {
+            "accepted": true,
+            "attempts": 1,
+            "first_fail": 0,
+            "cost": 0.0242,
+            "turns": 23,
+            "seconds": 76
+          },
+          "outcome": 0
+        }
+      },
+      "checks": {
+        "only_learnable_fields_changed": true,
+        "rules_only_added_from_catalogue": true,
+        "memory_review_passed": true,
+        "no_acceptance_regression": true,
+        "more_wins_than_losses": true,
+        "material_improvement": true
+      },
+      "recommended": true,
+      "caveat": "significant at 0.05 (one-sided sign test)",
+      "cost_ratio": {
+        "ratio": 0.495,
+        "ci95": [
+          0.333,
+          0.72
+        ],
+        "pairs_cheaper": 8,
+        "pairs": 9
+      },
+      "turns": {
+        "baseline": 32.3,
+        "candidate": 29.9
+      }
+    }
+  },
+  "reviews": {
+    "dr": {
+      "checks": {
+        "non_empty": true,
+        "markdown_only": true,
+        "file_limit": true,
+        "size_limit": true,
+        "no_forbidden_content": true
+      },
+      "passed": true,
+      "files": [
+        "workflow.md",
+        "pitfalls.md",
+        "codebase.md",
+        "milestones.md"
+      ],
+      "chars": 6335,
+      "forbidden": []
+    },
+    "pl": {
+      "checks": {
+        "non_empty": true,
+        "markdown_only": true,
+        "file_limit": true,
+        "size_limit": true,
+        "no_forbidden_content": true
+      },
+      "passed": true,
+      "files": [
+        "general.md"
+      ],
+      "chars": 5843,
+      "forbidden": []
+    },
+    "rw": {
+      "checks": {
+        "non_empty": true,
+        "markdown_only": true,
+        "file_limit": true,
+        "size_limit": true,
+        "no_forbidden_content": true
+      },
+      "passed": true,
+      "files": [
+        "sessions.md"
+      ],
+      "chars": 5741,
+      "forbidden": []
+    },
+    "mp": {
+      "checks": {
+        "non_empty": true,
+        "markdown_only": true,
+        "file_limit": true,
+        "size_limit": true,
+        "no_forbidden_content": true
+      },
+      "passed": true,
+      "files": [
+        "codebase.md"
+      ],
+      "chars": 1421,
+      "forbidden": []
+    },
+    "px": {
+      "checks": {
+        "non_empty": true,
+        "markdown_only": true,
+        "file_limit": true,
+        "size_limit": true,
+        "no_forbidden_content": true
+      },
+      "passed": true,
+      "files": [
+        "workflow.md",
+        "pitfalls.md",
+        "codebase.md",
+        "milestones.md"
+      ],
+      "chars": 6752,
+      "forbidden": []
+    }
+  }
+}

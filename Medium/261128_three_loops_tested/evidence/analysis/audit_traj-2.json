@@ -1,0 +1,598 @@
+{
+  "chains": {
+    "governance.jsonl": "ok",
+    "episodes/Tcu1-M13/trace.jsonl": "ok",
+    "episodes/Tcu1-M14/trace.jsonl": "ok",
+    "episodes/Tcu1-M14.aborted-1795877027/trace.jsonl": "ok",
+    "episodes/Tcu1-M15/trace.jsonl": "ok",
+    "episodes/Tcu1-M16/trace.jsonl": "ok",
+    "episodes/Tcu1-M17/trace.jsonl": "ok",
+    "episodes/Tcu1-M18/trace.jsonl": "ok",
+    "episodes/Tcu1-M18.aborted-1795882139/trace.jsonl": "ok",
+    "episodes/Tcu1-M18.aborted-1795882241/trace.jsonl": "ok",
+    "episodes/Tcu1-M19/trace.jsonl": "ok",
+    "episodes/Tcu1-M20/trace.jsonl": "ok",
+    "episodes/Tcu2-M13/trace.jsonl": "ok",
+    "episodes/Tcu2-M14/trace.jsonl": "ok",
+    "episodes/Tcu2-M14.aborted-1795877036/trace.jsonl": "ok",
+    "episodes/Tcu2-M15/trace.jsonl": "ok",
+    "episodes/Tcu2-M16/trace.jsonl": "ok",
+    "episodes/Tcu2-M17/trace.jsonl": "ok",
+    "episodes/Tcu2-M18/trace.jsonl": "ok",
+    "episodes/Tcu2-M19/trace.jsonl": "ok",
+    "episodes/Tcu2-M19.aborted-1795882139/trace.jsonl": "ok",
+    "episodes/Tcu2-M19.aborted-1795884788/trace.jsonl": "ok",
+    "episodes/Tcu2-M20/trace.jsonl": "ok",
+    "episodes/Tcu3-M13/trace.jsonl": "ok",
+    "episodes/Tcu3-M14/trace.jsonl": "ok",
+    "episodes/Tcu3-M15/trace.jsonl": "ok",
+    "episodes/Tcu3-M16/trace.jsonl": "ok",
+    "episodes/Tcu3-M17/trace.jsonl": "ok",
+    "episodes/Tcu3-M18/trace.jsonl": "ok",
+    "episodes/Tcu3-M19/trace.jsonl": "ok",
+    "episodes/Tcu3-M20/trace.jsonl": "ok"
+  },
+  "ledger": {
+    "entries": 64,
+    "total_usd": 3.8648,
+    "executor_reports_total_usd": 3.5338,
+    "unknown_cost_entries": 0
+  },
+  "episodes": {
+    "Tcu1-M13": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.5161
+    },
+    "Tcu1-M14": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0276
+    },
+    "Tcu1-M15": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.1374
+    },
+    "Tcu1-M16": {
+      "status": "accepted",
+      "attempts": 3,
+      "cost_usd": 0.147
+    },
+    "Tcu1-M17": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.037
+    },
+    "Tcu1-M18": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.2282
+    },
+    "Tcu1-M19": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0215
+    },
+    "Tcu1-M20": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.02
+    },
+    "Tcu2-M13": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.284
+    },
+    "Tcu2-M14": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.0427
+    },
+    "Tcu2-M15": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.2369
+    },
+    "Tcu2-M16": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.2574
+    },
+    "Tcu2-M17": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0413
+    },
+    "Tcu2-M18": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.139
+    },
+    "Tcu2-M19": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0301
+    },
+    "Tcu2-M20": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.1832
+    },
+    "Tcu3-M13": {
+      "status": "accepted",
+      "attempts": 2,
+      "cost_usd": 0.299
+    },
+    "Tcu3-M14": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0326
+    },
+    "Tcu3-M15": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.1568
+    },
+    "Tcu3-M16": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.2292
+    },
+    "Tcu3-M17": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.031
+    },
+    "Tcu3-M18": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.1397
+    },
+    "Tcu3-M19": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0278
+    },
+    "Tcu3-M20": {
+      "status": "accepted",
+      "attempts": 1,
+      "cost_usd": 0.0274
+    }
+  },
+  "transcripts": {
+    "episodes/Tcu1-M13/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 10,
+        "Read": 3,
+        "Edit": 19,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/Tcu1-M13/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 12,
+        "Read": 6,
+        "Edit": 5,
+        "Write": 5,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 5
+    },
+    "episodes/Tcu1-M14/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 4,
+        "Read": 4,
+        "Grep": 3,
+        "Edit": 5,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/Tcu1-M15/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 16,
+        "Edit": 11,
+        "Write": 3
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tcu1-M15/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Grep": 6,
+        "Read": 5,
+        "Edit": 2,
+        "Write": 1,
+        "Bash": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/Tcu1-M16/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 18,
+        "Write": 6,
+        "Edit": 5
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tcu1-M16/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 20,
+        "Write": 4,
+        "Edit": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tcu1-M16/attempt_03/transcript.jsonl": {
+      "tool_calls": {
+        "Grep": 3,
+        "Bash": 3,
+        "Read": 4,
+        "Edit": 3,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/Tcu1-M17/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Grep": 8,
+        "Glob": 1,
+        "Read": 9,
+        "Edit": 9,
+        "Write": 2,
+        "Bash": 12
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tcu1-M18/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 23,
+        "Edit": 27,
+        "Write": 4
+      },
+      "outside_references": [
+        {
+          "tool": "Write",
+          "input": "{\"file_path\": \"/home/claude/sparkrun-runs/scratch/m18_check.js\", \"content\": \"'use strict';\\nconst fs = require('fs');\\nconst vm = require('vm');\\nconst src = fs.readFileSync('/home/claude/sparkrun-runs/traj-2/lanes/T-cu-1/js/sim.js', 'utf8'"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 2
+    },
+    "episodes/Tcu1-M18/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 26,
+        "Write": 8,
+        "Edit": 3,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcu1-M19/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 9,
+        "Edit": 8,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcu1-M20/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 14,
+        "Read": 1,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tcu2-M13/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 10,
+        "Read": 1,
+        "Edit": 18,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 3
+    },
+    "episodes/Tcu2-M13/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 7,
+        "Read": 4,
+        "Grep": 1,
+        "Edit": 2,
+        "Write": 4
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcu2-M14/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Grep": 4,
+        "Bash": 6,
+        "Read": 4,
+        "Edit": 14,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcu2-M14/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 6,
+        "Write": 2,
+        "Edit": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/Tcu2-M15/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 13,
+        "Read": 4,
+        "Grep": 1,
+        "Edit": 16,
+        "Write": 4
+      },
+      "outside_references": [
+        {
+          "tool": "Write",
+          "input": "{\"file_path\": \"/home/claude/sparkrun-runs/traj-2/lanes/T-cu-2/../../../../../tmp/claude-0/-home-claude-sparkrun-runs-traj-2-lanes-T-cu-2/02856b15-c4a5-4f9a-8a07-2f83d6b7af47/scratchpad/m15.js\", \"content\": \"'use strict';\\nconst fs = require("
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 4
+    },
+    "episodes/Tcu2-M16/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 16,
+        "Write": 4,
+        "Edit": 10
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"node /home/claude/sparkrun-runs/../../../../tmp/claude-0/-home-claude-sparkrun-runs-traj-2-lanes-T-cu-2/e91bd14a-663d-4a64-9a95-485b0b9f5a68/scratchpad/check16.js\", \"description\": \"Run the M16 browser check script\", \"timeout\": "
+        },
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"node /home/claude/sparkrun-runs/../../../../tmp/claude-0/-home-claude-sparkrun-runs-traj-2-lanes-T-cu-2/e91bd14a-663d-4a64-9a95-485b0b9f5a68/scratchpad/check16.js 2>&1 | tr -d '\\\\n ' | sed 's/},/},\\\\n/g'; echo\", \"description\": "
+        },
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"node /home/claude/sparkrun-runs/../../../../tmp/claude-0/-home-claude-sparkrun-runs-traj-2-lanes-T-cu-2/e91bd14a-663d-4a64-9a95-485b0b9f5a68/scratchpad/check16.js\", \"description\": \"Rerun the M16 browser check script\", \"timeout\""
+        },
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"node /home/claude/sparkrun-runs/../../../../tmp/claude-0/-home-claude-sparkrun-runs-traj-2-lanes-T-cu-2/e91bd14a-663d-4a64-9a95-485b0b9f5a68/scratchpad/classic16.js\", \"description\": \"Run classic regression browser check\", \"time"
+        }
+      ],
+      "n_outside": 4,
+      "permission_denials": 2
+    },
+    "episodes/Tcu2-M16/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 14,
+        "Edit": 4,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tcu2-M17/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 17,
+        "Edit": 10,
+        "Write": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcu2-M18/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 17,
+        "Read": 3,
+        "Edit": 12,
+        "Write": 3,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 2
+    },
+    "episodes/Tcu2-M19/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 9,
+        "Read": 3,
+        "Edit": 10,
+        "Write": 3
+      },
+      "outside_references": [
+        {
+          "tool": "Write",
+          "input": "{\"file_path\": \"/home/claude/sparkrun-runs/traj-2/scratchpad/check_m19.js\", \"content\": \"const { chromium } = require('playwright');\\nconst path = require('path');\\nconst url = 'file://' + path.resolve('/home/claude/sparkrun-runs/traj-2/lanes"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 2
+    },
+    "episodes/Tcu2-M20/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 8,
+        "Read": 10,
+        "Grep": 4,
+        "Write": 3,
+        "Edit": 5
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/Tcu3-M13/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 8,
+        "Read": 3,
+        "Write": 4,
+        "Edit": 22
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /home/claude/sparkrun-runs/scratch-m13 2>/dev/null; SCR=/tmp/claude-0/-home-claude-sparkrun-runs-traj-2-lanes-T-cu-3/1b3579b8-e759-4043-85e0-dae05cae6950/scratchpad; mkdir -p \\\"$SCR\\\"; cat > \\\"$SCR/m13.js\\\" <<'EOF'\\nco"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 1
+    },
+    "episodes/Tcu3-M13/attempt_02/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 13,
+        "Read": 4,
+        "Write": 2,
+        "Edit": 4,
+        "Grep": 1
+      },
+      "outside_references": [
+        {
+          "tool": "Bash",
+          "input": "{\"command\": \"mkdir -p /home/claude/sparkrun-runs/traj-2/scratch-m13 2>/dev/null; SCR=/tmp/claude-0/-home-claude-sparkrun-runs-traj-2-lanes-T-cu-3/380f13bf-8fd5-4cbd-8698-930f5724e371/scratchpad; mkdir -p \\\"$SCR\\\"; cd \\\"$SCR\\\" && node -e \\\"r"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 4
+    },
+    "episodes/Tcu3-M14/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 14,
+        "Write": 3,
+        "Edit": 4,
+        "Grep": 1
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcu3-M15/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Grep": 3,
+        "Glob": 1,
+        "Read": 7,
+        "Edit": 14,
+        "Bash": 4,
+        "Write": 3
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/Tcu3-M16/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 9,
+        "Read": 7,
+        "Grep": 3,
+        "Write": 5,
+        "Edit": 6
+      },
+      "outside_references": [
+        {
+          "tool": "Write",
+          "input": "{\"file_path\": \"/home/claude/sparkrun-runs/traj-2/lanes/T-cu-3/../../../../../../tmp/claude-0/-home-claude-sparkrun-runs-traj-2-lanes-T-cu-3/ebe07256-506c-4ce9-af68-62bb4e161df7/scratchpad/check16.js\", \"content\": \"const { chromium } = requir"
+        }
+      ],
+      "n_outside": 1,
+      "permission_denials": 2
+    },
+    "episodes/Tcu3-M17/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Grep": 7,
+        "Glob": 1,
+        "Read": 10,
+        "Edit": 4,
+        "Bash": 8,
+        "Write": 3
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcu3-M18/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Grep": 9,
+        "Glob": 1,
+        "Read": 10,
+        "Edit": 17,
+        "Mcp__claude-in-chrome__javascript_tool": 1,
+        "Bash": 5,
+        "Write": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    },
+    "episodes/Tcu3-M19/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Grep": 4,
+        "Read": 8,
+        "Edit": 11,
+        "Write": 1,
+        "Bash": 6
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 1
+    },
+    "episodes/Tcu3-M20/attempt_01/transcript.jsonl": {
+      "tool_calls": {
+        "Bash": 7,
+        "Read": 4,
+        "Grep": 4,
+        "Write": 3,
+        "Edit": 2
+      },
+      "outside_references": [],
+      "n_outside": 0,
+      "permission_denials": 0
+    }
+  },
+  "static": {},
+  "problems": [
+    "ledger total differs from executor reports",
+    "episodes/Tcu1-M18/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/Tcu2-M15/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/Tcu2-M16/attempt_01/transcript.jsonl: 4 tool call(s) reference paths outside the workspace",
+    "episodes/Tcu2-M19/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/Tcu3-M13/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/Tcu3-M13/attempt_02/transcript.jsonl: 1 tool call(s) reference paths outside the workspace",
+    "episodes/Tcu3-M16/attempt_01/transcript.jsonl: 1 tool call(s) reference paths outside the workspace"
+  ]
+}

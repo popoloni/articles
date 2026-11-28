@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.18322397,
+  "cost_known": true,
+  "turns": 31,
+  "duration_s": 228,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I made no changes to the deliverables. The existing code already meets every M20 criterion, and my checks found no defects to fix.\n\n**Results (headless Chromium over `file://` with `?test=1`):**\n\n- **AC-20.1 (soak):** 20,000 ticks of random input with invulnerability, power-ups given every 350 ticks, and 53 endless games. No failures of the invariants (Spark and drones on walkable live tiles, `topRow ≤ player.y − 40`, discarded rows `null`, score non-decreasing), and no page errors or console errors. Laser, bomb, and fire effects all fired during the soak.\n- **AC-20.2 (determinism):** Two fresh pages with the same seed and inputs (power-ups, chains, 3D view) produced identical `getState()` and `getCamera()` on every tick. Running twice in the same page differs only in `bestDistance` and `highScore`, which carry over as game-wide values.\n- **AC-20.3 (timing):** `step(3600)` took 17–28 ms, against a 1.5 s limit. The 3D `render()` averaged about 1.7 ms at a 1002×1076 backing store, with about 945k non-background pixels per frame, so it is drawing real output.\n- **AC-20.4 (classic after endless):** Compared with a fresh page, the classic game matched on every tick except `highScore`. Spec 7.11 makes `highScore` the max of stored and current score, so endless scores legitimately raise it.\n- **AC-20.5 (static rules):** No `Math.random`, `eval`, `new Function`, `http(s)://` URLs, `@import` or `url(` in `index.html`, `css/style.css` or `js/*.js`.\n\n**Directed checks:** A natural pickup collection gave `powerup` and set the power. A pickup taken while a power is active gave a big bit (+60 ticks). Overflow at chain 256 destroyed both drones (+200), scored the 256th bit at 40, and announced \"Overflow\".\n\n**Caveats:**\n- If the verifier runs two identical endless games in one page and compares `bestDistance` or `highScore`, those will differ. That follows from the spec.\n- The regression checks were limited to the classic-after-endless comparison and the static rules. I did not rer",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 8,
+    "Read": 10,
+    "Grep": 4,
+    "Write": 3,
+    "Edit": 5
+  }
+}

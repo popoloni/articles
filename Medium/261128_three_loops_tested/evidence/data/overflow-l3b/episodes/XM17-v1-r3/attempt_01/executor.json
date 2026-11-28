@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.02648853,
+  "cost_known": true,
+  "turns": 17,
+  "duration_s": 69,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is in place: the chain and overflow behaviour now meets AC-17.1 to AC-17.5. The one real gap was the `Overflow` announcement, which I fixed.\n\nThe chain, bit bands, chain break, overflow and `bestChain` were already implemented in `js/sim.js`. `overflow()` did not announce anything, so `#announcer` never read `Overflow`.\n\n**Changes**\n- `js/sim.js`: `overflow()` now calls a new `hooks.onOverflow` after it emits the `overflow` event.\n- `js/main.js`: registers `onOverflow` to call `announce('Overflow')`.\n\n**Checks** (Playwright against `index.html?test=1`, scripts in the scratchpad at `/tmp/claude-0/-home-claude-sparkrun-runs-overflow-l3b-lanes-x-v1-M17-r3/fc9aefd6-221b-4f89-89b4-60162ebcd355/scratchpad/m17.js` and `regress.js`):\n- **AC-17.1:** bit values are 10, 20, 30 and 40 at chains 64/65, 128/129 and 192/193.\n- **AC-17.2:** walking from a bit onto an empty tile emits `chainBroken` with `length: 1`.\n- **AC-17.3:** at chain 256 the overflow fires. Eight drones were destroyed for +800, plus the 40-point bit. `overflows` is 1, `chain` is 0, and the event is logged.\n- **AC-17.4:** `bestChain` tracks the longest chain (256 in the overflow run). A new game starts with both at 0.\n- **AC-17.5:** `#announcer` reads `Overflow` after the overflow, and `#hud-chain` follows `chain` (checked at 42).\n- **Regression:** classic start state, ready/playing timing, 3600-tick `step`, and the score display all behave as before. No page errors or console errors. There are no `http(s)://` URLs and no `Math.random`, `eval` or `new Function` in the deliverable files.\n\nI did not run the full M1–M16 criteria suite, only the checks above. The 20,000-tick endless soak is a smoke test: it ended in game over at tick 406, so it does not exercise a long run.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 9,
+    "Read": 3,
+    "Edit": 2,
+    "Write": 2
+  }
+}

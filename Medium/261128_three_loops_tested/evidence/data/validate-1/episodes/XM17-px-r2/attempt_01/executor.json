@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.02071479,
+  "cost_known": true,
+  "turns": 23,
+  "duration_s": 94,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M17 is implemented. The chain rules were already in place from earlier work; the one real gap was the announcer, and I've closed it.\n\n**What changed**\n- `js/sim.js`: the overflow path now calls a new `onAnnounce` hook with `'Overflow'`, right after the `overflow` event is emitted.\n- `js/main.js`: passes `onAnnounce` to the sim, which sets `#announcer` through the existing `announce()`.\n\n**Checked with Playwright on `file://…/index.html?test=1`**\n- Overflow: with chain set to 255 and Spark stepping onto a bit, the `overflow` event fires, `overflows` is 1, `bestChain` is 256, `#announcer` reads `Overflow`, and `#hud-chain` tracks the live chain (it showed 1 after the overflow reset and one more bit).\n- Soak: 6000 ticks of random input in endless mode gave 368 bits, all with the correct band value (10/20/30/40), and 33 `chainBroken` events with positive lengths. No page errors.\n- Classic smoke: 3000 ticks of classic play with no page errors, `endless` is `null`, and the chain HUD stays hidden.\n- Static: all `js/*.js` pass `node --check`. The banned-literal grep (`Math.random`, `eval`, `new Function`, `http(s)://`) matches nothing in the shipped files; the only hits are in SPEC.md itself.\n\n**Not verified**\n- I did not re-run the earlier milestones' full acceptance suites; the checks above cover only the chain/overflow behaviour and a classic regression smoke run.\n- Power-ups (M18) are not implemented, so the magnet and big-bit chain paths are absent; M17 does not need them.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 16,
+    "Edit": 3,
+    "Write": 2,
+    "Grep": 1
+  }
+}

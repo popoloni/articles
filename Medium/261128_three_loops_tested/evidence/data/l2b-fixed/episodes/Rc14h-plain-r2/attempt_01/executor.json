@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.025901410000000003,
+  "cost_known": true,
+  "turns": 17,
+  "duration_s": 71,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "`glitchSpeed` now reports the effective glitch speed, including the ×3 catch-up. That fixes the failing AC-14.2 check: 30 rows north at base speed 6 gives 18.\n\n**The change:** in `js/sim.js` (`endlessPlayingTick`), the catch-up multiplier is applied before `glitchSpeed` is stored. Previously the field held the base speed `v` only. Movement is unchanged.\n\n**Checks I ran in headless Chromium through `?test=1`:**\n- **AC-14.1:** starts at 6 with speed 2. It does not move in `ready` or while `paused`, and moves exactly 2 tiles in 60 playing ticks.\n- **AC-14.2:** base speed is 2.25 after 600 ticks. With Spark 30 rows north at base 6 (after 9600 ticks), `glitchSpeed` is 18.\n- **AC-14.3:** with `invulnerable` and `freezeGlitch` set, contact gives a `death` event with `cause: 'glitch'`, `lives` 0, phase `dying`. It reaches `gameOver` after 90 ticks.\n- **AC-14.4:** tiles more than 2 rows south of the glitch return `null`, and `bottomRow` is `min(0, floor(glitchY + 2))`.\n- **AC-14.5:** `distance` never decreases over 300 ticks, and `bestDistance` updates live.\n- **AC-14.6:** `freezeGlitch` stops movement, `setGlitch` sets `glitchY`, and contact still kills.\n- Classic `reset()` still gives `gameMode: 'classic'`, `endless: null` and 233 bits. No page errors or console errors appeared.\n\nI did not run the full M1–M13 suites. I only exercised the classic reset path and the endless glitch code. The change touches only the endless tick path, so earlier classic behaviour should be unaffected.\n\nThe check scripts are in the scratchpad (`m14.js`, `m14b.js`, `cap.js`). Nothing was added to the workspace.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 10,
+    "Read": 2,
+    "Edit": 1,
+    "Write": 3
+  }
+}
