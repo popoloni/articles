@@ -1,0 +1,23 @@
+GITHUB PUBLICATION
+
+Upload the entire atlas-v13.7.1-announcement folder to your repository.
+Open SWE_Knowledge_Atlas_v13_7_1_Announcement.md to read the rendered article.
+The images folder must stay beside the Markdown file. All five image
+references are relative, so the article can be placed in any repository
+directory while keeping this layout intact.
+
+The article uses standard GitHub Markdown, a Markdown table, image alt
+text, captions and clickable book covers. The source, Atlas and Amazon
+links are preserved from the approved article. No external image host
+or ChatGPT-specific markup is required.
+
+To make the article appear automatically when the folder is opened on
+GitHub, you can rename the Markdown file to README.md.
+
+The Atlas URL selects the topic; follow the article's instructions to
+enable the two-hop view and the intended relationship filters.
+
+Screenshot provenance: unchanged v13.7.1 release captured locally, with
+its canonical graph and book registry verified byte-for-byte identical
+to the live site. The three screenshots and two official covers are
+copied unchanged from the approved article package.
