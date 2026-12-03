@@ -1,0 +1,11 @@
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{15.7cm}{Y r r r r}
+\rowcolor{ink}\thd{Condition (Haiku only)}&\thd{Runs}&\thd{Clean, strict}&\thd{Clean, adjusted}&\thd{Cost, USD}\\
+A: one unguided call&10&6&10&0.27\\
+\rowcolor{pale}B: the three loops&10&6&10&0.96\\
+P: B, poisoned memory, spec check on&5&1&5&0.52\\
+\rowcolor{pale}P0: B, poisoned memory, check off&5&2&5&0.41\\
+F: B, ambiguous feedback in M5&5&1&4&0.51\\
+\bottomrule
+\multicolumn{5}{L{15.1cm}}{\footnotesize Clean: no oracle case missed (300 cases; 296 in the adjusted column). Cost: total of all runs of the condition.}\\
+\end{tabularx}}

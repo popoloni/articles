@@ -1,0 +1,27 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,adjustbox}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds,shapes.geometric,matrix}
+\definecolor{ink}{HTML}{173047}
+\definecolor{muted}{HTML}{526778}
+\definecolor{teal}{HTML}{087F87}
+\definecolor{blue}{HTML}{2268A1}
+\definecolor{green}{HTML}{267C54}
+\definecolor{gold}{HTML}{B66A19}
+\definecolor{red}{HTML}{B2473A}
+\definecolor{linegray}{HTML}{B6C5CE}
+\definecolor{pale}{HTML}{F1F6F8}
+\definecolor{sky}{HTML}{EAF3FB}
+\definecolor{mint}{HTML}{E9F5ED}
+\definecolor{sand}{HTML}{FFF2DF}
+\definecolor{rose}{HTML}{FBEDE8}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\thd}[1]{\textcolor{white}{\bfseries #1}}
+\tikzset{every picture/.style={font=\sffamily\small,text=ink,line cap=round,line join=round}, card/.style={draw=linegray,line width=.9pt,rounded corners=5pt,fill=pale,align=center,inner sep=6pt,minimum height=10mm}, flow/.style={-{Latex[length=2.4mm,width=2.0mm]},line width=1.0pt,draw=muted}, ok/.style={flow,draw=green}, fail/.style={flow,draw=red}, learn/.style={flow,draw=gold}, exec/.style={flow,draw=blue}, smalllabel/.style={font=\sffamily\footnotesize,fill=white,rounded corners=1pt,inner sep=1.5pt,text=muted}, head/.style={font=\sffamily\bfseries\large,text=ink,anchor=west}}

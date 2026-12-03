@@ -1,0 +1,76 @@
+RISK-ADJUSTED AGENTIC AUTONOMY — VALIDATION REVISION AND SECTION 10 (2 December 2026)
+
+Content corrections on top of the final figure layout revision. Layout, routing and spacing unchanged.
+
+Changes
+- Section 1: prior-experiment figures aligned with the corrected "The Three Loops, Tested": 174 Haiku-built milestone episodes, 141 first-try passes (81%), 169 after the progress loop (97%). Previously 180 / 147 (82%) / 175, which counted the classic game built by Claude Opus. The testbed description now says what Haiku built (3D view and endless mode) and that the starting classic game was built by Opus.
+- Section 1: poisoned-memory sentence aligned with the source ("in 3 of 3 episodes" the agent noticed the contradiction), replacing "some agents" / "sometimes".
+- Opening paragraph: "v2 experiments" -> "v2 design" (the experiments tested v1 and produced v2).
+- Reference [1]: added the link to the published article "The Three Loops, Tested".
+- Equation 6: label "economic break-even:" -> "net benefit when:" (the condition is > 0, not = 0).
+- Table 5: W197 added to Evidence (generated tests that preserve faults); F033 moved from Learning to Economics (harness cost study, not a memory study).
+- Figure 3: "Publish immediately" -> "Direct release", matching Table 3 and the text.
+- Figure 5: "or reject / retain evidence" -> "or reject; retain evidence".
+- source/validate.py: percentage assertion updated to 141/174 and 169/174; counts updated to 19 assets and six tables; new assertions for the Section 10 figures.
+- New Section 10, "A first small test", with Table 6 (assets_tex/tab06_pilot.tex) and reference [11]: 35 Haiku-only runs against a pre-registered 300-case oracle (companion folder example_raaa_campaign in popoloni/loopeng4aiagents). The former Section 10 is now Section 11. Figure 6's caption and the introduction now point to Section 10. README, SOURCE_NOTES and PUBLICATION no longer say that no new empirical run exists.
+- Section 10 numbers checked against the experiment's own analysis output (observed/campaign-1/analysis.txt and adjudicated.txt): 6/10 and 6/10 strict clean runs for A and B, Fisher p = 1.0; 1/5, 2/5, 1/5 for P, P0, F; adjusted 10, 10, 5, 5, 4; cost totals 0.27, 0.96, 0.52, 0.41, 0.51 USD (2.66 in all); 18 runs with the same four disputed misses (18 vs 17 readings of AC-5.5); all 25 loop runs first-try with no escalation.
+
+GEOMETRY CHECK (python3 source/design_figures.py --check)
+PASS fig01_decision: 7 boxes, 6 label regions, 7 connectors, 9 segments; no unintended overlaps or crossings.
+PASS fig02_risk_anatomy: 9 boxes, 1 label regions, 11 connectors, 11 segments; no unintended overlaps or crossings.
+PASS fig03_frontier: 3 boxes, 4 label regions, 3 connectors, 7 segments; no unintended overlaps or crossings.
+PASS fig04_loops: 8 boxes, 5 label regions, 11 connectors, 17 segments; no unintended overlaps or crossings.
+PASS fig05_learning: 8 boxes, 7 label regions, 9 connectors, 12 segments; no unintended overlaps or crossings.
+PASS fig06_experiment: 7 boxes, 1 label regions, 8 connectors, 8 segments; no unintended overlaps or crossings.
+
+RENDERED TEXT CHECK (python3 source/check_rendered_figures.py, PyMuPDF 2.2)
+PASS fig01_decision: 7 rendered boxes, 43 text spans; minimum text-to-border margin 4.83 pt.
+PASS fig02_risk_anatomy: 9 rendered boxes, 52 text spans; minimum text-to-border margin 7.45 pt.
+PASS fig03_frontier: 3 rendered boxes, 14 text spans; minimum text-to-border margin 6.07 pt.
+PASS fig04_loops: 8 rendered boxes, 57 text spans; minimum text-to-border margin 5.25 pt.
+PASS fig05_learning: 8 rendered boxes, 38 text spans; minimum text-to-border margin 3.81 pt.
+PASS fig06_experiment: 7 rendered boxes, 80 text spans; minimum text-to-border margin 5.25 pt.
+(Span counts differ from the previous report because this PyMuPDF version splits spans more finely; the margins are identical.)
+
+BUILD AND ARTICLE VALIDATION (./build.sh; python3 source/validate.py)
+Compiled article.pdf (17 pages after the second update); exported article.md with 18 JPG assets.
+formulas/eq01_decision.jpg (1230 x 99)
+formulas/eq02_feasible.jpg (1475 x 251)
+formulas/eq03_cohort.jpg (1331 x 176)
+formulas/eq04_information.jpg (1256 x 156)
+formulas/eq05_example.jpg (920 x 223)
+formulas/eq06_learning.jpg (1112 x 237)
+formulas/eq07_zero.jpg (1415 x 109)
+figures/fig01_decision.jpg (1845 x 899)
+figures/fig02_risk_anatomy.jpg (1846 x 1065)
+figures/fig03_frontier.jpg (1846 x 1064)
+figures/fig04_loops.jpg (1833 x 1287)
+figures/fig05_learning.jpg (1847 x 1105)
+figures/fig06_experiment.jpg (1847 x 1459)
+tables/tab01_distinctions.jpg (1910 x 665)
+tables/tab02_routes.jpg (1910 x 430)
+tables/tab03_measures.jpg (1910 x 710)
+tables/tab04_faults.jpg (1910 x 762)
+tables/tab05_atlas.jpg (1910 x 762)
+tables/tab06_pilot.jpg (1910 x 503)
+PASS: 16 PDF pages; 19 unique Markdown JPEG links; 19 corresponding TeX fragments.
+PASS: six figures, seven equations and six tables present in the PDF and Markdown.
+PASS: JPEG decoding, native Markdown table exclusion and placeholder checks.
+PASS: worked-example expected values, reuse break-even and zero-event arithmetic.
+PASS: Section 10 bounds (26%, 14%, 1.0% over 300 cases) and the 3.6x cost ratio recompute.
+PASS: reported first-try and progress-loop percentages round to 81% and 97% (174 Haiku-built episodes).
+
+PASS: No overfull/underfull boxes or LaTeX warnings in the article and figure compilation logs.
+PASS: article.md differs from the original package only in the paragraphs listed above plus Section 10 and reference [11].
+Visual QA: the five changed or new assets (fig03, fig05, eq06, tab05, tab06) viewed individually; the full 16-page PDF rendered and inspected; Section 10 adds about one page after page 12.
+
+CONTENT VALIDATION
+- Prior-experiment claims checked against "The Three Loops, Tested" (articles repo, Medium/261128_three_loops_tested/article.md, corrected version): 165 hidden tests; AC-14.2 feedback fix 8/8 vs 10/16; poisoned memory adopted by the v1 gate and caught by the agent in 3 of 3 episodes; v2 3 of 3 runs to M20 with 0 escalations vs 9 of 13 (p = 0.39, not significant); costs roughly break-even.
+- Atlas identifiers checked against popoloni/popoloni.github.io at commit 9e0af67 (v13.7.1): PAT:014, 015, 017, 027, 033, 034, 044, 052, 059, 060, 082, 083, 084; O010, F033, W197, W252; PACKT:C03, ESA:C12; NDSE2 chapter 8 (section 8.8) and chapter 12 (sections 12.3, 12.9); Packt and ESA chapter mappings; anchors used in the links. The blob SHAs listed in SOURCE_NOTES.md match that commit.
+- Arithmetic: route values 935 / 927 / 889; reuse net benefit 5 per use, positive from the 13th use; zero-event bound 63.2% for n = 3 and n = 2,995 for a 0.1% bound.
+The checks validate build integrity, internal consistency and source traceability, not the empirical validity of the research proposal.
+
+SECOND UPDATE (2 December 2026, evening)
+- Section 10 retitled "Two small tests". New material: the M13/M14 retest (15 Haiku runs, conditions F0/F1/F2, 94-case oracle validated on the known-good game and 7 mutants, stopped at 5 runs per condition by a disclosed amendment, 2 incomplete runs excluded). Reference [12] added (companion folder example_raaa_m14). The paragraph of limits now covers both tests. Introduction and Figure 6 caption say "two".
+- Numbers checked against observed/retest-1/analysis.txt and results.json: 15/15 clean (129/129 criteria, 94/94 oracle), M14 first-try 4/2/4, mean M14 attempts 1.4/1.8/1.2, cost 1.67/2.16/1.74 USD (5.6 in all), 14 of 15 first M13 attempts failed AC-13.4/5/6 with "S.debug.clearDrones is not a function"; bounds 18% (n = 15) and 45% (n = 5).
+- source/validate.py asserts the two new bounds and the cost total.
