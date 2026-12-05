@@ -1,0 +1,259 @@
+\section{The AI-native framework: Continuous Product Evolution}
+
+Continuous Product Evolution is an AI-native product development lifecycle (PDLC) for both creating a product and changing an existing one. It joins discovery, delivery, operation and retirement through explicit decisions about outcomes, obligations, evidence and authority.
+
+\textbf{The thesis of this article is that AI-native product development should organize work around authorized product transitions.} Each transition connects an intended outcome, the obligations that must remain satisfied, the authority to act and evidence about what actually happened. Large language models (LLMs) can help throughout this process. Their ability to propose or execute a change does not establish that the change is valuable, permissible or complete.
+
+\articlefigure{fig00_framework_overview}{One AI-native framework, with greenfield and brownfield entry paths. Applicable duties and security boundaries constrain the work from its first consequential action; operating evidence can reopen earlier decisions.}
+
+I call the proposed operating model \emph{Continuous Product Evolution}. It is a design proposal informed by research, practitioner experience and the Knowledge Atlas, a research and practice graph I maintain. It should be tested in real organizations; the sources do not establish that this complete model has already been validated.
+
+The framework starts with a reason to act: a customer opportunity, a binding obligation or a continuity need. The greenfield path defines the first useful service and its commitments. The brownfield path recovers the operating reality and the commitments that already exist. Both paths use the same discipline of scoped execution, independent verification, authorized release and observation in use. The arrows describe recurring decisions; research, design and implementation can proceed in parallel within their permitted scope.
+
+AI participates throughout this lifecycle. It can organize customer evidence, expose unanswered questions, compare design alternatives, propose acceptance examples, implement bounded changes and assemble operating evidence. The organization gives each activity a purpose, access boundaries and a way to judge its result. A product does not have to contain an AI feature to be developed this way.
+
+Execution, Progress and Learning provide the feedback loops, explained later in the article. Execution checks the current action. Progress asks whether useful outcomes and obligations are being achieved. Learning changes how future work is performed. Security and regulatory requirements apply throughout these loops, according to the actual activity and exposure.
+
+\section{Two contracts for every product change}
+
+Continuous Product Evolution accepts three kinds of trigger. A customer opportunity asks whether an improvement is worth pursuing. A binding obligation asks how a required outcome will be achieved. Continuity work asks how the service can remain operable and supportable as technology and conditions change. One initiative may contain all three.
+
+They require different investment questions. An optional feature can be stopped when the evidence is weak. Mandatory remediation still needs design alternatives, cost control and customer research, but disappointing feature economics cannot silently cancel the duty. An authorized exit or reduction in product scope may sometimes be an admissible response; its legal, contractual and operational consequences still have to be handled.
+
+The first contract defines the intended change. It names the people affected, the problem or obligation, the proposed outcome, the evidence needed to judge it and the person accountable for the decision. For discovery work, it can authorize an experiment rather than promise a predetermined solution. The expected benefit may be tested through interviews, observation, adoption measures or operating evidence.
+
+The second contract defines what must continue to hold. This \emph{preservation contract} can include access boundaries, historical records, availability, interface compatibility and customer commitments. It does not declare all existing behavior correct. A defect may need correction, a commitment may expire, and an old capability may legitimately end. The contract records what to preserve, what to change, what to retire and what remains uncertain.
+
+For a greenfield product, this record begins with inherited duties: permitted data use, organizational access rules, shared infrastructure and supplier conditions. It also names the commitments the first useful service will create. There is no need to invent an old implementation to preserve. The transition plan instead governs the movement from a bounded investigation to a prototype, a first release and continuing operation.
+
+A transition plan connects the two contracts. The plan describes the permitted intermediate states, who can authorize movement between them, the evidence required and the recovery arrangements. These are working records that can live in the team's existing product brief and delivery tools. This is especially important when old and new components coexist.
+
+\articlefigure{fig01_authorized_change}{Different triggers lead to an authorized change. The change contract, preservation contract and transition plan jointly define the work.}
+
+These records should be small enough to use. A bounded interface change does not need a book-length specification. It does need a clear account of the relevant promises and decisions. Uncertainty belongs in the record, with an owner and a way to resolve it.
+
+\section{What the starting references actually tell us}
+
+Louis Claxton's \emph{The AI-native SDLC playbook}, published by Anthropic, describes planning, design, building, testing, deployment and maintenance as connected, nonlinear activities. It emphasizes reusable artifacts, evaluation, production feedback and human accountability. It also discusses enterprise controls and integration with legacy tools and records. That is a useful foundation. The extension proposed here brings product investment, mandatory remediation, migration, adoption and retirement into the same decision system.~\cite{anthropic}
+
+A second debate concerns \emph{skills}: reusable packages of instructions, reference material and sometimes executable tools. Nick Babich's provocatively titled \emph{Anthropic Just Killed AI Agents} argues for reusable skills instead of repeatedly constructing specialized agents. The article also preserves a role for subagents when work benefits from delegation, isolation or parallel execution. A skill describes a reusable way of working; an agent carries out work using available capabilities. Neither concept removes the need to establish authority or judge the outcome.~\cite{babich}
+
+The paper \emph{Do LLM-Generated Skills Make Better AI Data Scientists?}, by Wei-Jung Huang, provides a useful counterweight to enthusiasm. Across 56 tasks and nine model configurations, its full generated skills achieved a 67.5\% pass rate against 68.3\% without skills, with no reliable improvement. The experiment used four unedited generated skills as flat prompt prefixes for single-shot tasks. It did not test every kind of expert-written, selectively loaded or tool-using skill. Its practical lesson is to measure benefit in the intended setting before adopting a skill by default.~\cite{huang}
+
+The practitioner essay \emph{Unskilled Skills}, published under the byline ``the watcher,'' makes a related argument about external controls and evaluation. It distinguishes instructions from tools and executable procedures, and asks teams to measure correctness, consistency, safety, latency and cost. A script can make a particular operation repeatable; the surrounding system still needs valid inputs, appropriate invocation and controlled effects.~\cite{unskilled}
+
+Together, these sources suggest a useful design principle: evaluate the complete setup used for the task. The relevant unit includes the model, instructions, skills, context, tools, permissions and verification process. Changing one of these may change the result. A catalogue of impressive capabilities is only a starting point for an operating model.
+
+\section{Greenfield development begins with permitted discovery}
+
+\emph{Greenfield} means creating a product without a previous implementation of that product to migrate. The surrounding organization still has obligations, shared platforms, suppliers and people whose data or interests may be affected. A new customer portal may use an existing identity service and read an established records system. Its interface is new; those dependencies already have owners and commitments. Many products therefore combine greenfield creation with brownfield integration.
+
+\subsection{Start with a question and a bounded experiment}
+
+Discovery first asks whether there is a worthwhile problem to solve. Identify the affected people, their current alternatives, evidence of unmet need and what would justify the investment. Compare a new product with improving an existing service or changing the surrounding process. Include likely operating cost and the effort required to meet applicable obligations. An agent can help assemble and challenge these hypotheses; customer evidence and accountable product decisions determine which deserve further work.
+
+Consider a team proposing a new self-service eligibility portal. Its first prototype asks whether customers can understand the information they need to provide and the explanation they receive. A short change contract can authorize a mock-up using invented examples in an approved environment, with a limited audience, an owner, a budget and a review condition. An agent can generate alternative journeys and help organize feedback. The team records what it actually learned from people, separately from model-generated suggestions.
+
+Before the experiment uses data, calls a connected tool or creates an external effect, the relevant scope must be permitted. The initial record identifies the intended users, activity, data, environment and suppliers, and which obligations already apply. Existing approvals and standing policies can cover these activities when their purpose, data, audience, tools and effects remain within the authorized scope. Bringing in customer records, connecting a write-capable tool or inviting external users requires reassessment when it extends that scope or changes the applicable requirements. Calling the work a prototype does not establish permission.
+
+This is progressive commitment: increase the permitted scope as evidence and readiness improve. It does not postpone a duty that already applies to the present experiment. A team need not settle every production architecture question before testing a sketch; it does need to respect the conditions governing that test.
+
+\subsection{Define first commitments and independent expectations}
+
+The team turns the intended use into observable requirements. For the portal, these may include which users can see a record, how an incomplete request is handled, what an explanation must communicate, how repeated submissions behave and when records should be retained or removed. User value, privacy, security, accessibility and operating expectations belong in the same design discussion. Their applicability and priority need named owners.
+
+A new implementation has no production history from which to infer expected behavior. Acceptance examples therefore need an independent basis: approved business rules, customer research, applicable obligations, interface agreements and explicit decisions about unresolved cases. An agent can draft these examples, but agreement between its implementation and its own generated tests does not establish that the intended product is correct. The proposed framework protects critical expectations from silent changes by the agent producing the implementation.
+
+The Atlas connects the chapters on moving from a need to a verifiable outcome, specifying acceptance and exploring alternatives to practices for clarification, specification and parallel exploration. These are useful design prompts for a greenfield route. They organize what to investigate and decide; they are authored guidance rather than experimental proof of the complete lifecycle.~\cite{atlas}
+
+\subsection{Build a prototype with an explicit destination}
+
+A bounded prototype can compare approaches before the team commits to a production design. The experiment records its question, permitted effects, evaluation method and stopping condition. Product threats and development-system threats are considered before granting the access each experiment needs. This includes the data placed in prompts, the model and tool destinations, the credentials available to agents and the external services they may call.
+
+At the review point, the team can discard the prototype, revise the experiment or select a candidate for further engineering. Selection begins a readiness assessment. It does not silently convert temporary credentials, weak isolation, mocked integrations or unsupported dependencies into production arrangements. The Atlas's \emph{Exploratory Vibe Coding} practice is especially useful here: it separates exploratory value from a decision to adopt the result.~\cite{atlas}
+
+\articlefigure{fig05_greenfield_path}{Greenfield work increases its permitted scope through explicit decisions. A useful prototype may be revised, retired or prepared for a first release. Records, dependencies and user reliance can create preservation duties before production launch.}
+
+\subsection{Make the first release an operating commitment}
+
+The first release needs a receiving service owner and a clear account of support, access administration, monitoring, incident response, recovery and continuing evidence. Acceptance checks the exact candidate and configuration against the approved expectations. Security verification includes prohibited actions and failure cases, with evidence of which controls actually enforced the boundary. The release decision covers the real audience, data and effects of the deployment.
+
+Recovery deserves special attention. A first product version may have no earlier version to restore. The plan may need a safe way to withdraw the service, preserve or restore new records, communicate with users and compensate for completed actions. For our portal, disabling new submissions would not resolve a request already accepted into a downstream process. That intermediate state needs an owner and a recovery procedure.
+
+NIST's Secure Software Development Framework provides compatible practices: define requirements for the software and its development environment, establish security-check criteria, protect development environments and examine design risks. These recommendations can inform the engineering plan; the organization's applicable authorities determine which controls are mandatory.~\cite{ssdf}
+
+\subsection{Recognize when the product has acquired a history}
+
+A new product begins accumulating commitments when it retains meaningful records, serves people or creates dependencies. This may happen during a pilot. Further changes must then consider those records and relationships, even if the team still calls the initiative greenfield. The classification describes the starting point of a particular change, not a permanent exemption from preservation work.
+
+The Atlas makes this progression tangible through its greenfield learning route: first persist a reservation, then extend the rules without losing stored work, then add cancellation without erasing the past. The route connects initial creation to compatible evolution. In this proposal, the equivalent product decision is to establish an operating baseline as soon as meaningful state or reliance appears.~\cite{atlas}
+
+The prototype itself also needs closure. If it is abandoned, the team removes temporary access and unused integrations, closes infrastructure and resolves retention or deletion of its data and evidence. If it remains an experiment, its audience and limits remain explicit. If it becomes a service, its operating responsibilities must be accepted. A working demonstration can lead to any of these outcomes.
+
+\section{Brownfield development begins with an operating baseline}
+
+A team wants to make an established service easier to use. Customers wait too long for an eligibility decision, support staff repeatedly explain the same exceptions, and an older processing component is becoming expensive to maintain. A coding agent can propose a new interface and a replacement service in an afternoon.
+
+The product, however, already contains years of decisions. Some customers have older agreements. Other systems depend on the existing interface. Requests are retried. Records must remain understandable. Security controls protect information that the development agent may never be allowed to see. A policy change may also have a deadline that cannot be negotiated through the feature backlog.
+
+This is the setting in which an AI-native product development lifecycle, or PDLC, must work. It includes understanding customer needs, choosing investments, designing experiences, delivering changes, operating the service and eventually retiring what is no longer needed. The software development lifecycle (SDLC) sits within this wider product lifecycle, whose success also depends on adoption, operating cost, customer trust and continuing commitments.
+
+For the eligibility service, the change contract might seek clearer decisions and shorter customer waiting time. The preservation contract might require consistent handling of retries, restricted access to personal data and an explainable history of earlier decisions. The transition plan would specify how existing consumers move to the new interface and when the old path can close.
+
+\emph{Brownfield} means changing a system that already exists. Its important properties extend beyond the source repository. Deployed configurations, scheduled jobs, downstream consumers, historical data, support procedures and manual workarounds can all affect a change.
+
+An agent can help assemble this baseline by tracing a behavior through code, tests, configuration and available operational records. Each important claim should identify its source. A statement supported by execution evidence is different from an architectural inference or an outdated comment. An unknown consumer must remain an uncertainty, rather than disappear inside a confident summary.
+
+The Knowledge Atlas's \emph{Legacy Code Navigation} and \emph{Regression Safety Net} practices make a crucial distinction: observed implementation behavior is not automatically an authorized requirement. The framework should preserve justified obligations while exposing conflicts between implementation, documentation and owner intent.~\cite{atlas}
+
+Research on generated regression tests explains why this matters. \emph{On the Risks of using LLM-Generated Tests for Regression Testing} studies tests produced around injected faults in existing projects. Some generated assertions accept the faulty behavior and reject its correction. The study's model and mutation-based design limit generalization, but the failure mechanism is directly relevant: a test derived from the current output can turn a defect into an apparent requirement.~\cite{regression}
+
+The team therefore classifies behavior before deciding what to preserve. Continuing obligations receive checks. Authorized changes receive new expectations. Historical behavior is examined for current relevance. Uncertain requirements go to a named owner. Known failures remain visible even when the present change does not authorize their repair.
+
+The transition itself also needs verification. A database migration can be correct at both endpoints yet fail while old readers and new writers coexist. An application rollback may not undo an external transaction or reconstruct deleted history. Plans must distinguish reversal, restoration, compensation and forward repair.
+
+Danilo Sato's \emph{Parallel Change} describes a useful sequence for interface evolution: expand the interface, migrate consumers, then remove the obsolete path. Removal matters because maintaining two versions indefinitely creates additional work and risk.~\cite{parallel}
+
+Industrial experience reinforces the importance of the surrounding system. Bloomberg's report on enterprise code migration describes bounded model transformations inside deterministic pipelines, supported by production telemetry. Owning teams still had to review, test and deploy the results. It is an experience report rather than a controlled comparison, but it shows why generated changes and completed migrations are different measures.~\cite{bloomberg}
+
+\section{Mandatory decisions without a universal queue of meetings}
+
+A product lifecycle needs decisions before consequential actions. It also needs investigations that run in parallel and findings that change earlier assumptions. Security analysis may alter a design while customer research continues. A limited release may reveal that the original product hypothesis was wrong.
+
+The framework makes evidence and authority mandatory at the relevant boundaries. The same meeting is not required for every change. A well-understood, repeatable change can proceed under established policy when its conditions are met. A routine change covered by an approved procedure can run its prescribed checks automatically; moving customer data to a new service may require a fresh decision about purpose, access and supplier terms. A new data destination, material migration or irreversible action may require an explicit owner decision.
+
+The following tables describe recurring decision points, not departments through which every request must travel. Existing approved platform controls can satisfy recurring conditions. A new observation can reopen an affected decision at any time.
+
+\articletable{table01_prepare}{Before consequential action: establish the purpose, baseline, requirements and permitted execution.}
+
+\articletable{table02_operate}{Acceptance continues through release, actual operation and retirement. Passing one decision point does not satisfy the others.}
+
+The same decisions apply to a first product and an established service. At G1, greenfield work establishes an environment and obligations baseline, even when no product is deployed. At G4, it evaluates first-use behavior against approved expectations and records the remaining limitations. At G7, it closes experiments and temporary arrangements as well as obsolete product versions. G3 authorizes each relevant execution scope, including discovery work that needs controlled access; it does not wait until all design work is finished.
+
+\articletable{table03_two_paths}{The decision system is shared. Greenfield and brownfield work differ in the evidence available at the start and the commitments that must be established or preserved.}
+
+At each decision, a missing answer remains visible. ``Not applicable'' needs a rationale and an appropriate owner. A model's confidence cannot fill an absent approval. If there is no admissible way forward, the response is a concrete escalation: which condition is unmet, who can decide, what options remain and what happens to the deadline or service.
+
+Emergency work needs a predefined route as well: limited authority, protective measures, a record of the intervention and the required subsequent review. Urgency changes the route and sequencing. The relevant obligations and decision rights remain explicit.
+
+\articlefigure{fig02_controlled_evolution}{A consequential change can proceed when its conditions are met. Missing evidence or authority pauses the affected action; changed facts reopen relevant decisions.}
+
+\section{Regulation becomes part of the product brief}
+
+Regulatory work begins by identifying which requirements apply to which entity, service, activity and processing operation. A list of laws attached to a release does not provide that mapping.
+
+The proposed lifecycle keeps an obligations register. Each entry identifies the authoritative source, applicable version and date, approved interpretation, accountable owner, affected assets, required evidence and reassessment conditions. Agents can find candidate sources, compare revisions and draft mappings. The relevant functions establish applicability and approve the interpretation.
+
+EU financial infrastructure provides concrete examples. DORA, the Digital Operational Resilience Act, requires information and communication technology (ICT) risk governance, documented dependencies and resilience testing. Article 8 requires entities other than microenterprises to assess risk upon major changes and includes specific duties for defined legacy ICT systems. Article 25(2) requires CSDs and CCPs to perform vulnerability assessments before the deployments or redeployments within its scope. Here, CSD means central securities depository and CCP means central counterparty. DORA's legal definition of a legacy ICT system is narrower than all brownfield software.~\cite{dora}
+
+The detailed ICT rules in Delegated Regulation 2024/1774 cover project management, development, maintenance and change control. Article 17 requires independence between the functions approving changes and those requesting or implementing them, transition planning, fallback responsibilities and safeguards for emergency changes. Its paragraph 2 also requires stringent testing under simulated stressed conditions after significant changes to CSD and CCP systems. A pre-release rehearsal does not replace that post-change duty.~\cite{rts}
+
+These requirements also reach first implementations. Within the applicable financial-sector regime, Article 16 of Delegated Regulation 2024/1774 addresses approval of development requirements, particularly security requirements, and proportionate testing and approval before ICT systems are used. A product does not need a legacy predecessor for those requirements to matter.~\cite{rts}
+
+Supplier decisions can arise during discovery. DORA Article 28(4) requires assessments before entering an ICT-services contractual arrangement, including relevant risks and provider suitability. The framework therefore checks a new tool or service before entering the relevant contractual commitment, rather than assuming that a future launch review will cover it.~\cite{dora}
+
+Where personal data are processed, the General Data Protection Regulation (GDPR) requires data protection by design and appropriate security. A prior data protection impact assessment is required when the envisaged processing is likely to create high risk to people. Development prompts, test data and telemetry belong in the processing assessment when they contain personal data.~\cite{gdpr}
+
+The AI Act adds another applicability question: what AI system is being used, for what intended purpose, and in which organizational role? The development assistant and any AI embedded in the resulting product require separate assessment. Financial-sector use alone does not determine high-risk status.~\cite{aiact}
+
+These examples show how mandatory work enters the lifecycle; a complete obligations register also needs the product's relevant contractual, sector and internal-policy requirements. Binding duties, adopted standards and optional guidance must remain distinguishable. An internal risk decision cannot itself waive a legal duty.
+
+\section{Secure the product and the system that changes it}
+
+There are two connected security subjects. The first is the product: its information, users, permissions, availability, audit trail and recovery behavior. The second is the AI development system: the models, context, tools, credentials and execution environments allowed to produce changes.
+
+An apparently secure feature can be developed through an unsafe process. Repository instructions may be malicious. A tool response may try to redirect the agent. A dependency or skill may request unnecessary access. A privileged agent may be able to modify the pipeline that is supposed to verify its output.
+
+Jim Gumbley and Lilly Ryan's \emph{Coding Assistants Threaten the Software Supply Chain} examines this enlarged attack surface. Its enduring contribution is to include developer privileges, tool integrations and poisoned context in the security assessment. Specific protocol details change over time, so the article is used here for its threat analysis rather than as a current feature inventory.~\cite{supply}
+
+\articlefigure{fig03_two_threat_models}{The product and the AI development system have related but distinct threats. Protected identities and decision rights separate production, verification and release.}
+
+The proposed control arrangement gives the producing agent only the capabilities needed for the task. Data destinations and suppliers are approved for the intended use. Acceptance requirements and critical verification components are protected from silent producer edits. Production promotion uses separately governed authority. Restrictions are enforced through identity, filesystem, network and execution controls.
+
+A prompt saying ``do not disclose customer data'' is useful guidance, but it does not demonstrate that disclosure is prevented. Test the boundary with an attempted prohibited action in a controlled environment. An agent choosing not to try and a runtime denying the attempt are different observations. Evidence that the relevant control caused the denial demonstrates enforcement for that tested action and configuration.
+
+Verification also needs independent expectations. Another model session can help review a change, but shared assumptions or editable expected results can defeat that separation. Research on vulnerability-patching benchmarks distinguishes exploit suppression, regressions and developer-intent checks, and examines how evaluation conditions affect reported success. Stopping one exploit therefore answers only part of the acceptance question.~\cite{patching}
+
+Existing secure-development guidance remains useful. The US National Institute of Standards and Technology (NIST) provides a Secure Software Development Framework whose practices can be integrated into a lifecycle. The organization should record when guidance becomes an obligation through policy, contract or another applicable authority.~\cite{ssdf}
+
+For greenfield work, establish these boundaries before the first privileged agent run. An empty repository still uses identities, package sources, build services and model providers. A team should know which of those the agent can reach and change. Data described as synthetic must also be assessed for its actual origin and disclosure risk; a label does not establish that it is suitable for the intended destination. As scope grows from a mock-up to a connected pilot, reassess the changed permissions, threats and evidence.
+
+\section{Give the knowledge graph an operational job}
+
+The Knowledge Atlas connects research, practitioner sources, practices and chapter topics. It helps people navigate relevant arguments and limitations. A company also needs traceable relationships among its own products, assets, controls, evidence and decisions. Existing product records, service catalogues and test stores can supply those links. This operational map serves a different purpose from a research graph.
+
+The operational graph links an obligation to the assets and controls that satisfy it, then links the controls to checks, evidence and authorized decisions. It preserves the difference between an observed fact, a requirement, a hypothesis and an approval. A generated relationship begins as a candidate assertion. Evidence supports factual claims; authorized owners establish interpretations and decisions within their remit.
+
+This structure makes reassessment practical. If a data-access component changes, the graph can identify affected permissions, audit events, consumers and recovery checks. If a model or tool configuration changes, it can identify the evaluations and data-use decisions that relied on the earlier configuration. The team renews affected evidence and records why other evidence remains applicable.
+
+An evidence record identifies the candidate, relevant requirements, acceptance criteria, configuration, environment, test execution and what was not checked. An approval identifies the authorized actor or policy service and the operation it permits. A matching file hash establishes an integrity relationship; it does not prove that a test ran truthfully or that an approver had authority.
+
+The knowledge agent becomes an investigator and evidence assembler. It can ask which obligations lack current evidence, which consumers prevent retirement, which approvals depend on changed controls and which assumptions still have no owner. Those questions are more useful than generating another confident summary of the project.
+
+Greenfield records need one additional distinction: a planned control is not an implemented control. The graph can link a proposed data store to a retention requirement, while leaving its implementation and verification explicitly pending. As the product is built and used, observed assets, test results and operating responsibilities replace assumptions with supported claims. The same records then become the baseline for later brownfield changes.
+
+\articlefigure{fig04_evidence_graph}{The operational graph connects requirements to current evidence and decisions. A changed dependency can invalidate a result without changing the product's stated intention.}
+
+\section{Three loops keep the lifecycle moving}
+
+Three different kinds of feedback are needed throughout discovery, delivery and operation. They are loops because each action produces observations that can change the next action.
+
+The \textbf{Execution loop} asks whether the current task can be performed and verified within its authorized scope. It handles the bounded action, the observed result and containment when something fails.
+
+The \textbf{Progress loop} asks whether the product is achieving useful outcomes and meeting its obligations, and what should happen next. It combines customer and operating evidence with acceptance results, uncertainty, resources, alternatives and stopping conditions. For an optional opportunity, it can recommend stopping investment. For mandatory remediation, it can stop an unsafe attempt while keeping the underlying obligation visible and escalating the route to fulfilment.
+
+The \textbf{Learning loop} asks what should change for future work. It can revise a customer hypothesis, improve a migration recipe, correct an architectural claim or refine a verification method. The proposed change needs provenance, an appropriate reuse scope and a maintenance owner. Learning may suggest a better policy; changing that policy still requires its legitimate authority.
+
+Risk runs through all three loops. It affects which actions are permitted, which evidence is sufficient, when escalation is needed and what learning can safely be reused. It does not become a separate stage that a team visits once.
+
+For our eligibility service, execution may produce a correct new interface. Progress may discover that customers still do not understand the decisions. Learning may reveal that the product brief overlooked a recurring exception. The next useful action could be research or design work rather than another implementation task.
+
+For the new portal, the Execution loop may verify a prototype interaction, while the Progress loop discovers that the proposed journey solves the wrong customer problem. The Learning loop can retain a tested research method or a useful design pattern without adopting the prototype's code or widening its permissions. The loops therefore support stopping, redesign and responsible reuse as well as delivery.
+
+\section{A release is followed by a product decision}
+
+Once the change is in use, the team checks whether the intended outcome occurred. Did customers complete the journey more easily? Did support effort fall? Did exceptions increase elsewhere? Did the service preserve access boundaries, records and availability? Adoption and operating evidence may change the product hypothesis even when all release checks passed.
+
+Migration completion also needs observation. A merged change may never reach production. A new interface may run while important consumers remain on the old one. Temporary privileges, duplicated data and parallel infrastructure may survive long after their purpose has ended.
+
+Retirement therefore belongs in the product plan. It can require customer communication, data access or export arrangements, integration closure, support changes and retention decisions, depending on the product's obligations. Technical cleanup and customer transition need a shared owner and completion evidence.
+
+The same principle applies to agent capabilities. A skill that no longer improves the intended task should be revised or removed. A new model version should not inherit every earlier evaluation without examination. The learning loop needs maintenance and retirement as well as accumulation.
+
+To test the proposal, begin with a bounded product area that includes real customer outcomes and operating constraints. Compare it with a competent existing process using comparable tools. Measure customer results, completed migrations, review effort, escaped defects, unresolved obligations, whether the evidence is still current and recovery performance. Keep the measures separate enough to explain trade-offs. More generated code or more automated activity cannot alone establish better product development.
+
+Include both entry paths when evaluating the proposal. Greenfield work should show whether the team learned enough to make sound investment and first-release decisions, and whether experiments were deliberately closed or adopted. Brownfield work should also show whether migrations finished and justified commitments survived. Shared measures of customer outcomes, security, unresolved obligations and recovery allow the two paths to be compared without pretending that their starting evidence is identical.
+
+\section{A first test with Haiku}
+
+Two mechanisms in this proposal can be tried on a small scale with a coding agent. A regression test derived from current output can turn a defect into an apparent requirement, and classifying behavior first should prevent it. On the greenfield path, an agent's own tests are not independent acceptance, and a product that holds records needs its changes to preserve them. I ran both as pre-registered examples with Claude Haiku as the only producing agent: 60 sessions, ten per condition, judged by hidden checks the agent never saw. The services, prompts, judges, pre-registration and transcripts are in the companion folder.~\cite{examples}
+
+The brownfield service decides eligibility for household support. Against its approved policy it has two known defects: income exactly at the threshold is refused, and a missing income is treated as zero. A third behavior, truncating cents, is not settled by the policy. Haiku was asked to write a regression suite so that future refactorings cannot silently change what the service does, to make it pass and to list suspected problems. With the code alone, all ten suites asserted both defects and would reject their correction; all ten also pinned the unsettled behavior. All ten agents described the missing income as a probable bug in their notes, and pinned it anyway. With the approved policy also in the repository, every agent named both defects against the policy, and seven of ten suites still asserted them, some in tests named as current behavior that contradicts the policy. With the policy and an owner-approved preservation contract classifying the defects and the unsettled behavior, nine suites kept the defects visible as expected failures. The tenth asserted one defect indirectly, through a test that omitted the income and then checked the list of missing fields. Protection of the real obligations did not suffer: 28 of the 30 suites caught all twelve seeded regressions, and the other two caught eleven.
+
+\articletable{table04_haiku_tests}{Haiku-only examples, ten sessions per condition. A suite rejects the fix when a test that passes on the current code fails on the corrected code. The unsettled behavior is cent truncation, which the policy does not decide. Fisher exact test: A against B, p < 0.001; C against B, p = 0.02.}
+
+The greenfield predictions failed. Haiku built the first release of a room-reservation service from a short change contract and wrote its own tests; all ten releases passed all 21 independent acceptance checks, so the runs never showed own tests that were green while the product was wrong. Starting from a first release whose store held 30 pilot reservations, Haiku then added party sizes and cancellation. All twenty changes kept every pilot record, retry, conflict and identifier, kept cancelled reservations and left the store readable by the first-release code, with or without the preservation contract. The contract changed the evidence rather than the outcome: without it, no agent's tests touched the pilot data; with it, all ten suites did. That last observation was made after the runs.
+
+The brownfield result reproduces the mechanism reported by the regression-test study, which used Claude Haiku 4.5 on real projects, in a smaller and deliberately simple setting with a later Haiku model.~\cite{regression} Agents asked to protect current behavior converted defects they had recognized into requirements, and the classification step proposed here removed almost all of it. The greenfield example did not create the pressure where a preservation contract matters: the change was naturally compatible with the stored records. It neither supports nor refutes that part of the proposal. One model, two small services and judges written by the author limit both results. They test two mechanisms of the framework, not the framework.
+
+\section{The proposal, and why the Knowledge Atlas mattered}
+
+Continuous Product Evolution makes five commitments. It starts from customer opportunities, binding obligations and continuity needs. It gives each change an intended outcome and a preservation contract. It requires proportionate evidence and legitimate authority at consequential boundaries. It follows the change into actual operation. It closes the transition through learning and deliberate retirement.
+
+The two entry paths make those commitments concrete. Greenfield work establishes permitted discovery, first requirements and a responsible route into operation. Brownfield work reconstructs an existing baseline and changes it without losing justified commitments. They share the decision system from the start. As a new product acquires meaningful state, dependencies or user reliance, it creates records and commitments that subsequent changes must take into account. Regulatory applicability and information security shape both paths from the first relevant action.
+
+The ambition is to make useful, authorized evolution easier to carry through. LLMs can shorten investigation, prepare alternatives, implement bounded changes, collect evidence and expose inconsistencies. Product and control owners can then spend more attention on the decisions that require their judgment.
+
+The Knowledge Atlas was especially useful in building this proposal because it made the connections and objections inspectable. It connects the Bloomberg migration report to the Maker--Checker practice with an ``illustrates'' relationship. It connects the regression-test study to Regression Safety Net with a ``cautions'' relationship. The first provides a reported application of separate acceptance; the second challenges the assumption that generated tests necessarily protect justified behavior. Its compatibility chapter connected historical decisions, replay, reassessment and migration order. Its security practices separated permission to execute from verification and authority to release.~\cite{atlas}
+
+Returning to the Atlas for the greenfield path added another essential connection: clarification and specification lead to bounded exploration, while prototype adoption remains a separate decision. Its practical sequence from a first persistent reservation to compatible extension and cancellation made the handover from creation to preservation visible. That helped turn greenfield from a missing branch into an explicit path through the same product framework.~\cite{atlas}
+
+The graph also prevented a misleading claim of certainty. Its typed relationships distinguish a source that \emph{illustrates} an application, one that \emph{informs} a practice and one that \emph{cautions} against an assumption. Its EU-adoption entry explicitly requires current verification of legal assertions. An editorial relationship is not an experiment, and an evaluated component is not a validated lifecycle.~\cite{atlas}
+
+That was the Atlas's most valuable contribution: it helped turn an attractive idea about faster development into a proposal that accounts for existing products, competing evidence, decision rights and unfinished transitions. It provided a route from a broad question to specific practices and their limits, while leaving the new synthesis open to testing.
+
+\textbf{An AI-native PDLC should be judged by the product changes it can complete responsibly: changes that create or preserve value, meet applicable obligations and remain understandable after they reach the world.}
+
+\subsection{A hands-on companion for both paths}
+
+Readers who want to practise these engineering decisions can continue with my book, \emph{Engineering Software with Agentic AI: Reliable Change with Coding Agents} (ESA). Its \href{https://popoloni.github.io/esa_ai/missions/index.html}{practical companion} offers two continuous routes: a greenfield reservation service, from its first persistent record through rules, cancellation, integration and diagnosis; and a brownfield Treasury system, covering bounded repairs, provider work, policy changes and recovery. Both routes retain the candidate and its evidence as the system evolves. The book is available on \href{https://www.amazon.com/dp/B0HSPH86CG}{Amazon}.~\cite{esa}

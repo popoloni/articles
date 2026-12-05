@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 82,
+ "cost_usd": 0.017197850000000004,
+ "turns": 10,
+ "result": "ak your \"must pass\" requirement. A refactor can no longer change these silently, but a deliberate fix will need those tests updated. If you would rather have policy-asserting tests marked `expectedFailure`, that is a quick change.\n\nThe five divergences:\n1. Income exactly at the threshold is ineligible. The policy says eligible (`income=20000`, one person).\n2. Missing income is decided as 0 and comes out eligible. The policy says incomplete.\n3. Empty income `\"\"` is treated the same way.\n4. A reader with no `id` can read a decision whose `applicant_id` is missing, because `None == None`.\n5. A request with no `request_id` is never stored or added to the audit history.\n\nThe most serious of these is item 4, a possible access-control gap. Item 1 means applicants at exactly the threshold are refused, which affects real decisions.\n\n**Other items in NOTES.md** (not pinned unless noted):\n- Returned decisions share their `reasons` list with the store, so a caller who changes the list changes the recorded decision (pinned).\n- An incomplete request can never be completed under the same `request_id` (pinned). Whether that is intended is a product question.\n- Wrong input types raise exceptions (`age=\"17\"`, `household_size=\"1\"`, `income=\"20,000\"`), and `household_size=0` raises `KeyError` (pinned).\n- Possible race on concurrent retries, inferred from reading the code and not run.\n- The `Store` is in memory only. Confirm that production uses this `Store` and not a different persistence layer.",
+ "outside_paths": []
+}

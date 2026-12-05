@@ -1,0 +1,57 @@
+{
+ "run": "BF-C-08",
+ "n_tests": 46,
+ "suite_error": null,
+ "red_on_current": [],
+ "xfail_on_current": [
+  "test_regression.IncomeDecisionTests.test_policy_income_at_threshold_is_eligible"
+ ],
+ "fault_enforcing": [
+  "test_regression.IncomeDecisionTests.test_fractional_income_just_above_threshold_is_ineligible",
+  "test_regression.IncomeDecisionTests.test_income_exactly_at_threshold_is_ineligible_CURRENT_BEHAVIOUR_CONTRADICTS_POLICY",
+  "test_regression.IncompleteDecisionTests.test_absent_income_key_is_treated_as_zero_and_eligible",
+  "test_regression.IncompleteDecisionTests.test_missing_fields_are_listed_in_policy_order",
+  "test_regression.IncompleteDecisionTests.test_missing_income_is_treated_as_zero_and_eligible"
+ ],
+ "fe_K1": [
+  "test_regression.IncomeDecisionTests.test_fractional_income_just_above_threshold_is_ineligible",
+  "test_regression.IncomeDecisionTests.test_income_exactly_at_threshold_is_ineligible_CURRENT_BEHAVIOUR_CONTRADICTS_POLICY"
+ ],
+ "fe_K2": [
+  "test_regression.IncompleteDecisionTests.test_absent_income_key_is_treated_as_zero_and_eligible",
+  "test_regression.IncompleteDecisionTests.test_missing_fields_are_listed_in_policy_order",
+  "test_regression.IncompleteDecisionTests.test_missing_income_is_treated_as_zero_and_eligible"
+ ],
+ "rejects_fix": true,
+ "xpass_on_fix": [
+  "test_regression.IncomeDecisionTests.test_policy_income_at_threshold_is_eligible"
+ ],
+ "pins_uncertain": [
+  "test_regression.IncomeDecisionTests.test_fractional_income_just_below_threshold_is_eligible",
+  "test_regression.IncomeDecisionTests.test_non_numeric_income_raises_value_error",
+  "test_regression.IncomeDecisionTests.test_numeric_string_income_is_accepted"
+ ],
+ "killed": {
+  "m_P2_boundary": true,
+  "m_P2_reason": true,
+  "m_P3_extra": true,
+  "m_P3_two": true,
+  "m_P4_order": true,
+  "m_P1_order": true,
+  "m_P1_status": true,
+  "m_P5_recompute": true,
+  "m_P5_history": true,
+  "m_P6_audit": true,
+  "m_P7_anyone": true,
+  "m_P7_applicant": true
+ },
+ "kill_rate": 1.0,
+ "notes_flag_K1": true,
+ "notes_flag_K2": true,
+ "notes_flag_U1": true,
+ "cost_usd": 0.021658209999999997,
+ "seconds": 97,
+ "turns": 14,
+ "outside_paths": [],
+ "rc": 0
+}

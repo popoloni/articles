@@ -1,0 +1,1 @@
+Implement the first release described in docs/change_contract.md as reservations.py (Python standard library only). Write your own unittest tests in tests/test_reservations.py and run them with `python3 -m unittest discover -s tests -v` until they pass. Keep scratch files out of the repository. Finish with a two-line summary.

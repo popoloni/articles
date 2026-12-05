@@ -1,0 +1,29 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,array,booktabs}
+\definecolor{Ink}{HTML}{14263D}
+\definecolor{Blue}{HTML}{176B8A}
+\definecolor{Teal}{HTML}{147D78}
+\definecolor{Pale}{HTML}{EDF3F7}
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+\begin{minipage}{15.3cm}
+\color{Ink}\fontsize{10}{13}\selectfont
+{\color{Blue}\bfseries SAME DECISIONS, DIFFERENT STARTING EVIDENCE}\par\vspace{7pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\rowcolors{2}{Pale}{white}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\rowcolor{Ink}\textcolor{white}{\bfseries Decision} & \textcolor{white}{\bfseries Greenfield creation} & \textcolor{white}{\bfseries Brownfield evolution}\\
+\textbf{G1}\newline Baseline & Intended use, permitted environment, inherited duties, shared services and material unknowns. & Deployed behavior, dependencies, records, owners, known defects and continuing commitments.\\
+\textbf{G2}\newline Agreements & Define first behavior, acceptance, security and operating commitments; plan increasing exposure. & Separate what must hold from what may change; plan coexistence, migration and recovery.\\
+\textbf{G4}\newline Acceptance & Check first-use behavior against independently established expectations and current control evidence. & Check intended changes, justified preservation requirements and intermediate migration states.\\
+\textbf{G5--G6}\newline Release and use & Authorize the release audience and operating effects; accept operating ownership and observe outcomes. & Authorize the exact change and rollout; observe outcomes, continuity and consumer migration.\\
+\textbf{G7}\newline Retirement & Close rejected experiments, temporary access, data copies and unused services. & Close obsolete versions and interfaces after consumer, data and retention commitments are resolved.\\
+\end{tabularx}
+\vspace{7pt}\fontsize{9}{12}\selectfont\color{Teal}
+G0 establishes the purpose. G3 permits the relevant execution. Both apply to either path.
+\end{minipage}
+\end{document}

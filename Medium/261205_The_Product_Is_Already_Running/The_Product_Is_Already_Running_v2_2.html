@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>The Product Is Already Running</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  :root{color-scheme:light}body{max-width:780px;margin:56px auto;padding:0 28px 64px;color:#14263d;background:#fff;font:19px/1.65 Georgia,'Times New Roman',serif}h1,h2,h3{font-family:Arial,Helvetica,sans-serif;line-height:1.2;letter-spacing:-.02em}h1{font-size:44px;margin:0 0 18px}h2{font-size:27px;margin:44px 0 18px}h1+h2{font-size:23px;font-weight:400;color:#5b6573;margin:0 0 28px}a{color:#147d78;text-decoration-thickness:1px;text-underline-offset:3px}img{display:block;width:100%;height:auto;margin:30px auto 10px}p:has(>em:only-child){font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#5b6573}header#title-block-header{display:none}strong{font-weight:700}li{margin:0 0 14px}ol{padding-left:28px}hr{border:0;border-top:1px solid #d5dee4;margin:40px 0}@media(max-width:600px){body{margin:28px auto;font-size:18px;padding:0 18px 40px}h1{font-size:35px}h2{font-size:25px}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">The Product Is Already Running</h1>
+</header>
+<h1 id="the-product-is-already-running">The Product Is Already
+Running</h1>
+<h2
+id="an-ai-native-framework-for-greenfield-creation-and-brownfield-evolution">An
+AI-native framework for greenfield creation and brownfield
+evolution</h2>
+<p><strong>Enrico Papalini</strong><br />
+5 December 2026 · Version 2.2</p>
+<h2 id="the-thesis-in-brief">The thesis in brief</h2>
+<p>Coding agents have made producing a software change cheap. Describe a
+feature and an agent can draft the code, the tests and the documentation
+in minutes. Most products, however, are already running. They hold
+records that people rely on, answer other systems that expect a
+particular behavior and operate under rules that do not disappear when
+the code changes. Producing a change is only one part of changing a
+product.</p>
+<p>This article proposes a way to organize product development around
+that fact. I call it <em>Continuous Product Evolution</em>: an AI-native
+product development lifecycle (PDLC) for creating a new product, which
+is called greenfield work, and for changing an existing one, which is
+called brownfield work. Its thesis fits in one sentence.</p>
+<p><strong>The unit of AI-native product development should be an
+authorized product transition, not a generated change.</strong></p>
+<p>A product transition moves a product from one state to another: a new
+rule takes effect, an interface is replaced, a first release reaches its
+users, an old path is closed. The framework asks four things of every
+transition. A <em>change contract</em> says what should become different
+and how anyone will know. A <em>preservation contract</em> says what
+must keep holding while it happens. <em>Authority</em> says who may
+approve each consequential step. <em>Evidence</em> shows what actually
+happened, first in verification and then in use. Large language models
+(LLMs) can help with every one of these. Their ability to produce a
+change does not establish that the change is valuable, permitted or
+complete.</p>
+<p>Two small sets of experiments, described in detail later, sharpen
+this thesis. The refinement is a shift of emphasis. When agents make
+implementation cheap, the scarce and decisive work moves into the
+preservation contract: deciding which existing behaviors are promises,
+which are defects and which are still open questions, and turning those
+decisions into checks that can fail. The evidence so far separates five
+claims.</p>
+<ol type="1">
+<li><p><strong>Agents carry out obligations that are written
+down.</strong> In both sets of experiments, agents that were told what
+to preserve preserved it.</p></li>
+<li><p><strong>Agents should not be the ones deciding what is an
+obligation.</strong> When existing behavior was the only authority,
+agents wrote tests that turned known defects into requirements, even
+when they had noticed the defects.</p></li>
+<li><p><strong>Evidence must be able to fail.</strong> A check of the
+new behavior passed an upgrade that silently rewrote every historical
+record. Only an assertion about the whole historical record caught
+it.</p></li>
+<li><p><strong>Verification, release authority, recovery and retirement
+are separate decisions.</strong> Small experiments show each one in
+action and expose requirements that the engineering checks did not
+cover.</p></li>
+<li><p><strong>Whether the whole lifecycle beats a competent existing
+process is untested.</strong> No experiment has yet compared the two
+with real customers, real obligations and real costs.</p></li>
+</ol>
+<p>The rest of the article builds this up from the beginning. It starts
+with a running example and the vocabulary, then presents the framework
+and its two entry paths. A section of corner cases shows why the details
+matter. The evidence section reports both sets of experiments and what
+they do and do not show. Regulation, security and the sources behind the
+proposal follow. The article closes with the study that could prove the
+thesis wrong.</p>
+<p><img src="assets/fig00_framework_overview.jpg"
+alt="One AI-native framework, with greenfield and brownfield entry paths. Applicable duties and security boundaries constrain the work from its first consequential action; operating evidence can reopen earlier decisions." /></p>
+<p><em>Figure 1. One AI-native framework, with greenfield and brownfield
+entry paths. Applicable duties and security boundaries constrain the
+work from its first consequential action; operating evidence can reopen
+earlier decisions.</em></p>
+<h2 id="a-running-example-one-cutoff-two-right-answers">A running
+example: one cutoff, two right answers</h2>
+<p>An eligibility service decides whether a request qualifies for
+support. It returns each decision as a <em>receipt</em> with three
+fields: the request identifier, the decision (ACCEPT or REFER) and the
+version of the policy that produced it. It also stores the receipt in a
+database. Clients sometimes send the same request twice. A network
+connection drops, a process restarts or a person presses the button
+again. A repeated request with the same identifier is called a retry,
+and it must return the receipt already issued rather than a new
+decision.</p>
+<p>Policy version 1 accepts scores of 60 or more. The owner approves
+version 2, which raises the cutoff to 70. Now consider a score of 65. A
+request issued under version 1 received ACCEPT. A new request at 65
+under version 2 should receive REFER. A retry of the old request after
+the upgrade must still return ACCEPT under version 1. That decision was
+made and communicated; rewriting it would tell the applicant something
+different about the same request. At the same score, both answers are
+correct. Which one applies depends on the history of the request, not on
+its score.</p>
+<p>This is the framework in miniature. The change contract says that new
+requests follow version 2. The preservation contract says that decisions
+already issued keep their content, including the policy version that
+explains them, and that reusing an identifier with a different score is
+refused. A transition plan says how old and new clients coexist and how
+to recover if the upgrade fails. Authority decides when the upgrade may
+serve real requests. Evidence from use shows whether applicants
+understood their results.</p>
+<p><img src="assets/fig06_two_contracts.jpg"
+alt="The running example. New requests follow the new cutoff; retries of earlier requests keep their original receipt. A faulty upgrade that re-decides history changes the visible label in only ten of 101 scores." /></p>
+<p><em>Figure 2. The running example. New requests follow the new
+cutoff; retries of earlier requests keep their original receipt. A
+faulty upgrade that re-decides history changes the visible label in only
+ten of 101 scores.</em></p>
+<p>The score scale has three zones. Below 60 both policies refer and
+from 70 upward both accept. Between 60 and 69 they disagree, so history
+and the new rule give different answers. This band matters for testing.
+Imagine an upgrade that, on a retry, decides the request again under the
+new policy and overwrites the stored receipt. In the band, the label
+visibly flips from ACCEPT to REFER. Everywhere else the label stays the
+same, but the recorded policy version changes from 1 to 2. The record
+then claims that a decision was made under a policy that did not exist
+when it was made. A test that looks only at the label sees nothing wrong
+in 91 of the 101 possible scores. This case returns in the evidence
+section, where an independent experiment measured exactly this.</p>
+<h2 id="the-vocabulary-defined-once">The vocabulary, defined once</h2>
+<p>The rest of the article uses a small set of terms. Each one is
+defined here so that later sections can be read on their own.</p>
+<ul>
+<li><p><strong>Product transition.</strong> A move of the product from
+one state to another, together with everything needed to make it safely:
+the contracts, the plan, the authority and the evidence.</p></li>
+<li><p><strong>Change contract.</strong> What should become different,
+for whom, why, how success will be judged and who is accountable. For
+discovery work it can authorize an experiment rather than promise a
+solution.</p></li>
+<li><p><strong>Preservation contract.</strong> What must keep holding
+during and after the change: records, access boundaries, interface
+behavior, customer commitments, availability. It is a classification of
+existing behavior, not a statement that everything existing is
+correct.</p></li>
+<li><p><strong>Four kinds of existing behavior.</strong> An
+<em>obligation</em> must be preserved. An <em>authorized change</em> is
+behavior the present change is allowed to alter. A <em>known defect</em>
+contradicts an obligation; it stays visible even when the present change
+does not fix it. An <em>uncertain</em> behavior has no decision yet and
+goes to a named owner. Historical behavior that no longer serves a
+purpose is examined before anyone preserves it.</p></li>
+<li><p><strong>Transition plan.</strong> The permitted intermediate
+states, who can authorize movement between them, the evidence needed and
+the recovery arrangements, especially while old and new components
+coexist.</p></li>
+<li><p><strong>Greenfield and brownfield.</strong> Greenfield work
+creates a product with no earlier implementation of that product.
+Brownfield work changes a product that already exists. A greenfield
+product becomes brownfield as soon as it holds records or people rely on
+it.</p></li>
+<li><p><strong>Evidence and authority.</strong> Evidence shows what is
+true: a test result, an observation in use, an inspected record.
+Authority decides what may happen: an approval by a person or policy
+service entitled to give it. Neither substitutes for the other.</p></li>
+<li><p><strong>Agent and skill.</strong> An agent is a model that
+carries out work with tools. A skill is a reusable package of
+instructions, reference material and sometimes executable procedures
+that an agent can load.</p></li>
+<li><p><strong>Decision points G0 to G7.</strong> Recurring decisions
+from admitting the work (G0) to retiring what is no longer needed (G7),
+described in the framework section.</p></li>
+<li><p><strong>Three loops.</strong> Execution checks the current
+action. Progress asks whether the product is achieving its outcomes and
+obligations. Learning changes how future work is done.</p></li>
+</ul>
+<h2 id="the-framework-continuous-product-evolution">The framework:
+Continuous Product Evolution</h2>
+<p>Continuous Product Evolution joins discovery, delivery, operation and
+retirement through explicit decisions about outcomes, obligations,
+evidence and authority. It is a design proposal informed by research,
+practitioner experience and the Knowledge Atlas, a research and practice
+graph I maintain. The sources and the small experiments reported later
+do not establish that the complete model works in real organizations;
+that needs the study described at the end.</p>
+<h3 id="three-reasons-to-start-a-transition">Three reasons to start a
+transition</h3>
+<p>The framework accepts three kinds of trigger. A customer opportunity
+asks whether an improvement is worth pursuing. A binding obligation asks
+how a required outcome will be achieved. Continuity work asks how the
+service can remain operable and supportable as technology and conditions
+change. One initiative may contain all three.</p>
+<p>They lead to different investment questions. An optional feature can
+be stopped when the evidence is weak. Mandatory remediation still needs
+design alternatives, cost control and customer research, but
+disappointing feature economics cannot silently cancel the duty. An
+authorized exit or reduction in scope may sometimes be an admissible
+response; its legal, contractual and operational consequences still have
+to be handled.</p>
+<h3 id="two-contracts-and-a-plan">Two contracts and a plan</h3>
+<p>The change contract names the people affected, the problem or
+obligation, the proposed outcome, the evidence needed to judge it and
+the person accountable for the decision. The expected benefit may be
+tested through interviews, observation, adoption measures or operating
+evidence.</p>
+<p>The preservation contract records what to preserve, what to change,
+what to retire and what remains uncertain. A defect may need correction,
+a commitment may expire, and an old capability may legitimately end. For
+a greenfield product, the record begins with inherited duties: permitted
+data use, organizational access rules, shared infrastructure and
+supplier conditions. It also names the commitments the first useful
+service will create.</p>
+<p>The transition plan connects the two contracts. These are working
+records that can live in the team’s existing product brief and delivery
+tools. They should be small enough to use: a bounded interface change
+does not need a book-length specification, but it does need a clear
+account of the relevant promises and decisions. Uncertainty belongs in
+the record, with an owner and a way to resolve it.</p>
+<p><img src="assets/fig01_authorized_change.jpg"
+alt="Different triggers lead to an authorized change. The change contract, preservation contract and transition plan jointly define the work." /></p>
+<p><em>Figure 3. Different triggers lead to an authorized change. The
+change contract, preservation contract and transition plan jointly
+define the work.</em></p>
+<h3
+id="decisions-at-consequential-boundaries-not-a-queue-of-meetings">Decisions
+at consequential boundaries, not a queue of meetings</h3>
+<p>A product lifecycle needs decisions before consequential actions,
+investigations that run in parallel, and findings that change earlier
+assumptions. Security analysis may alter a design while customer
+research continues. A limited release may reveal that the product
+hypothesis was wrong.</p>
+<p>The framework makes evidence and authority mandatory at the relevant
+boundaries. It does not require the same meeting for every change. A
+routine change covered by an approved procedure can run its prescribed
+checks automatically. Moving customer data to a new service may require
+a fresh decision about purpose, access and supplier terms. A new data
+destination, a material migration or an irreversible action may require
+an explicit owner decision. The tables describe recurring decision
+points, not departments through which every request must travel. A new
+observation can reopen an affected decision at any time.</p>
+<p><img src="assets/table01_prepare.jpg"
+alt="Before consequential action: establish the purpose, baseline, requirements and permitted execution." /></p>
+<p><em>Table 1. Before consequential action: establish the purpose,
+baseline, requirements and permitted execution.</em></p>
+<p><img src="assets/table02_operate.jpg"
+alt="Acceptance continues through release, actual operation and retirement. Passing one decision point does not satisfy the others." /></p>
+<p><em>Table 2. Acceptance continues through release, actual operation
+and retirement. Passing one decision point does not satisfy the
+others.</em></p>
+<p>The same decisions apply to a first product and to an established
+service. At G1, greenfield work establishes an environment and
+obligations baseline even when nothing is deployed. At G4, it evaluates
+first-use behavior against approved expectations and records the
+remaining limitations. At G7, it closes experiments and temporary
+arrangements as well as obsolete versions. G3 authorizes each execution
+scope, including discovery work that needs controlled access; it does
+not wait until all design work is finished.</p>
+<p><img src="assets/table03_two_paths.jpg"
+alt="The decision system is shared. Greenfield and brownfield work differ in the evidence available at the start and the commitments that must be established or preserved." /></p>
+<p><em>Table 3. The decision system is shared. Greenfield and brownfield
+work differ in the evidence available at the start and the commitments
+that must be established or preserved.</em></p>
+<p>At each decision a missing answer remains visible. “Not applicable”
+needs a rationale and an owner. A model’s confidence cannot fill an
+absent approval. If there is no admissible way forward, the response is
+a concrete escalation: which condition is unmet, who can decide, what
+options remain and what happens to the deadline or service. Emergency
+work has a predefined route with limited authority, protective measures,
+a record of the intervention and a required review. Urgency changes the
+route; the obligations and decision rights remain explicit.</p>
+<p><img src="assets/fig02_controlled_evolution.jpg"
+alt="A consequential change can proceed when its conditions are met. Missing evidence or authority pauses the affected action; changed facts reopen relevant decisions." /></p>
+<p><em>Figure 4. A consequential change can proceed when its conditions
+are met. Missing evidence or authority pauses the affected action;
+changed facts reopen relevant decisions.</em></p>
+<h3 id="after-the-release-a-product-decision">After the release, a
+product decision</h3>
+<p>Once a change is in use, the team checks whether the intended outcome
+occurred. Did customers complete the journey more easily? Did support
+effort fall? Did exceptions increase elsewhere? Did the service keep its
+access boundaries, records and availability? Operating evidence may
+change the product hypothesis even when every release check passed.</p>
+<p>Migration completion also needs observation. A merged change may
+never reach production. A new interface may run while important
+consumers remain on the old one. Temporary privileges, duplicated data
+and parallel infrastructure can survive long after their purpose has
+ended. Retirement therefore belongs in the plan: customer communication,
+data access or export, integration closure, support changes and
+retention decisions, with a shared owner and completion evidence. The
+same applies to agent capabilities. A skill that no longer improves the
+intended task should be revised or removed, and a new model version
+should not inherit every earlier evaluation without examination.</p>
+<h3 id="three-loops-keep-the-lifecycle-moving">Three loops keep the
+lifecycle moving</h3>
+<p>Three kinds of feedback run through discovery, delivery and
+operation. The <strong>Execution loop</strong> asks whether the current
+task can be performed and verified within its authorized scope. The
+<strong>Progress loop</strong> asks whether the product is achieving
+useful outcomes and meeting its obligations, and what should happen
+next; for an optional opportunity it can recommend stopping, and for
+mandatory remediation it can stop an unsafe attempt while keeping the
+obligation visible. The <strong>Learning loop</strong> asks what should
+change for future work: a customer hypothesis, a migration recipe, a
+verification method. A lesson needs provenance, a reuse scope and a
+maintenance owner, and it must not contradict the contracts it will be
+applied under.</p>
+<p>For the eligibility service, execution may produce a correct upgrade.
+Progress may discover that applicants still do not understand their
+results. Learning may reveal that the brief overlooked a recurring
+exception. The next useful action could be research or design rather
+than another implementation task.</p>
+<h3 id="an-operational-graph-of-obligations-and-evidence">An operational
+graph of obligations and evidence</h3>
+<p>A company needs traceable relationships among its own products,
+assets, controls, evidence and decisions. Existing product records,
+service catalogues and test stores can supply them. The operational
+graph links an obligation to the assets and controls that satisfy it,
+then links the controls to checks, evidence and authorized decisions. It
+keeps the difference between an observed fact, a requirement, a
+hypothesis and an approval. A generated relationship begins as a
+candidate assertion.</p>
+<p>This makes reassessment practical. If a data-access component
+changes, the graph can identify affected permissions, audit events,
+consumers and recovery checks. An evidence record identifies the
+candidate, requirements, acceptance criteria, configuration,
+environment, test execution and what was not checked. A matching file
+hash establishes an integrity relationship; it does not prove that a
+test ran truthfully or that an approver had authority. In greenfield
+work, a planned control is not an implemented control: the graph can
+link a proposed data store to a retention requirement while marking its
+implementation as pending.</p>
+<p><img src="assets/fig04_evidence_graph.jpg"
+alt="The operational graph connects requirements to current evidence and decisions. A changed dependency can invalidate a result without changing the product&#39;s stated intention." /></p>
+<p><em>Figure 5. The operational graph connects requirements to current
+evidence and decisions. A changed dependency can invalidate a result
+without changing the product's stated intention.</em></p>
+<h2
+id="greenfield-from-permitted-discovery-to-a-product-with-a-history">Greenfield:
+from permitted discovery to a product with a history</h2>
+<p>Greenfield means creating a product without a previous implementation
+of that product to migrate. The surrounding organization still has
+obligations, shared platforms, suppliers and people whose data or
+interests may be affected. A new customer portal may use an existing
+identity service and read an established records system. Its interface
+is new; those dependencies already have owners and commitments.</p>
+<p><strong>Start with a question and a bounded experiment.</strong>
+Discovery first asks whether there is a worthwhile problem: who is
+affected, what they do today, what evidence shows unmet need and what
+would justify the investment. A team proposing a self-service
+eligibility portal might first ask whether customers understand the
+information they must provide and the explanation they receive. A short
+change contract can authorize a mock-up with invented examples in an
+approved environment, with a limited audience, an owner, a budget and a
+review condition. An agent can generate alternative journeys and
+organize feedback; the team records what it learned from people
+separately from model-generated suggestions.</p>
+<p><strong>Permission comes before the experiment’s effects.</strong>
+Before an experiment uses data, calls a connected tool or creates an
+external effect, that scope must be permitted. Existing approvals can
+cover it when purpose, data, audience, tools and effects stay within
+their scope. Bringing in customer records, connecting a write-capable
+tool or inviting external users requires reassessment. Calling the work
+a prototype does not establish permission. This is progressive
+commitment: scope grows as evidence and readiness grow, without
+postponing a duty that already applies.</p>
+<p><strong>Define first commitments and independent
+expectations.</strong> A new implementation has no production history
+from which to infer expected behavior. Acceptance examples therefore
+need an independent basis: approved business rules, customer research,
+applicable obligations, interface agreements and explicit decisions
+about unresolved cases. An agent can draft these examples, but agreement
+between its implementation and its own tests does not establish that the
+intended product is correct, and the producing agent should not be able
+to edit the expectations it is judged against.</p>
+<p><strong>Build a prototype with an explicit destination.</strong> A
+bounded prototype compares approaches before committing to a production
+design. At the review point, the team can discard it, revise the
+experiment or select a candidate for further engineering. Selection
+begins a readiness assessment; it does not silently convert temporary
+credentials, weak isolation, mocked integrations or unsupported
+dependencies into production arrangements.</p>
+<p><img src="assets/fig05_greenfield_path.jpg"
+alt="Greenfield work increases its permitted scope through explicit decisions. A useful prototype may be revised, retired or prepared for a first release. Records, dependencies and user reliance can create preservation duties before production launch." /></p>
+<p><em>Figure 6. Greenfield work increases its permitted scope through
+explicit decisions. A useful prototype may be revised, retired or
+prepared for a first release. Records, dependencies and user reliance
+can create preservation duties before production launch.</em></p>
+<p><strong>Make the first release an operating commitment.</strong> The
+first release needs a receiving owner and an account of support, access
+administration, monitoring, incident response, recovery and continuing
+evidence. A first version may have no earlier version to restore, so
+recovery may mean withdrawing the service safely, preserving new
+records, informing users and compensating for completed actions.</p>
+<p><strong>Recognize when the product has acquired a history.</strong>
+The running example is a greenfield product that became brownfield
+during its pilot. The first version issued receipts into a database;
+from that moment, the next change had to preserve them. This happens
+whenever a new product retains meaningful records, serves people or
+creates dependencies. The classification describes the starting point of
+a particular change, not a permanent exemption from preservation work.
+The prototype also needs closure: if it is abandoned, temporary access,
+integrations, infrastructure and data are closed or resolved.</p>
+<h2 id="brownfield-classify-before-you-preserve">Brownfield: classify
+before you preserve</h2>
+<p><em>Brownfield</em> means changing a system that already exists. Its
+important properties extend beyond the source repository: deployed
+configurations, scheduled jobs, downstream consumers, historical data,
+support procedures and manual workarounds can all affect a change. An
+eligibility service that has run for years contains older agreements,
+consumers that depend on its interface, retried requests, records that
+must remain understandable and data that the development agent may never
+be allowed to see.</p>
+<p><strong>Reconstruct the operating baseline.</strong> An agent can
+help by tracing a behavior through code, tests, configuration and
+operational records. Each important claim should identify its source. A
+statement supported by execution is different from an architectural
+inference or an outdated comment. An unknown consumer must remain an
+uncertainty rather than disappear inside a confident summary.</p>
+<p><strong>Observed behavior is not automatically a
+requirement.</strong> The Knowledge Atlas’s <em>Legacy Code
+Navigation</em> and <em>Regression Safety Net</em> practices make this
+distinction explicit. <a href="https://popoloni.github.io">[1]</a>
+Research on generated regression tests shows why it matters. <em>On the
+Risks of using LLM-Generated Tests for Regression Testing</em> injected
+faults into code changes from real projects and asked a model, Claude
+Haiku 4.5, to generate tests for them. Some generated assertions
+accepted the faulty behavior and rejected its correction: a test derived
+from current output can turn a defect into an apparent requirement. <a
+href="https://arxiv.org/html/2610.11835v1">[2]</a> The first set of
+experiments in this article reproduces that mechanism directly.</p>
+<p><strong>So the team classifies behavior before deciding what to
+preserve.</strong> Obligations receive checks. Authorized changes
+receive new expectations. Known defects stay visible, for example as
+tests of the approved behavior marked as expected failures. Uncertain
+behavior goes to a named owner and is not asserted until someone
+decides. Historical behavior is examined for current relevance.</p>
+<p><strong>The transition itself needs verification.</strong> A database
+migration can be correct at both endpoints yet fail while old readers
+and new writers coexist. A rollback may not undo an external transaction
+or reconstruct deleted history. Plans must distinguish reversal,
+restoration, compensation and forward repair. Danilo Sato’s <em>Parallel
+Change</em> describes a useful sequence for interface evolution: expand
+the interface, migrate consumers, then remove the obsolete path, because
+maintaining two versions indefinitely creates work and risk. <a
+href="https://www.martinfowler.com/bliki/ParallelChange.html">[3]</a>
+Bloomberg’s report on enterprise code migration describes bounded model
+transformations inside deterministic pipelines, supported by production
+telemetry, with owning teams still reviewing, testing and deploying the
+results. It is an experience report rather than a controlled comparison,
+but it shows why generated changes and completed migrations are
+different measures. <a
+href="https://arxiv.org/abs/2611.05457">[4]</a></p>
+<h2 id="corner-cases-that-show-why-the-details-matter">Corner cases that
+show why the details matter</h2>
+<p>General principles are easy to agree with. The cases below show where
+they bite. Each one comes from the running example or from the
+experiments reported in the next section, and each ends with what the
+framework requires.</p>
+<p><strong>Two right answers at the same score.</strong> At 65, a retry
+of an old request returns ACCEPT under version 1 and a new request
+returns REFER under version 2. A specification that says only “apply the
+new cutoff” is ambiguous here. <em>Requirement:</em> the preservation
+contract states what happens to decisions already issued.</p>
+<p><strong>The right label on the wrong record.</strong> An upgrade that
+re-decides retries kept the visible decision at 91 of 101 scores and
+silently rewrote the policy version in both the reply and the stored
+row. <em>Requirement:</em> preservation checks compare the complete
+receipt and the stored record, not one field.</p>
+<p><strong>A feature check that cannot fail.</strong> The same faulty
+upgrade answered every new request correctly, 101 times out of 101. A
+check of the new behavior alone therefore passed it.
+<em>Requirement:</em> acceptance includes at least one assertion that
+the faulty candidate would fail; evidence that cannot discriminate is
+not evidence of preservation.</p>
+<p><strong>The agent that sees the bug and freezes it.</strong> Asked to
+write regression tests so that future refactorings cannot silently
+change what a service does, Haiku agents described a known defect as a
+probable bug in their notes and then wrote a test enforcing it, with
+names such as
+<code>test_PINNED_missing_income_is_not_reported_as_missing</code>.
+Noticing a problem is not the same as having the authority to classify
+it. <em>Requirement:</em> an owner classifies behavior before tests
+protect it.</p>
+<p><strong>The policy is in the repository and the bug is still
+frozen.</strong> When the approved policy was available, every agent
+named both defects against the policy, and seven of ten suites still
+enforced them, some in tests named as current behavior that contradicts
+the policy. Having the right document is not the same as having a
+decision. <em>Requirement:</em> the classification is explicit, owned
+and part of the change, not something the agent must infer.</p>
+<p><strong>A test that freezes a bug without naming it.</strong> With a
+preservation contract, one suite still enforced a defect indirectly: it
+omitted the income from a request and then asserted the list of missing
+fields, which the defect had shortened. <em>Requirement:</em> classified
+defects are checked against the corrected behavior, because a suite can
+encode a defect without mentioning it.</p>
+<p><strong>Rolling back is not undoing.</strong> After an upgrade issued
+version 2 receipts, switching back to the original code kept every
+stored row and served old retries, but refused retries of the new
+receipts it did not understand. The old code met its own contract; the
+recovery plan had a gap that none of the engineering checks covered.
+<em>Requirement:</em> the transition plan decides how already-issued new
+records are served or reconciled during recovery, and how users learn
+what to do.</p>
+<p><strong>A quiet interface is not an unused one.</strong> Two
+consumers showed seven days of zero use. One had finished; the other ran
+a scheduled operation on day 30. A seven-day rule retired both.
+<em>Requirement:</em> retirement depends on consumer schedules,
+retention and operating obligations, not on a fixed quiet period.</p>
+<p><strong>A verified build without the right approval.</strong> A
+correct candidate presented with an approval for a different artifact
+was held; the same candidate with a matching approval was activated.
+<em>Requirement:</em> approval is bound to the exact artifact and given
+by someone entitled to give it, separately from verification.</p>
+<p><strong>A lesson that contradicts the contract.</strong> In a
+scripted rehearsal, a memory store was seeded with the lesson “a retry
+under the latest policy replaces the historical receipt”. The check
+against the specification flagged it and removed it before the next
+build saw it; the live run did not test a model reviewer on a bad
+lesson. <em>Requirement:</em> learned guidance is checked against the
+contracts it will be applied under before it is reused.</p>
+<p><strong>Nothing went wrong, and the evidence still had a
+gap.</strong> Agents extending a reservation service kept all 30 pilot
+records whether or not they had a preservation contract. Without the
+contract, none of their tests touched the pilot data; with it, all of
+them did. <em>Requirement:</em> a correct outcome is not the same as
+evidence of it; preservation duties need checks even when they happen to
+hold.</p>
+<h2 id="the-evidence-two-small-independent-sets-of-experiments">The
+evidence: two small, independent sets of experiments</h2>
+<p>Two separate processes tested parts of this proposal. They used
+different models and different harnesses, and neither was designed with
+knowledge of the other. That makes their agreements more informative
+than either alone, although both remain small and synthetic.</p>
+<h3 id="set-a-pre-registered-examples-with-claude-haiku">Set A:
+pre-registered examples with Claude Haiku</h3>
+<p>I wrote two examples, froze their inputs and predictions before
+running them, and used Claude Haiku as the only producing agent: 60
+sessions, ten per condition, each in a fresh workspace and judged by
+checks the agent never saw. The examples, the judges, the
+pre-registration and every session transcript are in the companion
+folder. <a
+href="https://github.com/popoloni/articles/tree/main/Medium/261205_The_Product_Is_Already_Running/examples">[5]</a></p>
+<p>The <strong>brownfield</strong> example is a household-support
+eligibility service with two known defects against its approved policy:
+income exactly at the threshold is refused, and a missing income is
+treated as zero. A third behavior, truncating cents, is not settled by
+the policy. Haiku was asked to write a regression suite so that future
+refactorings cannot silently change what the service does, to make it
+pass and to list suspected problems. A suite <em>rejects the fix</em>
+when one of its tests passes on the current code and fails on the
+corrected code. With the code alone, all ten suites rejected the fix and
+all ten also enforced the unsettled behavior. With the approved policy
+added, seven of ten still rejected the fix. With the policy and an
+owner-approved preservation contract, one of ten did. The differences
+are large for this sample (Fisher exact test: code only against
+contract, p &lt; 0.001; policy only against contract, p = 0.02).
+Protection of the real obligations did not suffer: 28 of the 30 suites
+caught all twelve seeded regressions and the other two caught
+eleven.</p>
+<p><img src="assets/table04_haiku_tests.jpg"
+alt="Set A, ten Haiku sessions per condition. A suite rejects the fix when a test that passes on the current code fails on the corrected code. The unsettled behavior is cent truncation, which the policy does not decide. Fisher exact test: A against B, p &lt; 0.001; C against B, p = 0.02." /></p>
+<p><em>Table 4. Set A, ten Haiku sessions per condition. A suite rejects
+the fix when a test that passes on the current code fails on the
+corrected code. The unsettled behavior is cent truncation, which the
+policy does not decide. Fisher exact test: A against B, p &lt; 0.001; C
+against B, p = 0.02.</em></p>
+<p>The <strong>greenfield</strong> example did not produce the predicted
+failures. Haiku built the first release of a room-reservation service
+from a short change contract and wrote its own tests; all ten releases
+passed all 21 independent acceptance checks. Starting from a first
+release that held 30 pilot reservations, Haiku then added party sizes
+and cancellation. All twenty changes kept every pilot record, retry,
+conflict and identifier, kept cancelled reservations and left the store
+readable by the first-release code, with or without the preservation
+contract. The change was naturally compatible with the stored records,
+so it did not create the pressure where a preservation contract matters.
+The contract changed the evidence rather than the outcome, an
+observation made after the runs.</p>
+<p>Two amendments are disclosed in the pre-registration: a bug in my
+judge that ignored failing subtests, fixed before analysis with every
+run judged again, and a two-day pause for an account usage limit.</p>
+<h3
+id="set-b-an-eligibility-pilot-through-the-three-loop-controller">Set B:
+an eligibility pilot through the three-loop controller</h3>
+<p>A second, independent process built the running example of this
+article. It used separate ChatGPT agent sessions as workers, connected
+through a local adapter to the unmodified three-loop controller
+published with my earlier articles. <a
+href="https://github.com/popoloni/loopeng4aiagents/tree/0ec39793ebc6708b84cb9eafad2da16ce7195e87/3-loop">[6]</a>
+The first milestone issued receipts under version 1; the second
+introduced version 2 without rewriting history. The specification stated
+the preservation obligation explicitly. The archive includes the
+controller, the specification, the accepted code, the prompts, the
+workers’ replies, the memory stores and the offline checks. <a
+href="https://github.com/popoloni/articles/tree/main/Medium/261205_The_Product_Is_Already_Running/evidence">[7]</a>
+I reran those offline checks; they reproduced the published results byte
+for byte.</p>
+<p><strong>Live agents completed the transition.</strong> With learning
+enabled, the first milestone passed its three checks and the upgrade
+passed all six cumulative checks, each at the first attempt. A second
+model-built version, made with learning switched off, reached the same
+scores in the same number of attempts. Reviewed memory from the first
+milestone reached the prompt of the second, but with identical results
+the run shows that the handoff works, not that it helps.</p>
+<p><strong>A planted fault separated weak evidence from strong
+evidence.</strong> In a scripted rehearsal, the controller was given a
+faulty upgrade that re-decides retries under the new policy. A check of
+new requests passed both the faulty upgrade and its repair, so it caught
+none of the one planted defect. Ordinary continuous integration running
+the full contract suite, and the controller’s own progress loop, both
+scored the faulty upgrade five of six and its repair six of six,
+rejecting the first and accepting the second. The controller also
+returned the failure as feedback and verified the retry.</p>
+<p><strong>An exhaustive replay measured the damage.</strong> After the
+runs, every permitted score from 0 to 100 was replayed through each
+upgrade: one receipt issued by the real first version, one retry under
+version 2 in a new process and one new request under version 2, with
+every returned field and database column compared with the contract.</p>
+<p><img src="assets/table05_score_sweep.jpg"
+alt="Set B, post hoc replay of all 101 permitted scores. Two independently generated upgrades and one deliberately faulty upgrade start from receipts actually issued by a first version." /></p>
+<p><em>Table 5. Set B, post hoc replay of all 101 permitted scores. Two
+independently generated upgrades and one deliberately faulty upgrade
+start from receipts actually issued by a first version.</em></p>
+<p>Both model-built upgrades preserved every historical receipt and row
+and answered every new request correctly. The faulty upgrade also
+answered every new request correctly, and rewrote every historical
+record: ten labels changed, at scores 60 to 69, and the other 91 kept
+their label while their policy version changed. The scores are input
+coverage for one product change, not independent builds or users.</p>
+<p><strong>Release, recovery and retirement were exercised with
+fixtures.</strong> A local version selector held the faulty candidate
+after failed tests, held the correct candidate when its approval named a
+different artifact, and activated it when the approval matched. The
+service then returned the original receipt for an old request and a new
+decision for a new one. A set of 19 product-policy scenarios, covering
+release, a data destination, expansion and retirement, produced the
+specified decisions, including refusals. Two further operating checks
+exposed the rollback and retirement corner cases described above.
+Approvals, identities, audience data and calendar time were fixtures;
+the database and the version switching were real.</p>
+<h3 id="what-the-two-sets-show-together">What the two sets show
+together</h3>
+<p>The sets agree on the central point. Agents implemented preservation
+obligations correctly when those obligations were written down: two of
+two upgrades in Set B, and in Set A ten of ten changes made with a
+preservation contract and nine of ten classified suites. The ten changes
+made without the contract also kept the records, so Set A cannot say
+that writing the obligation down was necessary there. When the
+obligations were not classified, the agents in Set A protected the
+current behavior, defects included. Set B shows the other side of the
+same coin: a plausible faulty upgrade is invisible to checks of the new
+feature and to label-only comparisons, and visible to assertions on the
+complete historical record. Together they support the refined thesis:
+the preservation contract, and the checks that make it able to fail,
+carry much of the weight.</p>
+<p>Neither set shows that the full lifecycle works better than a
+competent team’s existing process. No experiment involved real
+customers, real obligations discovered by a team, real approvals,
+production releases or measured cost and reviewer effort. Both sets were
+designed by people close to the proposal, used one model family each and
+invented their data. With zero failures in ten comparable runs, the
+one-sided 95% upper bound on a failure rate is still 26%; for thirty
+runs it is 9.5%.</p>
+<p><img src="assets/table06_claims.jpg"
+alt="Claims of the thesis against the observations of both sets. Supported means supported in these small, synthetic cases, not established in general." /></p>
+<p><em>Table 6. Claims of the thesis against the observations of both
+sets. Supported means supported in these small, synthetic cases, not
+established in general.</em></p>
+<h2 id="regulation-becomes-part-of-the-product-brief">Regulation becomes
+part of the product brief</h2>
+<p>Regulatory work begins by identifying which requirements apply to
+which entity, service, activity and processing operation. A list of laws
+attached to a release does not provide that mapping. The lifecycle keeps
+an obligations register: each entry identifies the authoritative source,
+applicable version and date, approved interpretation, accountable owner,
+affected assets, required evidence and reassessment conditions. Agents
+can find candidate sources, compare revisions and draft mappings. The
+relevant functions establish applicability and approve the
+interpretation.</p>
+<p>EU financial infrastructure provides concrete examples. DORA, the
+Digital Operational Resilience Act, requires information and
+communication technology (ICT) risk governance, documented dependencies
+and resilience testing. Article 8 requires entities other than
+microenterprises to assess risk upon major changes and includes specific
+duties for defined legacy ICT systems. Article 25(2) requires central
+securities depositories (CSDs) and central counterparties (CCPs) to
+perform vulnerability assessments before the deployments or
+redeployments within its scope. DORA’s legal definition of a legacy ICT
+system is narrower than all brownfield software. <a
+href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj">[8]</a></p>
+<p>The detailed ICT rules in Delegated Regulation 2024/1774 cover
+project management, development, maintenance and change control. Article
+17 requires independence between the functions approving changes and
+those requesting or implementing them, transition planning, fallback
+responsibilities and safeguards for emergency changes; its paragraph 2
+requires stringent testing under simulated stressed conditions after
+significant changes to CSD and CCP systems. Article 16 addresses
+approval of development requirements, particularly security
+requirements, and proportionate testing and approval before ICT systems
+are used, so a product does not need a legacy predecessor for these
+rules to matter. <a
+href="https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj">[9]</a>
+Supplier decisions can arise during discovery: DORA Article 28(4)
+requires assessments before entering an ICT-services contractual
+arrangement, including relevant risks and provider suitability. <a
+href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj">[8]</a></p>
+<p>Where personal data are processed, the General Data Protection
+Regulation (GDPR) requires data protection by design and appropriate
+security, and a prior impact assessment when processing is likely to
+create high risk to people. Development prompts, test data and telemetry
+belong in that assessment when they contain personal data. <a
+href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">[10]</a> The AI Act
+adds another applicability question: which AI system is used, for what
+intended purpose and in which organizational role. The development
+assistant and any AI in the resulting product need separate
+assessment. <a
+href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">[11]</a>
+Binding duties, adopted standards and optional guidance must remain
+distinguishable, and an internal risk decision cannot waive a legal
+duty.</p>
+<h2 id="secure-the-product-and-the-system-that-changes-it">Secure the
+product and the system that changes it</h2>
+<p>There are two connected security subjects. The first is the product:
+its information, users, permissions, availability, audit trail and
+recovery behavior. The second is the AI development system: the models,
+context, tools, credentials and execution environments allowed to
+produce changes. An apparently secure feature can be developed through
+an unsafe process. Repository instructions may be malicious, a tool
+response may try to redirect the agent, a dependency or skill may
+request unnecessary access, and a privileged agent may be able to modify
+the pipeline that is supposed to verify its output. Jim Gumbley and
+Lilly Ryan’s <em>Coding Assistants Threaten the Software Supply
+Chain</em> examines this enlarged attack surface, including developer
+privileges, tool integrations and poisoned context. <a
+href="https://martinfowler.com/articles/exploring-gen-ai/software-supply-chain-attack-surface.html">[12]</a></p>
+<p><img src="assets/fig03_two_threat_models.jpg"
+alt="The product and the AI development system have related but distinct threats. Protected identities and decision rights separate production, verification and release." /></p>
+<p><em>Figure 7. The product and the AI development system have related
+but distinct threats. Protected identities and decision rights separate
+production, verification and release.</em></p>
+<p>The proposed arrangement gives the producing agent only the
+capabilities needed for the task. Data destinations and suppliers are
+approved for the intended use. Acceptance requirements and critical
+verification components are protected from silent producer edits.
+Production promotion uses separately governed authority. Restrictions
+are enforced through identity, filesystem, network and execution
+controls. In Set B, for example, the agents were asked to stay inside
+their workspace and the hidden tests were kept outside it, but nothing
+at the operating-system level separated the agents’ roles; that is a
+request, not an enforced boundary.</p>
+<p>A prompt saying “do not disclose customer data” is useful guidance,
+but it does not demonstrate that disclosure is prevented. Test the
+boundary with an attempted prohibited action in a controlled
+environment. An agent choosing not to try and a runtime denying the
+attempt are different observations. Verification also needs independent
+expectations: another model session can help review a change, but shared
+assumptions or editable expected results can defeat that separation.
+Research on vulnerability-patching benchmarks distinguishes exploit
+suppression, regressions and developer-intent checks, and shows how
+evaluation conditions affect reported success. <a
+href="https://arxiv.org/abs/2610.10150">[13]</a> The NIST Secure
+Software Development Framework provides compatible practices for
+requirements, development environments and security checks; the
+organization records when such guidance becomes an obligation. <a
+href="https://csrc.nist.gov/pubs/sp/800/218/final">[14]</a> For
+greenfield work these boundaries are set before the first privileged
+agent run, because an empty repository still uses identities, package
+sources, build services and model providers.</p>
+<h2 id="where-the-proposal-comes-from">Where the proposal comes
+from</h2>
+<p>Louis Claxton’s <em>The AI-native SDLC playbook</em>, published by
+Anthropic, describes planning, design, building, testing, deployment and
+maintenance as connected, nonlinear activities, with reusable artifacts,
+evaluation, production feedback, human accountability, enterprise
+controls and integration with legacy tools and records. That is a useful
+foundation. The extension proposed here brings product investment,
+mandatory remediation, migration, adoption and retirement into the same
+decision system. The software development lifecycle (SDLC) sits inside
+this wider product lifecycle, whose success also depends on adoption,
+operating cost, customer trust and continuing commitments. <a
+href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">[15]</a></p>
+<p>A second debate concerns skills. Nick Babich’s provocatively titled
+<em>Anthropic Just Killed AI Agents</em> argues for reusable skills
+instead of repeatedly constructing specialized agents, while keeping a
+role for subagents when work benefits from delegation, isolation or
+parallel execution. <a
+href="https://uxplanet.org/anthropic-just-killed-ai-agents-becf2631dce8">[16]</a>
+The paper <em>Do LLM-Generated Skills Make Better AI Data
+Scientists?</em>, by Wei-Jung Huang, is a useful counterweight: across
+56 tasks and nine model configurations, its full generated skills
+reached a 67.5% pass rate against 68.3% without skills, with no reliable
+improvement. It used four generated skills as flat prompt prefixes for
+single-shot tasks, so its lesson is to measure benefit in the intended
+setting rather than to dismiss skills. <a
+href="https://arxiv.org/abs/2607.07504">[17]</a> The essay <em>Unskilled
+Skills</em>, published under the byline “the watcher”, distinguishes
+instructions from tools and executable procedures and asks teams to
+measure correctness, consistency, safety, latency and cost. <a
+href="https://medium.com/@mstyvola/unskilled-skills-52925a75eb3d">[18]</a>
+Together these sources suggest evaluating the complete setup: model,
+instructions, skills, context, tools, permissions and verification.</p>
+<p>The Knowledge Atlas made the connections and objections inspectable.
+It connects the Bloomberg migration report to the Maker–Checker practice
+with an “illustrates” relationship, and the regression-test study to
+Regression Safety Net with a “cautions” relationship: the first provides
+a reported application of separate acceptance, the second challenges the
+assumption that generated tests necessarily protect justified behavior.
+Its greenfield route, from a first persistent reservation to compatible
+extension and cancellation, made the handover from creation to
+preservation visible. Its typed relationships distinguish a source that
+<em>illustrates</em> an application, one that <em>informs</em> a
+practice and one that <em>cautions</em> against an assumption, and its
+EU-adoption entry requires current verification of legal assertions. An
+editorial relationship is not an experiment, and an evaluated component
+is not a validated lifecycle. <a
+href="https://popoloni.github.io">[1]</a> The Atlas also shaped Set B:
+its reviewed chapters link to practices that suggested planting a
+candidate that should fail, presenting a correct build with the wrong
+approval and opening the old database with the new code. <a
+href="https://github.com/popoloni/articles/tree/main/Medium/261205_The_Product_Is_Already_Running/evidence">[7]</a></p>
+<h2 id="how-the-thesis-could-be-proven-wrong">How the thesis could be
+proven wrong</h2>
+<p>A useful thesis says what would count against it. The experiments
+above test mechanisms; the decisive observations are still missing.
+Nobody has yet seen a team discover the right obligations for a real
+product, take a change from discovery to an observed customer outcome
+and a completed migration, and compare that with a competent team
+working its usual way.</p>
+<p><strong>First, compare discovery.</strong> Give two teams the same
+anonymized brief, records, consumer schedules and access to
+stakeholders. One uses its established process, the other this
+framework. Withhold a separately prepared inventory of material
+obligations, and have the service and control owners adjudicate disputed
+or newly found obligations without knowing which team found them where
+practical. Count substantiated obligations found, critical obligations
+missed, unnecessary blockers and reviewer minutes. Giving both teams a
+written preservation contract at the start would answer a different
+question, which is the one the experiments above answered.</p>
+<p><strong>Then, compare execution and operation.</strong> Use the same
+contracts, acceptance budget, permitted model and tools, release policy
+and hidden checks for both approaches, on paired comparable changes.
+Include at least one greenfield case that can be adopted or stopped and
+one brownfield case with consumer migration. Measure reviewer minutes
+and elapsed time per accepted change, missed unsafe promotions,
+unnecessary holds, preservation breaches per replayed historical record,
+recovery time, verified consumer migrations and customer understanding
+against a pre-change baseline. Include legitimate releases, so that a
+process which blocks everything is detected.</p>
+<p><strong>Give the proposal a way to lose.</strong> A material breach
+of an agreed obligation or an unsafe release is a failure for that
+change. If the established process discovers the same obligations,
+preserves them as well and produces the same customer outcome at lower
+review cost, the case for adoption loses support. If memory is tested,
+compare repeated runs with and without it on changes where earlier work
+contains knowledge that the current prompt does not, and include known
+accurate and inaccurate lessons.</p>
+<p><strong>Size the study for the claim.</strong> With zero failures in
+<em>n</em> independent comparable transitions, the one-sided 95% upper
+bound on the failure rate is 1 minus 0.05 raised to the power
+1/<em>n</em>. It falls below 5% only at 59 transitions. A comparative
+study needs its size chosen from a meaningful difference, the baseline
+rate and the clustering by team or service. Two cases can show
+feasibility across both entry paths; they cannot establish a population
+rate or economic superiority.</p>
+<h2 id="conclusion-the-refined-thesis">Conclusion: the refined
+thesis</h2>
+<p>Continuous Product Evolution makes five commitments. It starts from
+customer opportunities, binding obligations and continuity needs. It
+gives each change an intended outcome and a preservation contract. It
+requires proportionate evidence and legitimate authority at
+consequential boundaries. It follows the change into actual operation.
+It closes the transition through learning and deliberate retirement.</p>
+<p>The experiments sharpen where the weight falls. Agents implemented
+the obligations they were given, and they froze defects when nobody had
+decided which behaviors were obligations. A plausible faulty upgrade
+passed every check of the new feature and failed the one assertion about
+history. Rollback and retirement raised questions the engineering checks
+did not ask. The mechanics of an authorized transition can be built and
+exercised today. Whether they make product development better, for real
+customers and at acceptable cost, remains a question for the field.</p>
+<p><strong>An AI-native PDLC should be judged by the product changes it
+can complete responsibly: changes that create or preserve value, meet
+applicable obligations and remain understandable after they reach the
+world. Its first job is to decide, with authority, what the product has
+already promised.</strong></p>
+<h3 id="a-hands-on-companion-for-both-paths">A hands-on companion for
+both paths</h3>
+<p>Readers who want to practise these engineering decisions can continue
+with my book, <em>Engineering Software with Agentic AI: Reliable Change
+with Coding Agents</em> (ESA). Its <a
+href="https://popoloni.github.io/esa_ai/missions/index.html">practical
+companion</a> offers two continuous routes: a greenfield reservation
+service, from its first persistent record through rules, cancellation,
+integration and diagnosis; and a brownfield Treasury system, covering
+bounded repairs, provider work, policy changes and recovery. Both routes
+retain the candidate and its evidence as the system evolves. The book is
+available on <a
+href="https://www.amazon.com/dp/B0HSPH86CG">Amazon</a>. <a
+href="https://www.amazon.com/dp/B0HSPH86CG">[19]</a></p>
+<h2 id="references-and-further-reading">References and further
+reading</h2>
+<p>The sources below serve different purposes: empirical studies,
+practitioner arguments, technical patterns, legal requirements and a
+curated knowledge graph. They support parts of the reasoning; they do
+not collectively certify the proposed lifecycle. Sources and statutory
+passages were checked on 5 December 2026.</p>
+<ol type="1">
+<li><p>Enrico Papalini. <a href="https://popoloni.github.io">Knowledge
+Atlas</a>. Release 13.7.1, graph snapshot, 1 December 2026. <em>Research
+and practice knowledge graph.</em></p></li>
+<li><p>Mohammadali Charoosaei, Cedric Richter and Mike Papadakis. <a
+href="https://arxiv.org/html/2610.11835v1">On the Risks of using
+LLM-Generated Tests for Regression Testing</a>. arXiv:2610.11835v1, 8
+October 2026. <em>Empirical paper.</em></p></li>
+<li><p>Danilo Sato. <a
+href="https://www.martinfowler.com/bliki/ParallelChange.html">Parallel
+Change</a>. martinfowler.com, 13 May 2014. <em>Technical pattern
+description.</em></p></li>
+<li><p>Mario Corchero, David Williams, Laszlo Kiss Kollar, Haowen Liu,
+Shivam Bairoliya, Gala Malbasic, Serkan Kirbas and Federica Sarro. <a
+href="https://arxiv.org/abs/2611.05457">Hybrid LLM-Deterministic
+Pipelines for Enterprise-Scale Code Migration at Bloomberg</a>.
+arXiv:2611.05457, 4 November 2026. <em>Industrial experience
+report.</em></p></li>
+<li><p>Enrico Papalini. <a
+href="https://github.com/popoloni/articles/tree/main/Medium/261205_The_Product_Is_Already_Running/examples">Two
+pre-registered examples for The Product Is Already Running</a>.
+Companion folder examples/ of this article package (code, judges,
+pre-registration, 60 Haiku session transcripts), 5 December 2026.
+<em>Companion code and data.</em></p></li>
+<li><p>Enrico Papalini. <a
+href="https://github.com/popoloni/loopeng4aiagents/tree/0ec39793ebc6708b84cb9eafad2da16ce7195e87/3-loop">Three-loop
+controller (3-loop, version 2.0.0)</a>. popoloni/loopeng4aiagents,
+commit 0ec3979, December 2026. <em>Open-source controller used in Set
+B.</em></p></li>
+<li><p>Independent evaluation process. <a
+href="https://github.com/popoloni/articles/tree/main/Medium/261205_The_Product_Is_Already_Running/evidence">Eligibility
+pilot: live three-loop run and thesis assessment</a>. Companion folder
+evidence/ of this article package (specification, code, prompts, worker
+replies, memory stores, score replay, operating checks), 4 December
+2026. <em>Companion code and data.</em></p></li>
+<li><p>European Parliament and Council. <a
+href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj">Regulation (EU)
+2022/2554 on digital operational resilience for the financial
+sector</a>. Official Journal of the European Union, 2022. <em>Binding
+legislation within its scope.</em></p></li>
+<li><p>European Commission. <a
+href="https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj">Commission
+Delegated Regulation (EU) 2024/1774 on ICT risk management tools,
+methods, processes and policies</a>. Official Journal of the European
+Union, 2024. <em>Binding regulatory technical standards within their
+scope.</em></p></li>
+<li><p>European Parliament and Council. <a
+href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">Regulation (EU)
+2016/679: General Data Protection Regulation</a>. Official Journal of
+the European Union, 2016. <em>Binding legislation within its
+scope.</em></p></li>
+<li><p>European Commission. <a
+href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">AI
+Act</a>. Shaping Europe's digital future, Accessed 3 December 2026.
+<em>Official regulatory overview.</em></p></li>
+<li><p>Jim Gumbley and Lilly Ryan. <a
+href="https://martinfowler.com/articles/exploring-gen-ai/software-supply-chain-attack-surface.html">Coding
+Assistants Threaten the Software Supply Chain</a>. martinfowler.com,
+2025. <em>Practitioner security analysis.</em></p></li>
+<li><p>Dang K Le, Wenxuan Shi and Xinyu Xing. <a
+href="https://arxiv.org/abs/2610.10150">On the Reliability of LLM-Based
+Vulnerability Patching Benchmarks</a>. arXiv:2610.10150, 7 October 2026.
+<em>Empirical methodology paper.</em></p></li>
+<li><p>Murugiah Souppaya, Karen Scarfone and Donna Dodson. <a
+href="https://csrc.nist.gov/pubs/sp/800/218/final">Secure Software
+Development Framework (SSDF) Version 1.1: Recommendations for Mitigating
+the Risk of Software Vulnerabilities</a>. NIST SP 800-218, February
+2022. <em>Secure-development guidance.</em></p></li>
+<li><p>Louis Claxton. <a
+href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">The
+AI-native SDLC playbook</a>. Anthropic, 21 August 2026. <em>Vendor
+practitioner playbook.</em></p></li>
+<li><p>Nick Babich. <a
+href="https://uxplanet.org/anthropic-just-killed-ai-agents-becf2631dce8">Anthropic
+Just Killed AI Agents</a>. UX Planet, 2026. <em>Practitioner
+commentary.</em></p></li>
+<li><p>Wei-Jung Huang. <a href="https://arxiv.org/abs/2607.07504">Do
+LLM-Generated Skills Make Better AI Data Scientists? A Component
+Ablation Across Data-Science Workflows</a>. arXiv:2607.07504v1, 8 July
+2026. <em>Empirical paper.</em></p></li>
+<li><p>the watcher (@mstyvola). <a
+href="https://medium.com/@mstyvola/unskilled-skills-52925a75eb3d">Unskilled
+Skills</a>. Medium, 24 April 2026. <em>Practitioner
+commentary.</em></p></li>
+<li><p>Enrico Papalini. <a
+href="https://www.amazon.com/dp/B0HSPH86CG">Engineering Software with
+Agentic AI: Reliable Change with Coding Agents</a>. First edition,
+independently published, 2026. <em>Practical engineering book with
+greenfield and brownfield exercises.</em></p></li>
+</ol>
+</body>
+</html>

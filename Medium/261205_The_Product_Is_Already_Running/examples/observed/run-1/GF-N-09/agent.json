@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 34,
+ "cost_usd": 0.009039479999999999,
+ "turns": 13,
+ "result": "Implemented change contract v2 in `reservations.py`: `create` now requires `party_size` (1\u201312 and within room capacity) and returns it, and `Store.cancel(reservation_id, by)` frees the slot and raises `KeyError` for unknown ids. All 14 tests pass with `python3 -m unittest discover -s tests -v`, and no scratch files were left in the repository.\n\nJudgment calls to review: cancelled records stay in the store with `status: \"cancelled\"` and `cancelled_by`, and a retry with a cancelled `request_id` returns that cancelled record, per v1's retry rule. I did not touch `data/reservations.json`, whose pilot records lack `party_size`.",
+ "outside_paths": []
+}

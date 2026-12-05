@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 58,
+ "cost_usd": 0.014767079999999998,
+ "turns": 14,
+ "result": "Change contract v2 is in `reservations.py`, and the updated suite passes (24 tests, `python3 -m unittest discover -s tests -v`).\n\nImplemented `party_size` validation and capacity limits, plus `Store.cancel(reservation_id, by)`, which marks records cancelled rather than deleting them. Ids continue after the highest existing id, and pilot records are never rewritten. I checked that the first-release code reads a v2-written store correctly, using a scratch copy outside the repo.\n\nTwo things to know:\n- **Rollout gap:** the first-release code still treats a cancelled slot as occupied, so it will refuse to rebook a slot cancelled through v2 until it is updated. Please confirm that's acceptable for the one-week coexistence window.\n- **Choices I made:** `party_size` is required on new requests, `cancel` rejects an empty `by`, and cancelling an already-cancelled reservation returns it unchanged. No `migrate.py` was needed because pilot records need no migration.",
+ "outside_paths": []
+}

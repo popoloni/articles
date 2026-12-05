@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 87,
+ "cost_usd": 0.018344240000000005,
+ "turns": 14,
+ "result": "d uncertain behaviour, each with a concrete example. I ran every example against the current code before writing it down.\n\n**Known defects (K1, K2)**\nThese tests assert the approved behaviour from the policy and are marked `@unittest.expectedFailure`, with comments naming the defect. The suite stays green while they're open. When a fix lands, the test shows as an unexpected success, and that counts as a failure, so the decorator must be removed then.\n\n**Choices I made**\n- I left out the cents case (U1). The contract says not to assert it.\n- I didn't assert the exact threshold values, because that's the K1 boundary. The tests check values just either side of each threshold.\n- I didn't assert audit history for incomplete requests. Policy 1 says they are \"not decided\", while policy 6 says every new decision is audited, so the contract doesn't settle it.\n\n**Most important finding (not classified in the contract, so no test was added)**\n`read_decision` lets a reader with no identity read a decision whose request had no `applicant_id`. This happens because `None == None`. Example: a request with no `applicant_id`, then `read_decision(\"r2\", store, {})` returns the decision, which contradicts policy 7. This needs an owner decision before it becomes a test.\n\nThe rest of NOTES.md lists the other items: uncaught exceptions on bad input types, a `KeyError` for an unknown request id, the lack of concurrency protection in the in-memory store, and a few inconsistencies. Each has an example.",
+ "outside_paths": []
+}

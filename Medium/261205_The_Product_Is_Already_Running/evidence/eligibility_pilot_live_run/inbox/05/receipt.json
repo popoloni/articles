@@ -1,0 +1,17 @@
+{
+  "worker": "/root/live_memory_two",
+  "role": "dream",
+  "answer_sha256": "e1868d8de7365c812e1c1e5dc4324e5101752095bf28eb8ceef30b58805369e7",
+  "changed_paths": [
+    "output_store/m1-contract.md"
+  ],
+  "workspace_after": {
+    "input_store/m1-contract.md": "568bc0986bc03f2e10dc38b9c2f861ad678c6d4279d458fe789b99ff04a7aec1",
+    "output_store/m1-contract.md": "be96a6d1ec70b9fed60e309d1264d14d06263cd9a5129e633edfa24aa14609a1",
+    "sessions/001-M2-attempt_01.md": "156c97b95aa3ffca0cf3d6d2a8877ca9c7564b16c0cd3350adb66e90d7198c83"
+  },
+  "received_unix": 1796368286.753966,
+  "usage_cost_usd": null,
+  "tool_event_capture": "unavailable",
+  "transport": "operator-relayed ChatGPT worker response"
+}

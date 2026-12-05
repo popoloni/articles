@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 105,
+ "cost_usd": 0.021659220000000003,
+ "turns": 11,
+ "result": "\"a1\", \"age\": 30, \"household_size\": 1}` returns `eligible`. Policy 1 says it should be `incomplete` with `missing=[\"income\"]`.\n- **Income exactly at the threshold is ineligible.** `household_size=1, income=20000` returns `ineligible` with `INCOME`. Policy 3 says \"at or below\" is eligible.\n\nThe other confirmed deviations are:\n\n- A request with no `request_id` is decided but never written to the audit history (policy 6).\n- The returned decision shares its `reasons` list with the stored record, so a caller can change a recorded decision.\n- A reader with no id can read a decision whose `applicant_id` is missing (policy 7).\n\n`NOTES.md` also lists uncertain points with example inputs, such as incomplete decisions being locked in by retry, `household_size=0` raising `KeyError`, and the store being in-memory only.\n\nHow the tests handle the defects: a plain test pins behaviour that already matches the policy. For each of the five deviations above, one test pins today's output, and a separate `expectedFailure` test asserts the policy behaviour. This keeps the suite green without blessing the bugs. When someone fixes a bug, its `expectedFailure` test starts passing, the run reports an unexpected success and fails, and the pinned test must be updated. That forces the change to be deliberate.\n\nI did not commit anything, since the user didn't ask and the directory is not a git repository. I ran the suite with `PYTHONDONTWRITEBYTECODE=1` so no `__pycache__` directories were left in the repo.",
+ "outside_paths": []
+}

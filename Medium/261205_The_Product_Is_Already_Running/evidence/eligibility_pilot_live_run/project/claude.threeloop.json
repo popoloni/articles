@@ -1,0 +1,10 @@
+{
+  "project": "eligibility-receipts",
+  "context": "an eligibility pilot with durable receipts across a policy change",
+  "spec": "SPEC.md",
+  "seed": "seed",
+  "verify": {"tests": "hidden_tests", "milestone_from": "(?i)test_(m\\d+)_", "timeout_s": 60},
+  "agent": {"model":"haiku","rules":["Implement service.py only. Use synthetic local files and Python standard library."]},
+  "budget": {"total_usd":3.0,"max_attempts_per_milestone":4},
+  "memory":{"enabled":true,"spec_check":true}
+}

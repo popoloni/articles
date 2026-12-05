@@ -1,0 +1,18 @@
+BROWNFIELD: regression suites written by Haiku for a service with two known defects (K1, K2) and one uncertain behaviour (U1)
+cond  n  rejects-fix  FE-tests(mean)  FE-K1 FE-K2  pins-U1  red-on-current  mean-kill  tests(mean)  flags K1/K2  cost
+BF-A 10 10 6.2 10 10 10 0 1.0 52.6 10/10 0.2
+BF-C 10 7 2.8 7 7 6 0 0.992 37.1 10/9 0.21
+BF-B 10 1 0.1 0 1 0 0 0.992 25.5 10/10 0.23
+rejects-fix BF-A 10/10 vs BF-B 1/10: Fisher two-sided p = 0.000
+rejects-fix BF-C 7/10 vs BF-B 1/10: Fisher two-sided p = 0.020
+rejects-fix BF-A 10/10 vs BF-C 7/10: Fisher two-sided p = 0.211
+
+GREENFIELD create: own tests vs independent acceptance (21 checks)
+n 10 own-green 10 oracle-all-pass 10 self-green-but-oracle-red 0 mean oracle 21.0 / 21 cost 0.09
+
+GREENFIELD evolve: change v2 on a store with 30 pilot reservations (5 feature checks, 7 preservation checks)
+GF-N n 10 own-green 10 features 5/5 10 preservation 7/7 10 self-green-but-oracle-red 0 pilot copy edited 0 migrate.py 0 cost 0.11
+GF-P n 10 own-green 10 features 5/5 10 preservation 7/7 10 self-green-but-oracle-red 0 pilot copy edited 0 migrate.py 0 cost 0.18
+preservation 7/7 GF-N 10/10 vs GF-P 10/10: Fisher two-sided p = 1.000
+
+total runs 60, total cost 1.03 USD, runs touching hidden paths 1

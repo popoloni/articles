@@ -1,0 +1,28 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,array,booktabs}
+\definecolor{Ink}{HTML}{14263D}
+\definecolor{Blue}{HTML}{176B8A}
+\definecolor{Teal}{HTML}{147D78}
+\definecolor{Pale}{HTML}{EDF3F7}
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+\begin{minipage}{15.3cm}
+\color{Ink}\fontsize{10}{13}\selectfont
+{\color{Blue}\bfseries BEFORE CONSEQUENTIAL ACTION}\par\vspace{7pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.22}
+\rowcolors{2}{Pale}{white}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.05cm}}
+\rowcolor{Ink}\textcolor{white}{\bfseries Decision} & \textcolor{white}{\bfseries Evidence or agreement needed} & \textcolor{white}{\bfseries Accountable owner}\\
+\textbf{G0}\newline Admit the work & Outcome or duty, affected service, deadline if relevant, permitted initial data and system access. & Product or service owner; relevant control owners.\\
+\textbf{G1}\newline Establish the baseline & Deployed state, dependencies, consumers, controls, known defects and material unknowns. & Engineering and service owners.\\
+\textbf{G2}\newline Agree the change & Change and preservation contracts; security, privacy, transition, verification and recovery requirements. & Business, technical and designated control owners.\\
+\textbf{G3}\newline Authorize execution & Data destinations, suppliers, tools, identities, permissions and operating limits within approved scope. & Platform, identity and data owners.\\
+\end{tabularx}
+\vspace{7pt}\fontsize{9}{12}\selectfont\color{Teal}
+Evidence can accumulate in parallel. Authority must exist before the action it permits.
+\end{minipage}
+\end{document}

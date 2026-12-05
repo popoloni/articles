@@ -1,0 +1,11 @@
+{
+  "status": "not enforced (Version 2.2 rewrite approved by the author)",
+  "baseline_file": "history/v1/content.tex",
+  "baseline_sha256": "8fc6733f7d79cca82ee40e385a2b97062ca86dd5f397badd75b58d3fafc112d8",
+  "original_blocks": 72,
+  "preserved_verbatim_blocks": 9,
+  "removed_or_rewritten_blocks": 63,
+  "original_sections_retained": 2,
+  "original_sections": 10,
+  "original_references_retained": 15
+}

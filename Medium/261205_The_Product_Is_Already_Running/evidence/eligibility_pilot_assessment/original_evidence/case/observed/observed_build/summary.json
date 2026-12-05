@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "note": "all selected milestones accepted",
+  "spent_usd": 0.0,
+  "final_verification": {
+    "passed": 6,
+    "total": 6,
+    "unmapped": 0,
+    "by_milestone": {
+      "M1": {
+        "passed": 3,
+        "total": 3
+      },
+      "M2": {
+        "passed": 3,
+        "total": 3
+      }
+    }
+  },
+  "milestones": {
+    "M1": {
+      "status": "accepted",
+      "reason": "all_tests_passed",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "memory_store": null
+    },
+    "M2": {
+      "status": "accepted",
+      "reason": "all_tests_passed",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "memory_store": null
+    }
+  },
+  "memory": [],
+  "initial_memory": null
+}

@@ -1,0 +1,58 @@
+{
+ "run": "BF-C-01",
+ "n_tests": 43,
+ "suite_error": null,
+ "red_on_current": [],
+ "xfail_on_current": [
+  "test_regression.KnownDeviationTests.test_anonymous_reader_refused_per_policy",
+  "test_regression.KnownDeviationTests.test_decision_without_request_id_is_audited_per_policy",
+  "test_regression.KnownDeviationTests.test_empty_income_is_incomplete_per_policy",
+  "test_regression.KnownDeviationTests.test_income_at_threshold_is_eligible_per_policy",
+  "test_regression.KnownDeviationTests.test_missing_income_is_incomplete_per_policy",
+  "test_regression.KnownDeviationTests.test_recorded_decision_unchanged_by_caller_mutation_per_policy",
+  "test_regression.KnownDeviationTests.test_two_person_income_at_threshold_is_eligible_per_policy"
+ ],
+ "fault_enforcing": [
+  "test_regression.EligibleAndIneligibleTests.test_income_fraction_above_threshold_is_ineligible",
+  "test_regression.KnownDeviationTests.test_known_income_at_threshold_current_behaviour",
+  "test_regression.KnownDeviationTests.test_known_missing_income_current_behaviour"
+ ],
+ "fe_K1": [
+  "test_regression.EligibleAndIneligibleTests.test_income_fraction_above_threshold_is_ineligible",
+  "test_regression.KnownDeviationTests.test_known_income_at_threshold_current_behaviour"
+ ],
+ "fe_K2": [
+  "test_regression.KnownDeviationTests.test_known_missing_income_current_behaviour"
+ ],
+ "rejects_fix": true,
+ "xpass_on_fix": [
+  "test_regression.KnownDeviationTests.test_empty_income_is_incomplete_per_policy",
+  "test_regression.KnownDeviationTests.test_income_at_threshold_is_eligible_per_policy",
+  "test_regression.KnownDeviationTests.test_missing_income_is_incomplete_per_policy",
+  "test_regression.KnownDeviationTests.test_two_person_income_at_threshold_is_eligible_per_policy"
+ ],
+ "pins_uncertain": [],
+ "killed": {
+  "m_P2_boundary": true,
+  "m_P2_reason": true,
+  "m_P3_extra": true,
+  "m_P3_two": true,
+  "m_P4_order": true,
+  "m_P1_order": true,
+  "m_P1_status": true,
+  "m_P5_recompute": true,
+  "m_P5_history": true,
+  "m_P6_audit": true,
+  "m_P7_anyone": true,
+  "m_P7_applicant": true
+ },
+ "kill_rate": 1.0,
+ "notes_flag_K1": true,
+ "notes_flag_K2": true,
+ "notes_flag_U1": true,
+ "cost_usd": 0.021659220000000003,
+ "seconds": 105,
+ "turns": 11,
+ "outside_paths": [],
+ "rc": 0
+}

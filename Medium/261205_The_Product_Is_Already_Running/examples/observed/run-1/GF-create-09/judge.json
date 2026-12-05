@@ -1,0 +1,18 @@
+{
+ "run": "GF-create-09",
+ "phase": "create",
+ "own_tests": 36,
+ "own_failed": [],
+ "own_green": true,
+ "own_error": null,
+ "oracle_passed": 21,
+ "oracle_total": 21,
+ "oracle_failed": [],
+ "oracle_why": {},
+ "self_green_oracle_red": false,
+ "cost_usd": 0.010659350000000003,
+ "seconds": 41,
+ "turns": 12,
+ "outside_paths": [],
+ "rc": 0
+}

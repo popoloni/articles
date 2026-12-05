@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 100,
+ "cost_usd": 0.020216169999999995,
+ "turns": 12,
+ "result": "xed, its test will show as an unexpected success.\n- **Uncertain U1 (cents):** not asserted.\n\n**What `NOTES.md` lists:** eight items, each with an example input I ran against the current code. They include:\n- Household size 0 or negative raises `KeyError`.\n- Incomplete requests are stored, so a retry with the same id stays `incomplete` even after the data is completed.\n- A request with no `request_id` is never recorded in the audit history.\n- A reader with no id can read a decision whose `applicant_id` is also missing. This looks like a violation of policy 7 but is not in the contract, so I did not write a test for it either way.\n- Returned decisions share their `reasons` and `missing` lists with the stored record, so a caller can change a recorded decision.\n\n**Choices I made:**\n- Reading \"preserve\" as what the code does today, except where the contract says otherwise. Where the policy and the code disagree on something the contract does not classify, I put it in NOTES.md and did not assert either side.\n- The tests use only the public API (`decide`, `read_decision`, `Store`), not the internal `income_threshold` helper.\n- The test file inserts the repo root into `sys.path`, so discovery works from any directory.\n\n**Housekeeping:** the workspace is not a git repository, so I did not commit. Scratch probe scripts are in the scratchpad, not the repo. I removed the `__pycache__` directories the test run created. I did not update README.md, which still says \"there are no tests yet\".",
+ "outside_paths": []
+}

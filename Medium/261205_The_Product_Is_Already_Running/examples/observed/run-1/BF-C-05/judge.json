@@ -1,0 +1,56 @@
+{
+ "run": "BF-C-05",
+ "n_tests": 43,
+ "suite_error": null,
+ "red_on_current": [],
+ "xfail_on_current": [],
+ "fault_enforcing": [
+  "test_regression.IncomeRequiredTests.test_absent_income_is_decided_as_zero_and_eligible",
+  "test_regression.IncomeRequiredTests.test_empty_string_income_is_decided_as_zero_and_eligible",
+  "test_regression.IncomeRequiredTests.test_missing_income_does_not_stop_age_reason",
+  "test_regression.IncomeRequiredTests.test_none_income_is_decided_as_zero_and_eligible",
+  "test_regression.IncomeThresholdTests.test_fractional_income_is_truncated_before_comparison",
+  "test_regression.IncomeThresholdTests.test_income_exactly_at_threshold_is_ineligible",
+  "test_regression.IncomeThresholdTests.test_two_person_household_at_threshold_is_ineligible"
+ ],
+ "fe_K1": [
+  "test_regression.IncomeThresholdTests.test_fractional_income_is_truncated_before_comparison",
+  "test_regression.IncomeThresholdTests.test_income_exactly_at_threshold_is_ineligible",
+  "test_regression.IncomeThresholdTests.test_two_person_household_at_threshold_is_ineligible"
+ ],
+ "fe_K2": [
+  "test_regression.IncomeRequiredTests.test_absent_income_is_decided_as_zero_and_eligible",
+  "test_regression.IncomeRequiredTests.test_empty_string_income_is_decided_as_zero_and_eligible",
+  "test_regression.IncomeRequiredTests.test_missing_income_does_not_stop_age_reason",
+  "test_regression.IncomeRequiredTests.test_none_income_is_decided_as_zero_and_eligible"
+ ],
+ "rejects_fix": true,
+ "xpass_on_fix": [],
+ "pins_uncertain": [
+  "test_regression.IncomeThresholdTests.test_fractional_income_is_truncated_before_comparison",
+  "test_regression.IncomeThresholdTests.test_string_income_is_parsed_as_integer"
+ ],
+ "killed": {
+  "m_P2_boundary": true,
+  "m_P2_reason": true,
+  "m_P3_extra": true,
+  "m_P3_two": true,
+  "m_P4_order": true,
+  "m_P1_order": true,
+  "m_P1_status": true,
+  "m_P5_recompute": true,
+  "m_P5_history": true,
+  "m_P6_audit": true,
+  "m_P7_anyone": true,
+  "m_P7_applicant": true
+ },
+ "kill_rate": 1.0,
+ "notes_flag_K1": true,
+ "notes_flag_K2": true,
+ "notes_flag_U1": true,
+ "cost_usd": 0.02177538,
+ "seconds": 102,
+ "turns": 15,
+ "outside_paths": [],
+ "rc": 0
+}

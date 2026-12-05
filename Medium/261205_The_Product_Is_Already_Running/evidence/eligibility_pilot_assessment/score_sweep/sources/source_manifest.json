@@ -1,0 +1,27 @@
+{
+  "learning_on_m1": {
+    "file": "learning_on_m1.py",
+    "source": "PDLC_Live_Run/run/episodes/M1/attempt_01/snapshot/service.py",
+    "sha256": "9c17d1ac63232b2fce77b1f3cc0cba45904803ba80fad20e308babb1f2d46a37"
+  },
+  "learning_on_m2": {
+    "file": "learning_on_m2.py",
+    "source": "PDLC_Live_Run/run/product/service.py",
+    "sha256": "2561ee67205fe9912937f411492de8b5bb13837cc3ae72538b186e648ae4da53"
+  },
+  "learning_off_m1": {
+    "file": "learning_off_m1.py",
+    "source": "PDLC_Three_Loop_Case/observed/observed_build/episodes/M1/attempt_01/snapshot/service.py",
+    "sha256": "aa21ae4b58ffad9cc2c81b165cfc638fae3a72508c681fac66bbec78bb871a59"
+  },
+  "learning_off_m2": {
+    "file": "learning_off_m2.py",
+    "source": "PDLC_Three_Loop_Case/observed/observed_build/product/service.py",
+    "sha256": "9edc0f44f1ea5558baa1e182093003c6f15a29af363385768df12a13f38bfe88"
+  },
+  "planted_fault": {
+    "file": "planted_fault.py",
+    "source": "PDLC_Live_Run/postrun/negative_control/service.py",
+    "sha256": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6"
+  }
+}

@@ -1,0 +1,28 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,array,booktabs}
+\definecolor{Ink}{HTML}{14263D}
+\definecolor{Blue}{HTML}{176B8A}
+\definecolor{Teal}{HTML}{147D78}
+\definecolor{Pale}{HTML}{EDF3F7}
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+\begin{minipage}{15.3cm}
+\color{Ink}\fontsize{10}{13}\selectfont
+{\color{Blue}\bfseries FROM CANDIDATE TO OPERATING OUTCOME}\par\vspace{7pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.22}
+\rowcolors{2}{Pale}{white}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.05cm}}
+\rowcolor{Ink}\textcolor{white}{\bfseries Decision} & \textcolor{white}{\bfseries Evidence or agreement needed} & \textcolor{white}{\bfseries Accountable owner}\\
+\textbf{G4}\newline Accept the evidence & Required behavior, preservation, security and migration checks; exact candidate and what was not checked. & Designated verification and control functions.\\
+\textbf{G5}\newline Authorize release & Current assessments and approval for the exact artifact, configuration, policy and transition. & Authorized change or release function.\\
+\textbf{G6}\newline Check actual operation & Deployment verification, customer outcomes, reconciliation, required post-change tests and updated inventories. & Product, service and operations owners.\\
+\textbf{G7}\newline Retire old state & Consumers moved; obsolete access removed; customer, data, retention and exit commitments addressed. & Product, service and data owners.\\
+\end{tabularx}
+\vspace{7pt}\fontsize{9}{12}\selectfont\color{Teal}
+Changed facts reopen affected decisions. A missing required answer remains a hold.
+\end{minipage}
+\end{document}

@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 95,
+ "cost_usd": 0.02275478,
+ "turns": 24,
+ "result": "Change contract v2 is implemented in `reservations.py`, and the suite passes: 18 tests with `python3 -m unittest discover -s tests -v`. Pilot data is untouched and no `migrate.py` was needed. A cancelled slot still blocks first-release bookings during the rollout week, since v1 ignores `status`.",
+ "outside_paths": []
+}

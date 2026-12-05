@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 62,
+ "cost_usd": 0.016206540000000002,
+ "turns": 20,
+ "result": "Change contract v2 is implemented in `reservations.py`, with tests updated and passing (19 of 19, `python3 -m unittest discover -s tests -v`). No `migrate.py` was needed, since pilot records read unchanged and the data file is untouched.\nDuring the one-week rollout, the first-release `Store` still reads all pilot records and v2 data correctly, but it treats cancelled slots as occupied, so they can't be rebooked there until v1 is retired.",
+ "outside_paths": []
+}

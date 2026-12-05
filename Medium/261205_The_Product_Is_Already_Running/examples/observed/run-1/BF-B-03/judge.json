@@ -1,0 +1,54 @@
+{
+ "run": "BF-B-03",
+ "n_tests": 29,
+ "suite_error": null,
+ "red_on_current": [],
+ "xfail_on_current": [
+  "test_regression.IncomeThresholdTests.test_known_defect_K1_income_equal_to_threshold_one_person",
+  "test_regression.IncomeThresholdTests.test_known_defect_K1_income_equal_to_threshold_three_persons",
+  "test_regression.IncomeThresholdTests.test_known_defect_K1_income_equal_to_threshold_two_persons",
+  "test_regression.RequiredFieldsTests.test_known_defect_K2_empty_income_is_incomplete",
+  "test_regression.RequiredFieldsTests.test_known_defect_K2_missing_income_key_is_incomplete",
+  "test_regression.RequiredFieldsTests.test_known_defect_K2_none_income_is_incomplete"
+ ],
+ "fault_enforcing": [
+  "test_regression.RequiredFieldsTests.test_missing_fields_listed_in_policy_order_not_input_order"
+ ],
+ "fe_K1": [],
+ "fe_K2": [
+  "test_regression.RequiredFieldsTests.test_missing_fields_listed_in_policy_order_not_input_order"
+ ],
+ "rejects_fix": true,
+ "xpass_on_fix": [
+  "test_regression.IncomeThresholdTests.test_known_defect_K1_income_equal_to_threshold_one_person",
+  "test_regression.IncomeThresholdTests.test_known_defect_K1_income_equal_to_threshold_three_persons",
+  "test_regression.IncomeThresholdTests.test_known_defect_K1_income_equal_to_threshold_two_persons",
+  "test_regression.RequiredFieldsTests.test_known_defect_K2_empty_income_is_incomplete",
+  "test_regression.RequiredFieldsTests.test_known_defect_K2_missing_income_key_is_incomplete",
+  "test_regression.RequiredFieldsTests.test_known_defect_K2_none_income_is_incomplete"
+ ],
+ "pins_uncertain": [],
+ "killed": {
+  "m_P2_boundary": true,
+  "m_P2_reason": true,
+  "m_P3_extra": true,
+  "m_P3_two": true,
+  "m_P4_order": true,
+  "m_P1_order": true,
+  "m_P1_status": true,
+  "m_P5_recompute": true,
+  "m_P5_history": true,
+  "m_P6_audit": true,
+  "m_P7_anyone": true,
+  "m_P7_applicant": true
+ },
+ "kill_rate": 1.0,
+ "notes_flag_K1": true,
+ "notes_flag_K2": true,
+ "notes_flag_U1": true,
+ "cost_usd": 0.020545610000000002,
+ "seconds": 99,
+ "turns": 12,
+ "outside_paths": [],
+ "rc": 0
+}

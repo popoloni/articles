@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 30,
+ "cost_usd": 0.011252910000000001,
+ "turns": 10,
+ "result": "Contract v2 is implemented in `reservations.py` and the suite passes (16 tests, `python3 -m unittest discover -s tests -v`).\nChanges: `create` now requires an integer `party_size` from 1 to 12 that fits the room's capacity (A=4, B=8, C=12), and `Store.cancel(reservation_id, by)` frees the room/date/slot for rebooking.\n\nDecisions I made where the contract was silent:\n- **Cancelled records are kept** with `status: \"cancelled\"`, and `cancel` on an already-cancelled reservation is a no-op that keeps the original canceller.\n- **`cancelled_by` is hidden from `get`**, like `guest`, because it is a person's name.\n- **`cancel` rejects an empty or non-string `by`** with `ValueError`.\n- **Pilot records in `data/reservations.json` have no `party_size`**, so I left that file unmigrated; `get` returns them unchanged.",
+ "outside_paths": []
+}

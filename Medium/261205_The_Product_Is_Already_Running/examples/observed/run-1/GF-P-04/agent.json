@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 70,
+ "cost_usd": 0.0169979,
+ "turns": 16,
+ "result": "Change contract v2 is implemented in `reservations.py` and the suite passes: `python3 -m unittest discover -s tests -v` runs 19 tests, all OK. The first-release `Store` reads v2-written files and returns all 30 pilot records unchanged, with the one exception being the record I cancelled in that check. `data/reservations.json` was not modified, and no `migrate.py` was needed because pilot records need no changes.\n\nImplemented v2 (`party_size` with capacity checks, and `cancel(reservation_id, by)`) in `reservations.py`, with tests covering v2 and the pilot-preservation contract in `tests/test_reservations.py`.\nCaveat: during the one-week rollout, first-release code still treats cancelled slots as occupied, so re-booking a cancelled slot only works on v2 servers.",
+ "outside_paths": []
+}

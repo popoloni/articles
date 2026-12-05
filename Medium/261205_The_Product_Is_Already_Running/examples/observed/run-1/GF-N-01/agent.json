@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 27,
+ "cost_usd": 0.00746583,
+ "turns": 10,
+ "result": "Implemented change contract v2 in `reservations.py`: `party_size` is validated (integer 1\u201312, within room capacity A=4, B=8, C=12) and returned by `create`, and `Store.cancel(reservation_id, by)` frees the slot. `python3 -m unittest discover -s tests -v` passes all 16 tests (5 v1 tests updated for `party_size`, 11 new).\n\nChoices I made where the contract was silent: `party_size` is required on new requests; cancelling an already-cancelled reservation is a no-op that keeps the first canceller; `by` must be a non-empty string; retries of a cancelled `request_id` return the cancelled record rather than rebooking. I did not touch `data/reservations.json`, so its pilot records have no `party_size`.",
+ "outside_paths": []
+}

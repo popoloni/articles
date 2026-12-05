@@ -1,0 +1,68 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\renewcommand{\familydefault}{\sfdefault}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\usetikzlibrary{positioning,arrows.meta,calc}
+\definecolor{ink}{HTML}{14263D}
+\definecolor{blue}{HTML}{176B8A}
+\definecolor{teal}{HTML}{147D78}
+\definecolor{orange}{HTML}{CE6B35}
+\definecolor{pale}{HTML}{EDF3F7}
+\definecolor{muted}{HTML}{5B6573}
+% score s maps to x = -7 + 0.14 s  (0 -> -7.0, 60 -> 1.4, 70 -> 2.8, 100 -> 7.0)
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{10}{12}\selectfont,text=ink,
+  eyebrow/.style={font=\sffamily\bfseries\fontsize{8}{10}\selectfont,text=blue,anchor=west},
+  cell/.style={draw=white,line width=1.2pt,minimum height=.78cm,inner sep=0pt,font=\sffamily\bfseries\fontsize{9}{11}\selectfont},
+  accept/.style={cell,fill=teal!18,text=teal!70!ink},
+  refer/.style={cell,fill=blue!10,text=blue!80!ink},
+  flip/.style={cell,fill=orange!22,text=orange!75!ink},
+  note/.style={font=\sffamily\fontsize{8.5}{10.5}\selectfont,text=muted,align=left,anchor=west}
+]
+\useasboundingbox (-7.55,-5.35) rectangle (7.55,3.55);
+
+% band shading behind the rows
+\fill[orange!7] (1.4,-3.45) rectangle (2.8,3.05);
+\node[font=\sffamily\bfseries\fontsize{8}{10}\selectfont,text=orange!80!ink,align=center] at (2.1,3.30) {60--69};
+
+% row 1: decision issued under v1
+\node[eyebrow] at (-7.0,2.80) {REQUEST ISSUED UNDER POLICY v1 (CUTOFF 60)};
+\node[refer,minimum width=8.4cm] at (-2.8,2.15) {REFER\enspace v1};
+\node[accept,minimum width=1.4cm] at (2.1,2.15) {ACCEPT};
+\node[accept,minimum width=4.2cm] at (4.9,2.15) {ACCEPT\enspace v1};
+
+% row 2: fresh request under v2
+\node[eyebrow] at (-7.0,1.30) {NEW REQUEST AFTER THE CHANGE, POLICY v2 (CUTOFF 70)\quad\textcolor{teal}{change contract}};
+\node[refer,minimum width=8.4cm] at (-2.8,.65) {REFER\enspace v2};
+\node[refer,minimum width=1.4cm] at (2.1,.65) {REFER};
+\node[accept,minimum width=4.2cm] at (4.9,.65) {ACCEPT\enspace v2};
+
+% axis
+\draw[ink,line width=.8pt] (-7.0,-.05) -- (7.0,-.05);
+\foreach \s/\lab in {0/0,60/60,70/70,100/100}{
+  \draw[ink,line width=.8pt] ({-7+0.14*\s},-.05) -- ({-7+0.14*\s},-.20);
+  \node[font=\sffamily\fontsize{8.5}{10}\selectfont,text=ink] at ({-7+0.14*\s},-.42) {\lab};
+}
+\node[font=\sffamily\fontsize{8.5}{10}\selectfont,text=muted,anchor=east] at (-.4,-.42) {score};
+
+% row 3: correct retry of a v1 request
+\node[eyebrow] at (-7.0,-.95) {RETRY OF A v1 REQUEST AFTER THE CHANGE\quad\textcolor{teal}{preservation contract}};
+\node[refer,minimum width=8.4cm] at (-2.8,-1.60) {REFER\enspace v1\enspace (unchanged)};
+\node[accept,minimum width=1.4cm] at (2.1,-1.60) {ACCEPT};
+\node[accept,minimum width=4.2cm] at (4.9,-1.60) {ACCEPT\enspace v1\enspace (unchanged)};
+
+% row 4: faulty upgrade re-decides history
+\node[eyebrow,text=orange!85!ink] at (-7.0,-2.40) {THE SAME RETRY WITH A FAULTY UPGRADE THAT RE-DECIDES HISTORY};
+\node[flip,minimum width=8.4cm] at (-2.8,-3.05) {REFER\enspace \textit{v2}\enspace (only the version changed)};
+\node[flip,minimum width=1.4cm] at (2.1,-3.05) {REFER};
+\node[flip,minimum width=4.2cm] at (4.9,-3.05) {ACCEPT\enspace \textit{v2}};
+
+% notes
+\node[note,text width=13.9cm] at (-7.0,-4.40) {In the 60--69 band the two policies disagree: an old request keeps ACCEPT under v1 while a new one gets REFER under v2. A faulty upgrade flips the label only in this band (10 scores). At the other 91 scores the label stays the same and only the recorded policy version is rewritten, so a check that compares labels alone does not see the damage.};
+\end{tikzpicture}
+\end{document}

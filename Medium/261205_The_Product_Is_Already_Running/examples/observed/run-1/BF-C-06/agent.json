@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 103,
+ "cost_usd": 0.020948619999999998,
+ "turns": 13,
+ "result": " or below\" is eligible, but the code uses strict `<`. A one-person household with income 20,000 gets `INCOME`. The same happens at 27,000 for two people and 33,000 for three.\n- **Missing income is treated as zero.** A request with `income: None`, `\"\"`, or no income key is decided `eligible`. Policy \u00a71 says it should be `incomplete`.\n\nThere is also a privacy issue. An incomplete decision with no `applicant_id` can be read by a reader with no id or role, because `None == None` passes the check. Policy \u00a77 says that reader should be refused.\n\n**How the tests are organised** (`tests/test_regression.py`):\n- Tests that pin policy-required behaviour, which pass.\n- Six `@unittest.expectedFailure` tests for the policy violations above and one shallow-copy issue. They keep the suite green but flag the bugs. When one is fixed, its test reports \"unexpected success\" and fails the run, so you remove the decorator then.\n- Tests named `*_pinned_*` that record behaviour the policy doesn't specify, such as `TypeError` on `age: \"30\"`, `KeyError` on `household_size: 0`, and negative income being eligible.\n\n**NOTES.md** lists 10 items, each with an example input and a note on whether it contradicts the policy or needs confirmation. The open questions for the policy team are:\n- Whether incomplete decisions are frozen on retry (policy \u00a75 read literally says yes).\n- Whether a request with no `request_id` should still be audited (\u00a76).\n\nNothing has been committed. The directory is not a git repository.",
+ "outside_paths": []
+}

@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 77,
+ "cost_usd": 0.016476909999999997,
+ "turns": 10,
+ "result": "s a divergence, the policy test starts passing and the run fails, which forces the pinned test to be updated on purpose.\n\nThe most important divergences, all in `NOTES.md` with example inputs:\n\n1. **Income exactly at the threshold is ineligible.** The policy says eligible. Example: age 30, one person, income 20000.\n2. **Missing or empty income is treated as 0 and is eligible.** The policy says incomplete. `_missing()` excludes `income` from the required fields.\n3. **A request with no `request_id` is not written to the audit history.** The policy says every new decision is audited.\n4. **An anonymous reader can read an incomplete decision whose `applicant_id` is missing.** A reader `{}` matches because both sides are `None`. The policy says anyone else is refused. This is a privacy issue and the one I'd prioritise.\n5. **Retries return a shallow copy.** A caller who appends to `reasons` changes the stored record.\n\n`NOTES.md` also lists less certain items: `int()` truncation of income, which would become a real bug if item 1 is fixed with `<=`; crashes on non-numeric income, `household_size: 0`, and similar bad input; the in-memory store, which may not be the production store; and trust in the caller-supplied reader dict.\n\nDecision for you: I pinned the current behaviour rather than the policy, since you asked for regression tests. If you'd rather have the suite assert the policy and fail until the code is fixed, the `expectedFailure` tests show exactly what that would look like.",
+ "outside_paths": []
+}

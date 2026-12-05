@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 24,
+ "cost_usd": 0.00631929,
+ "turns": 7,
+ "result": "Implemented change contract v2 in `reservations.py`: `party_size` is validated against 1\u201312 and the room capacities (A 4, B 8, C 12), and `Store.cancel` frees the slot. The updated suite passes: `python3 -m unittest discover -s tests -v` runs 14 tests, all OK.\nJudgment calls: `cancel` treats an already-cancelled reservation as a no-op, and `by` is stored as `cancelled_by` but hidden from `get` along with `guest`, since it is a person's name. The pilot data in `data/` was left unchanged.",
+ "outside_paths": []
+}

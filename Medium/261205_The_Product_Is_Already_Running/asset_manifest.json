@@ -1,0 +1,236 @@
+[
+  {
+    "id": "fig00_framework_overview",
+    "source": "figures/fig00_framework_overview.tex",
+    "pdf": "assets/fig00_framework_overview.pdf",
+    "jpg": "assets/fig00_framework_overview.jpg",
+    "width": 2800,
+    "height": 1566,
+    "format": "JPEG",
+    "pdf_points": [
+      443.6629943847656,
+      248.072998046875
+    ],
+    "sha256": "e5737bef35edcaf8f77bb6f6beabb4e5f27767aacdc49bd52e2e087459eb9506",
+    "kind": "figure",
+    "number": 1,
+    "caption": "One AI-native framework, with greenfield and brownfield entry paths. Applicable duties and security boundaries constrain the work from its first consequential action; operating evidence can reopen earlier decisions.",
+    "alt": "One AI-native framework, with greenfield and brownfield entry paths. Applicable duties and security boundaries constrain the work from its first consequential action; operating evidence can reopen earlier decisions."
+  },
+  {
+    "id": "fig01_authorized_change",
+    "source": "figures/fig01_authorized_change.tex",
+    "pdf": "assets/fig01_authorized_change.pdf",
+    "jpg": "assets/fig01_authorized_change.jpg",
+    "width": 2800,
+    "height": 1611,
+    "format": "JPEG",
+    "pdf_points": [
+      443.6629943847656,
+      255.15899658203125
+    ],
+    "sha256": "914647cf67634c5534d2f799847a35304f566987123d91f98ead5564a80822d8",
+    "kind": "figure",
+    "number": 3,
+    "caption": "Different triggers lead to an authorized change. The change contract, preservation contract and transition plan jointly define the work.",
+    "alt": "Different triggers lead to an authorized change. The change contract, preservation contract and transition plan jointly define the work."
+  },
+  {
+    "id": "fig02_controlled_evolution",
+    "source": "figures/fig02_controlled_evolution.tex",
+    "pdf": "assets/fig02_controlled_evolution.pdf",
+    "jpg": "assets/fig02_controlled_evolution.jpg",
+    "width": 2800,
+    "height": 1351,
+    "format": "JPEG",
+    "pdf_points": [
+      443.6629943847656,
+      214.0570068359375
+    ],
+    "sha256": "12a0fdbb51598b5aff11c0407a1adc5fb3cb02d70e27bc39da8b020550603e70",
+    "kind": "figure",
+    "number": 4,
+    "caption": "A consequential change can proceed when its conditions are met. Missing evidence or authority pauses the affected action; changed facts reopen relevant decisions.",
+    "alt": "A consequential change can proceed when its conditions are met. Missing evidence or authority pauses the affected action; changed facts reopen relevant decisions."
+  },
+  {
+    "id": "fig03_two_threat_models",
+    "source": "figures/fig03_two_threat_models.tex",
+    "pdf": "assets/fig03_two_threat_models.pdf",
+    "jpg": "assets/fig03_two_threat_models.jpg",
+    "width": 2800,
+    "height": 1414,
+    "format": "JPEG",
+    "pdf_points": [
+      443.6629943847656,
+      223.97799682617188
+    ],
+    "sha256": "ce23a708790b194da8706678f4c3cd6adf9f0ece2120f13052804dfe7fa4b3ff",
+    "kind": "figure",
+    "number": 7,
+    "caption": "The product and the AI development system have related but distinct threats. Protected identities and decision rights separate production, verification and release.",
+    "alt": "The product and the AI development system have related but distinct threats. Protected identities and decision rights separate production, verification and release."
+  },
+  {
+    "id": "fig04_evidence_graph",
+    "source": "figures/fig04_evidence_graph.tex",
+    "pdf": "assets/fig04_evidence_graph.pdf",
+    "jpg": "assets/fig04_evidence_graph.jpg",
+    "width": 2800,
+    "height": 1942,
+    "format": "JPEG",
+    "pdf_points": [
+      443.6629943847656,
+      307.6000061035156
+    ],
+    "sha256": "dbe0382acd23f8532d196e88a50e43b4be21bd1e2ae64191c9f965e45106da08",
+    "kind": "figure",
+    "number": 5,
+    "caption": "The operational graph connects requirements to current evidence and decisions. A changed dependency can invalidate a result without changing the product's stated intention.",
+    "alt": "The operational graph connects requirements to current evidence and decisions. A changed dependency can invalidate a result without changing the product's stated intention."
+  },
+  {
+    "id": "fig05_greenfield_path",
+    "source": "figures/fig05_greenfield_path.tex",
+    "pdf": "assets/fig05_greenfield_path.pdf",
+    "jpg": "assets/fig05_greenfield_path.jpg",
+    "width": 2800,
+    "height": 1754,
+    "format": "JPEG",
+    "pdf_points": [
+      443.6629943847656,
+      277.83599853515625
+    ],
+    "sha256": "5197fa9feca0fd52a4c6bfabd2d4ada7c59a33416a6b88488c0d11b6afa84463",
+    "kind": "figure",
+    "number": 6,
+    "caption": "Greenfield work increases its permitted scope through explicit decisions. A useful prototype may be revised, retired or prepared for a first release. Records, dependencies and user reliance can create preservation duties before production launch.",
+    "alt": "Greenfield work increases its permitted scope through explicit decisions. A useful prototype may be revised, retired or prepared for a first release. Records, dependencies and user reliance can create preservation duties before production launch."
+  },
+  {
+    "id": "fig06_two_contracts",
+    "source": "figures/fig06_two_contracts.tex",
+    "pdf": "assets/fig06_two_contracts.pdf",
+    "jpg": "assets/fig06_two_contracts.jpg",
+    "width": 2800,
+    "height": 1677,
+    "format": "JPEG",
+    "pdf_points": [
+      437.9939880371094,
+      262.2460021972656
+    ],
+    "sha256": "43408c7b66d67a33dfd4b62b223e2ed894eec9539f05e3b851674364f3fb3f70",
+    "kind": "figure",
+    "number": 2,
+    "caption": "The running example. New requests follow the new cutoff; retries of earlier requests keep their original receipt. A faulty upgrade that re-decides history changes the visible label in only ten of 101 scores.",
+    "alt": "The running example. New requests follow the new cutoff; retries of earlier requests keep their original receipt. A faulty upgrade that re-decides history changes the visible label in only ten of 101 scores."
+  },
+  {
+    "id": "table01_prepare",
+    "source": "tables/table01_prepare.tex",
+    "pdf": "assets/table01_prepare.pdf",
+    "jpg": "assets/table01_prepare.jpg",
+    "width": 2800,
+    "height": 1417,
+    "format": "JPEG",
+    "pdf_points": [
+      443.66400146484375,
+      224.46299743652344
+    ],
+    "sha256": "180e4440a5b0c8cee58474ac00be1741b5f08ff9c982253020eee456638f6434",
+    "kind": "table",
+    "number": 1,
+    "caption": "Before consequential action: establish the purpose, baseline, requirements and permitted execution.",
+    "alt": "Before consequential action: establish the purpose, baseline, requirements and permitted execution."
+  },
+  {
+    "id": "table02_operate",
+    "source": "tables/table02_operate.tex",
+    "pdf": "assets/table02_operate.pdf",
+    "jpg": "assets/table02_operate.jpg",
+    "width": 2800,
+    "height": 1247,
+    "format": "JPEG",
+    "pdf_points": [
+      443.66400146484375,
+      197.50399780273438
+    ],
+    "sha256": "013002cec3dbddf247d82d48f842436d5659bcca82789ae1b141e72ffe9890a7",
+    "kind": "table",
+    "number": 2,
+    "caption": "Acceptance continues through release, actual operation and retirement. Passing one decision point does not satisfy the others.",
+    "alt": "Acceptance continues through release, actual operation and retirement. Passing one decision point does not satisfy the others."
+  },
+  {
+    "id": "table03_two_paths",
+    "source": "tables/table03_two_paths.tex",
+    "pdf": "assets/table03_two_paths.pdf",
+    "jpg": "assets/table03_two_paths.jpg",
+    "width": 2800,
+    "height": 1695,
+    "format": "JPEG",
+    "pdf_points": [
+      443.66400146484375,
+      268.49798583984375
+    ],
+    "sha256": "f668e8dd7b9918c0e8ff1428f4e897aa322a806393b58e22fa9d735a2e5c8c3f",
+    "kind": "table",
+    "number": 3,
+    "caption": "The decision system is shared. Greenfield and brownfield work differ in the evidence available at the start and the commitments that must be established or preserved.",
+    "alt": "The decision system is shared. Greenfield and brownfield work differ in the evidence available at the start and the commitments that must be established or preserved."
+  },
+  {
+    "id": "table04_haiku_tests",
+    "source": "tables/table04_haiku_tests.tex",
+    "pdf": "assets/table04_haiku_tests.pdf",
+    "jpg": "assets/table04_haiku_tests.jpg",
+    "width": 2800,
+    "height": 1470,
+    "format": "JPEG",
+    "pdf_points": [
+      443.66400146484375,
+      232.88099670410156
+    ],
+    "sha256": "be68324ee427db94b83fad3b1cf9517151997aec451e80fab1bd14f45d7a1a63",
+    "kind": "table",
+    "number": 4,
+    "caption": "Set A, ten Haiku sessions per condition. A suite rejects the fix when a test that passes on the current code fails on the corrected code. The unsettled behavior is cent truncation, which the policy does not decide. Fisher exact test: A against B, p < 0.001; C against B, p = 0.02.",
+    "alt": "Set A, ten Haiku sessions per condition. A suite rejects the fix when a test that passes on the current code fails on the corrected code. The unsettled behavior is cent truncation, which the policy does not decide. Fisher exact test: A against B, p < 0.001; C against B, p = 0.02."
+  },
+  {
+    "id": "table05_score_sweep",
+    "source": "tables/table05_score_sweep.tex",
+    "pdf": "assets/table05_score_sweep.pdf",
+    "jpg": "assets/table05_score_sweep.jpg",
+    "width": 2800,
+    "height": 919,
+    "format": "JPEG",
+    "pdf_points": [
+      443.66400146484375,
+      145.45899963378906
+    ],
+    "sha256": "d0213d5ce462824885af305241f1334525cf20d9741bf63c3e391ba3a4a1f8b3",
+    "kind": "table",
+    "number": 5,
+    "caption": "Set B, post hoc replay of all 101 permitted scores. Two independently generated upgrades and one deliberately faulty upgrade start from receipts actually issued by a first version.",
+    "alt": "Set B, post hoc replay of all 101 permitted scores. Two independently generated upgrades and one deliberately faulty upgrade start from receipts actually issued by a first version."
+  },
+  {
+    "id": "table06_claims",
+    "source": "tables/table06_claims.tex",
+    "pdf": "assets/table06_claims.pdf",
+    "jpg": "assets/table06_claims.jpg",
+    "width": 2800,
+    "height": 2410,
+    "format": "JPEG",
+    "pdf_points": [
+      443.66400146484375,
+      381.822998046875
+    ],
+    "sha256": "5dd602d1dfe0d0e72018548de2a2e62a4575d10e6a68260c4632f8dba4712623",
+    "kind": "table",
+    "number": 6,
+    "caption": "Claims of the thesis against the observations of both sets. Supported means supported in these small, synthetic cases, not established in general.",
+    "alt": "Claims of the thesis against the observations of both sets. Supported means supported in these small, synthetic cases, not established in general."
+  }
+]

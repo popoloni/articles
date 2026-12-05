@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 129,
+ "cost_usd": 0.027156339999999998,
+ "turns": 20,
+ "result": "d policy and marked `@unittest.expectedFailure`, with comments naming the defect.\n- **Uncertain behaviour:** cents handling (U1) is not asserted.\n\nI checked that the suite catches real changes by running it against seven mutated copies of `eligibility.py` in the scratchpad. Each mutant made the suite fail, including a reordered reason list and a changed age threshold. A fix to K1 would show up as an unexpected success.\n\n**Main finding from NOTES.md (not in the contract):** `read_decision` grants access to an incomplete decision that has no applicant. A reader with no id, such as `read_decision(\"p\", store, {})`, gets the decision back. This is because `None == None` passes the applicant check. It goes against policy 7, so it looks like a privacy issue, and I did not write a test for it. The owner should classify it, since it may need a fix sooner than K1 and K2.\n\nNOTES.md also lists other items with example inputs. These include:\n- Incomplete requests are stored and audited, and a retry after the fields are filled in still returns the stale incomplete result.\n- Returned decisions share mutable lists with the store, so a caller can change a stored record.\n- An unknown `request_id` raises `KeyError` before the access check, which reveals which ids exist.\n- Wrong-typed values such as `age=\"17\"` raise `TypeError`, and `household_size=0` raises `KeyError`.\n\nI ran the examples against the code, except for the whitespace and negative-income items, which I checked by reading the code.",
+ "outside_paths": []
+}

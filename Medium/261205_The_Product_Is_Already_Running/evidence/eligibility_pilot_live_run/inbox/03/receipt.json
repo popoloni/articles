@@ -1,0 +1,14 @@
+{
+  "worker": "/root/live_review_one",
+  "role": "review",
+  "answer_sha256": "0a06fae77f2333cc7a6347b2c821d3e920c438f4799b9822610a5e6dadd13480",
+  "changed_paths": [],
+  "workspace_after": {
+    "SPEC.md": "919c976ed8f09d9a0c9e3419cd7e3adb17ba76431f177a65f24df398a05a8b32",
+    "store/m1-contract.md": "568bc0986bc03f2e10dc38b9c2f861ad678c6d4279d458fe789b99ff04a7aec1"
+  },
+  "received_unix": 1796368169.4531639,
+  "usage_cost_usd": null,
+  "tool_event_capture": "unavailable",
+  "transport": "operator-relayed ChatGPT worker response"
+}

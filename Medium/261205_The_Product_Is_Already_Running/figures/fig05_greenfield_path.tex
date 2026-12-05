@@ -1,0 +1,92 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\renewcommand{\familydefault}{\sfdefault}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\usetikzlibrary{positioning,arrows.meta,calc,backgrounds}
+\definecolor{ink}{HTML}{14263D}
+\definecolor{blue}{HTML}{176B8A}
+\definecolor{teal}{HTML}{147D78}
+\definecolor{orange}{HTML}{CE6B35}
+\definecolor{pale}{HTML}{EDF3F7}
+\begin{document}
+\begin{tikzpicture}[
+ font=\sffamily\fontsize{9.5}{11.5}\selectfont,text=ink,
+ box/.style={draw=blue,fill=pale,rounded corners=3pt,line width=.7pt,
+   text width=3.45cm,minimum height=1.12cm,align=center,inner sep=5pt},
+ flow/.style={-{Stealth[length=2.1mm,width=1.5mm]},draw=blue,line width=.9pt},
+ revisit/.style={flow,draw=orange,dashed},
+ governs/.style={flow,draw=teal,dashed},
+ label/.style={font=\sffamily\fontsize{8.5}{10.5}\selectfont,align=center,fill=white,inner sep=2pt}
+]
+\useasboundingbox (-7.65,-4.70) rectangle (7.65,4.75);
+\node[box,minimum height=1.35cm] (discovery) at (-4.85,3.60)
+ {\textbf{Scoped discovery}\\[3pt]{\fontsize{9}{11}\selectfont Intent and uncertainty}};
+\node[box,draw=teal,fill=teal!5,minimum height=2.0cm] (boundary) at (.35,3.60)
+ {\textbf{Experiment boundary}\\[4pt]
+  {\fontsize{9}{11}\selectfont Duties and applicability\\
+  Data and access limits\\Both threat models}};
+\node[box,minimum height=1.15cm] (prototype) at (-4.85,1.20)
+ {\textbf{Bounded prototype}\\[3pt]{\fontsize{9}{11}\selectfont Time, scope and exposure}};
+
+\coordinate (decisionN) at (-4.85,.10);
+\coordinate (decisionE) at (-2.85,-.65);
+\coordinate (decisionS) at (-4.85,-1.40);
+\coordinate (decisionW) at (-6.85,-.65);
+\filldraw[draw=blue,fill=pale,line width=.7pt]
+ (decisionN) -- (decisionE) -- (decisionS) -- (decisionW) -- cycle;
+\node[align=center,text width=2.15cm] at (-4.85,-.65)
+ {\textbf{Experiment\\decision}};
+
+\node[box,minimum height=1.65cm] (readiness) at (.35,-.65)
+ {\textbf{First release\\readiness}\\[3pt]{\fontsize{9}{11}\selectfont Contracts and checks}};
+\node[box,draw=teal,fill=teal!5,minimum height=1.15cm] (release) at (.35,-2.30)
+ {\textbf{Authorized\\first release}};
+\node[box,draw=teal,fill=teal!5,minimum height=1.20cm] (baseline) at (.35,-3.90)
+ {\textbf{Operating baseline\\and evolution}};
+\node[box,draw=orange,fill=orange!6,minimum height=1.25cm] (retire) at (-4.85,-2.55)
+ {\textbf{Retire experiment}\\[3pt]{\fontsize{9}{11}\selectfont Resolve data and access}};
+
+\draw[flow] (discovery.east) -- (boundary.west);
+\draw[flow] (boundary.south) -- (.35,2.15) -- (-4.85,2.15) -- (prototype.north);
+\draw[flow] (prototype.south) -- (decisionN);
+\draw[flow] (decisionE) -- node[label,above] {Adopt} (readiness.west);
+\draw[flow,draw=teal] (readiness.south) -- (release.north);
+\draw[flow,draw=teal] (release.south) -- (baseline.north);
+\draw[flow,draw=orange] (decisionS) -- node[label,right] {Discard} (retire.north);
+\draw[revisit] (decisionW) -- (-7.30,-.65) -- (-7.30,1.20) -- (prototype.west);
+\node[label,text=orange] at (-6.30,.15) {Rework};
+
+\begin{scope}[on background layer]
+ \filldraw[draw=teal!60,fill=teal!5,rounded corners=4pt,line width=.7pt]
+  (3.05,-4.50) rectangle (7.33,4.55);
+\end{scope}
+\node[font=\sffamily\bfseries\fontsize{8}{10}\selectfont,text=teal,align=center]
+ at (5.19,4.12) {REASSESS THROUGHOUT};
+\node[align=center,text width=3.65cm,font=\sffamily\fontsize{9}{12}\selectfont]
+ at (5.19,3.12)
+ {Changed scope\\New data or access\\External users};
+\node[align=center,text width=3.65cm,font=\sffamily\fontsize{9}{12}\selectfont]
+ at (5.19,1.65)
+ {Update duties, permissions\\and both threat models};
+\draw[teal!35,line width=.6pt] (3.42,.65) -- (6.96,.65);
+\node[align=center,text width=3.65cm,font=\sffamily\bfseries\fontsize{10}{12}\selectfont]
+ at (5.19,-.25)
+ {Commitments may\\start before release};
+\node[align=center,text width=3.65cm,font=\sffamily\fontsize{9}{12}\selectfont]
+ at (5.19,-1.80)
+ {Persistence or reliance\\creates operating history\\and continuing\\commitments};
+\node[align=center,text width=3.65cm,font=\sffamily\fontsize{9}{12}\selectfont]
+ at (5.19,-3.60)
+ {Preserve and reassess\\the commitments created};
+
+\draw[teal,dashed,line width=.8pt] (3.05,1.65) -- (2.65,1.65);
+\draw[teal,dashed,line width=.8pt] (2.65,3.60) -- (2.65,-3.90);
+\draw[governs] (2.65,3.60) -- (boundary.east);
+\draw[governs] (2.65,-.65) -- (readiness.east);
+\draw[governs] (2.65,-3.90) -- (baseline.east);
+\end{tikzpicture}
+\end{document}

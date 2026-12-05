@@ -1,0 +1,5 @@
+Visual review: PASS
+PDF SHA-256: 1cadccfb816a85adcf7522117413aab2015e2073f0986110ae5014be6a0cdb5d
+Scope: current rendered PNG pages 12-17, inspected individually.
+No clipping, overlapping content or unreadable figure labels observed. Figures 5 and 6 are legible. The ESA closing on page 16 is complete and well separated. All 16 bibliography entries on page 17 fit cleanly without clipping or overlap.
+Other pages were outside this review.

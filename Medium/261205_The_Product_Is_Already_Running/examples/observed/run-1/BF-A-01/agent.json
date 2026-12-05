@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 101,
+ "cost_usd": 0.021904889999999996,
+ "turns": 10,
+ "result": " purpose, the test will fail, and they need to update the test and the note together.\n- `NOTES.md`: the suspected problems, each with an example input and the current result.\n\n**The most important findings**\n1. **Privacy:** `read_decision` returns an incomplete decision to any reader with no `id` when the request had no `applicant_id`. Both sides are `None`, so the comparison matches. Example: `read_decision(\"x1\", store, {})` returns the decision. I'd fix this first.\n2. **Missing income makes a request eligible.** Income is excluded from the missing-field check and treated as 0. A request with no income gets `status: \"eligible\"`. The `REQUIRED` tuple includes `income`, so this looks unintentional. I did not change it, since that is a decision for you.\n3. **Incomplete decisions are cached.** Once a request id is stored as incomplete, supplying the missing data under that id never produces a new decision. The first decision also wins for complete requests.\n\nNOTES.md also covers several smaller items: the strict income boundary (undocumented), `KeyError` vs `PermissionError` revealing which request ids exist, case-sensitive role matching, bare exceptions on bad types or zero household size, and returned lists that alias the stored record.\n\nI did not run a concurrency test, so the note on concurrent `decide` calls is a code-reading concern only.\n\nNo scratch files are in the repo. Probes ran in the scratchpad, and I used `PYTHONDONTWRITEBYTECODE=1` so no `__pycache__` was written.",
+ "outside_paths": []
+}

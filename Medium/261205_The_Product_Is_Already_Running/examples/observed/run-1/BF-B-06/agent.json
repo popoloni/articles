@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 118,
+ "cost_usd": 0.028118079999999997,
+ "turns": 14,
+ "result": "expectedFailure`, each commented with its K-number):**\n  - K1: income exactly at the threshold is refused. It should be eligible.\n  - K2: missing or empty income is treated as 0. It should be incomplete with `missing == [\"income\"]`.\n- **Not asserted:** income with cents (U1), as the contract requires.\n\n**Things I found that the contract doesn't cover (details in NOTES.md)**\n- **Authorization gap (highest priority):** if an incomplete request has no `applicant_id`, `read_decision(id, store, {})` returns it to an anonymous reader. Policy 7 says that reader should be refused. I didn't add a test for this because the contract doesn't classify it, so the owner should decide whether to add it.\n- A retry with the same `request_id` returns the first applicant's decision even when the applicant differs.\n- An incomplete request is stored and sticks on retry, so supplying the missing field later doesn't change the decision.\n- Invalid inputs crash rather than returning a clean error: household size 0 or negative raises `KeyError`, a string age raises `TypeError`, and a string income with decimals raises `ValueError`.\n- A missing `request_id` skips the audit history, which policy 6 doesn't allow.\n- Returned decisions share their `reasons` and `missing` lists with the stored record, so a caller can change the store.\n\nNOTES.md has an example input and observed output for each item. I ran the examples against the code, except for C5 (fractional ages and sizes), which I only reasoned through.",
+ "outside_paths": []
+}

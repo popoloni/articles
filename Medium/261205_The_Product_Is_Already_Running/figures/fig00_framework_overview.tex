@@ -1,0 +1,86 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\renewcommand{\familydefault}{\sfdefault}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\usetikzlibrary{positioning,arrows.meta,calc,backgrounds}
+\definecolor{ink}{HTML}{14263D}
+\definecolor{blue}{HTML}{176B8A}
+\definecolor{teal}{HTML}{147D78}
+\definecolor{orange}{HTML}{CE6B35}
+\definecolor{pale}{HTML}{EDF3F7}
+\begin{document}
+\begin{tikzpicture}[
+ font=\sffamily\fontsize{9.5}{11.5}\selectfont,text=ink,
+ box/.style={draw=blue,fill=white,rounded corners=3pt,line width=.7pt,
+   text width=3.45cm,minimum height=.80cm,align=center,inner sep=4pt},
+ flow/.style={-{Stealth[length=2.0mm,width=1.5mm]},draw=blue,line width=.9pt},
+ label/.style={font=\sffamily\fontsize{8}{10}\selectfont,align=center,inner sep=2pt}
+]
+\useasboundingbox (-7.65,-4.05) rectangle (7.65,4.35);
+\begin{scope}[on background layer]
+ \filldraw[fill=pale,draw=teal!55,rounded corners=4pt,line width=.7pt]
+  (-7.43,-3.86) rectangle (7.43,3.33);
+\end{scope}
+
+\node[box,minimum height=.65cm] (opportunity) at (-5.08,3.88)
+ {\textbf{Customer opportunity}};
+\node[box,minimum height=.65cm] (obligation) at (0,3.88)
+ {\textbf{Binding obligation}};
+\node[box,minimum height=.65cm] (continuity) at (5.08,3.88)
+ {\textbf{Continuity}};
+\node[box,text width=6.1cm,draw=ink,fill=ink,text=white,minimum height=.74cm]
+ (intent) at (0,2.60) {\textbf{Intent, applicability and authority}};
+
+\coordinate (entry) at (0,3.32);
+\draw[blue,line width=.9pt] (opportunity.south) |- (entry);
+\draw[blue,line width=.9pt] (continuity.south) |- (entry);
+\draw[flow] (obligation.south) -- (intent.north);
+\fill[blue] (entry) circle (1.2pt);
+
+\node[box,text width=4.45cm,minimum height=1.10cm] (greenfield) at (-3.55,1.30)
+ {\textbf{Greenfield}\\[2pt]{\fontsize{9}{11}\selectfont Define first commitments}};
+\node[box,text width=4.45cm,minimum height=1.10cm] (brownfield) at (3.55,1.30)
+ {\textbf{Brownfield}\\[2pt]{\fontsize{9}{11}\selectfont Recover operating baseline}};
+\coordinate (branch) at (0,2.08);
+\draw[blue,line width=.9pt] (intent.south) -- (branch);
+\draw[flow] (branch) -| (greenfield.north);
+\draw[flow] (branch) -| (brownfield.north);
+\fill[blue] (branch) circle (1.2pt);
+
+\node[box,text width=6.1cm,draw=teal,fill=teal!5,minimum height=1.10cm]
+ (contracts) at (0,-.10)
+ {\textbf{Change and preservation contracts}\\[2pt]
+  {\fontsize{9}{11}\selectfont Transition plan}};
+\coordinate (converge) at (0,.68);
+\draw[blue,line width=.9pt] (greenfield.south) |- (converge);
+\draw[blue,line width=.9pt] (brownfield.south) |- (converge);
+\draw[flow] (converge) -- (contracts.north);
+\fill[blue] (converge) circle (1.2pt);
+
+\node[box,minimum height=.97cm] (execute) at (-5.08,-1.55)
+ {\textbf{Authorized\\execution}};
+\node[box,minimum height=.97cm] (verify) at (0,-1.55)
+ {\textbf{Independent\\verification}};
+\node[box,draw=teal,minimum height=.97cm] (release) at (5.08,-1.55)
+ {\textbf{Authorized\\release}};
+\draw[flow] (contracts.south) -- (0,-.83) -- (-5.08,-.83) -- (execute.north);
+\draw[flow] (execute.east) -- (verify.west);
+\draw[flow,draw=teal] (verify.east) -- (release.west);
+
+\node[box,draw=teal,minimum height=.83cm] (operate) at (5.08,-2.95)
+ {\textbf{Operation and outcomes}};
+\node[box,draw=teal,minimum height=.83cm] (learn) at (0,-2.95)
+ {\textbf{Learn, reassess\\and retire}};
+\draw[flow,draw=teal] (release.south) -- (operate.north);
+\draw[flow,draw=teal] (operate.west) -- (learn.east);
+\draw[flow,draw=teal] (learn.west) -- (-7.15,-2.95) -- (-7.15,2.60) -- (intent.west);
+
+\node[label,text=teal,font=\sffamily\bfseries\fontsize{8}{10}\selectfont]
+ at (0,-3.62)
+ {Applicable duties and product and development security apply from the first consequential action.};
+\end{tikzpicture}
+\end{document}

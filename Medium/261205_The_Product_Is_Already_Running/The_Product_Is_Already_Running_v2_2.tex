@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage[skip=6pt plus 1pt]{parskip}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{etoolbox}
+\patchcmd{\thebibliography}{\section*{\refname}}{}{}{}
+
+\definecolor{Ink}{HTML}{14263D}
+\definecolor{Blue}{HTML}{176B8A}
+\definecolor{Teal}{HTML}{147D78}
+\definecolor{Orange}{HTML}{CE6B35}
+\definecolor{Muted}{HTML}{5B6573}
+\definecolor{Pale}{HTML}{EDF3F7}
+\color{Ink}
+\hypersetup{colorlinks=true,linkcolor=Blue,citecolor=Teal,urlcolor=Teal,
+  pdftitle={The Product Is Already Running},pdfauthor={Enrico Papalini},
+  pdfsubject={An AI-native product development lifecycle for brownfield evolution, regulation and information security},
+  pdfkeywords={AI-native,PDLC,product development,brownfield,security,Knowledge Atlas}}
+\urlstyle{same}
+\linespread{1.06}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\Large}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Blue}\large}{}{0pt}{}
+\titlespacing*{\section}{0pt}{19pt plus 4pt minus 2pt}{8pt}
+\captionsetup{font={small,sf},labelfont={bf,color=Blue},textfont={color=Muted},
+  justification=raggedright,singlelinecheck=false,skip=7pt}
+\setlength{\textfloatsep}{16pt plus 3pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.75}
+\setlist{nosep,leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\fontsize{8}{10}\selectfont\color{Muted}THE PRODUCT IS ALREADY RUNNING}
+\fancyhead[R]{\sffamily\fontsize{8}{10}\selectfont\color{Muted}AI-NATIVE PDLC}
+\fancyfoot[L]{\sffamily\fontsize{8}{10}\selectfont\color{Muted}Enrico Papalini\enspace |\enspace December 2026}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Muted}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\articlefigure}[2]{%
+  \par\addvspace{8pt}\noindent\begin{minipage}{\linewidth}
+    \centering\includegraphics[width=\linewidth]{assets/#1.pdf}
+    \captionof{figure}{#2}\label{fig:#1}
+  \end{minipage}\par\addvspace{12pt}%
+  \ifstrequal{#1}{fig00_framework_overview}{\Needspace{5\baselineskip}}{}}
+\newcommand{\articletable}[2]{%
+  \par\addvspace{8pt}\noindent\begin{minipage}{\linewidth}
+    \centering\includegraphics[width=\linewidth]{assets/#1.pdf}
+    \captionof{table}{#2}\label{tab:#1}
+  \end{minipage}\par\addvspace{12pt}}
+
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\fontsize{9}{12}\selectfont\color{Teal}PRODUCT DEVELOPMENT IN THE AGE OF AI}\par
+\vspace{9pt}
+{\sffamily\bfseries\fontsize{31}{35}\selectfont\color{Ink}The Product Is\\Already Running}\par
+\vspace{11pt}
+{\sffamily\fontsize{14}{19}\selectfont\color{Muted}An AI-native framework for greenfield creation and brownfield evolution}\par
+\vspace{14pt}
+{\sffamily\bfseries Enrico Papalini}\par
+{\sffamily\small\color{Muted}5 December 2026 \enspace |\enspace Version 2.2}\par
+\vspace{8pt}
+{\color{Orange}\rule{29mm}{1.2pt}}\par
+\vspace{3pt}
+
+\input{content.tex}
+
+\clearpage
+\section{References and further reading}
+{\small The sources below serve different purposes: empirical studies, practitioner arguments, technical patterns, legal requirements and a curated knowledge graph. They support parts of the reasoning; they do not collectively certify the proposed lifecycle. Sources and statutory passages were checked on 3 December 2026.}
+\begingroup
+\small
+\interlinepenalty=10000
+\renewcommand{\refname}{}
+\input{references.tex}
+\endgroup
+\end{document}

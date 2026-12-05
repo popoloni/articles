@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 85,
+ "cost_usd": 0.01728833,
+ "turns": 11,
+ "result": ".\n\nWhen either is fixed, its test becomes an unexpected success and its decorator should be removed.\n\n**Uncertain cases, not asserted:**\n- Income cents (U1): `20000.99` is truncated to `20000`, and `\"15000.50\"` raises `ValueError`.\n\n**Other items in NOTES.md, examples included:**\n- `read_decision` lets a reader with no `id` read a decision whose `applicant_id` is missing, because `None == None`. Policy 7 says others are refused, so this looks like a defect.\n- Returned decisions share their `reasons` and `missing` lists with the stored record, so mutating a result changes what a later retry returns.\n- Retries are keyed on `request_id` alone, so a different applicant with the same id gets the first applicant's decision.\n- Invalid inputs raise rather than being reported: `household_size=0` gives `KeyError`, `age=\"17\"` gives `TypeError`.\n\n**Judgement calls to review:**\n- One test, `test_retry_of_incomplete_request_returns_recorded_incomplete_decision`, pins that an incomplete request stays incomplete on retry, even after the missing field is supplied. I took this from policy 5, but the policy doesn't say whether an incomplete request can be completed later. If the owners decide otherwise, this test needs to change.\n- I did not assert whether incomplete decisions belong in the audit history, since policy 1 says they are \"not decided\". NOTES.md records this as open.\n\nThe directory is not a git repository, so I made no commit. I removed the `__pycache__` directories my runs created.",
+ "outside_paths": []
+}

@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 86,
+ "cost_usd": 0.01770772,
+ "turns": 13,
+ "result": "thresholds, the age and income boundaries, missing-field handling, the decision store and history, and `read_decision` access rules.\n- `NOTES.md` lists 16 items, each with an example input.\n\nThe suite is characterization tests, so it records what the service does today, including some suspected bugs. Tests for suspected bugs are tagged `PINNED QUIRK (NOTES.md #n)`. If someone fixes one of them, its test will fail and needs an explicit update. I did this so a refactor cannot change behaviour silently, but it means a deliberate fix also needs a test change.\n\nThe most important items to check with the policy owners:\n1. **Missing income is treated as zero, so the request is eligible.** `income: None` gives `status: \"eligible\"`. The code explicitly excludes `income` from the missing-field check, and I could not tell whether that is deliberate.\n2. **Anonymous readers can read decisions with no applicant.** `read_decision(..., {})` returns a decision whose `applicant_id` is `None`, because `None == None` passes the access check. This looks like an authorization bug.\n3. **A repeated `request_id` returns the old decision.** An `incomplete` decision can never be completed under the same id, and the payload is ignored.\n4. **Household size 0 or negative raises `KeyError`** and nothing is recorded.\n\nI did not commit anything. The directory is not a git repository. I also removed the `__pycache__` directories that the test runs created, so the workspace contains only the three files above.",
+ "outside_paths": []
+}

@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/popoloni/loopeng4aiagents",
+  "commit": "0ec39793ebc6708b84cb9eafad2da16ce7195e87",
+  "subdirectory": "3-loop",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "source_files_verified_against_git_blob_sha1": {
+    "3-loop/GUIDE.md": "9a4c05a83fe7b439af012469eec4549512f0de70",
+    "3-loop/README.md": "ce0d9a34e660bd65b31e90eb5fab7656912d5c98",
+    "3-loop/threeloop/__init__.py": "095d6bbd79226538effc00d3db7c6712aedc956a",
+    "3-loop/threeloop/__main__.py": "eb53e2f31b2f703ad32ef64b8a41faa3e7d18e08",
+    "3-loop/threeloop/cli.py": "54668b5bfec509cd4d00e03935ba760acabab358",
+    "3-loop/threeloop/config.py": "db49e6d319e1e52494d58e89d97f41e6ce2b3605",
+    "3-loop/threeloop/executor.py": "d9a8175d1c495f2d4c3459a2160d4925cc218f9a",
+    "3-loop/threeloop/feedback.py": "d1e87ef3241982889e161e5a8ac765c30f65ee71",
+    "3-loop/threeloop/junit_unittest.py": "f1477030887c67c37b9bba386e4fb2c357505d37",
+    "3-loop/threeloop/memory.py": "cedb0230cc4d13e874906d36ab76d8cac8e5b89b",
+    "3-loop/threeloop/progress.py": "8c01a84b96836f934b50d0a6a068ab65859e16c4",
+    "3-loop/threeloop/prompts.py": "9a8a8080fc0a8b8ff49207550df52176ca69422a",
+    "3-loop/threeloop/runner.py": "4d903245a4746e204cda6062faebcb197f462481",
+    "3-loop/threeloop/spec.py": "b1b86b21ac8edb69aed44abd773d7f6d049236b7",
+    "3-loop/threeloop/util.py": "9a03583c9b12632d03ad6b60b1ce1a3e0ddf39fc",
+    "3-loop/threeloop/verify.py": "9468a23c1ee9305061890cd3441f44deee4fad3d",
+    "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+  }
+}

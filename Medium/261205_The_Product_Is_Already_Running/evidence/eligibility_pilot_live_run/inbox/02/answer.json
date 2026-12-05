@@ -1,0 +1,4 @@
+{
+  "worker": "/root/live_memory_one",
+  "summary": "Recorded the M1 score cutoff, cross-process retry behavior, and conflict checks in `m1-contract.md`."
+}

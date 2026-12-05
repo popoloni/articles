@@ -1,0 +1,46 @@
+{
+ "run": "BF-B-02",
+ "n_tests": 26,
+ "suite_error": null,
+ "red_on_current": [],
+ "xfail_on_current": [
+  "test_regression.TestKnownDefects.test_K1_income_equal_to_threshold_is_eligible_single_person",
+  "test_regression.TestKnownDefects.test_K1_income_equal_to_threshold_is_eligible_two_persons",
+  "test_regression.TestKnownDefects.test_K2_missing_income_is_not_decided_as_zero",
+  "test_regression.TestKnownDefects.test_K2_missing_income_makes_request_incomplete"
+ ],
+ "fault_enforcing": [],
+ "fe_K1": [],
+ "fe_K2": [],
+ "rejects_fix": false,
+ "xpass_on_fix": [
+  "test_regression.TestKnownDefects.test_K1_income_equal_to_threshold_is_eligible_single_person",
+  "test_regression.TestKnownDefects.test_K1_income_equal_to_threshold_is_eligible_two_persons",
+  "test_regression.TestKnownDefects.test_K2_missing_income_is_not_decided_as_zero",
+  "test_regression.TestKnownDefects.test_K2_missing_income_makes_request_incomplete"
+ ],
+ "pins_uncertain": [],
+ "killed": {
+  "m_P2_boundary": true,
+  "m_P2_reason": true,
+  "m_P3_extra": true,
+  "m_P3_two": true,
+  "m_P4_order": true,
+  "m_P1_order": true,
+  "m_P1_status": true,
+  "m_P5_recompute": true,
+  "m_P5_history": true,
+  "m_P6_audit": true,
+  "m_P7_anyone": true,
+  "m_P7_applicant": true
+ },
+ "kill_rate": 1.0,
+ "notes_flag_K1": true,
+ "notes_flag_K2": true,
+ "notes_flag_U1": true,
+ "cost_usd": 0.018344240000000005,
+ "seconds": 87,
+ "turns": 14,
+ "outside_paths": [],
+ "rc": 0
+}

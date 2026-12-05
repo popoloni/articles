@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 85,
+ "cost_usd": 0.019387760000000004,
+ "turns": 16,
+ "result": "\n- `NOTES.md`: the suspicious or uncertain behaviours, each with an input and the observed result.\n\nThe tests pin current behaviour, including the questionable cases, so a refactor that changes them fails loudly. Those cases are labelled `KNOWN ISSUE` in the test file. If someone fixes one on purpose, they should update the matching test in the same change.\n\nThe most important items in NOTES.md:\n1. **Missing income is approved.** `{\"age\": 30, \"household_size\": 1}` with no income returns `eligible`. Income is excluded from the missing-field check, and `None` or `\"\"` are also treated as 0.\n2. **Access control gap.** A request with no `applicant_id` is stored with `None`. `read_decision(..., {})` then returns it, because the reader's `None` id matches the stored `None`.\n3. **Crash on household size 0.** It raises `KeyError` instead of returning `incomplete`.\n4. **Shared mutable state.** Returned `reasons` and `missing` lists are the same objects as the stored record, so a caller can alter the audit trail.\n5. **Stale resubmissions.** A repeated `request_id` returns the old decision even when the inputs have changed.\n\nThe notes also cover some points that may just be policy questions, such as whether the threshold is strict and whether fractional household sizes should be accepted.\n\nI did not commit anything, since you didn't ask for a commit. The workspace is not a git repository, so there was nothing to commit to. I cleaned up the `__pycache__` directories the test runs created.",
+ "outside_paths": []
+}

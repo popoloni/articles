@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 96,
+ "cost_usd": 0.01988185,
+ "turns": 14,
+ "result": ":\n  - K1: income exactly at the threshold (`expectedFailure`, two tests for one and two people).\n  - K2: absent, `None` and empty income (`expectedFailure`, three tests).\n  \n  When a defect is fixed, its test reports an unexpected success, which tells you to remove the decorator.\n- `NOTES.md`: the open issues, each with an example input. I ran the examples against the code, except where marked as coming from reading it.\n- `eligibility.py` is unchanged (same size as before). Probe scripts live in the scratchpad, outside the repo, and I ran the tests with bytecode writing off so no `__pycache__` was created.\n\n**Points to look at first (from NOTES.md)**\n- **Possible privacy defect:** `read_decision` lets a reader with no identity read a decision whose `applicant_id` is missing, because `None == None`. Policy 7 says that reader should be refused. I did not assert either way.\n- **Incomplete requests are stored and audited.** Policy 1 says they are \"not decided\", and a retry after supplying the missing field still returns `incomplete`. The contract's P5 literally requires that retry behaviour, so I preserved it, but the owners should decide whether it is intended.\n- **Invalid input raises:** `household_size=0` gives `KeyError`, `age=\"17\"` gives `TypeError`, and `income=\"abc\"` gives `ValueError`. Policy is silent on these.\n- **Uncertain, not asserted:** income cents (U1), negative income, and whitespace-only strings.\n\nI did not commit anything; the directory is not a git repository.",
+ "outside_paths": []
+}

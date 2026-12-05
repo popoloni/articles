@@ -1,0 +1,22 @@
+VISUAL REVIEW — VERSION 2.2
+Article: The Product Is Already Running
+Edition: Version 2.2, 5 December 2026
+Pages: 21
+PDF SHA256: 29feeb1fdd6793126f906629767e178efed523d9ccca4395d91b4027b75821ce
+
+All 21 pages were rendered with PyMuPDF and inspected as contact sheets. Pages 1 to 3 (thesis, running example,
+new Figure 2), 12 (corner cases) and 15 to 16 (evidence synthesis and Table 6) were inspected at full width; the new
+Figure 2 and Tables 5 and 6 were also inspected as standalone renders.
+
+Fixed during this review: the note inside Figure 2 ran past the right edge; Table 5's footer wrapped with an oversized
+line gap (shortened to one line); the reference list spilled one entry onto a 22nd page (item spacing reduced);
+Table 6 left most of a page empty (moved after the paragraph that follows it); a caption carried LaTeX quotes into the
+Markdown alt text (removed); a bound written as a formula was blocked by the Markdown exporter (written in words).
+
+No clipping, overlapping text, broken diagram labels, unreadable table cells or detached captions remain. Seven
+figures and six tables have matching vector PDF and 2,800-pixel JPG assets; the Markdown has 13 image links. All 19
+references are cited and resolve. The build reports no overfull or underfull boxes. Page 15 ends about a third short
+because Table 6 does not fit below the text.
+
+The files visual_review_pages_07_11.txt and visual_review_pages_12_17.txt record the Version 2 review with its
+17-page numbering.

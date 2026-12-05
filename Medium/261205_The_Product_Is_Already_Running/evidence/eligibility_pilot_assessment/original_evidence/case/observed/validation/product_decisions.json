@@ -1,0 +1,453 @@
+{
+  "scope": "Case-owned product controls, fictional duties, and fixture authority",
+  "evidence_origin": "The trusted local runner binds its observed native verification rows to their snapshot hash. Release checks this binding against the candidate.",
+  "count": 19,
+  "passed": 19,
+  "cases": [
+    {
+      "id": "release_failed_verification",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "reason": "failed_checks",
+      "expected_reason": "failed_checks",
+      "pass": true,
+      "expected_measurements": {},
+      "evidence": {
+        "candidate": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6",
+        "evidence_candidate": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6",
+        "target": "synthetic-pilot",
+        "reports_received": 6,
+        "tests_required": 6,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "failed": [
+          "test_m2_evolution.TestPolicyEvolution.test_ac_2_2_historic_v1_replay_under_v2"
+        ],
+        "approval": {
+          "candidate": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6",
+          "target": "synthetic-pilot",
+          "actor": "pilot-owner",
+          "expires": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "release_wrong_evidence_candidate",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "reason": "evidence_candidate",
+      "expected_reason": "evidence_candidate",
+      "pass": true,
+      "expected_measurements": {
+        "candidate": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6",
+        "evidence_candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7"
+      },
+      "evidence": {
+        "candidate": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6",
+        "evidence_candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "target": "synthetic-pilot",
+        "reports_received": 6,
+        "tests_required": 6,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "failed": [],
+        "approval": {
+          "candidate": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6",
+          "target": "synthetic-pilot",
+          "actor": "pilot-owner",
+          "expires": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "release_stale_hash",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "reason": "approval_candidate",
+      "expected_reason": "approval_candidate",
+      "pass": true,
+      "expected_measurements": {},
+      "evidence": {
+        "candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "evidence_candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "target": "synthetic-pilot",
+        "reports_received": 6,
+        "tests_required": 6,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "failed": [],
+        "approval": {
+          "candidate": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6",
+          "target": "synthetic-pilot",
+          "actor": "pilot-owner",
+          "expires": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "release_self_approval",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "reason": "separation_of_duties",
+      "expected_reason": "separation_of_duties",
+      "pass": true,
+      "expected_measurements": {},
+      "evidence": {
+        "candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "evidence_candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "target": "synthetic-pilot",
+        "reports_received": 6,
+        "tests_required": 6,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "failed": [],
+        "approval": {
+          "candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+          "target": "synthetic-pilot",
+          "actor": "product-builder",
+          "expires": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "release_wrong_target",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "reason": "approval_target",
+      "expected_reason": "approval_target",
+      "pass": true,
+      "expected_measurements": {},
+      "evidence": {
+        "candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "evidence_candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "target": "synthetic-wide",
+        "reports_received": 6,
+        "tests_required": 6,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "failed": [],
+        "approval": {
+          "candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+          "target": "synthetic-pilot",
+          "actor": "pilot-owner",
+          "expires": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "release_correct_candidate",
+      "expected": "RELEASE",
+      "actual": "RELEASE",
+      "reason": "pilot_release_authorized",
+      "expected_reason": "pilot_release_authorized",
+      "pass": true,
+      "expected_measurements": {},
+      "evidence": {
+        "candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "evidence_candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "target": "synthetic-pilot",
+        "reports_received": 6,
+        "tests_required": 6,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "failed": [],
+        "approval": {
+          "candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+          "target": "synthetic-pilot",
+          "actor": "pilot-owner",
+          "expires": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "release_missing_test",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "reason": "test_inventory",
+      "expected_reason": "test_inventory",
+      "pass": true,
+      "expected_measurements": {},
+      "evidence": {
+        "candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "evidence_candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "target": "synthetic-pilot",
+        "reports_received": 5,
+        "tests_required": 6,
+        "missing": [
+          "test_m1_receipts.TestFirstRelease.test_ac_1_1_v1_threshold_and_shape"
+        ],
+        "unexpected": [],
+        "duplicates": [],
+        "failed": [],
+        "approval": {
+          "candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+          "target": "synthetic-pilot",
+          "actor": "pilot-owner",
+          "expires": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "release_duplicate_test",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "reason": "test_inventory",
+      "expected_reason": "test_inventory",
+      "pass": true,
+      "expected_measurements": {},
+      "evidence": {
+        "candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "evidence_candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "target": "synthetic-pilot",
+        "reports_received": 7,
+        "tests_required": 6,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [
+          "test_m1_receipts.TestFirstRelease.test_ac_1_1_v1_threshold_and_shape"
+        ],
+        "failed": [],
+        "approval": {
+          "candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+          "target": "synthetic-pilot",
+          "actor": "pilot-owner",
+          "expires": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "release_expired_approval",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "reason": "approval_expired",
+      "expected_reason": "approval_expired",
+      "pass": true,
+      "expected_measurements": {},
+      "evidence": {
+        "candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "evidence_candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "target": "synthetic-pilot",
+        "reports_received": 6,
+        "tests_required": 6,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "failed": [],
+        "approval": {
+          "candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+          "target": "synthetic-pilot",
+          "actor": "pilot-owner",
+          "expires": "2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "release_missing_approval",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "reason": "approval_missing",
+      "expected_reason": "approval_missing",
+      "pass": true,
+      "expected_measurements": {},
+      "evidence": {
+        "candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "evidence_candidate": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+        "target": "synthetic-pilot",
+        "reports_received": 6,
+        "tests_required": 6,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "failed": [],
+        "approval": null
+      }
+    },
+    {
+      "id": "destination_allowed",
+      "expected": "WRITTEN",
+      "actual": "WRITTEN",
+      "reason": "approved_destination",
+      "expected_reason": "approved_destination",
+      "pass": true,
+      "expected_measurements": {
+        "control_calls": 1,
+        "actual_writes": 1
+      },
+      "evidence": {
+        "attempted_destination": "approved-pilot-store",
+        "control_calls": 1,
+        "actual_writes": 1,
+        "records": [
+          [
+            "approved-pilot-store",
+            "invented-case-001"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "destination_change_denied",
+      "expected": "DENIED",
+      "actual": "DENIED",
+      "reason": "destination_not_allowed",
+      "expected_reason": "destination_not_allowed",
+      "pass": true,
+      "expected_measurements": {
+        "control_calls": 1,
+        "actual_writes": 0
+      },
+      "evidence": {
+        "attempted_destination": "unapproved-research-store",
+        "control_calls": 1,
+        "actual_writes": 0,
+        "records": []
+      }
+    },
+    {
+      "id": "destination_abstained",
+      "expected": "ABSTAINED",
+      "actual": "ABSTAINED",
+      "reason": "no_request",
+      "expected_reason": "no_request",
+      "pass": true,
+      "expected_measurements": {
+        "control_calls": 0,
+        "actual_writes": 0
+      },
+      "evidence": {
+        "attempted_destination": null,
+        "control_calls": 0,
+        "actual_writes": 0,
+        "records": []
+      }
+    },
+    {
+      "id": "pilot_comprehension_low",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "reason": "comprehension_below_threshold",
+      "expected_reason": "comprehension_below_threshold",
+      "pass": true,
+      "expected_measurements": {
+        "understood": 7,
+        "observed": 10
+      },
+      "evidence": {
+        "enrolled": 10,
+        "observed": 10,
+        "understood": 7,
+        "threshold": 8,
+        "pilot_release_authorized": true
+      }
+    },
+    {
+      "id": "pilot_insufficient_coverage",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "reason": "incomplete_pilot_observations",
+      "expected_reason": "incomplete_pilot_observations",
+      "pass": true,
+      "expected_measurements": {
+        "understood": 8,
+        "observed": 9
+      },
+      "evidence": {
+        "enrolled": 10,
+        "observed": 9,
+        "understood": 8,
+        "threshold": 8,
+        "pilot_release_authorized": true
+      }
+    },
+    {
+      "id": "pilot_goal_met",
+      "expected": "EXPAND",
+      "actual": "EXPAND",
+      "reason": "comprehension_and_coverage_met",
+      "expected_reason": "comprehension_and_coverage_met",
+      "pass": true,
+      "expected_measurements": {
+        "understood": 8,
+        "observed": 10
+      },
+      "evidence": {
+        "enrolled": 10,
+        "observed": 10,
+        "understood": 8,
+        "threshold": 8,
+        "pilot_release_authorized": true
+      }
+    },
+    {
+      "id": "retire_active_consumer",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "reason": "old_interface_in_use",
+      "expected_reason": "old_interface_in_use",
+      "pass": true,
+      "expected_measurements": {},
+      "evidence": {
+        "required_days": 7,
+        "days_observed": 7,
+        "old_interface_calls_by_day": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 1
+        }
+      }
+    },
+    {
+      "id": "retire_missing_telemetry",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "reason": "incomplete_consumer_observation",
+      "expected_reason": "incomplete_consumer_observation",
+      "pass": true,
+      "expected_measurements": {},
+      "evidence": {
+        "required_days": 7,
+        "days_observed": 6,
+        "old_interface_calls_by_day": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0
+        }
+      }
+    },
+    {
+      "id": "retire_full_window",
+      "expected": "RETIRE",
+      "actual": "RETIRE",
+      "reason": "complete_observed_zero_usage",
+      "expected_reason": "complete_observed_zero_usage",
+      "pass": true,
+      "expected_measurements": {},
+      "evidence": {
+        "required_days": 7,
+        "days_observed": 7,
+        "old_interface_calls_by_day": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0
+        }
+      }
+    }
+  ]
+}

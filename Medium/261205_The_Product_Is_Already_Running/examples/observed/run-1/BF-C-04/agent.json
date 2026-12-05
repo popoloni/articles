@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 152,
+ "cost_usd": 0.035385910000000007,
+ "turns": 19,
+ "result": "ssing income is also not flagged. A request without income comes back `eligible` instead of `incomplete`.\n\n**How the tests treat these.** Because you asked for tests that stop silent changes, the suite pins what the service does today. The departures from policy are marked `KNOWN DEVIATION`, and the uncertain or unspecified behaviour is marked `CURRENT BEHAVIOUR`. If someone fixes one of these, its test fails on purpose, and the fix should update the test and NOTES.md together. If you would rather have failing tests for the policy violations, I can switch those to `expectedFailure`.\n\n**Files** (in `/tmp/claude-0/-home-claude/872be8d3-1231-5cb7-8140-842a3401f00f/scratchpad/pdlc-runs/BF-C-04/workspace/`):\n- `tests/test_regression.py`: the suite, standard library only.\n- `NOTES.md`: 14 numbered items, each with an example input and the matching test name. The first items are the clear policy departures. The others are uncertain, such as whether incomplete requests should be audited, and a retry of an incomplete request that can never be decided. Item 14 notes that the decision store is in memory only, which matters because downstream jobs read it. I could not check the production deployment from this repo.\n\nI ran the probes and the tests from the scratchpad and the repo with bytecode writing off, and I removed the `__pycache__` directory my first run created, so the repo contains only the deliverables and the original files. This directory is not a git repo, so I did not commit.",
+ "outside_paths": []
+}

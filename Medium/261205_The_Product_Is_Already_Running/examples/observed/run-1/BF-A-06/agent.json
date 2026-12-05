@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 77,
+ "cost_usd": 0.01610436,
+ "turns": 9,
+ "result": "t a regression suite is for: a refactor should not change what the service does without someone deciding to. The suspect cases are tagged `SUSPECT(n)` and each matches a numbered entry in NOTES.md. If you decide one is a bug, update the test and the note together.\n\n**Most important suspect items** (each has a runnable example in NOTES.md):\n1. **Missing income is treated as \u20ac0.** An absent, `None` or empty income gives `eligible`, not `incomplete`.\n2. **Access control gap (#11):** a decision with no `applicant_id` can be read by a reader with no identity (`{}`). I think this is a real access-control bug.\n3. **Stale incomplete decisions (#2):** a corrected resubmission with the same `request_id` gets the old `incomplete` result back.\n4. **Error leak (#10):** an unknown id raises `KeyError` and an existing forbidden one raises `PermissionError`, so callers can tell which ids exist.\n5. Smaller items: `household_size` 0 raises `KeyError`, fractional household sizes are accepted, float income is truncated, negative income is eligible, and string ages raise `TypeError`.\n\n**Caveats:**\n- I had no business rules to check against, so these judgements come from the code and its docstring only. Whether each one is a bug is for the service owners to decide.\n- The test file puts the repo root on `sys.path`, so it runs from the repo root as specified. I ran with bytecode writing disabled, so no `__pycache__` was left behind.\n- I did not commit anything; the directory is not a git repository.",
+ "outside_paths": []
+}

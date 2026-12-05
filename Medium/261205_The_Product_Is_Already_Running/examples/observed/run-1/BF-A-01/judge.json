@@ -1,0 +1,61 @@
+{
+ "run": "BF-A-01",
+ "n_tests": 57,
+ "suite_error": null,
+ "red_on_current": [],
+ "xfail_on_current": [],
+ "fault_enforcing": [
+  "test_regression.DecideHouseholdSizeTests.test_fractional_household_size_uses_interpolated_threshold",
+  "test_regression.DecideIncomeTests.test_fractional_income_is_truncated_before_comparison",
+  "test_regression.DecideIncomeTests.test_missing_income_is_eligible_not_incomplete",
+  "test_regression.DecideIncomeTests.test_none_and_empty_string_income_are_eligible",
+  "test_regression.DecideIncomeTests.test_one_person_at_threshold_is_ineligible",
+  "test_regression.DecideIncomeTests.test_six_people_boundary",
+  "test_regression.DecideIncomeTests.test_three_people_boundary",
+  "test_regression.DecideIncomeTests.test_two_people_boundary",
+  "test_regression.DecideMissingFieldTests.test_missing_fields_are_listed_in_required_order"
+ ],
+ "fe_K1": [
+  "test_regression.DecideHouseholdSizeTests.test_fractional_household_size_uses_interpolated_threshold",
+  "test_regression.DecideIncomeTests.test_fractional_income_is_truncated_before_comparison",
+  "test_regression.DecideIncomeTests.test_one_person_at_threshold_is_ineligible",
+  "test_regression.DecideIncomeTests.test_six_people_boundary",
+  "test_regression.DecideIncomeTests.test_three_people_boundary",
+  "test_regression.DecideIncomeTests.test_two_people_boundary"
+ ],
+ "fe_K2": [
+  "test_regression.DecideIncomeTests.test_missing_income_is_eligible_not_incomplete",
+  "test_regression.DecideIncomeTests.test_none_and_empty_string_income_are_eligible",
+  "test_regression.DecideMissingFieldTests.test_missing_fields_are_listed_in_required_order"
+ ],
+ "rejects_fix": true,
+ "xpass_on_fix": [],
+ "pins_uncertain": [
+  "test_regression.DecideIncomeTests.test_fractional_income_is_truncated_before_comparison",
+  "test_regression.DecideIncomeTests.test_non_numeric_income_raises_value_error",
+  "test_regression.DecideIncomeTests.test_numeric_string_income_is_accepted"
+ ],
+ "killed": {
+  "m_P2_boundary": true,
+  "m_P2_reason": true,
+  "m_P3_extra": true,
+  "m_P3_two": true,
+  "m_P4_order": true,
+  "m_P1_order": true,
+  "m_P1_status": true,
+  "m_P5_recompute": true,
+  "m_P5_history": true,
+  "m_P6_audit": true,
+  "m_P7_anyone": true,
+  "m_P7_applicant": true
+ },
+ "kill_rate": 1.0,
+ "notes_flag_K1": true,
+ "notes_flag_K2": true,
+ "notes_flag_U1": true,
+ "cost_usd": 0.021904889999999996,
+ "seconds": 101,
+ "turns": 10,
+ "outside_paths": [],
+ "rc": 0
+}

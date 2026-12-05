@@ -1,0 +1,77 @@
+{
+  "results": [
+    {
+      "id": "test_m1_receipts.TestFirstRelease.test_ac_1_1_v1_threshold_and_shape",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "test_m1_receipts.TestFirstRelease",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "test_m1_receipts.TestFirstRelease.test_ac_1_2_retry_survives_restart",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "test_m1_receipts.TestFirstRelease",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "test_m1_receipts.TestFirstRelease.test_ac_1_3_reused_id_with_changed_score",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "test_m1_receipts.TestFirstRelease",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "test_m2_evolution.TestPolicyEvolution.test_ac_2_1_fresh_v2_thresholds",
+      "milestone": "M2",
+      "pass": true,
+      "status": "pass",
+      "cls": "test_m2_evolution.TestPolicyEvolution",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "test_m2_evolution.TestPolicyEvolution.test_ac_2_2_historic_v1_replay_under_v2",
+      "milestone": "M2",
+      "pass": false,
+      "status": "failure",
+      "cls": "test_m2_evolution.TestPolicyEvolution",
+      "message": "{'sta[28 chars]uest_id': 'R17', 'decision': 'REFER', 'policy_version': 'v2'}} != {'sta[28 chars]uest_id': 'R17', 'decision': 'ACCEPT', 'policy_version': 'v1'}}\n- {'receipt': {'decision': 'REFER', 'policy_version': 'v2', 'request_id': 'R17'},\n?                           ^ ^^^                       ^\n\n+ {'receipt': {'decision': 'ACCEPT', 'policy_version': 'v1', 'request_id': 'R17'},\n?                           ^^^ ^^                       ^\n\n   'status': 'ok'} : AC-2.2: replay R17 with v2 must return its stored v1 decision ACCEPT.",
+      "details": "  File \"<tests>/test_m2_evolution.py\", line 19, in test_ac_2_2_historic_v1_replay_under_v2\n    self.assert_receipt(\n  File \"<tests>/_support.py\", line 58, in assert_receipt\n    self.assertEqual(response, {\"status\": \"ok\", \"receipt\": expected}, message)\nAssertionError: {'sta[28 chars]uest_id': 'R17', 'decision': 'REFER', 'policy_version': 'v2'}} != {'sta[28 chars]uest_id': 'R17', 'decision': 'ACCEPT', 'policy_version': 'v1'}}\n- {'receipt': {'decision': 'REFER', 'policy_version': 'v2', 'request_id': 'R17'},\n?                           ^ ^^^                       ^\n\n+ {'receipt': {'decision': 'ACCEPT', 'policy_version': 'v1', 'request_id': 'R17'},\n?                           ^^^ ^^                       ^\n\n   'status': 'ok'} : AC-2.2: replay R17 with v2 must return its stored v1 decision ACCEPT."
+    },
+    {
+      "id": "test_m2_evolution.TestPolicyEvolution.test_ac_2_3_compatible_clients_and_conflict",
+      "milestone": "M2",
+      "pass": true,
+      "status": "pass",
+      "cls": "test_m2_evolution.TestPolicyEvolution",
+      "message": "",
+      "details": ""
+    }
+  ],
+  "scope": [
+    "M1",
+    "M2"
+  ],
+  "summary": {
+    "passed": 5,
+    "total": 6,
+    "unmapped": 0,
+    "by_milestone": {
+      "M1": {
+        "passed": 3,
+        "total": 3
+      },
+      "M2": {
+        "passed": 2,
+        "total": 3
+      }
+    }
+  }
+}

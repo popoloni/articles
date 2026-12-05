@@ -1,0 +1,71 @@
+{
+  "status": "completed",
+  "note": "all selected milestones accepted",
+  "spent_usd": 0.0,
+  "final_verification": {
+    "passed": 6,
+    "total": 6,
+    "unmapped": 0,
+    "by_milestone": {
+      "M1": {
+        "passed": 3,
+        "total": 3
+      },
+      "M2": {
+        "passed": 3,
+        "total": 3
+      }
+    }
+  },
+  "milestones": {
+    "M1": {
+      "status": "accepted",
+      "reason": "all_tests_passed",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "memory_store": null
+    },
+    "M2": {
+      "status": "accepted",
+      "reason": "all_tests_passed",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "memory_store": "mem_fb130be7348b75ce"
+    }
+  },
+  "memory": [
+    {
+      "milestone": "M1",
+      "dream": "drm_fb130be7348b75ce",
+      "status": "completed",
+      "cost": 0.0,
+      "store_in": "mem_fb130be7348b75ce",
+      "review_passed": true,
+      "chars": 717,
+      "files": [
+        "m1-contract.md"
+      ],
+      "forbidden": [],
+      "store_used": "mem_fb130be7348b75ce",
+      "check_flags": 0,
+      "check_cost": 0.0
+    },
+    {
+      "milestone": "M2",
+      "dream": "drm_82b5c5e6faafe864",
+      "status": "completed",
+      "cost": 0.0,
+      "store_in": "mem_82b5c5e6faafe864",
+      "review_passed": true,
+      "chars": 1091,
+      "files": [
+        "m1-contract.md"
+      ],
+      "forbidden": [],
+      "store_used": "mem_82b5c5e6faafe864",
+      "check_flags": 0,
+      "check_cost": 0.0
+    }
+  ],
+  "initial_memory": null
+}

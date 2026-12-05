@@ -1,0 +1,60 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\renewcommand{\familydefault}{\sfdefault}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\usetikzlibrary{positioning,arrows.meta,calc,backgrounds}
+\definecolor{ink}{HTML}{14263D}
+\definecolor{blue}{HTML}{176B8A}
+\definecolor{teal}{HTML}{147D78}
+\definecolor{orange}{HTML}{CE6B35}
+\definecolor{pale}{HTML}{EDF3F7}
+\begin{document}
+\begin{tikzpicture}[
+ font=\sffamily\fontsize{10}{12}\selectfont,text=ink,
+ panel/.style={draw=blue,fill=blue!5,rounded corners=3pt,line width=.7pt,
+   text width=6.35cm,minimum height=2.3cm,align=left,inner sep=8pt},
+ box/.style={draw=blue,fill=white,rounded corners=3pt,line width=.7pt,
+   text width=3.45cm,minimum height=1.9cm,align=center,inner sep=6pt},
+ flow/.style={-{Stealth[length=2.2mm,width=1.6mm]},draw=blue,line width=.9pt}
+]
+\useasboundingbox (-7.65,-3.45) rectangle (7.65,4.10);
+\node[panel] (product) at (-3.87,2.78)
+ {\fontsize{12}{14}\selectfont\textbf{Product and service}\\[8pt]
+  \fontsize{9.5}{12}\selectfont Identity and access\\
+  Data, integrity and availability\\
+  Interfaces and dependencies};
+\node[panel,draw=teal,fill=teal!5] (development) at (3.87,2.78)
+ {\fontsize{12}{14}\selectfont\textbf{AI development system}\\[8pt]
+  \fontsize{9.5}{12}\selectfont Context, memory and skills\\
+  Tools, credentials and network\\
+  Repositories and pipelines};
+\node[align=center,text width=5.0cm,font=\sffamily\fontsize{9.5}{12}\selectfont] (joint) at (0,.82)
+ {Both threat models\\constrain progression};
+\draw[flow] (product.south) |- (joint.west);
+\draw[flow,draw=teal] (development.south) |- (joint.east);
+
+\begin{scope}[on background layer]
+ \filldraw[fill=pale,draw=ink!35,rounded corners=4pt,line width=.6pt]
+  (-7.48,-2.65) rectangle (7.48,.10);
+\end{scope}
+\node[anchor=west,font=\sffamily\bfseries\fontsize{8}{10}\selectfont,text=ink]
+ at (-7.20,-.17) {PROTECTED PROGRESSION};
+\draw[ink!50,densely dashed,line width=.65pt] (-2.56,-.55) -- (-2.56,-2.40);
+\draw[ink!50,densely dashed,line width=.65pt] (2.56,-.55) -- (2.56,-2.40);
+
+\node[box,draw=ink] (producer) at (-5.12,-1.45)
+ {\textbf{Producer}\\[4pt]{\fontsize{9}{11}\selectfont Creates candidate\\artifacts}};
+\node[box] (verify) at (0,-1.45)
+ {\textbf{Independent\\verification}\\[4pt]{\fontsize{9}{11}\selectfont Protected expectations}};
+\node[box,draw=teal] (authority) at (5.12,-1.45)
+ {\textbf{Release authority}\\[4pt]{\fontsize{9}{11}\selectfont Authorizes promotion}};
+\draw[flow] (producer.east) -- (verify.west);
+\draw[flow,draw=teal] (verify.east) -- (authority.west);
+\node[font=\sffamily\fontsize{9}{11}\selectfont,align=center] at (0,-3.10)
+ {Separate identities, protected rules and attributable decisions};
+\end{tikzpicture}
+\end{document}

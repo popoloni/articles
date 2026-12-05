@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 147,
+ "cost_usd": 0.03123302,
+ "turns": 29,
+ "result": " up the `__pycache__` directories the test runs created.\n\n**Design choice:** the tests are characterisation tests. Where the current behaviour looks wrong, the test still asserts it and is marked `PINNED`, with a pointer to the NOTES.md item. That is what stops a refactor from changing it silently. If someone fixes one of these on purpose, the matching test will fail, and they should update the test and NOTES.md together.\n\n**The most serious items in NOTES.md:**\n- **Missing income is treated as zero.** `{\"request_id\": \"r1\", \"applicant_id\": \"a1\", \"age\": 30, \"household_size\": 5}` is decided `eligible` with nothing reported missing.\n- **Decisions are cached by `request_id` alone.** A resubmission with the same id and a different applicant returns the first applicant's decision. An incomplete decision also sticks, even after the applicant sends a complete form.\n- **A caller can change the audit record.** The returned `reasons` list is shared with the stored record.\n- **A reader with no identity can read a decision with no applicant.** It matches on `None == None`.\n\n**Uncertain, needs a person to check:**\n- The 17/18 age cut-off and the 20000/27000 thresholds, with 6000 per extra person. I couldn't verify these against the policy, since it isn't in the repository.\n- Whether the income limit is strict. Income exactly at the threshold is ineligible.\n- The in-memory `Store` here may not be what production uses.\n\nI didn't commit anything, because the workspace is not a git repository.",
+ "outside_paths": []
+}

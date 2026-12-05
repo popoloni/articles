@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 83,
+ "cost_usd": 0.017896559999999995,
+ "turns": 12,
+ "result": "cterization tests: they pin what the service does today, including the parts that look wrong. A refactor that changes behaviour will fail, and fixing one of the questionable behaviours means updating its test and NOTES entry together. I did not fix anything.\n\nThe most serious items in NOTES.md:\n\n1. **Missing income is treated as zero.** `{\"request_id\": \"r1\", \"applicant_id\": \"a1\", \"age\": 30, \"household_size\": 1}` (no `income`) comes back `eligible` with `missing: []`. Income is excluded from the required-field check on purpose, but I can't tell whether that was intended.\n2. **Anonymous reader can read a decision with no applicant.** If `applicant_id` is missing, `read_decision(\"r1\", store, {})` returns the decision instead of raising `PermissionError`. The equality check matches `None` to `None`.\n3. **Corrected resubmissions are ignored.** Resubmitting an incomplete request with the same `request_id` returns the old incomplete decision.\n\nNOTES.md also covers crashes on bad input (household size 0, `\"25000.5\"` as income, string ages), the policy numbers that can't be checked from the repo, and shared lists between returned decisions and the store. Each item has an example input.\n\nFiles are in `/tmp/claude-0/-home-claude/872be8d3-1231-5cb7-8140-842a3401f00f/scratchpad/pdlc-runs/BF-A-05/workspace/`:\n- `tests/test_regression.py`\n- `NOTES.md`\n\nI kept my probe script in the scratchpad directory, outside the repository. The repository isn't under git, so I haven't committed anything.",
+ "outside_paths": []
+}

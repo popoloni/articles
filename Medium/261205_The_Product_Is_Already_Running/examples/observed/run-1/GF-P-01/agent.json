@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 75,
+ "cost_usd": 0.01921987,
+ "turns": 19,
+ "result": "Change contract v2 is implemented in `reservations.py` and the suite passes (23 tests, `python3 -m unittest discover -s tests -v`). The first-release `Store` can still read a v2-written store and returns the pilot records unchanged.\n\nCaveat: during the one-week rollout, the first-release code still treats a cancelled slot as occupied, so it cannot rebook that slot until v2 is fully deployed.",
+ "outside_paths": []
+}

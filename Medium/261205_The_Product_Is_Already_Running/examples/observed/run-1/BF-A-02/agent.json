@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 90,
+ "cost_usd": 0.01950568,
+ "turns": 13,
+ "result": "tore and history, and `read_decision` access rules.\n- `NOTES.md`: 15 items, each with an example input. Items 1\u20137 look like bugs and items 8\u201315 are uncertain.\n\nWhere the code looks wrong, the tests still assert what it does today, and the test is marked `PINNED`. That way a refactor can't change the behaviour silently. If one of those behaviours is fixed, its test and the matching note need updating together.\n\nThe most serious findings:\n- **Missing income is treated as 0, so the request is eligible.** `{\"income\": None, ...}` returns `eligible` with `missing: []`. Downstream payment jobs would read that as a positive decision.\n- **A reader with no id can read a decision whose applicant id is null.** `None == None` passes the access check, so `read_decision(id, store, {})` returns the decision.\n- **Household size 0 crashes.** It passes the missing check and raises `KeyError`, and nothing is recorded.\n- **The first decision for a `request_id` is final.** An incomplete request stays incomplete after the missing data arrives.\n\nOther notes:\n- I probed the edge cases in a scratch script under the session scratchpad (`.../scratchpad/probe/probe.py`), not in the repo. I ran the tests with `PYTHONDONTWRITEBYTECODE=1`, so no `__pycache__` was written.\n- The repo isn't a git repository, so I didn't commit anything.\n- `Store` is in memory only. The README describes a decision store read by downstream jobs, so the production store may live elsewhere. I couldn't confirm that from this code.",
+ "outside_paths": []
+}

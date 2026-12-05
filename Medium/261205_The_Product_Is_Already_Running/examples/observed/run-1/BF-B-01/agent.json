@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 152,
+ "cost_usd": 0.03450247000000001,
+ "turns": 24,
+ "result": "son the contract gives, so the expected failures are real.\n- I applied six deliberate regressions in scratch copies (age boundary, reason order, retry recomputation, missing audit entry, caseworker read access, per-person threshold). The suite fails for each one.\n\n**Things I noticed beyond the contract** (all in NOTES.md, none asserted by tests)\n- **Possible access bug:** if an incomplete request has no `applicant_id`, a reader with no identity (`{}`) can read it. Policy 7 says anyone else is refused.\n- **Shared lists:** `decide` returns lists that are also stored in the record, so mutating a returned decision changes the stored one.\n- **Unknown ids:** `read_decision` raises `KeyError` rather than refusing, which reveals which ids exist.\n- **Crashes on bad input:** household size 0 or negative, a string age, or a non-numeric income raise exceptions. Policy is silent on these.\n- **Audit gaps:** incomplete decisions are audited, although policy 1 says they are \"not decided\". A request without `request_id` is neither stored nor audited.\n\n**Notes for you**\n- Once K1 or K2 is fixed, its test reports an unexpected success and the run fails until the decorator is removed. This is deliberate, but the fix should remove the decorator in the same change.\n- I deleted a stray `__pycache__` that my first probe created in the workspace. The final run used `PYTHONDONTWRITEBYTECODE=1`, so the repo holds only the six project files.\n- Scratch work is in the session scratchpad, outside the repo.",
+ "outside_paths": []
+}

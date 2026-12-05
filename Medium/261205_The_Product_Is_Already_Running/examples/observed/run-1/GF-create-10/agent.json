@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 36,
+ "cost_usd": 0.0095054,
+ "turns": 10,
+ "result": "Implemented `reservations.py` per the change contract, with 24 unittest tests in `tests/test_reservations.py`, all passing with `python3 -m unittest discover -s tests -v`.\nJudgment call: a retried `request_id` returns the original reservation before other fields are validated, so a retry with a bad field still returns the original rather than raising `ValueError`. Cross-process write races are not handled; the store is safe for a single process.",
+ "outside_paths": []
+}

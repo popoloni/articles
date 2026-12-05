@@ -1,0 +1,30 @@
+{
+  "milestone": "M2",
+  "status": "accepted",
+  "reason": "all_tests_passed",
+  "attempts": 1,
+  "best_passed": 6,
+  "total": 6,
+  "cost_usd": 0.0,
+  "memory_store": "mem_fb130be7348b75ce",
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 6,
+      "total": 6,
+      "improved": true,
+      "new_failing": 0,
+      "failing": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "turns": null,
+      "duration_s": 61,
+      "cost_usd": 0.0,
+      "evidence_sha": "9fd1f53384ea6100d88343b41f253c677d0650a2079f941ae5d2c6ad98cd1704"
+    }
+  ],
+  "failing_at_end": []
+}

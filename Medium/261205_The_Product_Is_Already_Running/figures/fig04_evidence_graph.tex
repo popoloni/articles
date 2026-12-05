@@ -1,0 +1,68 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\renewcommand{\familydefault}{\sfdefault}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\usetikzlibrary{positioning,arrows.meta,calc}
+\definecolor{ink}{HTML}{14263D}
+\definecolor{blue}{HTML}{176B8A}
+\definecolor{teal}{HTML}{147D78}
+\definecolor{orange}{HTML}{CE6B35}
+\definecolor{pale}{HTML}{EDF3F7}
+\begin{document}
+\begin{tikzpicture}[
+ font=\sffamily\fontsize{10}{12}\selectfont,text=ink,
+ box/.style={draw=blue,fill=pale,rounded corners=3pt,line width=.7pt,
+   text width=3.45cm,minimum height=1.12cm,align=center,inner sep=6pt},
+ flow/.style={-{Stealth[length=2.2mm,width=1.6mm]},draw=blue,line width=.9pt},
+ auth/.style={flow,draw=teal,dashed},
+ invalidate/.style={flow,draw=orange,dashed},
+ label/.style={font=\sffamily\fontsize{8.5}{10.5}\selectfont,align=center,fill=white,inner sep=3pt}
+]
+\useasboundingbox (-7.65,-4.45) rectangle (7.65,6.05);
+\node[box,minimum height=2.1cm,draw=teal,fill=teal!5] (source) at (-5.08,4.20)
+ {\textbf{Authority and\\obligation}\\[3pt]{\fontsize{9}{11}\selectfont Scope and\\decision rights}};
+\node[box,minimum height=2.1cm] (asset) at (5.08,4.20)
+ {\textbf{Asset and\\dependency}\\[3pt]{\fontsize{9}{11}\selectfont System and exposure}};
+\node[box,minimum height=1.3cm,draw=ink,fill=ink,text=white] (control) at (0,2.10)
+ {\textbf{Required control}\\[3pt]{\fontsize{9}{11}\selectfont Applied obligation}};
+\node[box,minimum height=1.8cm] (check) at (-5.08,0)
+ {\textbf{Independent check}\\[3pt]{\fontsize{9}{11}\selectfont Claim and\\expected result}};
+\node[box,minimum height=1.8cm] (evidence) at (0,0)
+ {\textbf{Versioned evidence}\\[3pt]{\fontsize{9}{11}\selectfont Candidate, run\\and environment}};
+\node[box,minimum height=1.8cm,draw=teal,fill=teal!5] (decision) at (5.08,0)
+ {\textbf{Accountable decision}\\[3pt]{\fontsize{9}{11}\selectfont Evidence and\\valid authority}};
+\node[box,minimum height=1.8cm,draw=orange,fill=orange!7] (version) at (0,-2.85)
+ {\textbf{Version or\\fact change}\\[3pt]{\fontsize{9}{11}\selectfont Reassess dependencies}};
+\node[box,minimum height=1.8cm,draw=teal,fill=teal!5] (release) at (5.08,-2.85)
+ {\textbf{Authorized release}\\[3pt]{\fontsize{9}{11}\selectfont Exact artifact\\and destination}};
+
+\draw[auth] (source.south) |- (control.west);
+\node[label,text=teal] at (-3.52,2.10) {Requires};
+\draw[flow] (asset.south) |- (control.east);
+\node[label,text=blue] at (3.52,2.10) {Affects};
+\draw[flow] (control.south) -- (0,1.20) -- (-5.08,1.20) -- (check.north);
+\draw[flow] (check.east) -- (evidence.west);
+\draw[flow] (evidence.east) -- (decision.west);
+\draw[auth] (decision.south) -- (release.north);
+
+\draw[auth] (source.north) -- (-5.08,5.65) -- (7.34,5.65) -- (7.34,0) -- (decision.east);
+\node[label,text=teal] at (1.15,5.65) {Decision rights remain separate};
+\draw[invalidate] (version.north) -- (evidence.south);
+\node[label,text=orange,anchor=east,text width=3.25cm] at (-.18,-1.425)
+ {Reassess affected\\evidence};
+
+\draw[blue,line width=.9pt] (-6.85,-4.10) -- (-6.24,-4.10);
+\node[anchor=west,font=\sffamily\fontsize{8}{10}\selectfont] at (-6.08,-4.10)
+ {Artifact and impact links};
+\draw[teal,dashed,line width=.9pt] (-1.78,-4.10) -- (-1.17,-4.10);
+\node[anchor=west,font=\sffamily\fontsize{8}{10}\selectfont] at (-1.01,-4.10)
+ {Authority links};
+\draw[orange,dashed,line width=.9pt] (3.48,-4.10) -- (4.09,-4.10);
+\node[anchor=west,font=\sffamily\fontsize{8}{10}\selectfont] at (4.25,-4.10)
+ {Reassessment};
+\end{tikzpicture}
+\end{document}

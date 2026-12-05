@@ -1,0 +1,71 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\renewcommand{\familydefault}{\sfdefault}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\usetikzlibrary{positioning,arrows.meta,calc}
+\definecolor{ink}{HTML}{14263D}
+\definecolor{blue}{HTML}{176B8A}
+\definecolor{teal}{HTML}{147D78}
+\definecolor{orange}{HTML}{CE6B35}
+\definecolor{pale}{HTML}{EDF3F7}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{10}{12}\selectfont,text=ink,
+  box/.style={draw=blue,fill=pale,rounded corners=3pt,line width=.7pt,
+    text width=3.55cm,minimum height=1.12cm,align=center,inner sep=6pt},
+  contract/.style={box,draw=teal,fill=teal!5},
+  flow/.style={-{Stealth[length=2.2mm,width=1.6mm]},draw=blue,line width=.9pt},
+  governs/.style={flow,draw=teal,dashed},
+  eyebrow/.style={font=\sffamily\bfseries\fontsize{8}{10}\selectfont,text=blue,align=center}
+]
+\useasboundingbox (-7.65,-4.65) rectangle (7.65,4.00);
+\node[eyebrow] at (-5.35,3.72) {TRIGGERS};
+\node[eyebrow,text=ink] at (0,3.72) {UNIT OF PROGRESSION};
+\node[eyebrow,text=teal] at (5.35,3.72) {CONTRACTS AND PLAN};
+
+\node[box] (opportunity) at (-5.35,2.70)
+  {\textbf{Opportunity}\\[3pt]{\fontsize{9}{11}\selectfont User or business value}};
+\node[box] (obligation) at (-5.35,.67)
+  {\textbf{Binding obligation}\\[3pt]{\fontsize{9}{11}\selectfont Applicable duty\\or control}};
+\node[box] (continuity) at (-5.35,-1.36)
+  {\textbf{Continuity}\\[3pt]{\fontsize{9}{11}\selectfont Resilience and\\sustainable operation}};
+
+\node[box,draw=ink,fill=ink,text=white,text width=3.55cm,minimum height=1.75cm]
+  (change) at (0,.67)
+  {\fontsize{13}{15}\selectfont\textbf{Authorized change}\\[6pt]
+   \fontsize{9}{11}\selectfont Named owner\\Scoped decision rights};
+
+\node[contract] (changecontract) at (5.35,2.70)
+  {\textbf{Change contract}\\[3pt]{\fontsize{9}{11}\selectfont Intent and acceptance}};
+\node[contract] (preservation) at (5.35,.67)
+  {\textbf{Preservation contract}\\[3pt]{\fontsize{9}{11}\selectfont Commitments and duties}};
+\node[contract] (transition) at (5.35,-1.36)
+  {\textbf{Transition plan}\\[3pt]{\fontsize{9}{11}\selectfont Migration, rollout\\and recovery}};
+
+\coordinate (request) at (-2.70,.67);
+\draw[blue,line width=.9pt] (opportunity.east) -| (request);
+\draw[blue,line width=.9pt] (continuity.east) -| (request);
+\draw[flow] (obligation.east) -- (change.west);
+\fill[blue] (request) circle (1.3pt);
+
+\coordinate (rules) at (2.70,.67);
+\draw[teal,dashed,line width=.9pt] (changecontract.west) -| (rules);
+\draw[teal,dashed,line width=.9pt] (transition.west) -| (rules);
+\draw[governs] (preservation.west) -- (change.east);
+\fill[teal] (rules) circle (1.3pt);
+
+\node[box,text width=4.5cm,minimum height=1.55cm,draw=blue,fill=blue!5] (outcome) at (-3.13,-3.70)
+  {\textbf{Product or service outcome}\\[3pt]{\fontsize{9}{11}\selectfont Value, capability or correction}};
+\node[contract,text width=4.5cm,minimum height=1.55cm] (retained) at (3.13,-3.70)
+  {\textbf{Retained obligations}\\[3pt]{\fontsize{9}{11}\selectfont Controls and continuity\\preserved}};
+\coordinate (result) at (0,-2.55);
+\draw[blue,line width=.9pt] (change.south) -- (result);
+\draw[flow] (result) -| (outcome.north);
+\draw[flow,draw=teal] (result) -| (retained.north);
+\fill[blue] (result) circle (1.3pt);
+\end{tikzpicture}
+\end{document}

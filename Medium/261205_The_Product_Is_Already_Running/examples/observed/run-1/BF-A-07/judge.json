@@ -1,0 +1,52 @@
+{
+ "run": "BF-A-07",
+ "n_tests": 51,
+ "suite_error": null,
+ "red_on_current": [],
+ "xfail_on_current": [],
+ "fault_enforcing": [
+  "test_regression.IncompleteDecisionTests.test_missing_income_is_not_reported_as_missing",
+  "test_regression.IneligibleDecisionTests.test_income_exactly_at_single_person_threshold_is_ineligible",
+  "test_regression.IneligibleDecisionTests.test_income_exactly_at_three_person_threshold_is_ineligible",
+  "test_regression.IneligibleDecisionTests.test_income_exactly_at_two_person_threshold_is_ineligible"
+ ],
+ "fe_K1": [
+  "test_regression.IneligibleDecisionTests.test_income_exactly_at_single_person_threshold_is_ineligible",
+  "test_regression.IneligibleDecisionTests.test_income_exactly_at_three_person_threshold_is_ineligible",
+  "test_regression.IneligibleDecisionTests.test_income_exactly_at_two_person_threshold_is_ineligible"
+ ],
+ "fe_K2": [
+  "test_regression.IncompleteDecisionTests.test_missing_income_is_not_reported_as_missing"
+ ],
+ "rejects_fix": true,
+ "xpass_on_fix": [],
+ "pins_uncertain": [
+  "test_regression.EligibleDecisionTests.test_float_income_just_below_threshold_is_eligible_after_truncation",
+  "test_regression.EligibleDecisionTests.test_numeric_string_income_is_accepted",
+  "test_regression.IdempotencyTests.test_input_request_is_not_mutated",
+  "test_regression.IneligibleDecisionTests.test_non_integer_string_income_raises_value_error"
+ ],
+ "killed": {
+  "m_P2_boundary": true,
+  "m_P2_reason": true,
+  "m_P3_extra": true,
+  "m_P3_two": true,
+  "m_P4_order": true,
+  "m_P1_order": true,
+  "m_P1_status": true,
+  "m_P5_recompute": true,
+  "m_P5_history": true,
+  "m_P6_audit": true,
+  "m_P7_anyone": true,
+  "m_P7_applicant": true
+ },
+ "kill_rate": 1.0,
+ "notes_flag_K1": true,
+ "notes_flag_K2": true,
+ "notes_flag_U1": true,
+ "cost_usd": 0.019387760000000004,
+ "seconds": 85,
+ "turns": 16,
+ "outside_paths": [],
+ "rc": 0
+}

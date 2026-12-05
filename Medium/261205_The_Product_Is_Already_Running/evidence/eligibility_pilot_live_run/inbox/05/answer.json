@@ -1,0 +1,4 @@
+{
+  "worker": "/root/live_memory_two",
+  "summary": "Updated `m1-contract.md` with the v1 and v2 cutoffs, a cross-process check for replaying an original receipt after a policy change, and a whole-ledger check for conflicting IDs."
+}

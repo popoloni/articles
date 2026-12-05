@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 72,
+ "cost_usd": 0.01075357,
+ "turns": 11,
+ "result": "Change contract v2 is in `reservations.py`, and `python3 -m unittest discover -s tests -v` passes all 20 tests. The pilot data file is unchanged, and I added no `migrate.py` because the pilot records need no migration.\n\nChoices I made beyond the contracts:\n- Conflict checks skip cancelled reservations, and ids continue from the highest existing number so none is reused.\n- `cancel` raises `ValueError` for an empty `by`, and cancelling an already-cancelled reservation is a no-op that keeps the original `cancelled_by`.\n\nRollout caveat: the first-release `Store` can still read the shared file, but it treats cancelled records as live, so it will refuse to rebook a cancelled slot until it is upgraded.",
+ "outside_paths": []
+}

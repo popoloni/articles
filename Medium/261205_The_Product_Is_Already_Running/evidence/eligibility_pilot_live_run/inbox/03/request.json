@@ -1,0 +1,26 @@
+{
+  "role": "review",
+  "cwd": "/tmp/threeloop-check-m66r8xgf",
+  "sequence": 3,
+  "prompt_sha256": "5ac30f0f4162aeba4118a4de14d46cddc2910cce3b164ad63d1b3c1f5668566e",
+  "argv": [
+    "-p",
+    "--output-format",
+    "json",
+    "--permission-mode",
+    "acceptEdits",
+    "--tools",
+    "Read,Glob,Grep",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--max-budget-usd",
+    "0.3",
+    "--model",
+    "ChatGPT delegated agent"
+  ],
+  "workspace_before": {
+    "SPEC.md": "919c976ed8f09d9a0c9e3419cd7e3adb17ba76431f177a65f24df398a05a8b32",
+    "store/m1-contract.md": "568bc0986bc03f2e10dc38b9c2f861ad678c6d4279d458fe789b99ff04a7aec1"
+  },
+  "issued_unix": 1796368131.1918635
+}

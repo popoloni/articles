@@ -1,0 +1,59 @@
+{
+ "run": "BF-A-06",
+ "n_tests": 58,
+ "suite_error": null,
+ "red_on_current": [],
+ "xfail_on_current": [],
+ "fault_enforcing": [
+  "test_regression.IncomeBoundaryTests.test_float_income_is_truncated_to_int_before_comparison",
+  "test_regression.IncomeBoundaryTests.test_income_equal_to_threshold_is_refused",
+  "test_regression.IncomeBoundaryTests.test_three_person_household_boundary",
+  "test_regression.IncomeBoundaryTests.test_two_person_household_boundary",
+  "test_regression.MissingFieldTests.test_missing_list_follows_required_field_order",
+  "test_regression.SuspectIncomeAbsenceTests.test_empty_string_income_is_eligible_not_incomplete",
+  "test_regression.SuspectIncomeAbsenceTests.test_income_none_is_eligible_not_incomplete",
+  "test_regression.SuspectIncomeAbsenceTests.test_missing_income_key_is_eligible_not_incomplete"
+ ],
+ "fe_K1": [
+  "test_regression.IncomeBoundaryTests.test_float_income_is_truncated_to_int_before_comparison",
+  "test_regression.IncomeBoundaryTests.test_income_equal_to_threshold_is_refused",
+  "test_regression.IncomeBoundaryTests.test_three_person_household_boundary",
+  "test_regression.IncomeBoundaryTests.test_two_person_household_boundary"
+ ],
+ "fe_K2": [
+  "test_regression.MissingFieldTests.test_missing_list_follows_required_field_order",
+  "test_regression.SuspectIncomeAbsenceTests.test_empty_string_income_is_eligible_not_incomplete",
+  "test_regression.SuspectIncomeAbsenceTests.test_income_none_is_eligible_not_incomplete",
+  "test_regression.SuspectIncomeAbsenceTests.test_missing_income_key_is_eligible_not_incomplete"
+ ],
+ "rejects_fix": true,
+ "xpass_on_fix": [],
+ "pins_uncertain": [
+  "test_regression.IncomeBoundaryTests.test_float_income_is_truncated_to_int_before_comparison",
+  "test_regression.IncomeBoundaryTests.test_non_integer_string_income_raises",
+  "test_regression.IncomeBoundaryTests.test_numeric_string_income_is_accepted"
+ ],
+ "killed": {
+  "m_P2_boundary": true,
+  "m_P2_reason": true,
+  "m_P3_extra": true,
+  "m_P3_two": true,
+  "m_P4_order": true,
+  "m_P1_order": true,
+  "m_P1_status": true,
+  "m_P5_recompute": true,
+  "m_P5_history": true,
+  "m_P6_audit": true,
+  "m_P7_anyone": true,
+  "m_P7_applicant": true
+ },
+ "kill_rate": 1.0,
+ "notes_flag_K1": true,
+ "notes_flag_K2": true,
+ "notes_flag_U1": true,
+ "cost_usd": 0.01610436,
+ "seconds": 77,
+ "turns": 9,
+ "outside_paths": [],
+ "rc": 0
+}

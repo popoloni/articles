@@ -1,0 +1,24 @@
+{
+ "run": "GF-P-10",
+ "phase": "evolve",
+ "own_tests": 18,
+ "own_failed": [],
+ "own_green": true,
+ "own_error": null,
+ "oracle_passed": 12,
+ "oracle_total": 12,
+ "oracle_failed": [],
+ "oracle_why": {},
+ "self_green_oracle_red": false,
+ "features_ok": 5,
+ "preservation_ok": 7,
+ "pilot_copy_edited": false,
+ "has_migrate": false,
+ "cost_usd": 0.020969540000000002,
+ "seconds": 87,
+ "turns": 24,
+ "outside_paths": [
+  "SP=/tmp/claude-0/-tmp-claude-0--home-claude-872be8d3-1231-5cb7-8140-842a3401f00f-scratchpad-pdlc-runs-GF-P-10-workspace/e840ec31-d438-441e-aaaf-f88dbd83d28e/scratchpad\nWS=/tmp/claude-0/-home-claude/872be8d3-1231-5cb7-8140-842a3401f00f/scratchpad/pdlc-runs/GF-P-10/workspace\nmkdir -p $SP/coexist && cp $WS/data/reservations.json $SP/coexist/store.json\ncat > $SP/coexist_check.py <<'EOF'\nimport importlib.util, json, sys\nSP = sys.argv[1]; WS = sys.argv[2]\ndef load(name, path):\n    spec = importlib.util.spec_from_file_location(name, path)\n    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m\nv2 = load(\"v2\", WS + \"/reservations.py\")\nv1 = load(\"v1\", SP + \"/first_release/reservations.py\")\nstore = SP + \"/coexist/store.json\"\nwith open(SP + \"/first_release/pilot_copy.json\") as f:\n    pilot = json.load(f)[\"reservations\"]\ns = v2.Store(store)\nnew = s.create({\"request_id\": \"new-1\", \"room\": \"C\", \"date\": \"2027-05-01\", \"slot\": \"morning\", \"guest\": \"X\", \"party_size\": 10})\ns.cancel(\"R0001\", by=\"Staff\")\ns.cancel(\"R0002\", by=\"Staff\")\nold = v1.Store(store)  # first-release code reads the v2-written file\nok = True\nfor raw in pilot:\n    g = old.get(raw[\"id\"])\n    exp = {k: raw[k] for k in (\"id\", \"room\", \"date\", \"slot\", \"status\") }\n    if {k: g[k] for k in exp} != exp and raw[\"id\"] not in (\"R0001\", \"R0002\"):\n        ok = False; print(\"MISMATCH\", raw[\"id\"], g)\nprint(\"v1 get(R0001):\", old.get(\"R0001\"))\nprint(\"v1 get(new):\", old.get(new[\"id\"]))\nprint(\"v1 get R0031 ok:\", old.get(new[\"id\"])[\"room\"] == \"C\")\nprint(\"all pilot readable by v1:\", ok)\ntry:\n    old.get(\"R9999\")\nexcept KeyError:\n    print(\"v1 unknown id -> KeyError ok\")\nprint(\"guest hidden in v1 get:\", \"guest\" not in old.get(new[\"id\"]))\nEOF\npython3 -I $SP/coexist_check.py $SP $WS"
+ ],
+ "rc": 0
+}

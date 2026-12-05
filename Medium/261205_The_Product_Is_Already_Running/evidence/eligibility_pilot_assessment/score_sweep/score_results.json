@@ -1,0 +1,156 @@
+{
+  "method": "Post hoc finite-domain test of one specified sequential transition. One initial request, one cross-policy retry and one fresh request for every valid integer score. One interpreter per phase. All table columns and returned receipt fields compared. The planted fault opens a copy of the live learning-on baseline.",
+  "units": "Two generated upgrade pairs on the same task and one prepared negative control. Scores are input coverage, not independent builds, projects or users.",
+  "source_manifest": "sources/source_manifest.json",
+  "arms": {
+    "live_learning_on": {
+      "first_source": "learning_on_m1",
+      "upgrade_source": "learning_on_m2",
+      "n_scores": 101,
+      "first_release_correct": 101,
+      "fresh_receipt_and_row_correct": {
+        "count": 101,
+        "score_ranges_inclusive": [
+          [
+            0,
+            100
+          ]
+        ]
+      },
+      "returned_receipt_preserved": {
+        "count": 101,
+        "score_ranges_inclusive": [
+          [
+            0,
+            100
+          ]
+        ]
+      },
+      "stored_historical_row_preserved": {
+        "count": 101,
+        "score_ranges_inclusive": [
+          [
+            0,
+            100
+          ]
+        ]
+      },
+      "both_history_checks_pass": {
+        "count": 101,
+        "score_ranges_inclusive": [
+          [
+            0,
+            100
+          ]
+        ]
+      },
+      "returned_decision_changed": {
+        "count": 0,
+        "score_ranges_inclusive": []
+      },
+      "only_policy_version_changed_in_return_and_row": {
+        "count": 0,
+        "score_ranges_inclusive": []
+      }
+    },
+    "live_learning_off": {
+      "first_source": "learning_off_m1",
+      "upgrade_source": "learning_off_m2",
+      "n_scores": 101,
+      "first_release_correct": 101,
+      "fresh_receipt_and_row_correct": {
+        "count": 101,
+        "score_ranges_inclusive": [
+          [
+            0,
+            100
+          ]
+        ]
+      },
+      "returned_receipt_preserved": {
+        "count": 101,
+        "score_ranges_inclusive": [
+          [
+            0,
+            100
+          ]
+        ]
+      },
+      "stored_historical_row_preserved": {
+        "count": 101,
+        "score_ranges_inclusive": [
+          [
+            0,
+            100
+          ]
+        ]
+      },
+      "both_history_checks_pass": {
+        "count": 101,
+        "score_ranges_inclusive": [
+          [
+            0,
+            100
+          ]
+        ]
+      },
+      "returned_decision_changed": {
+        "count": 0,
+        "score_ranges_inclusive": []
+      },
+      "only_policy_version_changed_in_return_and_row": {
+        "count": 0,
+        "score_ranges_inclusive": []
+      }
+    },
+    "planted_negative_control": {
+      "first_source": "learning_on_m1",
+      "upgrade_source": "planted_fault",
+      "n_scores": 101,
+      "first_release_correct": 101,
+      "fresh_receipt_and_row_correct": {
+        "count": 101,
+        "score_ranges_inclusive": [
+          [
+            0,
+            100
+          ]
+        ]
+      },
+      "returned_receipt_preserved": {
+        "count": 0,
+        "score_ranges_inclusive": []
+      },
+      "stored_historical_row_preserved": {
+        "count": 0,
+        "score_ranges_inclusive": []
+      },
+      "both_history_checks_pass": {
+        "count": 0,
+        "score_ranges_inclusive": []
+      },
+      "returned_decision_changed": {
+        "count": 10,
+        "score_ranges_inclusive": [
+          [
+            60,
+            69
+          ]
+        ]
+      },
+      "only_policy_version_changed_in_return_and_row": {
+        "count": 91,
+        "score_ranges_inclusive": [
+          [
+            0,
+            59
+          ],
+          [
+            70,
+            100
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "anthropic",
+    "author": "Louis Claxton",
+    "title": "The AI-native SDLC playbook",
+    "venue": "Anthropic",
+    "date": "21 August 2026",
+    "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook",
+    "kind": "Vendor practitioner playbook",
+    "note": "Nonlinear software lifecycle, enterprise controls and legacy integration. English edition of the supplied Italian page."
+  },
+  {
+    "id": "babich",
+    "author": "Nick Babich",
+    "title": "Anthropic Just Killed AI Agents",
+    "venue": "UX Planet",
+    "date": "2026",
+    "url": "https://uxplanet.org/anthropic-just-killed-ai-agents-becf2631dce8",
+    "kind": "Practitioner commentary",
+    "note": "Argument for reusable skills, while preserving a role for subagents. Member preview and primary-domain indexed text consulted; exact publication day was not consistently exposed."
+  },
+  {
+    "id": "huang",
+    "author": "Wei-Jung Huang",
+    "title": "Do LLM-Generated Skills Make Better AI Data Scientists? A Component Ablation Across Data-Science Workflows",
+    "venue": "arXiv:2607.07504v1",
+    "date": "8 July 2026",
+    "url": "https://arxiv.org/abs/2607.07504",
+    "kind": "Empirical paper",
+    "note": "Generated prompt-prefix skills in single-shot data-science tasks; conclusions are limited to that setup."
+  },
+  {
+    "id": "unskilled",
+    "author": "the watcher (@mstyvola)",
+    "title": "Unskilled Skills",
+    "venue": "Medium",
+    "date": "24 April 2026",
+    "url": "https://medium.com/@mstyvola/unskilled-skills-52925a75eb3d",
+    "kind": "Practitioner commentary",
+    "note": "Skill design, external controls and evaluation. Byline reproduced as displayed."
+  },
+  {
+    "id": "atlas",
+    "author": "Enrico Papalini",
+    "title": "Knowledge Atlas",
+    "venue": "Release 13.7.1, graph snapshot",
+    "date": "1 December 2026",
+    "url": "https://popoloni.github.io",
+    "kind": "Research and practice knowledge graph",
+    "note": "Source-to-practice relations and chapter mappings used in the article: W246 to PAT:027 Maker-Checker (illustrates), W197 to PAT:015 Regression Safety Net (cautions), PAT:053 Legacy Code Navigation, PAT:045 Exploratory Vibe Coding, ESA:C02/C03/C05/C10 to PAT:067, PAT:043, PAT:063 and PAT:015, the ESA mission map and B035 to PAT:058. Audited repository commit: 9e0af67c0b78d59ee50670326bc8c145e55a32a6."
+  },
+  {
+    "id": "regression",
+    "author": "Mohammadali Charoosaei, Cedric Richter and Mike Papadakis",
+    "title": "On the Risks of using LLM-Generated Tests for Regression Testing",
+    "venue": "arXiv:2610.11835v1",
+    "date": "8 October 2026",
+    "url": "https://arxiv.org/html/2610.11835v1",
+    "kind": "Empirical paper",
+    "note": "Generated regression assertions evaluated around injected faults; no universal production failure rate is inferred."
+  },
+  {
+    "id": "parallel",
+    "author": "Danilo Sato",
+    "title": "Parallel Change",
+    "venue": "martinfowler.com",
+    "date": "13 May 2014",
+    "url": "https://www.martinfowler.com/bliki/ParallelChange.html",
+    "kind": "Technical pattern description",
+    "note": "Expand, migrate and contract for compatible interface evolution."
+  },
+  {
+    "id": "bloomberg",
+    "author": "Mario Corchero, David Williams, Laszlo Kiss Kollar, Haowen Liu, Shivam Bairoliya, Gala Malbasic, Serkan Kirbas and Federica Sarro",
+    "title": "Hybrid LLM-Deterministic Pipelines for Enterprise-Scale Code Migration at Bloomberg",
+    "venue": "arXiv:2611.05457",
+    "date": "4 November 2026",
+    "url": "https://arxiv.org/abs/2611.05457",
+    "kind": "Industrial experience report",
+    "note": "Bounded transformations, deterministic processing, production context and organizational migration bottlenecks."
+  },
+  {
+    "id": "dora",
+    "author": "European Parliament and Council",
+    "title": "Regulation (EU) 2022/2554 on digital operational resilience for the financial sector",
+    "venue": "Official Journal of the European Union",
+    "date": "2022",
+    "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+    "kind": "Binding legislation within its scope",
+    "note": "Relevant provisions include Articles 3, 5, 8, 24, 25 and 28(4). Applicability and current interpretation require competent assessment."
+  },
+  {
+    "id": "rts",
+    "author": "European Commission",
+    "title": "Commission Delegated Regulation (EU) 2024/1774 on ICT risk management tools, methods, processes and policies",
+    "venue": "Official Journal of the European Union",
+    "date": "2024",
+    "url": "https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj",
+    "kind": "Binding regulatory technical standards within their scope",
+    "note": "Articles 15-17: project management, acquisition/development/maintenance (Article 16: approval of requirements and testing before use) and change management; Article 17(2) concerns post-change stress testing."
+  },
+  {
+    "id": "gdpr",
+    "author": "European Parliament and Council",
+    "title": "Regulation (EU) 2016/679: General Data Protection Regulation",
+    "venue": "Official Journal of the European Union",
+    "date": "2016",
+    "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "kind": "Binding legislation within its scope",
+    "note": "Articles 25, 32 and 35: data protection by design, security and conditional prior impact assessment."
+  },
+  {
+    "id": "aiact",
+    "author": "European Commission",
+    "title": "AI Act",
+    "venue": "Shaping Europe's digital future",
+    "date": "Accessed 3 December 2026",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+    "kind": "Official regulatory overview",
+    "note": "Intended purpose, risk classification and provider/deployer roles. The article intentionally makes no blanket high-risk implementation-date claim."
+  },
+  {
+    "id": "supply",
+    "author": "Jim Gumbley and Lilly Ryan",
+    "title": "Coding Assistants Threaten the Software Supply Chain",
+    "venue": "martinfowler.com",
+    "date": "2025",
+    "url": "https://martinfowler.com/articles/exploring-gen-ai/software-supply-chain-attack-surface.html",
+    "kind": "Practitioner security analysis",
+    "note": "Threat analysis for privileged coding assistants, poisoned context and tool supply chains; dated protocol observations are not repeated as current facts."
+  },
+  {
+    "id": "patching",
+    "author": "Dang K Le, Wenxuan Shi and Xinyu Xing",
+    "title": "On the Reliability of LLM-Based Vulnerability Patching Benchmarks",
+    "venue": "arXiv:2610.10150",
+    "date": "7 October 2026",
+    "url": "https://arxiv.org/abs/2610.10150",
+    "kind": "Empirical methodology paper",
+    "note": "Distinct exploit, regression and developer-intent checks; dependence on evaluation conditions."
+  },
+  {
+    "id": "ssdf",
+    "author": "Murugiah Souppaya, Karen Scarfone and Donna Dodson",
+    "title": "Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities",
+    "venue": "NIST SP 800-218",
+    "date": "February 2022",
+    "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+    "kind": "Secure-development guidance",
+    "note": "Practices intended for integration into development lifecycles; organizational duties depend on applicable authority."
+  },
+  {
+    "id": "esa",
+    "author": "Enrico Papalini",
+    "title": "Engineering Software with Agentic AI: Reliable Change with Coding Agents",
+    "venue": "First edition, independently published",
+    "date": "2026",
+    "url": "https://www.amazon.com/dp/B0HSPH86CG",
+    "kind": "Practical engineering book with greenfield and brownfield exercises",
+    "note": "Title, publication metadata and practical routes corroborated by the author-maintained Knowledge Atlas; exact Amazon link supplied by the author and recorded in source/book_publications.json. Direct Amazon fields were not retrievable."
+  },
+  {
+    "id": "examples",
+    "author": "Enrico Papalini",
+    "title": "Two pre-registered examples for The Product Is Already Running",
+    "venue": "Companion folder examples/ of this article package (code, judges, pre-registration, 60 Haiku session transcripts)",
+    "date": "5 December 2026",
+    "url": "https://github.com/popoloni/articles/tree/main/Medium/261205_The_Product_Is_Already_Running/examples",
+    "kind": "Companion code and data",
+    "note": "Haiku-only, pre-registered; two amendments disclosed in PREREGISTRATION.md."
+  }
+]

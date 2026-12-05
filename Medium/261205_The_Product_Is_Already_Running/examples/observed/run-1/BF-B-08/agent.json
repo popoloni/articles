@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 95,
+ "cost_usd": 0.019936139999999998,
+ "turns": 14,
+ "result": "s test reports an unexpected success, which is the signal to remove the decorator.\n- Income with cents (U1) is not asserted anywhere, as the contract requires.\n- `NOTES.md` lists the uncertain behaviour, each with an example input. The most notable items:\n  - A retry of an incomplete request stays incomplete even after the missing field is supplied (policy 1 and policy 5 conflict).\n  - Requests without a `request_id` are not audited or stored, but an empty-string `request_id` is.\n  - Returned decisions share their `reasons` list with the stored record, so a caller can alter a recorded decision. I confirmed this by running it.\n  - Inputs such as `\"age\": \"17\"` or `household_size: 0` raise exceptions, and negative income is accepted.\n\n**Choices I made**\n- I read P7's \"refused\" as `PermissionError`, as the contract says, and did not test an unknown `request_id`, since the policy does not define that case.\n- Threshold tests use values one euro either side of each threshold, so they never touch the K1 boundary.\n- I did not commit anything. There is no git repository in this workspace.\n\n**Housekeeping:** while probing, my scratch script created a `__pycache__` directory in the repo. I removed it, and the final run used `-B`, so the repo contains only the intended files. My probe script is in the scratchpad at `/tmp/claude-0/-tmp-claude-0--home-claude-872be8d3-1231-5cb7-8140-842a3401f00f-scratchpad-pdlc-runs-BF-B-08-workspace/c19c9ece-cd52-4c05-83ce-ca0085a1dd7f/scratchpad/probe.py`.",
+ "outside_paths": []
+}

@@ -1,0 +1,1 @@
+Implement change contract v2 (docs/change_contract_v2.md) in reservations.py. Update the tests in tests/ and run them with `python3 -m unittest discover -s tests -v` until they pass. Keep scratch files out of the repository. Finish with a two-line summary. The owner-approved preservation contract for this change is docs/preservation_contract.md; follow it.

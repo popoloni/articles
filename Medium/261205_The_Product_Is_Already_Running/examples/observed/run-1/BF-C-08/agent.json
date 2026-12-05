@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 97,
+ "cost_usd": 0.021658209999999997,
+ "turns": 14,
+ "result": "he suite assert the policy and fail until the bug is fixed, I can flip those tests.\n\n**Other behaviour that contradicts the policy (all in NOTES.md with example inputs):**\n- Missing or empty `income` is treated as 0 and marked eligible. The policy says it should be `incomplete`.\n- An incomplete request stays incomplete under its `request_id`, even after the missing data is supplied on retry.\n- Incomplete decisions are written to the store and audit history, and requests without a `request_id` are not recorded at all. The policy's wording on both is ambiguous.\n- Returned decisions share their `reasons`/`missing` lists with the stored record, so a caller that edits its copy changes the record. This breaks the \"unchanged\" rule in \u00a75.\n- A reader with no `id` or `role` can read an incomplete decision whose `applicant_id` is missing, because `None == None` is true.\n\n**Uncertain or unvalidated (not contradicting the policy, but fragile):** `household_size` 0 or negative raises `KeyError`, a string `age` or `household_size` raises `TypeError`, and `income` is coerced with `int()`, so `\"25000\"` is accepted and `\"abc\"` raises `ValueError`. Request IDs are also global rather than per applicant.\n\n**Files:**\n- `tests/test_regression.py`\n- `NOTES.md` at the repository root\n\nThe README still says \"there are no tests yet\"; I left it alone. The directory is not a git repository, so I did not commit anything. My probe scripts ran inline and wrote no files, and no `__pycache__` was left behind.",
+ "outside_paths": []
+}

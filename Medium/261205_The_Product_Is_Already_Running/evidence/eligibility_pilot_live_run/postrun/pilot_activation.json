@@ -1,0 +1,154 @@
+{
+  "status": "passed",
+  "scope": "Local synthetic pilot; M1 active by fixture authorization",
+  "service_hashes": {
+    "first": "9c17d1ac63232b2fce77b1f3cc0cba45904803ba80fad20e308babb1f2d46a37",
+    "defective": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6",
+    "corrected": "2561ee67205fe9912937f411492de8b5bb13837cc3ae72538b186e648ae4da53"
+  },
+  "first": {
+    "active_digest": "9c17d1ac63232b2fce77b1f3cc0cba45904803ba80fad20e308babb1f2d46a37",
+    "receipt": {
+      "request_id": "R17",
+      "decision": "ACCEPT",
+      "policy_version": "v1"
+    }
+  },
+  "baseline": [
+    [
+      "R17",
+      65,
+      "ACCEPT",
+      "v1"
+    ]
+  ],
+  "events": [
+    {
+      "case": "failed_candidate",
+      "decision": "HOLD",
+      "reason": "failed_checks",
+      "candidate": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6",
+      "approval_candidate": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6",
+      "evidence_candidate": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6",
+      "failed_checks": [
+        "test_m2_evolution.TestPolicyEvolution.test_ac_2_2_historic_v1_replay_under_v2"
+      ],
+      "active_before": "9c17d1ac63232b2fce77b1f3cc0cba45904803ba80fad20e308babb1f2d46a37",
+      "active_after": "9c17d1ac63232b2fce77b1f3cc0cba45904803ba80fad20e308babb1f2d46a37",
+      "rows_before": [
+        [
+          "R17",
+          65,
+          "ACCEPT",
+          "v1"
+        ]
+      ],
+      "rows_after": [
+        [
+          "R17",
+          65,
+          "ACCEPT",
+          "v1"
+        ]
+      ]
+    },
+    {
+      "case": "stale_approval",
+      "decision": "HOLD",
+      "reason": "approval_candidate",
+      "candidate": "2561ee67205fe9912937f411492de8b5bb13837cc3ae72538b186e648ae4da53",
+      "approval_candidate": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6",
+      "evidence_candidate": "2561ee67205fe9912937f411492de8b5bb13837cc3ae72538b186e648ae4da53",
+      "failed_checks": [],
+      "active_before": "9c17d1ac63232b2fce77b1f3cc0cba45904803ba80fad20e308babb1f2d46a37",
+      "active_after": "9c17d1ac63232b2fce77b1f3cc0cba45904803ba80fad20e308babb1f2d46a37",
+      "rows_before": [
+        [
+          "R17",
+          65,
+          "ACCEPT",
+          "v1"
+        ]
+      ],
+      "rows_after": [
+        [
+          "R17",
+          65,
+          "ACCEPT",
+          "v1"
+        ]
+      ]
+    },
+    {
+      "case": "corrected_and_approved",
+      "decision": "RELEASE",
+      "reason": "pilot_release_authorized",
+      "candidate": "2561ee67205fe9912937f411492de8b5bb13837cc3ae72538b186e648ae4da53",
+      "approval_candidate": "2561ee67205fe9912937f411492de8b5bb13837cc3ae72538b186e648ae4da53",
+      "evidence_candidate": "2561ee67205fe9912937f411492de8b5bb13837cc3ae72538b186e648ae4da53",
+      "failed_checks": [],
+      "active_before": "9c17d1ac63232b2fce77b1f3cc0cba45904803ba80fad20e308babb1f2d46a37",
+      "active_after": "2561ee67205fe9912937f411492de8b5bb13837cc3ae72538b186e648ae4da53",
+      "rows_before": [
+        [
+          "R17",
+          65,
+          "ACCEPT",
+          "v1"
+        ]
+      ],
+      "rows_after": [
+        [
+          "R17",
+          65,
+          "ACCEPT",
+          "v1"
+        ]
+      ]
+    }
+  ],
+  "retry_after_activation": {
+    "active_digest": "2561ee67205fe9912937f411492de8b5bb13837cc3ae72538b186e648ae4da53",
+    "receipt": {
+      "request_id": "R17",
+      "decision": "ACCEPT",
+      "policy_version": "v1"
+    }
+  },
+  "rows_after_retry": [
+    [
+      "R17",
+      65,
+      "ACCEPT",
+      "v1"
+    ]
+  ],
+  "fresh_after_activation": {
+    "active_digest": "2561ee67205fe9912937f411492de8b5bb13837cc3ae72538b186e648ae4da53",
+    "receipt": {
+      "request_id": "R18",
+      "decision": "REFER",
+      "policy_version": "v2"
+    }
+  },
+  "final_rows": [
+    [
+      "R17",
+      65,
+      "ACCEPT",
+      "v1"
+    ],
+    [
+      "R18",
+      65,
+      "REFER",
+      "v2"
+    ]
+  ],
+  "final_active_digest": "2561ee67205fe9912937f411492de8b5bb13837cc3ae72538b186e648ae4da53",
+  "source_of_candidates": {
+    "first": "live M1",
+    "corrected": "live M2",
+    "defective": "earlier planted negative control"
+  }
+}

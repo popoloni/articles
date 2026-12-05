@@ -1,0 +1,32 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,array,booktabs}
+\definecolor{Ink}{HTML}{14263D}
+\definecolor{Blue}{HTML}{176B8A}
+\definecolor{Teal}{HTML}{147D78}
+\definecolor{Pale}{HTML}{EDF3F7}
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+\begin{minipage}{15.3cm}
+\color{Ink}\fontsize{10}{13}\selectfont
+{\color{Blue}\bfseries WHAT THE EVIDENCE SUPPORTS, AND WHAT REMAINS OPEN}\par\vspace{7pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\rowcolors{2}{Pale}{white}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.75cm}}
+\rowcolor{Ink}\textcolor{white}{\bfseries Claim} & \textcolor{white}{\bfseries Observations} & \textcolor{white}{\bfseries Status}\\
+\textbf{Agents carry out obligations that are stated} & B: two model-built upgrades kept all 101 old receipts. A: 10 of 10 changes with a preservation contract kept every pilot record (so did 10 of 10 without it); 9 of 10 suites followed the classification. & Supported in small, synthetic cases\\
+\textbf{Agents should not decide what is an obligation} & A: suites froze known defects in 10 of 10 runs with code only, 7 of 10 with the policy, 1 of 10 with a preservation contract. & Supported for one task and one model\\
+\textbf{Evidence must be able to fail} & B: checks of new requests passed the planted fault; a full-record assertion rejected it; labels alone would miss 91 of 101. & Supported for one fault type\\
+\textbf{Own tests are not independent acceptance} & A: no gap appeared; all 10 first releases were correct. B: a feature-only check could not fail. & Not shown by a failure; a design rule\\
+\textbf{Verification and release authority are separate} & B: a verified build was held until the approval matched the exact artifact. & Mechanism shown with fixtures\\
+\textbf{Preservation reaches recovery and retirement} & B: rolling back broke retries of new receipts; a seven-day rule retired an interface still needed. & Requirements exposed\\
+\textbf{Learning improves later work} & B: reviewed memory reached the next build; results were the same without it. & Open\\
+\textbf{The lifecycle beats a competent existing process} & No observation. & Open\\
+\end{tabularx}
+\vspace{7pt}\fontsize{9}{12}\selectfont\color{Teal}
+A: the author's pre-registered Haiku examples. B: the independent eligibility pilot with ChatGPT agent sessions.\par
+\end{minipage}
+\end{document}

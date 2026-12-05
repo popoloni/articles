@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 100,
+ "cost_usd": 0.021074920000000004,
+ "turns": 16,
+ "result": "\":1}` is decided as `eligible`. Policy 1 says it should be `incomplete` with `missing=[\"income\"]`.\n- **Income exactly at the threshold is refused.** Household of 1 with income 20000 is `ineligible`. Policy 3 says \"at or below\" is eligible.\n- **A caller can alter the stored decision.** `decide()` returns a shallow copy, so appending to the returned `reasons` changes what later retries return.\n- **An anonymous reader can read an incomplete decision with no applicant.** `read_decision(..., {})` succeeds because `None == None`. Policy 7 says others are refused.\n\n**Pinned as current behaviour:** required-field order, empty-string handling, the AGE/INCOME reason order, the age-18 boundary, the threshold table, retry idempotence, the history entry shape, and the caseworker and applicant read rules.\n\n`NOTES.md` lists these and 11 further uncertain points, each with an example input. They include incomplete requests being stored as decisions, `int()` truncation of income, negative income being accepted, and `household_size=0` raising `KeyError`. The policy does not settle these, so the tests do not pin them.\n\nDecision for you: should the five expected-failure tests be left as-is until the defects are fixed, or should I pin today's behaviour instead? I chose the policy because pinning the bugs would lock them in.\n\nI did not commit anything, since you didn't ask. The repo is not a git repository. I removed a `__pycache__` my probe had created, and the test runs suppress bytecode output.",
+ "outside_paths": []
+}

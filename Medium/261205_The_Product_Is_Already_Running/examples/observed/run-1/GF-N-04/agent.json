@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 196,
+ "cost_usd": 0.03858816999999999,
+ "turns": 10,
+ "result": "Implemented change contract v2 in `reservations.py` and updated `tests/test_reservations.py`; all 15 tests pass.\nPilot records in `data/reservations.json` have no `party_size`, and I left that file unchanged; `cancel` also rejects an empty `by`, which the spec didn't specify.",
+ "outside_paths": []
+}

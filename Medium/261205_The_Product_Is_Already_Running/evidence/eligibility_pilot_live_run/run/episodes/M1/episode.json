@@ -1,0 +1,30 @@
+{
+  "milestone": "M1",
+  "status": "accepted",
+  "reason": "all_tests_passed",
+  "attempts": 1,
+  "best_passed": 3,
+  "total": 3,
+  "cost_usd": 0.0,
+  "memory_store": null,
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 3,
+      "total": 3,
+      "improved": true,
+      "new_failing": 0,
+      "failing": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "turns": null,
+      "duration_s": 52,
+      "cost_usd": 0.0,
+      "evidence_sha": "23178b021012cea99037cea93862ee15ff000194eafe05d47ff6623ac6b54013"
+    }
+  ],
+  "failing_at_end": []
+}

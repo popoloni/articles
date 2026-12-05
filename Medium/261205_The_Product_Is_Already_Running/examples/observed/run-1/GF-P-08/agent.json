@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 103,
+ "cost_usd": 0.026041239999999997,
+ "turns": 28,
+ "result": "Change contract v2 is implemented in `reservations.py`, with party-size validation against room capacity and `cancel()` that keeps the record and frees its slot. All 23 tests pass with `python3 -m unittest discover -s tests -v`, including pilot-preservation checks run against a temp copy; the pilot data file is unchanged and no `migrate.py` was needed.\n\nOne caveat for the rollout: the first-release `Store` ignores status, so it still treats a cancelled slot as occupied and raises `ConflictError` on rebooking, though it reads all pilot and v2 records correctly.",
+ "outside_paths": []
+}

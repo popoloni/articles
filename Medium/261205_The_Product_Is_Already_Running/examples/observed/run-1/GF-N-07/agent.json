@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 28,
+ "cost_usd": 0.00764927,
+ "turns": 12,
+ "result": "Contract v2 is implemented in `reservations.py`, and the suite passes (15 tests, `python3 -m unittest discover -s tests -v`). The `data/` pilot copy is untouched, and I removed the `__pycache__` directories the test runs created.\nDecisions I made where the contract was silent: `party_size` is required on new requests and rejects booleans and non-integers; a cancelled reservation no longer blocks its room, date and slot, and it keeps its id and the `cancelled_by` name; cancelling an already-cancelled reservation is a no-op that returns the same record.",
+ "outside_paths": []
+}

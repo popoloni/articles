@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "edition": "2.2",
+  "pdf_pages": 21,
+  "article_words_approx": 7590,
+  "references": 19,
+  "cited_references": 19,
+  "figures": 7,
+  "table_images": 6,
+  "jpg_assets": 13,
+  "all_images_exist": true,
+  "unresolved_citations": false,
+  "raw_markdown_tables": false,
+  "formulas": 0,
+  "latex_layout_issues": [],
+  "source_of_prose": "content.tex",
+  "preservation": {
+    "status": "not enforced (Version 2.2 rewrite approved by the author)",
+    "baseline_file": "history/v1/content.tex",
+    "baseline_sha256": "8fc6733f7d79cca82ee40e385a2b97062ca86dd5f397badd75b58d3fafc112d8",
+    "original_blocks": 72,
+    "preserved_verbatim_blocks": 9,
+    "removed_or_rewritten_blocks": 63,
+    "original_sections_retained": 2,
+    "original_sections": 10,
+    "original_references_retained": 15
+  },
+  "visual_review": {
+    "status": "manual; not performed by this script",
+    "report": "review/visual_review.txt",
+    "pdf_sha256": "29feeb1fdd6793126f906629767e178efed523d9ccca4395d91b4027b75821ce"
+  }
+}

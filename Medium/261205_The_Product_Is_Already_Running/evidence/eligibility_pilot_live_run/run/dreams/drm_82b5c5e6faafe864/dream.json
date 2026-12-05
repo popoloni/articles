@@ -1,0 +1,16 @@
+{
+  "id": "drm_82b5c5e6faafe864",
+  "status": "completed",
+  "input_store": "mem_fb130be7348b75ce",
+  "output_store": "mem_82b5c5e6faafe864",
+  "sessions": [
+    "/workspace/scratch/9a5771c80fbf/PDLC_Live_Run/run/episodes/M2/attempt_01"
+  ],
+  "usage": {
+    "cost_usd": 0.0,
+    "turns": null,
+    "duration_s": 56
+  },
+  "output_sha": "2c30e3edf6dce6a798987465c2e3942a5bc1f466ccffb51907aaa65f20b79fb0",
+  "finished": "2026-12-04T08:11:26"
+}

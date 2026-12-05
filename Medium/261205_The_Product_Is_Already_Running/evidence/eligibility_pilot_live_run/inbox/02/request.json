@@ -1,0 +1,26 @@
+{
+  "role": "dream",
+  "cwd": "/workspace/scratch/9a5771c80fbf/PDLC_Live_Run/run/dreams/drm_fb130be7348b75ce/ws",
+  "sequence": 2,
+  "prompt_sha256": "1c2daf893158981725a1d84b8647e48477430dfbc65a461d76a08b6eb7c15d84",
+  "argv": [
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--permission-mode",
+    "acceptEdits",
+    "--tools",
+    "Read,Write,Edit,Glob,Grep",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--max-budget-usd",
+    "0.5",
+    "--model",
+    "ChatGPT delegated agent"
+  ],
+  "workspace_before": {
+    "sessions/001-M1-attempt_01.md": "1e01df7bdf30eee9d9b2fc3fdfc813d960a0ff14681a45d3cc87999cdea75673"
+  },
+  "issued_unix": 1796368094.912238
+}

@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 110,
+ "cost_usd": 0.02350092,
+ "turns": 16,
+ "result": "ect behaviour with an example input and what the code does.\n- Scratch probe scripts are in the session scratchpad, outside the repo. There is no `__pycache__` left in the repo.\n\n**Known defects (expected failures)**\n- **K1:** income exactly at the threshold is decided `ineligible`. Example: household of 1, income 20000.\n- **K2:** a request without income is decided `eligible` as if income were 0, instead of `incomplete` with `missing [\"income\"]`.\n\n**Findings in NOTES.md that the contract does not cover (not asserted)**\n- **N4 (most important):** `read_decision` lets a reader with no `id` read a decision whose `applicant_id` is missing, because `None == None`. A clerk with no id can read it too. This looks like an access-control gap against policy 7, but it needs the owner's decision before anyone writes a test for it.\n- **N1:** the decisions `decide` and `read_decision` return share their `reasons` and `missing` lists with the store. A caller that edits the result changes the stored decision.\n- **N2:** a request with no `request_id` is neither stored nor audited, while `\"\"` is stored. The two are treated differently.\n- **N3:** incomplete decisions are written to the audit history. Policy 1 says \"not decided\", so it is unclear whether that is intended.\n- **N5\u2013N7:** household sizes 0, \u22121, or 1.5 raise `KeyError`; string ages raise `TypeError`; and an unknown request id in `read_decision` raises `KeyError`.\n\nI did not commit anything, since the workspace is not a git repository.",
+ "outside_paths": []
+}

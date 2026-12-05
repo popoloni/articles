@@ -1,0 +1,27 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,array,booktabs}
+\definecolor{Ink}{HTML}{14263D}
+\definecolor{Blue}{HTML}{176B8A}
+\definecolor{Teal}{HTML}{147D78}
+\definecolor{Pale}{HTML}{EDF3F7}
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+\begin{minipage}{15.3cm}
+\color{Ink}\fontsize{10}{13}\selectfont
+{\color{Blue}\bfseries EVERY SCORE FROM 0 TO 100, REPLAYED ACROSS THE POLICY CHANGE}\par\vspace{7pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\rowcolors{2}{Pale}{white}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.1cm}}
+\rowcolor{Ink}\textcolor{white}{\bfseries Upgrade} & \textcolor{white}{\bfseries New request correct} & \textcolor{white}{\bfseries Old receipt and row kept} & \textcolor{white}{\bfseries Old label changed} & \textcolor{white}{\bfseries Only old version changed}\\
+\textbf{Model-built, learning on} & 101 of 101 & 101 of 101 & 0 & 0\\
+\textbf{Model-built, learning off} & 101 of 101 & 101 of 101 & 0 & 0\\
+\textbf{Planted faulty upgrade} & 101 of 101 & 0 of 101 & 10 (scores 60--69) & 91\\
+\end{tabularx}
+\vspace{7pt}\fontsize{9}{12}\selectfont\color{Teal}
+New-request checks pass the faulty upgrade; label-only checks miss 91 of its 101 rewritten records.\par
+\end{minipage}
+\end{document}

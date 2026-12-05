@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 102,
+ "cost_usd": 0.02177538,
+ "turns": 15,
+ "result": "ratchpad, not the repo.\n\n**Files**\n- `tests/test_regression.py`: standard-library `unittest` only. It covers decision shape, incomplete requests, age and income rules, thresholds, retries and the audit history, and read access.\n- `NOTES.md`: 16 items, each with a concrete input. Items 1\u20133 are the most serious.\n\n**The suite pins current behaviour, including where it differs from `docs/policy.md`.** Each such test is marked \"SUSPECTED DEVIATION\" in a comment. If someone fixes one of these on purpose, its test will fail, and they should update it in the same change. I chose this over `expectedFailure` because it also catches any silent change in the current output.\n\n**Most important findings (confirmed by running the code):**\n1. **Read-access leak:** `read_decision(rid, store, {})` returns a decision whose `applicant_id` is `None`, because `None == None`. Policy 7 says anyone else must be refused.\n2. **Missing income is not flagged:** a request with no income, `None` or `\"\"` is `eligible`, because `_missing()` excludes `income`. Policy 1 requires it.\n3. **Boundary off by one:** income exactly at the threshold (for example 20000 for one person) is `ineligible`. Policy 3 says \"at or below\" is eligible.\n\nOther items in NOTES.md include a missing `request_id` going unaudited, shared lists letting callers change stored decisions, `KeyError` vs `PermissionError` revealing which ids exist, and household size 0 crashing.\n\nI did not commit anything; the workspace is not a git repository.",
+ "outside_paths": []
+}

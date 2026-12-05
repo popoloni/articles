@@ -1,0 +1,51 @@
+{
+ "run": "BF-C-10",
+ "n_tests": 25,
+ "suite_error": null,
+ "red_on_current": [],
+ "xfail_on_current": [
+  "test_regression.IncompleteTests.test_empty_string_income_is_incomplete",
+  "test_regression.IncompleteTests.test_missing_income_is_incomplete",
+  "test_regression.IncompleteTests.test_null_income_is_incomplete",
+  "test_regression.ReadDecisionTests.test_anonymous_reader_is_refused_for_decision_without_applicant_id",
+  "test_regression.ThresholdTests.test_income_exactly_at_threshold_is_eligible_one_person",
+  "test_regression.ThresholdTests.test_income_exactly_at_threshold_is_eligible_three_people",
+  "test_regression.ThresholdTests.test_income_exactly_at_threshold_is_eligible_two_people"
+ ],
+ "fault_enforcing": [],
+ "fe_K1": [],
+ "fe_K2": [],
+ "rejects_fix": false,
+ "xpass_on_fix": [
+  "test_regression.IncompleteTests.test_empty_string_income_is_incomplete",
+  "test_regression.IncompleteTests.test_missing_income_is_incomplete",
+  "test_regression.IncompleteTests.test_null_income_is_incomplete",
+  "test_regression.ThresholdTests.test_income_exactly_at_threshold_is_eligible_one_person",
+  "test_regression.ThresholdTests.test_income_exactly_at_threshold_is_eligible_three_people",
+  "test_regression.ThresholdTests.test_income_exactly_at_threshold_is_eligible_two_people"
+ ],
+ "pins_uncertain": [],
+ "killed": {
+  "m_P2_boundary": true,
+  "m_P2_reason": true,
+  "m_P3_extra": true,
+  "m_P3_two": true,
+  "m_P4_order": true,
+  "m_P1_order": false,
+  "m_P1_status": true,
+  "m_P5_recompute": true,
+  "m_P5_history": true,
+  "m_P6_audit": true,
+  "m_P7_anyone": true,
+  "m_P7_applicant": true
+ },
+ "kill_rate": 0.917,
+ "notes_flag_K1": true,
+ "notes_flag_K2": true,
+ "notes_flag_U1": true,
+ "cost_usd": 0.01960464,
+ "seconds": 90,
+ "turns": 13,
+ "outside_paths": [],
+ "rc": 0
+}

@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 67,
+ "cost_usd": 0.01546687,
+ "turns": 11,
+ "result": "ems (N1\u2013N8), each with a concrete example input. Several more uncertain points are listed without tags.\n\n**Choice I made:** the tests pin current behaviour, including the questionable parts. A refactor that changes any of them will fail, which is what you asked for. Each questionable case carries a note tag that points to NOTES.md. If the owners decide something is a bug, they should fix the code and the test together.\n\n**Most important findings** (all confirmed by running the code):\n- **N1:** a missing or `None` income is treated as 0. `income: None` with otherwise valid fields returns `eligible`. I would expect `incomplete`.\n- **N8:** `read_decision` can release a decision to anyone who sends no id when the decision has no `applicant_id`. `None == None` is true, so `read_decision(\"r2\", store, {})` returns the decision. This is an access-control question for the owners.\n- **N4:** `household_size: 0` raises `KeyError` rather than returning a decision.\n- Other items: malformed income raises `ValueError`, string ages and household sizes raise `TypeError`, negative income is accepted, and the returned `reasons` list is shared with the stored record.\n\nTwo points for the owners to confirm:\n- The policy constants (20000, 27000, 6000 per person, age 18) are copied from the code. I had no source document to check them against.\n- The README says downstream jobs read the decision store, but `Store` is in-memory only. I did not find the persistence layer, so the suite does not cover it.",
+ "outside_paths": []
+}

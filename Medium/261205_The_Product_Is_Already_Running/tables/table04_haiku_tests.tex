@@ -1,0 +1,30 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,array,booktabs}
+\definecolor{Ink}{HTML}{14263D}
+\definecolor{Blue}{HTML}{176B8A}
+\definecolor{Teal}{HTML}{147D78}
+\definecolor{Pale}{HTML}{EDF3F7}
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+\begin{minipage}{15.3cm}
+\color{Ink}\fontsize{10}{13}\selectfont
+{\color{Blue}\bfseries TWO SMALL TESTS WITH HAIKU: 60 SESSIONS, TEN PER CONDITION}\par\vspace{7pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\rowcolors{2}{Pale}{white}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X}
+\rowcolor{Ink}\textcolor{white}{\bfseries Condition} & \textcolor{white}{\bfseries What the agent had} & \textcolor{white}{\bfseries Result}\\
+\textbf{Brownfield A} & Service code only & 10 of 10 suites reject the correct fix; 10 pin the unsettled behavior\\
+\textbf{Brownfield C} & Code and the approved policy & 7 of 10 reject the fix; 6 pin the unsettled behavior\\
+\textbf{Brownfield B} & Policy and an owner-approved preservation contract & 1 of 10 rejects the fix; none pins the unsettled behavior\\
+\textbf{Greenfield 1} & Change contract for a first release & 10 of 10 pass all 21 independent acceptance checks\\
+\textbf{Greenfield 2} & Change contract; store with 30 pilot reservations & 10 of 10 keep every pilot record (7 of 7 checks); no suite tests them\\
+\textbf{Greenfield 2P} & As above, plus a preservation contract & 10 of 10 keep every record; all 10 suites test them\\
+\end{tabularx}
+\vspace{7pt}\fontsize{9}{12}\selectfont\color{Teal}
+All 12 seeded regressions of real obligations were caught in 28 of 30 suites; two caught 11.\par
+\end{minipage}
+\end{document}

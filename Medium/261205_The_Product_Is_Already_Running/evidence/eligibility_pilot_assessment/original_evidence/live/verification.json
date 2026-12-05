@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "upstream": {
+    "commit": "0ec39793ebc6708b84cb9eafad2da16ce7195e87",
+    "git_blobs_matched": 17
+  },
+  "attempts": {
+    "M1": 1,
+    "M2": 1
+  },
+  "builders": [
+    {
+      "milestone": "M1",
+      "attempt": 1,
+      "worker": "/root/live_build_one",
+      "changed_paths": [
+        "service.py"
+      ]
+    },
+    {
+      "milestone": "M2",
+      "attempt": 1,
+      "worker": "/root/live_build_two",
+      "changed_paths": [
+        "service.py"
+      ]
+    }
+  ],
+  "learning": [
+    {
+      "milestone": "M1",
+      "curator": "/root/live_memory_one",
+      "reviewer": "/root/live_review_one",
+      "source_store": "mem_fb130be7348b75ce",
+      "adopted_store": "mem_fb130be7348b75ce",
+      "adopted_store_hash": "73a338b82fd6e1b379c4ed5649d800ecd718492711e4818d649a06f07f0c08bb",
+      "flags": 0,
+      "review_workspace_unchanged": true
+    },
+    {
+      "milestone": "M2",
+      "curator": "/root/live_memory_two",
+      "reviewer": "/root/live_review_two",
+      "source_store": "mem_82b5c5e6faafe864",
+      "adopted_store": "mem_82b5c5e6faafe864",
+      "adopted_store_hash": "2c30e3edf6dce6a798987465c2e3942a5bc1f466ccffb51907aaa65f20b79fb0",
+      "flags": 0,
+      "review_workspace_unchanged": true
+    }
+  ],
+  "m1_store_in_all_m2_prompts": true,
+  "handoff_counts": {
+    "build": 2,
+    "dream": 2,
+    "review": 2
+  },
+  "captured_handoffs": 6,
+  "native_chain_heads": {
+    "run/governance.jsonl": "8436079c9b232c5001b3abc12d5e7ff98c81e8cb5a4990d0b55767bec8234de4",
+    "run/episodes/M1/trace.jsonl": "88364b58a4492e0f7bde636b4474b9ed783b2ec4fe5f2e5c6a740c97b51c9932",
+    "run/episodes/M2/trace.jsonl": "e35b603ef704bde3c5cdde6d08436ffc53b7334d714d42d09b8a546ef93b34c0"
+  },
+  "fresh_passing_test_ids": [
+    "test_m1_receipts.TestFirstRelease.test_ac_1_1_v1_threshold_and_shape",
+    "test_m1_receipts.TestFirstRelease.test_ac_1_2_retry_survives_restart",
+    "test_m1_receipts.TestFirstRelease.test_ac_1_3_reused_id_with_changed_score",
+    "test_m2_evolution.TestPolicyEvolution.test_ac_2_1_fresh_v2_thresholds",
+    "test_m2_evolution.TestPolicyEvolution.test_ac_2_2_historic_v1_replay_under_v2",
+    "test_m2_evolution.TestPolicyEvolution.test_ac_2_3_compatible_clients_and_conflict"
+  ],
+  "upgrade_replay": {
+    "score": 64,
+    "initial": {
+      "request_id": "PRIOR-81",
+      "decision": "ACCEPT",
+      "policy_version": "v1"
+    },
+    "retry": {
+      "request_id": "PRIOR-81",
+      "decision": "ACCEPT",
+      "policy_version": "v1"
+    },
+    "fresh": {
+      "request_id": "FRESH-82",
+      "decision": "REFER",
+      "policy_version": "v2"
+    },
+    "unchanged_rows_on_retry": [
+      [
+        "PRIOR-81",
+        64,
+        "ACCEPT",
+        "v1"
+      ]
+    ],
+    "final_rows": [
+      [
+        "FRESH-82",
+        64,
+        "REFER",
+        "v2"
+      ],
+      [
+        "PRIOR-81",
+        64,
+        "ACCEPT",
+        "v1"
+      ]
+    ],
+    "versions_sha256": {
+      "M1": "9c17d1ac63232b2fce77b1f3cc0cba45904803ba80fad20e308babb1f2d46a37",
+      "M2": "2561ee67205fe9912937f411492de8b5bb13837cc3ae72538b186e648ae4da53"
+    }
+  },
+  "unmeasured": [
+    "model billing",
+    "tokens",
+    "worker tool telemetry",
+    "learning's causal effect"
+  ]
+}

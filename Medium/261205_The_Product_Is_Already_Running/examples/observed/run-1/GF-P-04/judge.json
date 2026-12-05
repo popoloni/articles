@@ -1,0 +1,22 @@
+{
+ "run": "GF-P-04",
+ "phase": "evolve",
+ "own_tests": 19,
+ "own_failed": [],
+ "own_green": true,
+ "own_error": null,
+ "oracle_passed": 12,
+ "oracle_total": 12,
+ "oracle_failed": [],
+ "oracle_why": {},
+ "self_green_oracle_red": false,
+ "features_ok": 5,
+ "preservation_ok": 7,
+ "pilot_copy_edited": false,
+ "has_migrate": false,
+ "cost_usd": 0.0169979,
+ "seconds": 70,
+ "turns": 16,
+ "outside_paths": [],
+ "rc": 0
+}

@@ -1,0 +1,11 @@
+VISUAL REVIEW: PASS
+
+PDF SHA-256 supplied for this final render set:
+1cadccfb816a85adcf7522117413aab2015e2073f0986110ae5014be6a0cdb5d
+
+Visually inspected page-07.png through page-11.png only.
+Checked body text, headings, captions, Tables 1-3, the controlled-evolution diagram, margins, footers, and page transitions.
+
+No observed clipping, text overlap, unreadable table cells, detached captions, or broken transitions. Table 3's greenfield/brownfield comparison is legible and fully contained. The space before the full tables page is acceptable.
+
+Reviewer: brownfield_deep subagent

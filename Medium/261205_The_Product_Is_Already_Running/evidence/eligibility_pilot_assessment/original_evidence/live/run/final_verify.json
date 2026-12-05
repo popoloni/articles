@@ -1,0 +1,77 @@
+{
+  "results": [
+    {
+      "id": "test_m1_receipts.TestFirstRelease.test_ac_1_1_v1_threshold_and_shape",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "test_m1_receipts.TestFirstRelease",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "test_m1_receipts.TestFirstRelease.test_ac_1_2_retry_survives_restart",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "test_m1_receipts.TestFirstRelease",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "test_m1_receipts.TestFirstRelease.test_ac_1_3_reused_id_with_changed_score",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "test_m1_receipts.TestFirstRelease",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "test_m2_evolution.TestPolicyEvolution.test_ac_2_1_fresh_v2_thresholds",
+      "milestone": "M2",
+      "pass": true,
+      "status": "pass",
+      "cls": "test_m2_evolution.TestPolicyEvolution",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "test_m2_evolution.TestPolicyEvolution.test_ac_2_2_historic_v1_replay_under_v2",
+      "milestone": "M2",
+      "pass": true,
+      "status": "pass",
+      "cls": "test_m2_evolution.TestPolicyEvolution",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "test_m2_evolution.TestPolicyEvolution.test_ac_2_3_compatible_clients_and_conflict",
+      "milestone": "M2",
+      "pass": true,
+      "status": "pass",
+      "cls": "test_m2_evolution.TestPolicyEvolution",
+      "message": "",
+      "details": ""
+    }
+  ],
+  "scope": [
+    "M1",
+    "M2"
+  ],
+  "summary": {
+    "passed": 6,
+    "total": 6,
+    "unmapped": 0,
+    "by_milestone": {
+      "M1": {
+        "passed": 3,
+        "total": 3
+      },
+      "M2": {
+        "passed": 3,
+        "total": 3
+      }
+    }
+  }
+}

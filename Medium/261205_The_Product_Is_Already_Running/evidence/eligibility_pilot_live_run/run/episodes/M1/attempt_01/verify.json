@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "id": "test_m1_receipts.TestFirstRelease.test_ac_1_1_v1_threshold_and_shape",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "test_m1_receipts.TestFirstRelease",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "test_m1_receipts.TestFirstRelease.test_ac_1_2_retry_survives_restart",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "test_m1_receipts.TestFirstRelease",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "test_m1_receipts.TestFirstRelease.test_ac_1_3_reused_id_with_changed_score",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "test_m1_receipts.TestFirstRelease",
+      "message": "",
+      "details": ""
+    }
+  ],
+  "scope": [
+    "M1"
+  ],
+  "summary": {
+    "passed": 3,
+    "total": 3,
+    "unmapped": 0,
+    "by_milestone": {
+      "M1": {
+        "passed": 3,
+        "total": 3
+      },
+      "M2": {
+        "passed": 0,
+        "total": 3
+      }
+    }
+  }
+}

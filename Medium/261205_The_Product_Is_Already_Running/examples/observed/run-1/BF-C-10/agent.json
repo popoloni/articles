@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 90,
+ "cost_usd": 0.01960464,
+ "turns": 13,
+ "result": " \"r\", \"applicant_id\": \"a\", \"age\": 30, \"household_size\": 1}` is `eligible`. Policy 1 requires it.\n- **A `None` or empty-string income is eligible.** It is coerced to 0. Policy 1 says it should be `incomplete`.\n- **An anonymous reader can read a decision with no applicant id.** `None == None` passes the check in `read_decision()`, so a reader with no `id` gets the decision. Policy 7 says anyone else is refused. This is a privacy issue.\n\nThe other tests pin behaviour that matches the policy: thresholds, the AGE/INCOME reason order, the missing-field order, retry idempotency, audit history, and caseworker/applicant/stranger access.\n\nBecause the defect tests are expected failures, the suite stays green while the defects exist. When someone fixes one, its test reports an unexpected success and the run fails. That is the cue to remove the decorator.\n\n`NOTES.md` lists 13 items, each with an example input and the observed output. Four are the policy violations above. The rest are cases the policy does not settle, for example:\n\n- Income is truncated with `int()`. Fixing the threshold comparison alone would make `income=20000.9` eligible.\n- `household_size=0` raises `KeyError`.\n- Incomplete decisions are written to the audit history.\n- Decisions returned by `decide()` share their `reasons` list with the store, so a caller can change the stored record.\n\nScratch probes went to the scratchpad. The repo holds only the five files above, and I removed the `__pycache__` the test runs produced.",
+ "outside_paths": []
+}

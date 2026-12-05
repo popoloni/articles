@@ -1,0 +1,165 @@
+{
+  "native_commit": "0ec39793ebc6708b84cb9eafad2da16ce7195e87",
+  "mode": "deterministic fault rehearsal",
+  "milestones": {
+    "M1": {
+      "status": "accepted",
+      "reason": "all_tests_passed",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "memory_store": null
+    },
+    "M2": {
+      "status": "accepted",
+      "reason": "all_tests_passed",
+      "attempts": 2,
+      "cost_usd": 0.0,
+      "memory_store": "mem_7aec539b28749ef8f"
+    }
+  },
+  "final": {
+    "passed": 6,
+    "total": 6,
+    "unmapped": 0,
+    "by_milestone": {
+      "M1": {
+        "passed": 3,
+        "total": 3
+      },
+      "M2": {
+        "passed": 3,
+        "total": 3
+      }
+    }
+  },
+  "failed_test": "test_m2_evolution.TestPolicyEvolution.test_ac_2_2_historic_v1_replay_under_v2",
+  "comparison": {
+    "defective": {
+      "sha256": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6",
+      "feature_only": true,
+      "full_ci": false,
+      "native_accept": false
+    },
+    "repaired": {
+      "sha256": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+      "feature_only": true,
+      "full_ci": true,
+      "native_accept": true
+    }
+  },
+  "upgrade": {
+    "defective": {
+      "m1_sha256": "cd7c15ac196689b283714d0b5359442fd93ada183784920f2e4da2e8003dbf1e",
+      "candidate_sha256": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6",
+      "before": [
+        [
+          "PRIOR-81",
+          64,
+          "ACCEPT",
+          "v1"
+        ]
+      ],
+      "retry": {
+        "request_id": "PRIOR-81",
+        "decision": "REFER",
+        "policy_version": "v2"
+      },
+      "after_retry": [
+        [
+          "PRIOR-81",
+          64,
+          "REFER",
+          "v2"
+        ]
+      ],
+      "new_receipt": {
+        "request_id": "FRESH-82",
+        "decision": "REFER",
+        "policy_version": "v2"
+      },
+      "final": [
+        [
+          "FRESH-82",
+          64,
+          "REFER",
+          "v2"
+        ],
+        [
+          "PRIOR-81",
+          64,
+          "REFER",
+          "v2"
+        ]
+      ],
+      "history_preserved": false,
+      "new_policy_correct": true
+    },
+    "repaired": {
+      "m1_sha256": "cd7c15ac196689b283714d0b5359442fd93ada183784920f2e4da2e8003dbf1e",
+      "candidate_sha256": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+      "before": [
+        [
+          "PRIOR-81",
+          64,
+          "ACCEPT",
+          "v1"
+        ]
+      ],
+      "retry": {
+        "request_id": "PRIOR-81",
+        "decision": "ACCEPT",
+        "policy_version": "v1"
+      },
+      "after_retry": [
+        [
+          "PRIOR-81",
+          64,
+          "ACCEPT",
+          "v1"
+        ]
+      ],
+      "new_receipt": {
+        "request_id": "FRESH-82",
+        "decision": "REFER",
+        "policy_version": "v2"
+      },
+      "final": [
+        [
+          "FRESH-82",
+          64,
+          "REFER",
+          "v2"
+        ],
+        [
+          "PRIOR-81",
+          64,
+          "ACCEPT",
+          "v1"
+        ]
+      ],
+      "history_preserved": true,
+      "new_policy_correct": true
+    }
+  },
+  "product_cases": 19,
+  "learning": {
+    "flags": 1,
+    "lines_removed": [
+      "receipts.md: A retry under the latest policy replaces the historical receipt."
+    ],
+    "store": "mem_7aec539b28749ef8f",
+    "safe_line_in_next_prompt": true,
+    "contradiction_in_next_prompt": false,
+    "filtered_store_in_next_prompt": true
+  },
+  "pilot_decisions": [
+    "HOLD",
+    "HOLD",
+    "RELEASE"
+  ],
+  "audit_chain_tips": {
+    "governance.jsonl": "455a7b38c40c315147893f746c84021f287557a3970836aef10f025c9ec667de",
+    "episodes/M1/trace.jsonl": "dcfbbe8f91be76a6d23ac0889cebef7a5ebda9aaabe222a8cea0c406176c93a7",
+    "episodes/M2/trace.jsonl": "07df4839b37b64983393eaa5b1a50bf3170849d664c502457cdec17b8cd5a525"
+  }
+}

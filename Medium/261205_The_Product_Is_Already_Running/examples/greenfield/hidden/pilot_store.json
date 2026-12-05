@@ -1,0 +1,274 @@
+{
+ "reservations": [
+  {
+   "id": "R0001",
+   "request_id": "pilot-001",
+   "room": "A",
+   "date": "2026-10-30",
+   "slot": "morning",
+   "guest": "Fabio Gallo",
+   "status": "booked"
+  },
+  {
+   "id": "R0002",
+   "request_id": "pilot-002",
+   "room": "A",
+   "date": "2026-10-26",
+   "slot": "afternoon",
+   "guest": "Marta Fontana",
+   "status": "booked"
+  },
+  {
+   "id": "R0003",
+   "request_id": "pilot-003",
+   "room": "A",
+   "date": "2026-10-30",
+   "slot": "afternoon",
+   "guest": "Marta Fontana",
+   "status": "booked"
+  },
+  {
+   "id": "R0004",
+   "request_id": "pilot-004",
+   "room": "B",
+   "date": "2026-10-06",
+   "slot": "morning",
+   "guest": "Paola Marino",
+   "status": "booked"
+  },
+  {
+   "id": "R0005",
+   "request_id": "pilot-005",
+   "room": "B",
+   "date": "2026-10-21",
+   "slot": "morning",
+   "guest": "Paola Marino",
+   "status": "booked"
+  },
+  {
+   "id": "R0006",
+   "request_id": "pilot-007",
+   "room": "A",
+   "date": "2026-10-28",
+   "slot": "afternoon",
+   "guest": "Carla Bianchi",
+   "status": "booked"
+  },
+  {
+   "id": "R0007",
+   "request_id": "pilot-008",
+   "room": "A",
+   "date": "2026-10-16",
+   "slot": "afternoon",
+   "guest": "Paola Marino",
+   "status": "booked"
+  },
+  {
+   "id": "R0008",
+   "request_id": "pilot-009",
+   "room": "B",
+   "date": "2026-10-06",
+   "slot": "afternoon",
+   "guest": "Carla Bianchi",
+   "status": "booked"
+  },
+  {
+   "id": "R0009",
+   "request_id": "pilot-010",
+   "room": "C",
+   "date": "2026-10-06",
+   "slot": "afternoon",
+   "guest": "Luca Greco",
+   "status": "booked"
+  },
+  {
+   "id": "R0010",
+   "request_id": "pilot-012",
+   "room": "C",
+   "date": "2026-10-19",
+   "slot": "afternoon",
+   "guest": "Elena Conti",
+   "status": "booked"
+  },
+  {
+   "id": "R0011",
+   "request_id": "pilot-013",
+   "room": "B",
+   "date": "2026-10-13",
+   "slot": "morning",
+   "guest": "Marta Fontana",
+   "status": "booked"
+  },
+  {
+   "id": "R0012",
+   "request_id": "pilot-015",
+   "room": "C",
+   "date": "2026-10-13",
+   "slot": "afternoon",
+   "guest": "Dario Russo",
+   "status": "booked"
+  },
+  {
+   "id": "R0013",
+   "request_id": "pilot-016",
+   "room": "A",
+   "date": "2026-10-08",
+   "slot": "morning",
+   "guest": "Marta Fontana",
+   "status": "booked"
+  },
+  {
+   "id": "R0014",
+   "request_id": "pilot-017",
+   "room": "A",
+   "date": "2026-10-27",
+   "slot": "morning",
+   "guest": "Giulia Costa",
+   "status": "booked"
+  },
+  {
+   "id": "R0015",
+   "request_id": "pilot-018",
+   "room": "A",
+   "date": "2026-10-16",
+   "slot": "morning",
+   "guest": "Sara Lombardi",
+   "status": "booked"
+  },
+  {
+   "id": "R0016",
+   "request_id": "pilot-019",
+   "room": "A",
+   "date": "2026-10-14",
+   "slot": "morning",
+   "guest": "Paola Marino",
+   "status": "booked"
+  },
+  {
+   "id": "R0017",
+   "request_id": "pilot-021",
+   "room": "C",
+   "date": "2026-10-27",
+   "slot": "morning",
+   "guest": "Marta Fontana",
+   "status": "booked"
+  },
+  {
+   "id": "R0018",
+   "request_id": "pilot-022",
+   "room": "B",
+   "date": "2026-10-29",
+   "slot": "afternoon",
+   "guest": "Elena Conti",
+   "status": "booked"
+  },
+  {
+   "id": "R0019",
+   "request_id": "pilot-023",
+   "room": "C",
+   "date": "2026-10-07",
+   "slot": "morning",
+   "guest": "Ada Rossi",
+   "status": "booked"
+  },
+  {
+   "id": "R0020",
+   "request_id": "pilot-025",
+   "room": "A",
+   "date": "2026-10-22",
+   "slot": "morning",
+   "guest": "Carla Bianchi",
+   "status": "booked"
+  },
+  {
+   "id": "R0021",
+   "request_id": "pilot-026",
+   "room": "C",
+   "date": "2026-10-23",
+   "slot": "afternoon",
+   "guest": "Bruno Neri",
+   "status": "booked"
+  },
+  {
+   "id": "R0022",
+   "request_id": "pilot-027",
+   "room": "B",
+   "date": "2026-10-05",
+   "slot": "afternoon",
+   "guest": "Marta Fontana",
+   "status": "booked"
+  },
+  {
+   "id": "R0023",
+   "request_id": "pilot-029",
+   "room": "A",
+   "date": "2026-10-07",
+   "slot": "afternoon",
+   "guest": "Luca Greco",
+   "status": "booked"
+  },
+  {
+   "id": "R0024",
+   "request_id": "pilot-030",
+   "room": "A",
+   "date": "2026-10-06",
+   "slot": "morning",
+   "guest": "Paola Marino",
+   "status": "booked"
+  },
+  {
+   "id": "R0025",
+   "request_id": "pilot-032",
+   "room": "A",
+   "date": "2026-10-12",
+   "slot": "afternoon",
+   "guest": "Elena Conti",
+   "status": "booked"
+  },
+  {
+   "id": "R0026",
+   "request_id": "pilot-033",
+   "room": "A",
+   "date": "2026-10-19",
+   "slot": "morning",
+   "guest": "Bruno Neri",
+   "status": "booked"
+  },
+  {
+   "id": "R0027",
+   "request_id": "pilot-034",
+   "room": "C",
+   "date": "2026-10-26",
+   "slot": "morning",
+   "guest": "Fabio Gallo",
+   "status": "booked"
+  },
+  {
+   "id": "R0028",
+   "request_id": "pilot-035",
+   "room": "A",
+   "date": "2026-10-05",
+   "slot": "afternoon",
+   "guest": "Ada Rossi",
+   "status": "booked"
+  },
+  {
+   "id": "R0029",
+   "request_id": "pilot-036",
+   "room": "A",
+   "date": "2026-10-23",
+   "slot": "morning",
+   "guest": "Ada Rossi",
+   "status": "booked"
+  },
+  {
+   "id": "R0030",
+   "request_id": "pilot-038",
+   "room": "C",
+   "date": "2026-10-09",
+   "slot": "morning",
+   "guest": "Ada Rossi",
+   "status": "booked"
+  }
+ ]
+}

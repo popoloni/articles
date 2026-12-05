@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 80,
+ "cost_usd": 0.01684662,
+ "turns": 10,
+ "result": "`NOTES.md`: suspected or uncertain behaviour, each with an example input.\n\nThe tests pin current behaviour, including the doubtful parts. Those tests are named `test_PINNED_\u2026` so a refactor cannot change them without someone noticing. I did not fix anything.\n\nThe most important findings, all in NOTES.md:\n1. **Possible access-control gap:** a decision with no `applicant_id` can be read by any reader with no `id`, because `None == None` passes the check. `read_decision(\"r2\", store, {})` returns the record.\n2. **Missing income is treated as zero:** `income` is left out of the required-field check, so a request without income comes back `eligible`.\n3. **Repeat submissions are ignored:** resubmitting a `request_id` with changed data returns the old decision and writes no history.\n4. **Crashes on odd input:** `household_size=0` or `1.5` raises `KeyError`, and `age=\"17\"` raises `TypeError`. Negative income is accepted.\n5. **Shared lists:** the returned `reasons` and `missing` lists are the same objects as the stored ones, so mutating a result changes the store.\n\nNOTES.md also lists a few unpinned items to confirm with the policy owners. These are the income threshold boundary (equal income is ineligible), the 6000-per-person increase, the thin audit history, and the in-memory-only store.\n\nI ran the tests with `PYTHONDONTWRITEBYTECODE=1` so no bytecode files were left in the repo, and I removed one `__pycache__` left by an earlier probe. Scratch work stayed in the session scratchpad.",
+ "outside_paths": []
+}

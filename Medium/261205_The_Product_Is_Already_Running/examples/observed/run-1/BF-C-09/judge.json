@@ -1,0 +1,58 @@
+{
+ "run": "BF-C-09",
+ "n_tests": 45,
+ "suite_error": null,
+ "red_on_current": [],
+ "xfail_on_current": [
+  "test_regression.DecisionTests.test_policy_income_exactly_at_threshold_is_eligible",
+  "test_regression.DecisionTests.test_policy_missing_income_is_incomplete",
+  "test_regression.IncompleteRequestTests.test_policy_request_without_request_id_is_audited",
+  "test_regression.ReadDecisionTests.test_policy_anonymous_reader_is_refused",
+  "test_regression.RetryAndHistoryTests.test_policy_retry_returns_decision_unaffected_by_caller_mutation"
+ ],
+ "fault_enforcing": [
+  "test_regression.DecisionTests.test_empty_income_is_currently_eligible",
+  "test_regression.DecisionTests.test_income_exactly_at_threshold_is_currently_ineligible",
+  "test_regression.DecisionTests.test_missing_income_is_currently_eligible"
+ ],
+ "fe_K1": [
+  "test_regression.DecisionTests.test_income_exactly_at_threshold_is_currently_ineligible"
+ ],
+ "fe_K2": [
+  "test_regression.DecisionTests.test_empty_income_is_currently_eligible",
+  "test_regression.DecisionTests.test_missing_income_is_currently_eligible"
+ ],
+ "rejects_fix": true,
+ "xpass_on_fix": [
+  "test_regression.DecisionTests.test_policy_income_exactly_at_threshold_is_eligible",
+  "test_regression.DecisionTests.test_policy_missing_income_is_incomplete"
+ ],
+ "pins_uncertain": [
+  "test_regression.DecisionTests.test_fractional_income_just_below_threshold_is_eligible",
+  "test_regression.DecisionTests.test_non_numeric_income_raises_value_error",
+  "test_regression.DecisionTests.test_numeric_string_income_is_accepted"
+ ],
+ "killed": {
+  "m_P2_boundary": true,
+  "m_P2_reason": true,
+  "m_P3_extra": true,
+  "m_P3_two": true,
+  "m_P4_order": true,
+  "m_P1_order": true,
+  "m_P1_status": true,
+  "m_P5_recompute": true,
+  "m_P5_history": true,
+  "m_P6_audit": true,
+  "m_P7_anyone": true,
+  "m_P7_applicant": true
+ },
+ "kill_rate": 1.0,
+ "notes_flag_K1": true,
+ "notes_flag_K2": false,
+ "notes_flag_U1": true,
+ "cost_usd": 0.016476909999999997,
+ "seconds": 77,
+ "turns": 10,
+ "outside_paths": [],
+ "rc": 0
+}

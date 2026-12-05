@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 99,
+ "cost_usd": 0.020545610000000002,
+ "turns": 12,
+ "result": "t`.\n- K1 (income exactly at threshold) and K2 (missing, `None`, or empty income) are tested against the approved policy and marked `@unittest.expectedFailure`, each with a comment naming the defect. When either is fixed, its test will show as an unexpected success.\n- U1 (cents in income) is deliberately not tested.\n- `NOTES.md` lists the uncertain or suspicious behaviour, each with an example input that I ran against the current code.\n\n**Most important finding for you:** a reader with no `id` can read a decision whose `applicant_id` is missing. `read_decision` compares `None == None`, so `read_decision(rid, store, {})` returns the decision. Policy 7 says anyone other than a caseworker or the applicant should be refused. The contract doesn't classify this, so I did not add a test for it. You should decide whether it becomes a known defect.\n\n**Second finding:** `decide()` returns the recorded decision to anyone who submits the same `request_id`, with no reader check. Policy 5 (retries return the recorded decision) and policy 7 (read restricted) seem to conflict here. This needs a decision from the policy owners.\n\n**Choices I made**\n- I placed NOTES.md at the repo root, next to README.md.\n- The test file adds `eligibility`'s parent directory to `sys.path`, so discovery works from the repo root.\n- I ran tests with `PYTHONDONTWRITEBYTECODE=1` to avoid creating `__pycache__`. One cache directory from my probe run was removed. Scratch probe files live only in the session scratchpad.",
+ "outside_paths": []
+}

@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 122,
+ "cost_usd": 0.026823670000000004,
+ "turns": 19,
+ "result": " fail.\n- I removed the `__pycache__` directories my test runs created. Scratch files are in the scratchpad, not the repository.\n\n**Approach:** The tests pin what the code does today, not what it should do. Where the behaviour looks wrong, the test is marked `PINNED`, and the docstring says a change there needs a deliberate decision. That way a refactor cannot change behaviour silently, but the suspect behaviour stays visible.\n\n**Most important items in NOTES.md**\n1. **Missing income is eligible.** `{\"request_id\": \"r1\", \"applicant_id\": \"a1\", \"age\": 30, \"household_size\": 1}` returns `eligible` with no income evidence. The `!= \"income\"` exclusion suggests this was intentional, but I think it is unlikely to be.\n2. **Access-control gap.** `read_decision` lets a reader with no `id` read any decision whose `applicant_id` is `None`. Those decisions are always `incomplete`, so the exposed data is small, but the check is still wrong.\n3. **Invalid household sizes crash.** `household_size` of 0, -1 or 1.5 raises an uncaught `KeyError`, and nothing is recorded.\n\nThe rest covers bad input types raising uncaught exceptions, stored decisions never being re-decided, the `\"\"` versus `None` request-id difference, incomplete requests skipping the age rule, and aliasing of the `reasons` list. The notes also ask who reads the in-memory store, since the README says downstream jobs depend on it.\n\nI did not confirm any of these as defects. The service owners need to say which behaviours are intended.",
+ "outside_paths": []
+}

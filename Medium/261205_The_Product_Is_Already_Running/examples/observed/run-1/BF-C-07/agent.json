@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 86,
+ "cost_usd": 0.018506480000000002,
+ "turns": 13,
+ "result": "ctor cannot change it silently, and each pin is labelled as a contradiction of the policy. The most serious:\n\n- **Missing income makes an applicant eligible (N2).** Policy says the request is incomplete. The code leaves `income` out of the completeness check and treats it as 0. `{\"request_id\": \"r2\", \"applicant_id\": \"a2\", \"age\": 30, \"household_size\": 1}` returns `eligible`.\n- **Income exactly at the threshold is refused (N1).** Policy says \"at or below\" is eligible. Income 20000 for one person returns `INCOME`.\n- **Requests without `request_id` are never audited (N3).** The decision is returned but not stored or added to the history.\n- **Reader with no id can read a decision with a null applicant (N6).** `None == None` lets such a reader through.\n\nThe rest of `NOTES.md` covers crashes on inputs the policy does not define (household size 0, string age, decimal income strings, unknown request ids), and open questions such as negative income, fractional household size, and whether incomplete requests belong in the audit history. Each entry has an example input and a note on whether a test pins it.\n\nDecision for you: the suite passes today because it pins the defects. If you fix any of N1\u2013N3 or N6, the matching test in `CurrentBehaviourContradictingPolicyTest` will fail. That is intended, but the fix, the test update, and the NOTES entry should go in together. Since N2 lets unlimited ineligible-looking requests through as eligible, you may want that one fixed before anything else.",
+ "outside_paths": []
+}

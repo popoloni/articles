@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "seconds": 30,
+ "cost_usd": 0.007593870000000001,
+ "turns": 12,
+ "result": "Contract v2 is implemented in `reservations.py`, and all 14 tests pass with `python3 -m unittest discover -s tests -v`.\nChanged: `party_size` is validated against 1\u201312 and the room capacity (A 4, B 8, C 12), `cancel(reservation_id, by)` frees the slot, and I added 9 tests in `tests/test_reservations.py`.\n\nChoices I made where the contract was silent:\n- `party_size` must be a real `int` (so `True` and `2.0` are rejected) and is required on new requests.\n- Cancelling an already-cancelled reservation returns it unchanged; `by` must be a non-empty string; the cancellation records `cancelled_by`.\n- A retry of a cancelled request's `request_id` still returns the cancelled record, per the v1 retry rule.\n- I left `data/reservations.json` untouched: the pilot records have no `party_size`, so they will load but won't carry that field.",
+ "outside_paths": []
+}

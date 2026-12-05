@@ -1,0 +1,114 @@
+{
+  "context": "Synthetic schedules with no elapsed calendar time. Code selection and SQLite transactions executed locally.",
+  "source_checksums": {
+    "evolved.py": "2561ee67205fe9912937f411492de8b5bb13837cc3ae72538b186e648ae4da53",
+    "initial.py": "9c17d1ac63232b2fce77b1f3cc0cba45904803ba80fad20e308babb1f2d46a37",
+    "product_controls.py": "526a4298b9717ae5cc6afb8070ade7eae03ba2f888e61ffc9fbfa6093895dba8"
+  },
+  "recovery": {
+    "issued_v1": {
+      "receipt": {
+        "request_id": "original",
+        "decision": "ACCEPT",
+        "policy_version": "v1"
+      }
+    },
+    "issued_v2": {
+      "receipt": {
+        "request_id": "after-upgrade",
+        "decision": "REFER",
+        "policy_version": "v2"
+      }
+    },
+    "old_binary_existing_v1_retry": {
+      "receipt": {
+        "request_id": "original",
+        "decision": "ACCEPT",
+        "policy_version": "v1"
+      }
+    },
+    "old_binary_existing_v2_retry": {
+      "error": "ValueError",
+      "message": "Unsupported policy version"
+    },
+    "old_binary_fresh_v2_submission": {
+      "error": "ValueError",
+      "message": "Unsupported policy version"
+    },
+    "before": [
+      [
+        "after-upgrade",
+        65,
+        "REFER",
+        "v2"
+      ],
+      [
+        "original",
+        65,
+        "ACCEPT",
+        "v1"
+      ]
+    ],
+    "after": [
+      [
+        "after-upgrade",
+        65,
+        "REFER",
+        "v2"
+      ],
+      [
+        "original",
+        65,
+        "ACCEPT",
+        "v1"
+      ]
+    ],
+    "reactivated_new_binary_v2_retry": {
+      "receipt": {
+        "request_id": "after-upgrade",
+        "decision": "REFER",
+        "policy_version": "v2"
+      }
+    }
+  },
+  "retirement": [
+    {
+      "workload": "closed_consumer",
+      "observed_prefix": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      },
+      "day_of_next_required_call": null,
+      "gate_on_day_7": "RETIRE",
+      "gate_reason": "complete_observed_zero_usage",
+      "actual_receipt_with_v1_retained": null
+    },
+    {
+      "workload": "periodic_consumer",
+      "observed_prefix": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      },
+      "day_of_next_required_call": 30,
+      "gate_on_day_7": "RETIRE",
+      "gate_reason": "complete_observed_zero_usage",
+      "actual_receipt_with_v1_retained": {
+        "receipt": {
+          "request_id": "monthly-job",
+          "decision": "ACCEPT",
+          "policy_version": "v1"
+        }
+      }
+    }
+  ]
+}
