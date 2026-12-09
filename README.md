@@ -4,6 +4,16 @@ Long-form technical articles published on [Medium](https://medium.com/), with th
 LaTeX source converted to Markdown and JPEG assets so the images render natively
 inside Medium posts.
 
+## Update the public website
+
+The public archive is at <https://popoloni.github.io/articles/>. Follow the
+[step-by-step site update procedure](INSTALL_ARTICLE_SITE.md) to register new
+articles, commit their sources, rebuild and preview the site, publish it through
+GitHub Pages, and verify the live content. The procedure requires no AI tools.
+
+New article folders are not discovered automatically: add each article to
+[`scripts/article_catalog.json`](scripts/article_catalog.json) before building.
+
 ## Run the SDD testing companion
 
 The [SDD article and companion](Medium/261028_SDD_Testing_Complete_Companion/README.md)
