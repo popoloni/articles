@@ -1,0 +1,295 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="SWE Knowledge Atlas v13.7.1 connects research on agent instructions, conformance and useful rules to practical engineering decisions."><title>Your Coding Agent Has Instructions. Does It Follow Them? · Enrico Papalini</title><link rel="canonical" href="https://popoloni.github.io/articles/read/coding-agent-instructions-knowledge-atlas/"><meta property="og:title" content="Your Coding Agent Has Instructions. Does It Follow Them?"><meta property="og:description" content="SWE Knowledge Atlas v13.7.1 connects research on agent instructions, conformance and useful rules to practical engineering decisions."><link rel="stylesheet" href="../../assets/articles.css"><link rel="alternate" type="application/rss+xml" href="../../feed.xml"><script defer src="../../assets/articles.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><nav><a class="brand" href="../../"><b>EP<span>.</span></b><span>Enrico Papalini<small>Writing on software &amp; AI</small></span></a><div><a href="../../">Articles</a><a href="https://popoloni.github.io/">Knowledge Atlas</a><a href="https://popoloni.github.io/catalogues/volumes.html">Books</a><a href="https://github.com/popoloni/articles">GitHub</a><a href="https://medium.com/@enrico.papalini">Medium</a></div></nav></header><main id="main"><div class="reader"><a href="../../">← All articles</a><div class="article-head"><p class="eyebrow">Books &amp; research</p><h1>Your Coding Agent Has Instructions. Does It Follow Them?</h1><p class="meta">Enrico Papalini · 2026-12-01 · 9 min read</p><p class="lede">SWE Knowledge Atlas v13.7.1 connects research on agent instructions, conformance and useful rules to practical engineering decisions.</p><p class="sources"><a href="https://github.com/popoloni/articles/blob/6859b5b62635e893f9f7b05a9f75951f56db0a92/Medium/261201_atlas-v13.7.1-announcement/SWE_Knowledge_Atlas_v13_7_1_Announcement.md">Original Markdown ↗</a> · <a href="https://github.com/popoloni/articles/tree/6859b5b62635e893f9f7b05a9f75951f56db0a92/Medium/261201_atlas-v13.7.1-announcement">Article files &amp; companion ↗</a></p></div><div class="reading-layout"><aside id="toc" hidden><details open><summary>On this page</summary><nav id="toc-links"></nav></details></aside><article class="prose" id="article-body"><p><em>SWE Knowledge Atlas v13.7.1 is live, with new research and a
+two-hop route from repository guidance to engineering
+decisions.</em></p>
+<p>By <strong>Enrico Papalini</strong> · 1 December 2026</p>
+<p>An instruction file can tell a coding agent where the architecture
+lives, which tests to run and what it may change. The engineering
+question is what happens after that file enters the agent’s context.</p>
+<p>Does the guidance still describe the repository? Is it consistent
+with the other instructions? Does the agent follow it when it applies?
+And does following it improve the result?</p>
+<p>These questions provide a practical way into the new <a
+href="https://popoloni.github.io/">SWE Knowledge Atlas, version
+13.7.1</a>, which is now live.</p>
+<p>The Atlas is a free, browsable map of research, practitioner
+articles, engineering practices and book chapters about AI and software
+engineering. I built it to help readers follow a question across those
+different kinds of material, inspect the connections and return to the
+original sources. You can enter through a topic, a paper, a practice or
+a chapter.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/6859b5b62635e893f9f7b05a9f75951f56db0a92/Medium/261201_atlas-v13.7.1-announcement/images/01_atlas_overview.png"
+alt="The SWE Knowledge Atlas v13.7.1 home page, showing its catalogues and entry points into research, practices and books." />
+<figcaption aria-hidden="true">The SWE Knowledge Atlas v13.7.1 home
+page, showing its catalogues and entry points into research, practices
+and books.</figcaption>
+</figure>
+<p><em>The updated Atlas brings research, practitioner writing,
+practices and current book editions into one navigable collection.
+Screenshot of the unmodified v13.7.1 interface.</em></p>
+<h2 id="what-changes-in-v13.7.1">What changes in v13.7.1</h2>
+<p>The <a
+href="https://popoloni.github.io/UPDATE_v13_7_1_20261201.html">December
+update</a> adds <strong>26 research records discovered through Software
+Engineering @ PoliMi</strong>, <strong>four articles from The Pragmatic
+Engineer</strong>, and revisions to <strong>eight existing research
+records</strong>. The new material is connected to the existing Osmani
+and Fowler website collections, topics, practices and chapters.</p>
+<p>The Pragmatic Engineer additions cover software correctness and
+supply-chain security, inference engineering, selected practitioner
+essays, and Ramp’s AI transformation. Research papers, practitioner
+accounts and editorial interpretations retain their own attribution and
+access limits. The research collection draws on the <a
+href="https://www.sepolimi.com/p/se-and-ai-monthly-bulletin-december">SE@PoliMi
+bulletin</a>; that provenance does not imply that every paper was
+written at PoliMi or has the same publication status.</p>
+<p>I have also corrected the book map. <strong>Loop Engineering for AI
+Agents, published by Packt, is now the sole current loop-engineering
+volume</strong>, with its six chapters. The superseded self-published
+edition has been removed from the active knowledge base. Existing
+bookmarks lead to explicit replacement routes, while historical
+manuscript citations retain their original meaning.</p>
+<p><strong>Engineering Software with Agentic AI</strong>, already
+present in the Atlas, has been verified against the published edition.
+Its twelve chapters, eight missions and three appendices remain
+connected. The eighteen Packt and ESA chapters now participate in the
+same source-to-practice classification as the other collections.</p>
+<p>That brings the Atlas to <strong>84 connected practice guides and 775
+reviewed source–practice associations</strong>. A practice page can lead
+back to relevant research and practitioner writing; a source page
+explains which practices it informs, illustrates, evaluates or
+qualifies. Those relationship labels matter when deciding how much
+weight to give a connection.</p>
+<h2
+id="a-timely-question-does-an-agent-follow-the-instructions-we-give-it">A
+timely question: does an agent follow the instructions we give it?</h2>
+<p>Agent memory and persistent instructions are receiving close
+attention in current engineering work. In its 6 November article, <a
+href="https://www.anthropic.com/research/components-of-agent-memory">The
+components of agent memory</a>, Anthropic discusses memory retained as
+context between sessions and points out that loading a note does not
+guarantee that the agent acts on it. It also distinguishes this kind of
+memory from changing model weights.</p>
+<p>The December Atlas adds a cluster of November research around the
+same practical concern. I have organised the walkthrough around the new
+topic <strong>Agent instructions and conformance</strong>. Here,
+conformance means whether an agent’s work follows the instructions that
+apply to it.</p>
+<p>Four records make the question more precise. They are arXiv
+preprints, using the versions recorded in the Atlas, with different
+study designs, so I read them as complementary investigations rather
+than repeated measurements of one effect.</p>
+<h3 id="accuracy-does-the-map-describe-the-code">Accuracy: does the map
+describe the code?</h3>
+<p><a href="https://arxiv.org/abs/2611.29916v1">W251, Does the Agent’s
+Map Match the Territory?</a>, examines architectural statements in agent
+context files. It distinguishes claims about paths from rules about
+dependencies. Some rules described an architecture that the existing
+code already violated when the rule was written. That distinction
+changes the engineering task: a description of the current system and a
+constraint for future changes need different checks. The study’s small
+number of confirmed new violations also limits comparisons between
+agent-assisted and other commits.</p>
+<h3
+id="consistency-which-instruction-should-the-agent-follow">Consistency:
+which instruction should the agent follow?</h3>
+<p><a href="https://arxiv.org/abs/2611.02383v2">W253, Toward an
+Evidence-Based Template for Agent Instruction Files</a>, studies
+instruction formats, overlapping guidance and maintenance. Its template
+work raises a useful question about preserving the intent specific to a
+repository. Broader category coverage is a structural result; the study
+does not measure downstream agent performance.</p>
+<h3 id="adherence-what-did-the-agent-actually-do">Adherence: what did
+the agent actually do?</h3>
+<p><a href="https://arxiv.org/abs/2611.13709v1">W254, Do They Do as They
+Are Told?</a>, turns observable instructions into executable checks and
+applies them to agent-attributed changes. It finds substantial variation
+between instructions. Its manual audit also identifies problems in
+generated measurement scripts, which makes the reliability of the
+checker part of the evidence. Applicability, attribution and the absence
+of an instruction-free comparison constrain what the results can
+establish.</p>
+<h3 id="usefulness-did-the-new-rule-improve-later-work">Usefulness: did
+the new rule improve later work?</h3>
+<p><a href="https://arxiv.org/abs/2611.29727v1">W252, Admitted Is Not
+Effective</a>, investigates a process that proposes lessons as rule
+edits and admits them through a separate provenance gate. The gate
+rejected unsupported proposals, while the evaluated downstream outcomes
+showed no measurable improvement. This is a bounded result from one
+model and two repositories. It gives a concrete reason to evaluate a
+rule after admission, using an outcome relevant to the work it is meant
+to improve.</p>
+<p>My synthesis is four separate checks: <strong>accuracy, consistency,
+adherence and usefulness</strong>. Keeping them separate helps turn a
+general discussion about “better context” into decisions a team can
+test.</p>
+<h2 id="follow-the-topic-two-connections-further">Follow the topic two
+connections further</h2>
+<p>Open the <a
+href="https://popoloni.github.io/swe_knowledge_graph.html?collection=W%2CO%2CP%2CF%2CN%2CR%2CPAT&amp;context=topics&amp;grouping=collection&amp;node=K%3AAgent+instructions+and+conformance">instructions
+topic in the graph</a>, centred on <strong>Agent instructions and
+conformance</strong>. A hop is one connection between two records. The
+first hop reaches sources addressing the topic. The second reaches other
+topics connected to those sources.</p>
+<p>To reproduce the view below, open <strong>Relationships</strong>,
+choose <strong>None</strong>, then enable <strong>Themes &amp;
+topics</strong>. In the selected topic’s inspector, choose
+<strong>2-hop</strong>, followed by <strong>Auto-layout</strong> and
+<strong>Fit</strong>. The link opens the topic; these controls set the
+depth and the relationships displayed.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/6859b5b62635e893f9f7b05a9f75951f56db0a92/Medium/261201_atlas-v13.7.1-announcement/images/02_topic_two_hop_canvas.png"
+alt="A genuine two-hop Atlas view centred on Agent instructions and conformance, with ten directly connected sources and twelve topic nodes including the selected topic." />
+<figcaption aria-hidden="true">A genuine two-hop Atlas view centred on
+Agent instructions and conformance, with ten directly connected sources
+and twelve topic nodes including the selected topic.</figcaption>
+</figure>
+<p><em>The two-hop view contains ten source records and twelve topic
+nodes, including the starting topic, joined by 39 displayed
+relationships. The view shows topic-classification links; other
+relationship families and theme hubs are hidden to keep this exploration
+readable.</em></p>
+<p>Three routes in this view show why the second hop is useful:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Route through a source</th>
+<th>Related topic</th>
+<th>Question it opens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instructions → W251</td>
+<td>Architecture and modularity</td>
+<td>Is the instruction describing existing structure or setting a
+constraint for future changes?</td>
+</tr>
+<tr>
+<td>Instructions → W254</td>
+<td>Independent verification and oracles</td>
+<td>How do we know the check used to assess compliance is correct?</td>
+</tr>
+<tr>
+<td>Instructions → W252</td>
+<td>Agent context and persistent memory</td>
+<td>What evidence supports retaining a lesson for future work?</td>
+</tr>
+</tbody>
+</table>
+<p>These are navigation paths. In the stored graph, the sources address
+the topics; the walkthrough traverses those links in either direction. A
+visible connection explains where to investigate next, while the source
+card supplies the study’s claim, limitation and original link.</p>
+<p>That is the benefit I want from the Atlas. A question about
+instruction files can lead to architectural drift, memory maintenance or
+the design of independent checks. The second connection exposes a useful
+relationship that a list organised by publication date can easily
+hide.</p>
+<h2 id="move-from-a-paper-to-a-practice">Move from a paper to a
+practice</h2>
+<p>The graph overview shows the neighbourhood. Opening a source reveals
+the more specific connection.</p>
+<p>For example, <a
+href="https://popoloni.github.io/catalogues/polimi.html#W252">W252’s
+Atlas record</a> connects to <strong>Compounding Engineering</strong>, a
+practice concerned with turning experience into reusable guidance. The
+relationship is labelled as an evaluation of a component: the study
+examines a particular governed lesson-to-rule process. It does not
+evaluate every step or setting covered by the complete practice
+guide.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/6859b5b62635e893f9f7b05a9f75951f56db0a92/Medium/261201_atlas-v13.7.1-announcement/images/03_practice_connections_card.png"
+alt="The W252 source record showing its study summary, evidence limitations and reviewed links to engineering practices." />
+<figcaption aria-hidden="true">The W252 source record showing its study
+summary, evidence limitations and reviewed links to engineering
+practices.</figcaption>
+</figure>
+<p><em>From a source to a practice: the record retains the study’s scope
+and explains the meaning of its practice associations. An evaluation of
+one component should be read at that scope.</em></p>
+<p>The same topic also opens reading routes into the books. W251
+connects to NDSEv2 Chapter 9, <strong>System Understanding, Context and
+Persistent Memory</strong>. W254 connects to ESA Chapter 8,
+<strong>Verify the contract independently</strong>. These are editorial
+reading recommendations: they connect the new research to an established
+explanation without claiming that the printed chapters contain newly
+added citations.</p>
+<p>You can begin at the other end, too. Open the <a
+href="https://popoloni.github.io/catalogues/practice-map.html">practice
+map</a>, choose a practice and inspect the associated sources. Read the
+relationship explanation before treating a link as support for a
+decision. A reported application, a caution and an evaluation of a
+specific component answer different questions.</p>
+<h2 id="try-it-on-one-instruction-in-your-own-repository">Try it on one
+instruction in your own repository</h2>
+<p>Imagine a repository instruction that says, “Preserve the public API
+when refactoring.” Start by identifying the API and the consumers it
+must continue to support. Then decide which check would expose an
+incompatible change and confirm that the check can fail on a
+deliberately incompatible example. After the agent produces a candidate,
+inspect the result against those expectations.</p>
+<p>If a retrospective proposes an additional rule, keep the failure that
+motivated it and the reason it is expected to help. On later work, ask
+whether the rule is still applicable and whether it improves a relevant
+outcome. This example is my practical synthesis of the reading paths,
+not an experiment reported by the four papers.</p>
+<p>The Atlas gives you a place to investigate each step: what the
+instruction assumes, how its effect could be observed, what evidence
+qualifies the claim and which practice might help. Choose one question,
+follow two connections and read the details of the sources you
+reach.</p>
+<p><strong><a href="https://popoloni.github.io/">Explore SWE Knowledge
+Atlas v13.7.1</a></strong>, or open the <a
+href="https://popoloni.github.io/swe_knowledge_graph.html?collection=W%2CO%2CP%2CF%2CN%2CR%2CPAT&amp;context=topics&amp;grouping=collection&amp;node=K%3AAgent+instructions+and+conformance">instructions
+topic in the graph</a> and try the two-hop exploration described
+above.</p>
+<h2 id="continue-with-ndsev2-and-esa">Continue with NDSEv2 and ESA</h2>
+<p>The Atlas supports exploration across sources. The books give you a
+sustained learning path through the engineering decisions those sources
+raise.</p>
+<h3
+id="non-deterministic-software-engineering-second-edition">Non-Deterministic
+Software Engineering, Second Edition</h3>
+<p><em>Engineering Trustworthy Change in the Age of AI and Coding
+Agents</em></p>
+<p><a href="https://www.amazon.com/dp/B0HN9J7VZG"><img
+src="https://raw.githubusercontent.com/popoloni/articles/6859b5b62635e893f9f7b05a9f75951f56db0a92/Medium/261201_atlas-v13.7.1-announcement/images/ndse2_cover.jpg"
+alt="Official cover of Non-Deterministic Software Engineering, Second Edition, by Enrico Papalini." /></a></p>
+<p>Read NDSEv2 for the engineering reasoning behind trustworthy change:
+how to assess evidence, preserve system understanding, verify a
+candidate independently and decide what can be accepted. For the topic
+explored here, start with Chapter 9 on context and persistent memory,
+then Chapter 7 on independent verification.</p>
+<p><strong><a href="https://www.amazon.com/dp/B0HN9J7VZG">Get NDSEv2 on
+Amazon</a></strong></p>
+<p><a
+href="https://github.com/popoloni/non_deterministic_sw_eng">Explore the
+companion repository</a></p>
+<h3 id="engineering-software-with-agentic-ai">Engineering Software with
+Agentic AI</h3>
+<p><em>Reliable Change with Coding Agents</em></p>
+<p><a href="https://www.amazon.com/dp/B0HSPH86CG"><img
+src="https://raw.githubusercontent.com/popoloni/articles/6859b5b62635e893f9f7b05a9f75951f56db0a92/Medium/261201_atlas-v13.7.1-announcement/images/esa_cover.jpg"
+alt="Official cover of Engineering Software with Agentic AI: Reliable Change with Coding Agents, by Enrico Papalini." /></a></p>
+<p>Read ESA to practise directing the work: establish the expected
+behaviour, delegate a bounded change, observe the result and decide what
+to accept. Twelve chapters and eight linked missions develop these
+responsibilities through a workshop reservation service and a Treasury
+router. Chapter 4 covers context and agent boundaries; Chapter 8
+develops independent verification.</p>
+<p><strong><a href="https://www.amazon.com/dp/B0HSPH86CG">Get ESA on
+Amazon</a></strong></p>
+<p><a href="https://github.com/popoloni/esa_ai">Explore the companion
+repository</a></p>
+<p><strong>Start with a question in the Atlas, develop the reasoning
+with NDSEv2, and put the decisions into practice with ESA.</strong></p>
+</article></div><section class="related"><h2>Keep reading</h2><a href="../ai-software-engineering-christmas-book-guide/">AI Software Engineering — The Christmas Book Guide</a><a href="../the-agent-wrote-the-fix/">The Agent Wrote the Fix. Would You Ship It?</a><a href="../knowledge-atlas/">The Map I Built While Writing About AI Coding</a><a href="../ai-wrote-the-patch/">The AI Wrote the Patch. But Who Can Prove It Belongs?</a><a href="../../">Browse all articles →</a></section></div></main><footer>Independent writing by Enrico Papalini · <a href="../../feed.xml">RSS</a> · <a href="https://popoloni.github.io/about.html">About</a></footer></body></html>

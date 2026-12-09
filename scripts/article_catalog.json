@@ -105,6 +105,13 @@
     "description": "Expect, Delegate, Observe, Decide: a practical walkthrough of accountable change."
   },
   {
+    "date": "2026-11-26",
+    "slug": "ai-software-engineering-christmas-book-guide",
+    "topic": "Books & research",
+    "source": "Medium/261126_AI_Software_Engineering_Christmas_Book_Guide/article.md",
+    "description": "A practical reading map to the Non-Deterministic books and Loop Engineering for AI Agents, from foundations to hands-on practice."
+  },
+  {
     "date": "2026-11-27",
     "slug": "three-loop-architecture-for-ai-agents",
     "topic": "Agentic engineering",
@@ -121,5 +128,26 @@
       "slug": "spark-run",
       "dir": "Medium/261128_three_loops_tested/game"
     }
+  },
+  {
+    "date": "2026-12-01",
+    "slug": "coding-agent-instructions-knowledge-atlas",
+    "topic": "Books & research",
+    "source": "Medium/261201_atlas-v13.7.1-announcement/SWE_Knowledge_Atlas_v13_7_1_Announcement.md",
+    "description": "SWE Knowledge Atlas v13.7.1 connects research on agent instructions, conformance and useful rules to practical engineering decisions."
+  },
+  {
+    "date": "2026-12-03",
+    "slug": "risk-adjusted-agentic-autonomy",
+    "topic": "Agentic engineering",
+    "source": "Medium/261203_Risk_Adjusted_Agentic_Autonomy_Publication_Validated/article.md",
+    "description": "Allocating agent autonomy through independently assessed evidence, whole-workflow cost and accountable limits on operational risk."
+  },
+  {
+    "date": "2026-12-05",
+    "slug": "the-product-is-already-running",
+    "topic": "Agentic engineering",
+    "source": "Medium/261205_The_Product_Is_Already_Running/The_Product_Is_Already_Running_v2_2.md",
+    "description": "An AI-native framework for greenfield creation and brownfield evolution, using change contracts, preservation contracts, authority and evidence."
   }
 ]
