@@ -254,17 +254,31 @@ That script exports a LaTeX article for Medium; it does not rebuild the website.
 
 ## 8. Verify GitHub Pages and the public content
 
+Find the Pages Actions run for the exact commit printed in step 7:
+
 ```sh
-gh api repos/popoloni/articles/pages/builds/latest \
-  --jq '{status,commit,error:.error.message}'
+PAGES_RUN_ID="$(gh run list --repo popoloni/articles --commit "$PUBLISHED_SHA" \
+  --limit 20 --json databaseId,name \
+  --jq '[.[] | select(.name == "pages build and deployment")][0].databaseId // empty')"
+printf 'Pages run: %s\n' "$PAGES_RUN_ID"
 ```
 
-Deployment is complete only when `status` is `built`, `error` is null, and
-`commit` equals the `PUBLISHED_SHA` printed in step 7. If it shows an older
-commit, `queued`, or `building`, wait 15 seconds and run the command again.
-If it reports an error, or has not completed after five minutes, open the
-[Pages Actions runs](https://github.com/popoloni/articles/actions) and inspect
-the run for that commit before attempting another publication.
+If the run ID is empty, wait 15 seconds and repeat these two commands. Do not
+continue with an empty ID. Then wait for that run and inspect its result:
+
+```sh
+gh run watch "$PAGES_RUN_ID" --repo popoloni/articles --exit-status
+gh run view "$PAGES_RUN_ID" --repo popoloni/articles \
+  --json headSha,status,conclusion,url
+```
+
+Deployment is complete only when `status` is `completed`, `conclusion` is
+`success`, and `headSha` equals `PUBLISHED_SHA`. If it fails, or no run appears
+within five minutes, inspect the
+[Pages Actions runs](https://github.com/popoloni/articles/actions) before
+attempting another publication. The older `pages/builds/latest` API can keep
+reporting a previous commit after a successful Actions deployment; use the
+commit-specific Actions result and the live-content check below.
 
 After the build succeeds, verify the live article data against the local build:
 
