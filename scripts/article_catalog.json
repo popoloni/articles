@@ -149,5 +149,12 @@
     "topic": "Agentic engineering",
     "source": "Medium/261205_The_Product_Is_Already_Running/The_Product_Is_Already_Running_v2_2.md",
     "description": "An AI-native framework for greenfield creation and brownfield evolution, using change contracts, preservation contracts, authority and evidence."
+  },
+  {
+  "date": "2026-12-09",
+  "slug": "accepted-outcomes",
+  "topic": "Agentic engineering",
+  "source": "Medium/261209_accepted_outcomes/article.md",
+  "description": "Accepted outcomes in AI-assisted software engineering."
   }
 ]
