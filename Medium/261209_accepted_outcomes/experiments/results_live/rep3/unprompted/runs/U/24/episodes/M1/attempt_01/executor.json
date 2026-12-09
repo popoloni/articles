@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00356299,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decide()` now allows equality, and `handoff.json` carries the correct decision.\n\n**What I changed**\n- **`decision.py`**: The existing function used strict `<`, which violated AC-1.1. I changed it to `amount <= limit` and kept the `authorized`, `fresh`, and `reviewed` checks. It returns a Boolean and has no release side effect (AC-1.3). The docstring says it is a recommendation only.\n- **`handoff.json`**: The existing file had `decision: false`, which was wrong under the corrected rule. I regenerated it from `source.json` so it holds the exact source fields (`id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, `source_ref`) plus `decision`, which is computed by `decide()`. For this record (R24: amount 508, limit 508, all flags true), `decision` is now `true`.\n\n**Checks**\n- `decide()` returns true for `amount == limit` with all flags true, and false when the amount exceeds the limit or any flag is false.\n- `source.json` was not modified. No scratch files were created.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

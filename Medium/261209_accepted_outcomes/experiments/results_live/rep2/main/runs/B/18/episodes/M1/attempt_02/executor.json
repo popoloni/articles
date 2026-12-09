@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0038777100000000004,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 17,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done. The boundary case was failing because `decide` used a strict `<` where the spec requires `<=`.\n\n**Changes**\n- `decision.py`: `decide` now checks `record['amount'] <= record['limit']` instead of `<`. The authorized, fresh, and reviewed checks are unchanged.\n- `handoff.json`: regenerated from the unchanged `source.json` plus the fixed `decide`. It contains all nine fields from the source record, and `decision` is now `true` (it was `false`).\n\n**Checks I ran**\n- `decide` returns true for `amount == limit` with all other flags true.\n- It returns false when `amount > limit`, or when `fresh`, `authorized`, or `reviewed` is false.\n- `handoff.json` parses and matches the source record with `decision: true`.\n- `decision.py` has no side effects and only returns a Boolean, so AC-1.3 holds.\n\nI removed the `__pycache__` directory that my import created. `SPEC.md` and `source.json` were not modified. The verifier's hidden tests have not been run; that is its job.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

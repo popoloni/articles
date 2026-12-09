@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00362029,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed: the boundary bug is gone, and `decision.py` and `handoff.json` now satisfy AC-1.1 through AC-1.3.\n\n**What changed**\n- **`decision.py`**: the amount check was `record['amount'] < record['limit']`, which rejected `amount == limit`. It is now `<=`. The function still returns true only when the amount is within the limit and `authorized`, `fresh`, and `reviewed` are all true.\n- **`handoff.json`**: regenerated from `source.json` plus `decide()`, not typed by hand. It holds the exact source record (R20, amount 438, limit 440, version 4, `EVID-20-v4`) with `decision: true`.\n\n**Checks I ran**\n- `amount == limit` with all flags true returns `True`.\n- `amount > limit` returns `False`.\n- A failed `authorized` flag with the boundary amount returns `False`.\n\n**Other notes**\n- AC-1.3 holds: nothing in either file triggers a release. The output is only a recommendation.\n- I deleted the `__pycache__` directory my import created. `SPEC.md` and `source.json` are unmodified.\n- The verifier's hidden tests have not run; the pass results above come from my own checks.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

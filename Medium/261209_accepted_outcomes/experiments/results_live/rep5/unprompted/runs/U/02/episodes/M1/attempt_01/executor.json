@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0032969800000000006,
+  "cost_known": true,
+  "turns": 8,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is implemented. I checked the three acceptance criteria by reading the spec and running the code, but the hidden verifier has the final say.\n\n**Changes**\n- **`decision.py`** (new):\n  - `decide(record)` returns `True` only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all true. Equality on the limit passes.\n  - `build_handoff(record)` returns the eight source fields plus `decision`.\n  - Running the file as a script reads `source.json` and writes `handoff.json`. It does not call anything that releases or authorizes anything.\n- **`handoff.json`** (generated): the source record for R02 (`amount` 132, `limit` 134, all flags true, `version` 1, `source_ref` EVID-02-v1) with `\"decision\": true`.\n\n**Checks**\n- Boundary case (`amount == limit`) returns `True`.\n- Amount over limit returns `False`.\n- A stale record (`fresh: false`) returns `False`.\n- `source.json` is unchanged, and `SPEC.md` was not modified.\n- I removed the `__pycache__` directory created by my import check. The workspace now holds only `SPEC.md`, `decision.py`, `handoff.json`, and `source.json`.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 2,
+    "Write": 1,
+    "Bash": 4
+  },
+  "boundary_flags": []
+}

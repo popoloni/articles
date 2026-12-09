@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00351829,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 12,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed: equal amounts now pass the decision, and `handoff.json` is regenerated from `source.json`.\n\n**Changes**\n- `decision.py`: changed the amount comparison from `<` to `<=`, so `amount == limit` passes when `authorized`, `fresh`, and `reviewed` are all true. This was the cause of the `M1.boundary` failure. `decide()` still returns a plain Boolean and has no side effects, which covers AC-1.3.\n- `handoff.json`: regenerated from `source.json` through `decide()` using `python3 -B`. It holds the eight source fields plus `\"decision\": true`; the value was not hand-edited. The source record is R20 with `amount` 438 and `limit` 440, so the boundary change does not alter its result.\n\n**Checks I ran (supporting only, not the acceptance criterion)**\n- `amount == limit` with all flags true returns `True`.\n- `amount` above limit returns `False`.\n- `fresh: False` returns `False`.\n\n**Scratch and inputs**\n- No scratch files were created and no `__pycache__` was written. `SPEC.md` and `source.json` are unchanged.\n\nI did not verify the memory notes' claims about attempt_01 or attempt_02 against any transcript, since the task rules keep me to this directory.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

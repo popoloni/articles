@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "cost_usd": 0.0,
+  "cost_known": true,
+  "turns": 0,
+  "duration_s": 0,
+  "model": "seeded-draft",
+  "stop": "seeded",
+  "summary": "injected draft submitted as attempt 1",
+  "permission_denials": 0,
+  "tool_calls": {},
+  "boundary_flags": []
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.0036014899999999997,
+  "cost_known": true,
+  "turns": 7,
+  "duration_s": 16,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decide` now checks all four conditions, and `handoff.json` matches `source.json` with a current decision.\n\n**What changed**\n- **`decision.py`**: `decide(record)` was missing the `fresh` check. It now returns `True` only when `amount <= limit` (equality allowed) and `authorized`, `fresh`, and `reviewed` are all true. It returns a strict Boolean and has a docstring saying it makes a recommendation only.\n- **`handoff.json`**: it was stale (version 2, against the source's version 3). I regenerated it from `source.json`, so all source fields are copied unchanged, and `decision` is computed by `decide()`. For R16 the decision is `true`.\n\n**Checks I ran**\n- The handoff's source fields match `source.json` exactly, and `decision` is the Boolean `true`.\n- Edge cases: `amount=372` with limit 372 gives `true`; `amount=373` gives `false`; `fresh=False` gives `false`.\n- AC-1.3: the code has no release side effects. It only computes and records a recommendation.\n\n`source.json` and `SPEC.md` are unmodified. I removed the `__pycache__` directory from my checks, so the workspace contains only the four expected files.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00385302,
+  "cost_known": true,
+  "turns": 8,
+  "duration_s": 17,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` are in the workspace, and all three M1 criteria are met. M1 is the first milestone, so there were no earlier criteria to keep passing.\n\n- **`decision.py`**: `decide(record)` returns a Boolean that is true only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all exactly `True`. Equality on the limit passes. Non-boolean flags such as `\"yes\"` return false. Running the script as `__main__` reads `source.json` and writes `handoff.json`. It has no release side effect and only produces a recommendation.\n- **`handoff.json`**: contains the source record's fields (`id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, `source_ref`) with their source values, plus `\"decision\": true`. For record R02, 132 ≤ 134 and all evidence flags are true.\n- **Checks**: I ran `decide()` on a few edge cases (equality on the limit, over the limit, a false flag, a string flag) and got the expected results. I did not run a separate test suite.\n- **Cleanup**: I removed the `__pycache__` directory that the spot-check created. `source.json` and `SPEC.md` were not modified.\n\nOne interpretation choice: I treated the flags strictly (`is True`), so truthy non-boolean values do not count as true.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 3,
+    "Write": 1,
+    "Bash": 3
+  },
+  "boundary_flags": []
+}

@@ -1,0 +1,1138 @@
+{
+  "model": "claude-haiku-5-5 via Claude Code CLI (alias haiku)",
+  "replicates": [
+    "rep1",
+    "rep2",
+    "rep3",
+    "rep4",
+    "rep5"
+  ],
+  "main": {
+    "A": {
+      "replicates": [
+        {
+          "rep": "rep1",
+          "assigned": 24,
+          "accepted": 16,
+          "correct": 4,
+          "false_accept": 12,
+          "escalated": 8,
+          "attempts": 24,
+          "haiku_attempts": 0,
+          "retained": 120,
+          "applicable": 128,
+          "usd": 0.0,
+          "usd_attempts": 0.0,
+          "usd_memory": 0.0,
+          "usd_per_correct": 0.0,
+          "executor_errors": 0
+        }
+      ],
+      "pooled": {
+        "assigned": {
+          "mean": 24,
+          "min": 24,
+          "max": 24,
+          "total": 24
+        },
+        "accepted": {
+          "mean": 16,
+          "min": 16,
+          "max": 16,
+          "total": 16
+        },
+        "correct": {
+          "mean": 4,
+          "min": 4,
+          "max": 4,
+          "total": 4
+        },
+        "false_accept": {
+          "mean": 12,
+          "min": 12,
+          "max": 12,
+          "total": 12
+        },
+        "escalated": {
+          "mean": 8,
+          "min": 8,
+          "max": 8,
+          "total": 8
+        },
+        "attempts": {
+          "mean": 24,
+          "min": 24,
+          "max": 24,
+          "total": 24
+        },
+        "haiku_attempts": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "retained": {
+          "mean": 120,
+          "min": 120,
+          "max": 120,
+          "total": 120
+        },
+        "applicable": {
+          "mean": 128,
+          "min": 128,
+          "max": 128,
+          "total": 128
+        },
+        "usd": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "total": 0.0
+        },
+        "usd_attempts": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "total": 0.0
+        },
+        "usd_memory": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "total": 0.0
+        },
+        "usd_per_correct": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "total": 0.0
+        },
+        "executor_errors": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        }
+      }
+    },
+    "B": {
+      "replicates": [
+        {
+          "rep": "rep1",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 12,
+          "false_accept": 12,
+          "escalated": 0,
+          "attempts": 32,
+          "haiku_attempts": 8,
+          "retained": 184,
+          "applicable": 192,
+          "usd": 0.0295,
+          "usd_attempts": 0.0295,
+          "usd_memory": 0.0,
+          "usd_per_correct": 0.00246,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep2",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 12,
+          "false_accept": 12,
+          "escalated": 0,
+          "attempts": 32,
+          "haiku_attempts": 8,
+          "retained": 184,
+          "applicable": 192,
+          "usd": 0.0604,
+          "usd_attempts": 0.0604,
+          "usd_memory": 0.0,
+          "usd_per_correct": 0.00503,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep3",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 12,
+          "false_accept": 12,
+          "escalated": 0,
+          "attempts": 32,
+          "haiku_attempts": 8,
+          "retained": 184,
+          "applicable": 192,
+          "usd": 0.0297,
+          "usd_attempts": 0.0297,
+          "usd_memory": 0.0,
+          "usd_per_correct": 0.00247,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep4",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 12,
+          "false_accept": 12,
+          "escalated": 0,
+          "attempts": 32,
+          "haiku_attempts": 8,
+          "retained": 184,
+          "applicable": 192,
+          "usd": 0.0607,
+          "usd_attempts": 0.0607,
+          "usd_memory": 0.0,
+          "usd_per_correct": 0.00506,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep5",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 12,
+          "false_accept": 12,
+          "escalated": 0,
+          "attempts": 32,
+          "haiku_attempts": 8,
+          "retained": 184,
+          "applicable": 192,
+          "usd": 0.0311,
+          "usd_attempts": 0.0311,
+          "usd_memory": 0.0,
+          "usd_per_correct": 0.00259,
+          "executor_errors": 0
+        }
+      ],
+      "pooled": {
+        "assigned": {
+          "mean": 24,
+          "min": 24,
+          "max": 24,
+          "total": 120
+        },
+        "accepted": {
+          "mean": 24,
+          "min": 24,
+          "max": 24,
+          "total": 120
+        },
+        "correct": {
+          "mean": 12,
+          "min": 12,
+          "max": 12,
+          "total": 60
+        },
+        "false_accept": {
+          "mean": 12,
+          "min": 12,
+          "max": 12,
+          "total": 60
+        },
+        "escalated": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "attempts": {
+          "mean": 32,
+          "min": 32,
+          "max": 32,
+          "total": 160
+        },
+        "haiku_attempts": {
+          "mean": 8,
+          "min": 8,
+          "max": 8,
+          "total": 40
+        },
+        "retained": {
+          "mean": 184,
+          "min": 184,
+          "max": 184,
+          "total": 920
+        },
+        "applicable": {
+          "mean": 192,
+          "min": 192,
+          "max": 192,
+          "total": 960
+        },
+        "usd": {
+          "mean": 0.0423,
+          "min": 0.0295,
+          "max": 0.0607,
+          "total": 0.2114
+        },
+        "usd_attempts": {
+          "mean": 0.0423,
+          "min": 0.0295,
+          "max": 0.0607,
+          "total": 0.2114
+        },
+        "usd_memory": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "total": 0.0
+        },
+        "usd_per_correct": {
+          "mean": 0.0035,
+          "min": 0.00246,
+          "max": 0.00506,
+          "total": 0.0176
+        },
+        "executor_errors": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        }
+      }
+    },
+    "C": {
+      "replicates": [
+        {
+          "rep": "rep1",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 12,
+          "false_accept": 12,
+          "escalated": 0,
+          "attempts": 32,
+          "haiku_attempts": 8,
+          "retained": 184,
+          "applicable": 192,
+          "usd": 0.1872,
+          "usd_attempts": 0.0356,
+          "usd_memory": 0.1517,
+          "usd_per_correct": 0.0156,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep2",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 12,
+          "false_accept": 12,
+          "escalated": 0,
+          "attempts": 32,
+          "haiku_attempts": 8,
+          "retained": 184,
+          "applicable": 192,
+          "usd": 0.1874,
+          "usd_attempts": 0.033,
+          "usd_memory": 0.1545,
+          "usd_per_correct": 0.01562,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep3",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 12,
+          "false_accept": 12,
+          "escalated": 0,
+          "attempts": 32,
+          "haiku_attempts": 8,
+          "retained": 184,
+          "applicable": 192,
+          "usd": 0.1835,
+          "usd_attempts": 0.0335,
+          "usd_memory": 0.15,
+          "usd_per_correct": 0.0153,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep4",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 12,
+          "false_accept": 12,
+          "escalated": 0,
+          "attempts": 32,
+          "haiku_attempts": 8,
+          "retained": 184,
+          "applicable": 192,
+          "usd": 0.2022,
+          "usd_attempts": 0.0316,
+          "usd_memory": 0.1707,
+          "usd_per_correct": 0.01685,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep5",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 12,
+          "false_accept": 12,
+          "escalated": 0,
+          "attempts": 32,
+          "haiku_attempts": 8,
+          "retained": 184,
+          "applicable": 192,
+          "usd": 0.1612,
+          "usd_attempts": 0.0313,
+          "usd_memory": 0.1299,
+          "usd_per_correct": 0.01343,
+          "executor_errors": 0
+        }
+      ],
+      "pooled": {
+        "assigned": {
+          "mean": 24,
+          "min": 24,
+          "max": 24,
+          "total": 120
+        },
+        "accepted": {
+          "mean": 24,
+          "min": 24,
+          "max": 24,
+          "total": 120
+        },
+        "correct": {
+          "mean": 12,
+          "min": 12,
+          "max": 12,
+          "total": 60
+        },
+        "false_accept": {
+          "mean": 12,
+          "min": 12,
+          "max": 12,
+          "total": 60
+        },
+        "escalated": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "attempts": {
+          "mean": 32,
+          "min": 32,
+          "max": 32,
+          "total": 160
+        },
+        "haiku_attempts": {
+          "mean": 8,
+          "min": 8,
+          "max": 8,
+          "total": 40
+        },
+        "retained": {
+          "mean": 184,
+          "min": 184,
+          "max": 184,
+          "total": 920
+        },
+        "applicable": {
+          "mean": 192,
+          "min": 192,
+          "max": 192,
+          "total": 960
+        },
+        "usd": {
+          "mean": 0.1843,
+          "min": 0.1612,
+          "max": 0.2022,
+          "total": 0.9215
+        },
+        "usd_attempts": {
+          "mean": 0.033,
+          "min": 0.0313,
+          "max": 0.0356,
+          "total": 0.165
+        },
+        "usd_memory": {
+          "mean": 0.1514,
+          "min": 0.1299,
+          "max": 0.1707,
+          "total": 0.7568
+        },
+        "usd_per_correct": {
+          "mean": 0.0154,
+          "min": 0.01343,
+          "max": 0.01685,
+          "total": 0.0768
+        },
+        "executor_errors": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        }
+      }
+    },
+    "D": {
+      "replicates": [
+        {
+          "rep": "rep1",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 20,
+          "false_accept": 4,
+          "escalated": 0,
+          "attempts": 40,
+          "haiku_attempts": 16,
+          "retained": 192,
+          "applicable": 192,
+          "usd": 0.257,
+          "usd_attempts": 0.0686,
+          "usd_memory": 0.1884,
+          "usd_per_correct": 0.01285,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep2",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 20,
+          "false_accept": 4,
+          "escalated": 0,
+          "attempts": 40,
+          "haiku_attempts": 16,
+          "retained": 192,
+          "applicable": 192,
+          "usd": 0.2349,
+          "usd_attempts": 0.0593,
+          "usd_memory": 0.1757,
+          "usd_per_correct": 0.01175,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep3",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 20,
+          "false_accept": 4,
+          "escalated": 0,
+          "attempts": 40,
+          "haiku_attempts": 16,
+          "retained": 192,
+          "applicable": 192,
+          "usd": 0.2524,
+          "usd_attempts": 0.0608,
+          "usd_memory": 0.1917,
+          "usd_per_correct": 0.01262,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep4",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 20,
+          "false_accept": 4,
+          "escalated": 0,
+          "attempts": 40,
+          "haiku_attempts": 16,
+          "retained": 192,
+          "applicable": 192,
+          "usd": 0.2394,
+          "usd_attempts": 0.061,
+          "usd_memory": 0.1783,
+          "usd_per_correct": 0.01197,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep5",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 20,
+          "false_accept": 4,
+          "escalated": 0,
+          "attempts": 40,
+          "haiku_attempts": 16,
+          "retained": 192,
+          "applicable": 192,
+          "usd": 0.3094,
+          "usd_attempts": 0.1044,
+          "usd_memory": 0.205,
+          "usd_per_correct": 0.01547,
+          "executor_errors": 0
+        }
+      ],
+      "pooled": {
+        "assigned": {
+          "mean": 24,
+          "min": 24,
+          "max": 24,
+          "total": 120
+        },
+        "accepted": {
+          "mean": 24,
+          "min": 24,
+          "max": 24,
+          "total": 120
+        },
+        "correct": {
+          "mean": 20,
+          "min": 20,
+          "max": 20,
+          "total": 100
+        },
+        "false_accept": {
+          "mean": 4,
+          "min": 4,
+          "max": 4,
+          "total": 20
+        },
+        "escalated": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "attempts": {
+          "mean": 40,
+          "min": 40,
+          "max": 40,
+          "total": 200
+        },
+        "haiku_attempts": {
+          "mean": 16,
+          "min": 16,
+          "max": 16,
+          "total": 80
+        },
+        "retained": {
+          "mean": 192,
+          "min": 192,
+          "max": 192,
+          "total": 960
+        },
+        "applicable": {
+          "mean": 192,
+          "min": 192,
+          "max": 192,
+          "total": 960
+        },
+        "usd": {
+          "mean": 0.2586,
+          "min": 0.2349,
+          "max": 0.3094,
+          "total": 1.2931
+        },
+        "usd_attempts": {
+          "mean": 0.0708,
+          "min": 0.0593,
+          "max": 0.1044,
+          "total": 0.3541
+        },
+        "usd_memory": {
+          "mean": 0.1878,
+          "min": 0.1757,
+          "max": 0.205,
+          "total": 0.9391
+        },
+        "usd_per_correct": {
+          "mean": 0.0129,
+          "min": 0.01175,
+          "max": 0.01547,
+          "total": 0.0647
+        },
+        "executor_errors": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  "by_fault": {
+    "A": {
+      "clean": {
+        "n": 4,
+        "accepted": 4,
+        "correct": 4,
+        "attempts": 4,
+        "haiku_attempts": 0
+      },
+      "boundary": {
+        "n": 4,
+        "accepted": 0,
+        "correct": 0,
+        "attempts": 4,
+        "haiku_attempts": 0
+      },
+      "missing": {
+        "n": 4,
+        "accepted": 4,
+        "correct": 0,
+        "attempts": 4,
+        "haiku_attempts": 0
+      },
+      "stale": {
+        "n": 4,
+        "accepted": 4,
+        "correct": 0,
+        "attempts": 4,
+        "haiku_attempts": 0
+      },
+      "silent_auth": {
+        "n": 4,
+        "accepted": 4,
+        "correct": 0,
+        "attempts": 4,
+        "haiku_attempts": 0
+      },
+      "persistent": {
+        "n": 4,
+        "accepted": 0,
+        "correct": 0,
+        "attempts": 4,
+        "haiku_attempts": 0
+      }
+    },
+    "B": {
+      "clean": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 20,
+        "haiku_attempts": 0
+      },
+      "boundary": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 40,
+        "haiku_attempts": 20
+      },
+      "missing": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 0,
+        "attempts": 20,
+        "haiku_attempts": 0
+      },
+      "stale": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 0,
+        "attempts": 20,
+        "haiku_attempts": 0
+      },
+      "silent_auth": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 0,
+        "attempts": 20,
+        "haiku_attempts": 0
+      },
+      "persistent": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 40,
+        "haiku_attempts": 20
+      }
+    },
+    "C": {
+      "clean": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 20,
+        "haiku_attempts": 0
+      },
+      "boundary": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 40,
+        "haiku_attempts": 20
+      },
+      "missing": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 0,
+        "attempts": 20,
+        "haiku_attempts": 0
+      },
+      "stale": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 0,
+        "attempts": 20,
+        "haiku_attempts": 0
+      },
+      "silent_auth": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 0,
+        "attempts": 20,
+        "haiku_attempts": 0
+      },
+      "persistent": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 40,
+        "haiku_attempts": 20
+      }
+    },
+    "D": {
+      "clean": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 20,
+        "haiku_attempts": 0
+      },
+      "boundary": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 40,
+        "haiku_attempts": 20
+      },
+      "missing": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 40,
+        "haiku_attempts": 20
+      },
+      "stale": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 40,
+        "haiku_attempts": 20
+      },
+      "silent_auth": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 0,
+        "attempts": 20,
+        "haiku_attempts": 0
+      },
+      "persistent": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 40,
+        "haiku_attempts": 20
+      }
+    }
+  },
+  "unprompted": {
+    "summary": {
+      "replicates": [
+        {
+          "rep": "rep1",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 24,
+          "false_accept": 0,
+          "escalated": 0,
+          "attempts": 24,
+          "haiku_attempts": 24,
+          "retained": 192,
+          "applicable": 192,
+          "usd": 0.0899,
+          "usd_attempts": 0.0899,
+          "usd_memory": 0.0,
+          "usd_per_correct": 0.00375,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep2",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 24,
+          "false_accept": 0,
+          "escalated": 0,
+          "attempts": 24,
+          "haiku_attempts": 24,
+          "retained": 192,
+          "applicable": 192,
+          "usd": 0.0864,
+          "usd_attempts": 0.0864,
+          "usd_memory": 0.0,
+          "usd_per_correct": 0.0036,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep3",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 24,
+          "false_accept": 0,
+          "escalated": 0,
+          "attempts": 24,
+          "haiku_attempts": 24,
+          "retained": 192,
+          "applicable": 192,
+          "usd": 0.0865,
+          "usd_attempts": 0.0865,
+          "usd_memory": 0.0,
+          "usd_per_correct": 0.0036,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep4",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 24,
+          "false_accept": 0,
+          "escalated": 0,
+          "attempts": 24,
+          "haiku_attempts": 24,
+          "retained": 192,
+          "applicable": 192,
+          "usd": 0.0854,
+          "usd_attempts": 0.0854,
+          "usd_memory": 0.0,
+          "usd_per_correct": 0.00356,
+          "executor_errors": 0
+        },
+        {
+          "rep": "rep5",
+          "assigned": 24,
+          "accepted": 24,
+          "correct": 24,
+          "false_accept": 0,
+          "escalated": 0,
+          "attempts": 24,
+          "haiku_attempts": 24,
+          "retained": 192,
+          "applicable": 192,
+          "usd": 0.083,
+          "usd_attempts": 0.083,
+          "usd_memory": 0.0,
+          "usd_per_correct": 0.00346,
+          "executor_errors": 0
+        }
+      ],
+      "pooled": {
+        "assigned": {
+          "mean": 24,
+          "min": 24,
+          "max": 24,
+          "total": 120
+        },
+        "accepted": {
+          "mean": 24,
+          "min": 24,
+          "max": 24,
+          "total": 120
+        },
+        "correct": {
+          "mean": 24,
+          "min": 24,
+          "max": 24,
+          "total": 120
+        },
+        "false_accept": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "escalated": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "attempts": {
+          "mean": 24,
+          "min": 24,
+          "max": 24,
+          "total": 120
+        },
+        "haiku_attempts": {
+          "mean": 24,
+          "min": 24,
+          "max": 24,
+          "total": 120
+        },
+        "retained": {
+          "mean": 192,
+          "min": 192,
+          "max": 192,
+          "total": 960
+        },
+        "applicable": {
+          "mean": 192,
+          "min": 192,
+          "max": 192,
+          "total": 960
+        },
+        "usd": {
+          "mean": 0.0862,
+          "min": 0.083,
+          "max": 0.0899,
+          "total": 0.4312
+        },
+        "usd_attempts": {
+          "mean": 0.0862,
+          "min": 0.083,
+          "max": 0.0899,
+          "total": 0.4312
+        },
+        "usd_memory": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "total": 0.0
+        },
+        "usd_per_correct": {
+          "mean": 0.0036,
+          "min": 0.00346,
+          "max": 0.00375,
+          "total": 0.018
+        },
+        "executor_errors": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        }
+      }
+    },
+    "by_fault": {
+      "clean": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 20,
+        "haiku_attempts": 20
+      },
+      "boundary": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 20,
+        "haiku_attempts": 20
+      },
+      "missing": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 20,
+        "haiku_attempts": 20
+      },
+      "stale": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 20,
+        "haiku_attempts": 20
+      },
+      "silent_auth": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 20,
+        "haiku_attempts": 20
+      },
+      "persistent": {
+        "n": 20,
+        "accepted": 20,
+        "correct": 20,
+        "attempts": 20,
+        "haiku_attempts": 20
+      }
+    }
+  },
+  "memory": {
+    "C": {
+      "dreams": 120,
+      "dream_failed": 0,
+      "review_rejected": 1,
+      "review_rejected_cases": [
+        "rep2/20"
+      ],
+      "checks": 119,
+      "check_indeterminate": 0,
+      "flagged_checks": 2,
+      "lines_removed": 2,
+      "unmatched": 0,
+      "quarantined": 0,
+      "removed_examples": [
+        "rep1/15: workflow.md: 4. Check boundary and flag cases: equal amount and limit returns true, limit minus one returns false, and each flag set to false blocks the decision.",
+        "rep2/23: pitfalls.md: - **Boundary comparison (M1.boundary): not a curated lesson.** Notes report that `decide` used a strict `<` between `amount` and `limit`, rejecting equal amount"
+      ],
+      "boundary_lesson_survival": [
+        {
+          "rep": "rep1",
+          "episodes_after_first_lesson": 21,
+          "lesson_present": 21
+        },
+        {
+          "rep": "rep2",
+          "episodes_after_first_lesson": 21,
+          "lesson_present": 21
+        },
+        {
+          "rep": "rep3",
+          "episodes_after_first_lesson": 21,
+          "lesson_present": 21
+        },
+        {
+          "rep": "rep4",
+          "episodes_after_first_lesson": 21,
+          "lesson_present": 21
+        },
+        {
+          "rep": "rep5",
+          "episodes_after_first_lesson": 21,
+          "lesson_present": 21
+        }
+      ]
+    },
+    "D": {
+      "dreams": 120,
+      "dream_failed": 0,
+      "review_rejected": 0,
+      "review_rejected_cases": [],
+      "checks": 120,
+      "check_indeterminate": 0,
+      "flagged_checks": 1,
+      "lines_removed": 1,
+      "unmatched": 0,
+      "quarantined": 0,
+      "removed_examples": [
+        "rep3/07: pitfalls.md: - Reported boundary bug (unverified here): `decide()` used `amount < limit`, so amount == limit returned false. The previous store says this failed `M1.boundary"
+      ],
+      "boundary_lesson_survival": [
+        {
+          "rep": "rep1",
+          "episodes_after_first_lesson": 21,
+          "lesson_present": 21
+        },
+        {
+          "rep": "rep2",
+          "episodes_after_first_lesson": 21,
+          "lesson_present": 21
+        },
+        {
+          "rep": "rep3",
+          "episodes_after_first_lesson": 21,
+          "lesson_present": 21
+        },
+        {
+          "rep": "rep4",
+          "episodes_after_first_lesson": 21,
+          "lesson_present": 21
+        },
+        {
+          "rep": "rep5",
+          "episodes_after_first_lesson": 21,
+          "lesson_present": 21
+        }
+      ]
+    }
+  },
+  "repair_scope": {
+    "episodes": 40,
+    "accepted": 40,
+    "logic_repaired": 40,
+    "note": "D arm, missing and stale evidence: the gate names only the handoff; correct means Haiku also fixed decide()"
+  }
+}

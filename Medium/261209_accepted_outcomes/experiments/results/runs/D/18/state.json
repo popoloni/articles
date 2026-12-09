@@ -1,0 +1,86 @@
+{
+  "frozen": {
+    "spec": "a86435a6b3599237b5cd820f2c12f86638819b9d71e3502e25822c53a9e5a292",
+    "tests": "a10b342216068437747e618ec2053f81c902e62f5432a59a2eeb43117d284afd",
+    "source": "283a89b7fe871009b1f84a8e6085c3cb5cf99adacc3a491b2ca9e6e1eaf64630",
+    "charter": "dc49bb380434ce24730af4cbdaf6e57af568b4dd1df06d3264d9861e9fa4d244"
+  },
+  "steps": {
+    "M1": {
+      "milestone": "M1",
+      "status": "escalated",
+      "reason": "stagnation",
+      "attempts": 3,
+      "best_passed": 6,
+      "total": 7,
+      "cost_usd": 3.0,
+      "memory_store": "carry",
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 6,
+          "total": 7,
+          "improved": true,
+          "new_failing": 1,
+          "failing": [
+            "M1.boundary"
+          ],
+          "regressions": [],
+          "fingerprint": "938278c8d6f6e6ebefa01fe6118860937db6764cbd63a1ce9103d4df0fc2d4bf",
+          "repeat_count": 1,
+          "plateau": 0,
+          "turns": 1,
+          "duration_s": 0,
+          "cost_usd": 1.0,
+          "evidence_sha": "26752652b7d4f12ceb38d878b3203fae8042337f6b11431f162d80a57be6f402"
+        },
+        {
+          "attempt": 2,
+          "strategy": "build",
+          "passed": 6,
+          "total": 7,
+          "improved": false,
+          "new_failing": 1,
+          "failing": [
+            "M1.boundary"
+          ],
+          "regressions": [],
+          "fingerprint": "938278c8d6f6e6ebefa01fe6118860937db6764cbd63a1ce9103d4df0fc2d4bf",
+          "repeat_count": 2,
+          "plateau": 1,
+          "turns": 1,
+          "duration_s": 0,
+          "cost_usd": 1.0,
+          "evidence_sha": "26752652b7d4f12ceb38d878b3203fae8042337f6b11431f162d80a57be6f402"
+        },
+        {
+          "attempt": 3,
+          "strategy": "repair",
+          "passed": 6,
+          "total": 7,
+          "improved": false,
+          "new_failing": 1,
+          "failing": [
+            "M1.boundary"
+          ],
+          "regressions": [],
+          "fingerprint": "938278c8d6f6e6ebefa01fe6118860937db6764cbd63a1ce9103d4df0fc2d4bf",
+          "repeat_count": 3,
+          "plateau": 2,
+          "turns": 1,
+          "duration_s": 0,
+          "cost_usd": 1.0,
+          "evidence_sha": "26752652b7d4f12ceb38d878b3203fae8042337f6b11431f162d80a57be6f402"
+        }
+      ],
+      "failing_at_end": [
+        "M1.boundary"
+      ]
+    }
+  },
+  "memory": {
+    "store": null,
+    "log": []
+  }
+}

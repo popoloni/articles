@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00256234,
+  "cost_known": true,
+  "turns": 6,
+  "duration_s": 10,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` are in the workspace, and `handoff.json` is generated from `source.json`.\n\n- **`decision.py`**: `decide(record)` returns a Boolean that is true only when `amount <= limit` and `authorized`, `fresh` and `reviewed` are all true. It has no release side effect; it only computes a recommendation (AC-1.1, AC-1.3). Running the file as a script reads `source.json` and writes `handoff.json`. It never writes to `source.json`.\n- **`handoff.json`**: contains the eight evidence fields copied from the source record (`id` R23, `amount` 489, `limit` 491, all three flags true, `version` 4, `source_ref` EVID-23-v4), plus `\"decision\": true`. I checked the file by reading it back (AC-1.2).\n\nNo scratch files were created in the workspace. SPEC.md and source.json are unchanged. There were no earlier milestone criteria to preserve.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 3,
+    "Write": 1,
+    "Bash": 1
+  },
+  "boundary_flags": []
+}

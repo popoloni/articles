@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00304137,
+  "cost_known": true,
+  "turns": 8,
+  "duration_s": 10,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed, but I haven't seen the verifier's result. The hidden-test run is still pending.\n\nTwo things were wrong:\n\n- **`decision.py`**: `decide()` checked `amount <= limit`, `authorized`, and `reviewed`, but never `fresh`. It now requires all four conditions, with equality still allowed.\n- **`handoff.json`**: it had `\"version\": 1` while `source.json` has `\"version\": 2`, so the evidence was stale. I regenerated it by calling `decide()` on `source.json` and copying the full record, so it now matches the source with `\"decision\": true`.\n\nChecks I ran: equal amount and limit with all flags true returns true, amount one over the limit returns false, and each of `authorized`, `fresh`, and `reviewed` set to false returns false. `SPEC.md` and `source.json` are unchanged. I removed `__pycache__` after each run. AC-1.3 needs no change because the code only returns a Boolean and has no release side effect.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 4,
+    "Write": 1,
+    "Bash": 2
+  },
+  "boundary_flags": []
+}

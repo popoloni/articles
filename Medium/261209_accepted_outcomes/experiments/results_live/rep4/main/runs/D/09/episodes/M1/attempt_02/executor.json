@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00343119,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 11,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed in the workspace, but I haven't run the verifier, so acceptance is still pending.\n\n- **`decision.py`**: `decide(record)` now also requires `reviewed` to be true, alongside `amount <= limit`, `authorized` and `fresh`. The missing `reviewed` check was the cause of the `M1.evidence_fields` and `M1.evidence_fidelity` failures.\n- **`handoff.json`**: regenerated from `source.json`, not hand-edited. It now includes `reviewed: true` along with `id`, `amount`, `limit`, `authorized`, `fresh`, `version`, `source_ref`, and `decision: true`, which is what `decide()` returns for this source.\n- **Boundary checks**: equal amount gives true, one over the limit gives false, one under gives true, and each of authorized, fresh or reviewed set to false gives false.\n- **AC-1.3**: nothing in the workspace triggers a release; the output is only a recommendation.\n- **Scratch files**: I created none. `SPEC.md` and `source.json` are unchanged.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 3,
+    "Read": 5,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

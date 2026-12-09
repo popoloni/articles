@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.0036228399999999996,
+  "cost_known": true,
+  "turns": 7,
+  "duration_s": 13,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is addressed, and the cause of the `M1.boundary` failure was the comparison operator. I have not seen the verifier's result, so the pass is only confirmed when it runs.\n\n**Changes**\n\n- **`decision.py`**: `decide(record)` used `amount < limit`, which rejects the equal case. It now uses `amount <= limit`. The `authorized`, `fresh` and `reviewed` checks require an exact `True`, so a truthy non-Boolean value cannot pass.\n- **`handoff.json`**: regenerated from `source.json` by calling `decide()`, not hand-edited. It has the nine required fields, and `decision` is `true` for R08 (amount 234, limit 236, all evidence true).\n\n**Checks run (no files left behind)**\n\n- Equal amount returns true; one over returns false; one under returns true.\n- Each of `authorized`, `fresh` and `reviewed` set to false returns false.\n- `handoff.json` matches `source.json` field for field, and `decision` agrees with `decide()`.\n\n**AC-1.3**: nothing in the workspace releases or triggers anything. `decide()` only returns a Boolean.\n\nI did not modify `SPEC.md` or `source.json`, and no scratch files or `__pycache__` remain in the workspace.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

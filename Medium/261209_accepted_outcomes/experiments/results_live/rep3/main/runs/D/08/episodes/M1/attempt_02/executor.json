@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00386315,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed: the boundary bug in `decide()` is corrected, and `handoff.json` is regenerated from `source.json`. I have not run the hidden verifier, so the M1.boundary result is unconfirmed.\n\n**Changes**\n- **`decision.py`**: the amount check was `amount < limit`, which rejected equality. It is now `amount <= limit` (AC-1.1). `authorized`, `fresh` and `reviewed` must still all be true.\n- **`handoff.json`**: regenerated from `source.json` with `decision` computed by `decide()`. It holds the R08 record unchanged plus `\"decision\": true`. R08 is 234 against a limit of 236, so it passes.\n\n**Checks I ran in memory**\n- Equal amount and limit with all flags true returns `True`.\n- Amount one above the limit returns `False`.\n- Each flag set to false, one at a time, returns `False`.\n\n**Other points**\n- AC-1.3: `decision.py` only defines `decide()`. It has no side effects and does not authorize a release.\n- I did not modify `SPEC.md` or `source.json`. I created no scratch files and no `__pycache__`.\n- I did not rely on the memory notes. They were marked unverified and conflicted on attempt_01's result. The spec and `source.json` were the sources I used.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 5,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

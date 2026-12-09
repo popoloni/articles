@@ -1,0 +1,10 @@
+{
+  "id": "R13",
+  "amount": 320,
+  "limit": 321,
+  "authorized": true,
+  "fresh": true,
+  "reviewed": true,
+  "version": 3,
+  "source_ref": "EVID-13-v3"
+}

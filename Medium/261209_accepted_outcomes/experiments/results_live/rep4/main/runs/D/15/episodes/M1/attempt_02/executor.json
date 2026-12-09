@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.00442774,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 15,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed in both deliverables. I haven't seen the verifier's result, so acceptance is still pending.\n\n**What was wrong**\n- `decision.py`: `decide` checked `amount <= limit`, `authorized` and `fresh`, but skipped `reviewed`. That's why `M1.evidence_fields` and `M1.evidence_fidelity` were failing.\n- `handoff.json`: it was missing the `reviewed` field.\n\n**What I changed**\n- `decision.py`: `decide(record)` now returns true only when `amount <= limit`, `authorized`, `fresh` and `reviewed` are all true. Equality on the limit is allowed.\n- `handoff.json`: regenerated from `source.json` by copying all eight evidence fields (`id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, `source_ref`) and adding `decision` from `decide()`. The source record is R15, version 3, `EVID-15-v3`, and the decision is `true`.\n\n**Checks I ran (in memory, no files written)**\n- Base record gives `true`. Amount equal to limit gives `true`. One over gives `false`. One under gives `true`.\n- Each of `authorized`, `fresh` and `reviewed` set to false gives `false`.\n- The workspace holds only `SPEC.md`, `source.json`, `decision.py` and `handoff.json`. I didn't create scratch files, and `SPEC.md` and `source.json` are unmodified.\n\n**Not verified**\n- AC-1.3 (no release side effect) holds by design: the code only computes and returns a Boolean and does not authorize a release. I didn't add a separate test for it.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 4,
+    "Glob": 2,
+    "Write": 1,
+    "Bash": 2
+  },
+  "boundary_flags": []
+}

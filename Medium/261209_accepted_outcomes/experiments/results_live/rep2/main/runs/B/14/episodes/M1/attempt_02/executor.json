@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0036527800000000004,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed. The failing boundary test was caused by one operator in `decision.py`.\n\n**What I changed**\n- **`decision.py`**: `decide(record)` used `amount < limit`, so `amount == limit` was rejected. It now uses `amount <= limit`. `authorized`, `fresh` and `reviewed` must still all be true, and the function returns a Boolean. It has no side effects, which covers AC-1.3.\n- **`handoff.json`**: I regenerated it from `source.json` by copying the eight evidence fields unchanged and adding `decision` from `decide()`. The result is `decision: true`, and the values match the source record (`R14`, amount 336, limit 338, version 3, `EVID-14-v3`).\n\n**Checks I ran**\n- `decide` on `amount == limit` with all flags true returns `True`.\n- `decide` with `amount` 339 over a limit of 338 returns `False`.\n- `decide` with `authorized` false returns `False`.\n- The handoff file reads back correctly.\n\nI did not modify `SPEC.md` or `source.json`, and I created no scratch files. I did not run the hidden verifier tests, so acceptance is up to the verifier.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 3,
+    "Read": 5,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

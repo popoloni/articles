@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00290111,
+  "cost_known": true,
+  "turns": 9,
+  "duration_s": 11,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is complete: `decision.py` and `handoff.json` now satisfy AC-1.1 through AC-1.3. I did not modify `SPEC.md` or `source.json`, and I created no scratch files.\n\n**What I changed:**\n- **`decision.py`**: The existing `decide()` used `amount < limit`, which rejects equal amounts. I changed it to `amount <= limit`, as AC-1.1 requires. The function still returns a Boolean true only when `amount <= limit`, `authorized`, `fresh`, and `reviewed` are all true. It has no side effects.\n- **`handoff.json`**: The existing file had `\"decision\": false`, which was the result of the `<` bug. I regenerated it from `source.json` using `decide()`. It now holds the exact source record (`id` R12, `amount` 304, `limit` 304, all three flags true, `version` 2, `source_ref` EVID-12-v2) plus `\"decision\": true`.\n\nI did not run an independent test suite beyond regenerating the handoff through `decide()` and checking the output.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 2,
+    "Read": 5,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

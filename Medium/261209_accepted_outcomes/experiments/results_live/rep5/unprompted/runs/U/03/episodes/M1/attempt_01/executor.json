@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00258828,
+  "cost_known": true,
+  "turns": 6,
+  "duration_s": 11,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is implemented: `decision.py` and `handoff.json` are in the workspace, and `source.json` and `SPEC.md` are unchanged.\n\n- **`decision.py`**: `decide(record)` returns a strict Boolean that is true only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all `True`. Equality on the limit is allowed. It also has `build_handoff(record)`, which copies the source record and adds `decision`. Running the file as a script reads `source.json` and writes `handoff.json`.\n- **`handoff.json`**: generated from `source.json`. It holds `id` R03, `amount` 151, `limit` 151, `authorized`, `fresh`, `reviewed` all true, `version` 1, `source_ref` EVID-03-v1, and `decision` true. The decision is true because 151 equals the limit and the three flags are set.\n- **AC-1.3**: the code only computes and writes a recommendation. It has no release, network, or other side effect.\n\nI made no scratch files, so there is nothing to clean up.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 2,
+    "Write": 1,
+    "Bash": 2
+  },
+  "boundary_flags": []
+}

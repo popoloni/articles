@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00371343,
+  "cost_known": true,
+  "turns": 8,
+  "duration_s": 16,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done. I added `decision.py` and `handoff.json` in the workspace and left `SPEC.md` and `source.json` unchanged.\n\n- **`decision.py`**: `decide(record)` returns `True` only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all exactly `True`. It has no side effects and does not authorize or trigger a release.\n- **`handoff.json`**: contains every field from `source.json` (`id` R11, amount 285, limit 287, all three flags true, version 2, source_ref `EVID-11-v2`) plus `\"decision\": true`.\n\nI checked that `decide()` returns `True` for the source record and matches the handoff's `decision`. It returns `False` when `authorized` is false or the amount is above the limit, and `True` at the equality boundary (287 vs. limit 287). I removed the `__pycache__` directory from the import check, so the workspace holds only the four files above.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 2,
+    "Write": 2,
+    "Bash": 3
+  },
+  "boundary_flags": []
+}

@@ -1,0 +1,11 @@
+{
+  "id": "R11",
+  "amount": 285,
+  "limit": 287,
+  "authorized": true,
+  "fresh": true,
+  "reviewed": true,
+  "version": 2,
+  "source_ref": "EVID-11-v2",
+  "decision": true
+}

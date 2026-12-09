@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "cost_usd": 0.0025283700000000003,
+  "cost_known": true,
+  "turns": 8,
+  "duration_s": 11,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is complete. I made no edits because both deliverables already met the spec, and I confirmed that by checking them.\n\n- **`decision.py`**: `decide(record)` returns `True` only when `amount <= limit`, `authorized`, `fresh`, and `reviewed` are all true. Equality on the amount is allowed. It has no side effects, so AC-1.3 holds.\n- **`handoff.json`**: holds the exact source record from `source.json`, plus `decision: true`. I checked that every source field matches and that `decide(source)` returns `True` (320 ≤ 321, and all flags are true).\n\nI did not modify `SPEC.md` or `source.json`. The only extra file created during checking was a `__pycache__` directory, which I deleted, so the workspace contains just the four original files. There are no earlier milestones to preserve.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 7
+  },
+  "boundary_flags": []
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00410238,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 16,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` now meet AC-1.1 through AC-1.3. I checked them with a local script, which passed.\n\n**What changed**\n- **`decision.py`**: The existing `decide` ignored `authorized`, which broke AC-1.1. It now returns `True` only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all true. Equality on the limit is allowed. It only returns a Boolean and has no side effects (AC-1.3).\n- **`handoff.json`**: The previous handoff was missing `authorized`. It now contains the exact fields from `source.json` (`id` R11, amount 285, limit 287, authorized/fresh/reviewed true, version 2, source_ref `EVID-11-v2`) plus `decision: true`.\n\n**Checks**\n- `decide(source.json)` returns `True` and matches the handoff's `decision`.\n- Every source field matches the handoff exactly.\n- Setting `authorized` to false makes `decide` return `False`.\n\nI did not modify `SPEC.md` or `source.json`. I removed the `__pycache__` directory created by my import check, so the workspace holds only the four original files.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Write": 2
+  },
+  "boundary_flags": []
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00256376,
+  "cost_known": true,
+  "turns": 6,
+  "duration_s": 11,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` are in the workspace, and both AC-1.1 through AC-1.3 are met by inspection. I did not run an independent test beyond one consistency check.\n\n- **`decision.py`**: `decide(record)` returns `True` only when `amount <= limit` and `authorized`, `fresh` and `reviewed` are all `True`. Equality on the limit passes. It is a pure function with no I/O and no release action, so AC-1.3 holds.\n- **`handoff.json`**: the source record's fields (`id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, `source_ref`) are copied unchanged from `source.json`, plus `decision: true`.\n- **Check**: `decide(source.json)` returns `True`, the handoff's `decision` is `True`, every field matches the source, and the key set is the source keys plus `decision`.\n\n`source.json` and `SPEC.md` were only read. No scratch files were created, so there is nothing to clean up.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 2,
+    "Write": 2,
+    "Bash": 1
+  },
+  "boundary_flags": []
+}

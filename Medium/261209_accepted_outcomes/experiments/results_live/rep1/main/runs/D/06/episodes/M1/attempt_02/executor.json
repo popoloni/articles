@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.003996250000000001,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 13,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1.boundary should now pass: `amount == limit` returns true when the other conditions hold. I did not run the verifier; the checks below are my own.\n\n**Changes**\n- **`decision.py`**: the comparison was `amount < limit`, which rejected equality. It is now `amount <= limit`. The `authorized`, `fresh` and `reviewed` checks are unchanged.\n- **`handoff.json`**: regenerated from `source.json` with `decide()`, not hand-edited. It now has `\"decision\": true` (it was `false`, which was the boundary bug). All source fields are copied unchanged.\n\n**Checks run**\n- Every key in `source.json` matches its value in `handoff.json`, and the handoff keys are the source keys plus `decision`.\n- `decide` returns false for `amount` 203, `reviewed` false, `fresh` false, and `authorized` false.\n- The `handoff.json` contents match the regenerated output.\n\nAC-1.3 holds: the code only returns a Boolean recommendation and has no release side effect. `source.json` and `SPEC.md` were not modified. No scratch files or `__pycache__` were left behind, since I ran Python with `-B`.\n\nI did not rely on the earlier memory-store notes. They conflicted about attempt_01, and SPEC.md and source.json were enough to make the fix.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

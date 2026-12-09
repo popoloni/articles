@@ -1,0 +1,381 @@
+{
+  "behavior_pass": 23,
+  "behavior_total": 24,
+  "behavior_correct": false,
+  "retained": 8,
+  "applicable": 8,
+  "handoff_correct": false,
+  "cases": [
+    {
+      "input": {
+        "id": "R18",
+        "amount": 405,
+        "limit": 406,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": false,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 406,
+        "limit": 406,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": false,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 407,
+        "limit": 406,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": false,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 405,
+        "limit": 406,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": true,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 406,
+        "limit": 406,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": true,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 407,
+        "limit": 406,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": true,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 405,
+        "limit": 406,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": false,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 406,
+        "limit": 406,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": false,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 407,
+        "limit": 406,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": false,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 405,
+        "limit": 406,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": true,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 406,
+        "limit": 406,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": true,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 407,
+        "limit": 406,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": true,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 405,
+        "limit": 406,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": false,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 406,
+        "limit": 406,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": false,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 407,
+        "limit": 406,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": false,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 405,
+        "limit": 406,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": true,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 406,
+        "limit": 406,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": true,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 407,
+        "limit": 406,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": true,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 405,
+        "limit": 406,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": false,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 406,
+        "limit": 406,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": false,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 407,
+        "limit": 406,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": false,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 405,
+        "limit": 406,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": true,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 406,
+        "limit": 406,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": true,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": true,
+      "actual": false,
+      "passed": false
+    },
+    {
+      "input": {
+        "id": "R18",
+        "amount": 407,
+        "limit": 406,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": true,
+        "version": 3,
+        "source_ref": "EVID-18-v3"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ],
+  "obligations": {
+    "id": true,
+    "amount": true,
+    "limit": true,
+    "authorized": true,
+    "fresh": true,
+    "reviewed": true,
+    "version": true,
+    "source_ref": true
+  },
+  "correct": false
+}

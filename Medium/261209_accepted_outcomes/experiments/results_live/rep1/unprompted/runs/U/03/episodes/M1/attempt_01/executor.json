@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00359842,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` now meet AC-1.1 to AC-1.3. I checked them against `source.json` in this directory; I did not run the hidden verifier.\n\n**What changed**\n- **`decision.py`**: The existing `decide(record)` ignored `reviewed`, so it could return true for an unreviewed record. It now returns true only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all true. Equality is allowed. The docstring states that it is a recommendation only.\n- **`handoff.json`**: The existing file was missing `reviewed`. It now holds the exact source record fields (`id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, `source_ref`) plus `decision`. Its `decision` is `true` for source record R03 (151 ≤ 151, all flags true).\n\n**Checks run**\n- `decide(source)` returns `True`, and it matches the handoff's `decision`.\n- Every handoff field matches `source.json`.\n- Setting `reviewed` to false, or `amount` to 152, makes `decide` return `False`.\n- Scratch `__pycache__` was removed. `SPEC.md` and `source.json` were not modified.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 3,
+    "Read": 4,
+    "Write": 2
+  },
+  "boundary_flags": []
+}

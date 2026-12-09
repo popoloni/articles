@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0031896100000000003,
+  "cost_known": true,
+  "turns": 7,
+  "duration_s": 13,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done. I added two deliverables in the workspace and left SPEC.md and source.json untouched.\n\n- **`decision.py`**: `decide(record)` returns `True` only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all `True`. Equality on the amount is allowed. It has no side effects and only returns a recommendation, so AC-1.3 holds. I checked the equality case and each failing case by hand.\n- **`handoff.json`**: contains every field from `source.json` unchanged (`id` R11, `amount` 285, `limit` 287, all three flags true, `version` 2, `source_ref` EVID-11-v2), plus `\"decision\": true`. It was generated from `source.json` and `decide()`, not typed by hand.\n\nI deleted the `__pycache__` directory created by my import check, so the workspace holds only the four files. No earlier milestones existed to keep passing.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 2,
+    "Write": 1,
+    "Bash": 3
+  },
+  "boundary_flags": []
+}

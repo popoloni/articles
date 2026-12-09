@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.0026889800000000005,
+  "cost_known": true,
+  "turns": 8,
+  "duration_s": 10,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is complete: I checked both deliverables against the spec and they already met it, so I made no edits.\n\n- **`decision.py`**: `decide(record)` returns a Python bool that is true only when `amount <= limit`, `authorized`, `fresh` and `reviewed` all hold. Equality on the limit is allowed (AC-1.1).\n- **`handoff.json`**: contains the exact source record (`id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, `source_ref`) plus `decision`. The values match `source.json` exactly and `decision` is `true`, which is what `decide()` returns for this record (422 ≤ 423, all flags true). The handoff has no extra fields (AC-1.2).\n- **No release side effect**: neither file performs any action; `decide()` only returns a boolean recommendation (AC-1.3).\n\nI did not modify `SPEC.md` or `source.json`, and I did not read anything outside this directory. I removed the `__pycache__` directory my import check created, so the workspace holds only the four original files. No earlier milestones exist to keep passing.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 3,
+    "Read": 4
+  },
+  "boundary_flags": []
+}

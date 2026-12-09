@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0028087700000000004,
+  "cost_known": true,
+  "turns": 7,
+  "duration_s": 11,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done. I created two deliverables in the workspace and checked them.\n\n- **`decision.py`**: `decide(record)` returns `True` only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all `True`. It has no release or side-effect logic. Running it as a script reads `source.json` and writes `handoff.json`.\n- **`handoff.json`**: contains every field of `source.json` unchanged, plus `decision`. For R12 (amount 304, limit 304, all flags true), `decision` is `true`, since equality is allowed.\n\nChecks I ran: the handoff matches the source record field-for-field. `decide` returns `False` when the amount is raised to 305 and when `reviewed` is set to false. `source.json` and `SPEC.md` are untouched, and I removed the `__pycache__` directory created by my import check.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 2,
+    "Write": 1,
+    "Bash": 3
+  },
+  "boundary_flags": []
+}

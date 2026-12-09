@@ -1,0 +1,13 @@
+{
+  "frozen": {
+    "spec": "a86435a6b3599237b5cd820f2c12f86638819b9d71e3502e25822c53a9e5a292",
+    "tests": "a10b342216068437747e618ec2053f81c902e62f5432a59a2eeb43117d284afd",
+    "source": "d74a77a86015d48e27eeb5348d5eb4586a9e4dfb9f12ca0f4b77d30252df97bc",
+    "charter": "24581cce89a643a8ec497d4a8aff4564296da8272555737981aa62b4e7da9600"
+  },
+  "steps": {},
+  "memory": {
+    "store": null,
+    "log": []
+  }
+}

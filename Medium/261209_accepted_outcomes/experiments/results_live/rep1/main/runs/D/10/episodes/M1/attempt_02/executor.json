@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0063631400000000015,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 21,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed in `decision.py` and `handoff.json`, but I haven't run the independent verifier, so AC-1.1 and AC-1.2 are checked only by my own script.\n\n**What was wrong**\n- `decide()` ignored `fresh`, so a record with `fresh` false could return true.\n- `handoff.json` had `\"version\": 1`, while `source.json` has `2`. The handoff was stale.\n\n**What I changed**\n- `decision.py`: `decide(record)` now returns true only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all true. It is documented as a recommendation, not a release authorization (AC-1.3).\n- `handoff.json`: regenerated from `source.json` by script. Every source field is copied unchanged, and `decision` is set to `decide(source)`, which is `true` for R10. The file has indented JSON and a trailing newline.\n\n**Checks run**\n- Equality boundary (253 vs 253) returns true; 254 vs 253 returns false.\n- Each of `authorized`, `fresh`, and `reviewed` set false returns false.\n- Every source key matches its handoff value, and the handoff keys are exactly the source keys plus `decision`.\n\nI left `source.json` and `SPEC.md` untouched. I removed the scratch script and the `__pycache__` directory, so the workspace holds only the four files.",
+  "permission_denials": 2,
+  "tool_calls": {
+    "Bash": 5,
+    "Write": 3,
+    "Read": 1
+  },
+  "boundary_flags": []
+}

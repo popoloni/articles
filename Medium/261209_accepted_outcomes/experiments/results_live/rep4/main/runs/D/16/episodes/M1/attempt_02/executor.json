@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00418449,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 16,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed in the workspace, but the independent verifier hasn't run yet, so the `M1.evidence_fidelity` result is unconfirmed.\n\n**What I changed**\n\n- **`decision.py`**: `decide(record)` ignored `fresh`. It now returns true only when `amount <= limit`, `authorized`, `fresh`, and `reviewed` are all true.\n- **`handoff.json`**: the existing file was stale (`version` 2 against the source's 3) and was missing the `fresh` value. I regenerated it from `source.json` with `python3 -B`, adding `decision` from `decide()`. Nothing was hand-edited.\n\n**Checks I ran**\n\n- The handoff has all nine fields and matches `source.json` exactly. Source record is R16: amount 371, limit 372, version 3, source_ref EVID-16-v3.\n- The decision is `true` for the source record.\n- Boundary cases: amount equal to limit gives true, one over gives false, and each of `fresh`, `reviewed` and `authorized` set false gives false.\n- AC-1.3: the code only returns a Boolean and has no release side effect.\n\n`SPEC.md` and `source.json` are unchanged. The workspace contains only the two deliverables, with no scratch or cache files.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

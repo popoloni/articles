@@ -1,0 +1,4 @@
+mode,arm,wave,profile,case,accepted,correct,accepted_correct,false_accept,attempts,haiku_attempts,escalated,reason,behavior_pass,retained,applicable,passed_after_attempt1,total_checks,dream,check_flags,memory_removed,memory_unmatched,quarantined,executor_errors,boundary_flags,models,wall_s,audit_chains,usd_attempts,usd_dream,usd_check,usd_total,cost_unknown
+main,D,1,boundary,02,1,1,1,0,2,1,0,all_tests_passed,24,8,8,6,7,completed,0,0,0,0,0,0,claude-haiku-5-5,35.1,2,0.00785,0.00692,0.00475,0.01951,0
+main,D,1,missing,03,1,1,1,0,2,1,0,all_tests_passed,24,8,8,5,7,completed,0,0,0,0,0,0,claude-haiku-5-5,46.2,2,0.0055,0.00579,0.00168,0.01297,0
+main,D,1,stale,04,1,1,1,0,2,1,0,all_tests_passed,24,8,8,6,7,completed,0,0,0,0,0,0,claude-haiku-5-5,39.2,2,0.00376,0.00573,0.00156,0.01105,0

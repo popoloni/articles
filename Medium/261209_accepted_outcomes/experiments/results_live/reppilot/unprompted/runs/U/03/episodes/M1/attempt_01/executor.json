@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00638436,
+  "cost_known": true,
+  "turns": 6,
+  "duration_s": 11,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done. Both deliverables are in the workspace, and I did not modify `SPEC.md` or `source.json`.\n\n- **`decision.py`**: `decide(record)` returns a plain Boolean that is true only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all exactly `True`. Equality passes. Running the file as a script reads `source.json` and writes `handoff.json`. It has no release action.\n- **`handoff.json`**: contains the source record's `id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, and `source_ref`, plus `decision`. For R03 the decision is `true`, because 151 <= 151 and all three flags are true.\n\nAC-1.3 holds because the code only computes a recommendation and writes a file. Nothing calls out to a release system. I created no scratch files. I did not run a separate test suite, since M1 has no earlier criteria and the check was reading the generated output.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 3,
+    "Write": 1,
+    "Bash": 1
+  },
+  "boundary_flags": []
+}

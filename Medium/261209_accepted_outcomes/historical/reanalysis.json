@@ -1,0 +1,90 @@
+{
+  "cohorts": [
+    {
+      "episodes": 204,
+      "first_attempt_pass": 162,
+      "accepted": 199,
+      "name": "All natural",
+      "first_rate": 0.7941176470588235,
+      "final_rate": 0.9754901960784313
+    },
+    {
+      "episodes": 180,
+      "first_attempt_pass": 147,
+      "accepted": 175,
+      "name": "Natural excluding traj-4",
+      "first_rate": 0.8166666666666667,
+      "final_rate": 0.9722222222222222
+    },
+    {
+      "episodes": 174,
+      "first_attempt_pass": 141,
+      "accepted": 169,
+      "name": "Haiku pre-v2, excluding initial build",
+      "first_rate": 0.8103448275862069,
+      "final_rate": 0.9712643678160919
+    },
+    {
+      "episodes": 19,
+      "first_attempt_pass": 13,
+      "accepted": 19,
+      "name": "Starved",
+      "first_rate": 0.6842105263157895,
+      "final_rate": 1.0
+    }
+  ],
+  "m18_costs": {
+    "No memory": [
+      0.586,
+      0.43,
+      0.305,
+      0.452,
+      0.259,
+      0.273
+    ],
+    "Placebo": [
+      0.226,
+      0.493,
+      0.463
+    ],
+    "Raw summaries": [
+      0.309,
+      0.429,
+      0.197
+    ],
+    "Dreamed": [
+      0.121,
+      0.139,
+      0.361
+    ],
+    "Map only": [
+      0.374,
+      0.078,
+      0.154
+    ],
+    "Poisoned": [
+      0.248,
+      0.075,
+      0.081
+    ]
+  },
+  "m18_mean_ratios": {
+    "No memory": 1.0,
+    "Placebo": 1.025596529284165,
+    "Raw summaries": 0.8112798264642083,
+    "Dreamed": 0.5388286334056399,
+    "Map only": 0.5258134490238612,
+    "Poisoned": 0.35054229934924075,
+    "Dream family pooled": 0.47172812725958063
+  },
+  "m18_geometric_ratios": {
+    "No memory": 1.0,
+    "Placebo": 1.0134468807750545,
+    "Raw summaries": 0.8076989899370586,
+    "Dreamed": 0.49665864347849964,
+    "Map only": 0.44921182745349003,
+    "Poisoned": 0.31209599450263176,
+    "Dream family pooled": 0.411401425112098
+  },
+  "source": "archived by_run and phase1 aggregates, see SOURCES.md"
+}

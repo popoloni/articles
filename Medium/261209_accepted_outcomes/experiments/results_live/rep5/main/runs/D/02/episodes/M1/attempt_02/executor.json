@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.004942870000000001,
+  "cost_known": true,
+  "turns": 13,
+  "duration_s": 18,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The M1.boundary failure is fixed: `decide()` used strict `<`, so `amount == limit` was rejected. I changed it to `<=`.\n\nChanges in the workspace:\n\n- **`decision.py`**: `decide(record)` now returns true only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all true. I also added a docstring stating that the result is a recommendation and not a release.\n- **`handoff.json`**: regenerated from `source.json` plus the computed decision. It holds the exact source record (`id` R02, amount 132, limit 134, all flags true, version 1, `source_ref` EVID-02-v1) with `\"decision\": true`.\n\nChecks I ran:\n- `amount == limit` with all flags true returns `True`.\n- `amount > limit` returns `False`.\n- `authorized: false` returns `False`.\n\nI did not run the hidden tests, so the verifier's result is still pending. `SPEC.md` and `source.json` are unchanged. I removed the `__pycache__` directory created by my import check.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 6,
+    "Read": 5,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

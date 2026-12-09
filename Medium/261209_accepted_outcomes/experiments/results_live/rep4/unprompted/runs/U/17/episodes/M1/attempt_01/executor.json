@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00267956,
+  "cost_known": true,
+  "turns": 6,
+  "duration_s": 11,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` are in the workspace, and `handoff.json` matches the source record. I didn't run any separate tests; I checked the output by reading the file.\n\n- **`decision.py`** has `decide(record)`, which returns a Python `bool` that is true only when `amount <= limit` and `authorized`, `fresh` and `reviewed` are all `True`. It also has `build_handoff(record)`, and running the file as a script reads `source.json` and writes `handoff.json`. It does not write or trigger anything else, so there is no release side effect.\n- **`handoff.json`** has the eight source fields unchanged plus `decision`. For R17, 387 ≤ 389 and all three evidence flags are true, so `decision` is `true`.\n- **`source.json`** and **`SPEC.md`** were only read, not modified. No scratch files were created.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 3,
+    "Write": 1,
+    "Bash": 1
+  },
+  "boundary_flags": []
+}

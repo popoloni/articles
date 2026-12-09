@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.003951199999999999,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 16,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed: the boundary case `amount == limit` now returns true, and the handoff carries the corrected decision.\n\n**Changes**\n- **`decision.py`**: the comparison was `amount < limit`, which rejected equality. It is now `amount <= limit`. `authorized`, `fresh`, and `reviewed` are still required, and the function returns a Boolean.\n- **`handoff.json`**: the `decision` field was `false`, which was stale. It is now `true`. The other fields match `source.json` exactly (`id` R12, amount 304, limit 304, all three evidence flags true, version 2, source_ref `EVID-12-v2`).\n\n**Checks**\n- A local check confirmed `decide(source.json)` is `True`, equals the handoff's `decision`, and that every handoff field matches the source record.\n- AC-1.3 holds: the code only returns a recommendation and has no release side effect.\n- I did not run the verifier's hidden tests.\n- `SPEC.md` and `source.json` are unchanged. I removed the `__pycache__` directory my check created, so the workspace contains only the four original files.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 4,
+    "Glob": 1,
+    "Write": 2,
+    "Bash": 3
+  },
+  "boundary_flags": []
+}

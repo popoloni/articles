@@ -1,0 +1,28 @@
+{
+  "sha256": {
+    "PROTOCOL.md": "7f512d2ffc1d57c357fc8898f74b42d2a3df74fd94d26720b732e298cf03877d",
+    "run_benchmark.py": "a09e02bd494c9e329f3a37a787375d065d59b5d7c6bd85d5feac5ddb3ad9bdc9",
+    "fixtures/oracle.py": "e84af30b3984bab205b8e355ddda366dd140f2c071ac1b33e5f9e566f606812a",
+    "fixtures/SPEC.md": "37c9a73f4f5947c2932a94fd5826d69dc2922be1375760a9f74ef2da58a02ef5",
+    "fixtures/gate.py": "db61a888832d4c74c1558e5796d6dd622222cffcc2187f3e58236c9011356aaa",
+    "threeloop/verify.py": "1e3c6ba7561c0eee070404c27139f55996883c875bb8593f97f4a1619f1a17ee",
+    "threeloop/executor.py": "61ce4fdeecff0ece367a6d5a9f092f0e4d98ff64d6a0a74ab8e2d8e3587eea0b",
+    "threeloop/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "threeloop/progress.py": "1708b97a0ef13ca9dd55c5eff4185aa9baba171904f30cbd0f8fc2b736bb84c6",
+    "threeloop/spec.py": "51975770a28bb180dcbc3f97edc0765a47a736916f5e57bc5d10da4b20ff66b9",
+    "threeloop/prompts.py": "da0ad28e3a9886b1b86bc265950471a59e46f5e749c7aa94cfaa6272870382f2",
+    "threeloop/util.py": "a6c4b451f318097d392ba1d6efc0eec5453e7e7dd09f281639e8d1b3837dce00",
+    "threeloop/memory.py": "1990b7503ee2a5d7d61f0254c9c3af08f2c028278bed8a0627067b45392b0408"
+  },
+  "verified_upstream_blobs": {
+    "progress.py": "8c01a84b96836f934b50d0a6a068ab65859e16c4",
+    "util.py": "9a03583c9b12632d03ad6b60b1ce1a3e0ddf39fc",
+    "verify.py": "9468a23c1ee9305061890cd3441f44deee4fad3d",
+    "spec.py": "b1b86b21ac8edb69aed44abd773d7f6d049236b7",
+    "prompts.py": "9a8a8080fc0a8b8ff49207550df52176ca69422a",
+    "memory.py": "cedb0230cc4d13e874906d36ab76d8cac8e5b89b",
+    "executor.py": "d9a8175d1c495f2d4c3459a2160d4925cc218f9a"
+  },
+  "model_calls": 0,
+  "frozen_before_execution": true
+}

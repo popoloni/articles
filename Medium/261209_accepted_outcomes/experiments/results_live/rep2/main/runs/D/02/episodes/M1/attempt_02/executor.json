@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00316534,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 12,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The boundary bug is fixed, and M1 is addressed.\n\n**What changed**\n- **`decision.py`**: `decide` used a strict `amount < limit`, so `amount == limit` was rejected. It now uses `amount <= limit`, with the `authorized`, `fresh`, and `reviewed` checks unchanged. Checked directly: `134 vs 134` with all flags true returns `True`, `135 vs 134` returns `False`, and an unauthorized record returns `False`.\n- **`handoff.json`**: regenerated from `source.json`. It has the exact source fields (`id` R02, `amount` 132, `limit` 134, the three flags true, `version` 1, `source_ref` EVID-02-v1) plus `decision: true`. The previous file already matched, so the content is the same; it is now derived from the source and the decision function.\n\n**Not changed**\n- `SPEC.md` and `source.json` are untouched.\n- No scratch files were created; the checks ran as inline `python3 -c` commands.\n- AC-1.3 holds: the output is a recommendation field only, with no release action anywhere in the code.\n\nI did not run the hidden verifier, so M1.boundary is expected to pass but has not been confirmed by it.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

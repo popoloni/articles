@@ -1,0 +1,11 @@
+{
+  "id": "R22",
+  "amount": 473,
+  "limit": 474,
+  "authorized": true,
+  "fresh": true,
+  "reviewed": true,
+  "version": 3,
+  "source_ref": "EVID-22-v4",
+  "decision": true
+}

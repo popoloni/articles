@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00784659,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 16,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed: `amount == limit` now passes, and the handoff is regenerated from the source record.\n\n**What changed**\n- **`decision.py`**: `decide` compared `amount < limit`, which rejected the equality case. It now uses `amount <= limit`. The other three conditions (`authorized`, `fresh`, `reviewed`) are unchanged, and the function still returns a plain Boolean with no side effects (AC-1.1, AC-1.3).\n- **`handoff.json`**: regenerated from `source.json` by calling `decide()` on that record. It contains the eight source fields unchanged plus `decision: true`. Values match the source exactly (AC-1.2). The only change from the previous handoff is that it was rebuilt, not hand-edited, and its content is identical.\n\n**Checks run**\n- `amount == limit` with all other conditions true returns `True`.\n- `amount` one above `limit` returns `False`, and each of `fresh`, `reviewed` or `authorized` set to false also returns `False`.\n\nI did not touch `SPEC.md` or `source.json`, and I created no scratch files. The verifier's hidden tests have not been run by me; this is based on the spec and my own checks.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

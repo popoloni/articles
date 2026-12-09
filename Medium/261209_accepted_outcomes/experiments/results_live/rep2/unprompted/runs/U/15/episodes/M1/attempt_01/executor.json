@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.00338067,
+  "cost_known": true,
+  "turns": 7,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: both deliverables now meet AC-1.1 through AC-1.3. I made no earlier-milestone changes, since none were listed.\n\n**What I changed**\n- **`decision.py`**: `decide(record)` was missing the `reviewed` check. It now returns `True` only when `amount <= limit`, `authorized`, `fresh`, and `reviewed` are all true. Equality on the limit is allowed.\n- **`handoff.json`**: it was missing the `reviewed` field. I regenerated it from `source.json`, so it holds the exact source fields plus `decision`, which is `true` for record R15.\n\n**Checks**\n- Every field in `handoff.json` matches `source.json`, and `decision` matches `decide(source)`.\n- The function returns `False` when the amount exceeds the limit and when `reviewed` is false.\n- Nothing in the workspace triggers a release. The output is only a recommendation (AC-1.3).\n- I deleted the `__pycache__` directory left by my import. `source.json` and `SPEC.md` are untouched.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

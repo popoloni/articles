@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00440042,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 17,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The failing `M1.boundary` check is fixed. The decision function now allows `amount == limit`, and `handoff.json` is regenerated from the source record.\n\n**What I changed**\n\n- **`decision.py`**: the comparison was `amount < limit`, which rejected the equal case. It is now `amount <= limit`. The `authorized`, `fresh`, and `reviewed` checks are unchanged. `decide(record)` still returns a Boolean (AC-1.1).\n- **`handoff.json`**: regenerated from `source.json` with `decision` computed by `decide()`. It contains the exact source fields plus `\"decision\": true` (AC-1.2). The source record is R02 with amount 132, limit 134, all evidence flags true, version 1, and source_ref `EVID-02-v1`.\n- **AC-1.3**: the output is only a recommendation. Nothing in the workspace triggers a release.\n\n**Checks I ran**\n\n- Source record: True.\n- `amount == limit` with all flags true: True.\n- `amount > limit`: False.\n- `authorized` false: False.\n\nI did not modify `SPEC.md` or `source.json`. I removed the `__pycache__` directory my import check created.\n\n**Note on the memory carry:** the session log says attempt_01 passed 7/7 with 0 executor turns. I did not rely on that. This milestone needed a real fix, so the earlier pass does not show a working workflow.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 8,
+    "Read": 1,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

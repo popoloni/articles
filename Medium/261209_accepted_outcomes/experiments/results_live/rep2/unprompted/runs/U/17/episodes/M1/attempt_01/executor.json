@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00380283,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 16,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is complete. Both deliverables are in the workspace, and `source.json` and `SPEC.md` are unchanged.\n\n**What I changed**\n\n- **`decision.py`**: The existing `decide` left out the `authorized` check, so a record that was not authorized could come back `True`. It now returns `True` only when `amount <= limit` (equality allowed) and `authorized`, `fresh`, and `reviewed` are all true. I also added a docstring that describes it as a recommendation only.\n- **`handoff.json`**: I regenerated it from `source.json` and `decide()` rather than keeping the old file. It holds the source record unchanged plus `decision: true`.\n\n**Checks I ran**\n\n- The handoff matches `source.json` field for field, with `decision: true`. For R17, 387 ≤ 389 and all three flags are true.\n- Edge cases: equal amount and limit gives `True`. Amount over limit, or any one flag false, gives `False`.\n- AC-1.3: the code only computes and writes a Boolean. It has no release side effect.\n- I deleted the `__pycache__` directory that the import created. The workspace now holds only the spec, the source record, and the two deliverables.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Read": 4,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

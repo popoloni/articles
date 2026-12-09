@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.0041234,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 16,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed. The failing boundary test was caused by a strict `<` comparison, so the record with `amount == limit` was rejected.\n\n**Changes**\n- **`decision.py`**: changed `record['amount'] < record['limit']` to `record['amount'] <= record['limit']`. The function still returns true only when `authorized`, `fresh`, and `reviewed` are all true. It has no side effects (AC-1.1, AC-1.3).\n- **`handoff.json`**: regenerated from `source.json` for R06. All source fields match exactly, including `source_ref` `EVID-06-v1`. `decision` changed from `false` to `true` to match the corrected function (AC-1.2).\n\n**Verification**\n- `decide(source.json record)` returns `True`.\n- The handoff's `decision` is `True`, and every source field in the handoff matches the source record.\n- I removed the `__pycache__` directory created by my check. Only `SPEC.md`, `source.json` (both untouched), `decision.py`, and `handoff.json` remain.\n\nI did not run the hidden verifier tests; the verifier's result is the real acceptance check.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Edit": 1,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

@@ -1,0 +1,11 @@
+{
+  "id": "R23",
+  "amount": 489,
+  "limit": 491,
+  "authorized": true,
+  "fresh": true,
+  "reviewed": true,
+  "version": 4,
+  "source_ref": "EVID-23-v4",
+  "decision": true
+}

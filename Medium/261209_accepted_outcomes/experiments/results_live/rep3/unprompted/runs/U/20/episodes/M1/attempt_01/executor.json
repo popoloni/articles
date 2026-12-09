@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.00339095,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: all three acceptance criteria hold, and I checked them directly.\n\n- **`decision.py`**: The existing `decide` used `<`, which rejects `amount == limit`. I changed it to `<=` and kept the other three checks (`authorized`, `fresh`, `reviewed`). It returns a Boolean and has no release side effect (AC-1.1, AC-1.3). Boundary checks: `440/440` returns True, `441/440` returns False.\n- **`handoff.json`**: I regenerated it from `source.json` instead of keeping the existing file. It has the exact source fields (`id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, `source_ref`) plus `decision: true`, computed by `decide()` (AC-1.2). The harness reported that this file changed on disk after my write. The content matches what I generated, so I left it as is.\n- **`source.json`**: Not modified. No scratch files were created in the workspace.\n\nI did not run the verifier's hidden tests, which are out of reach by design.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 8,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

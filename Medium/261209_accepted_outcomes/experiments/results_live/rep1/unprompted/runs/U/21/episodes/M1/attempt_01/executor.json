@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.0044237,
+  "cost_known": true,
+  "turns": 8,
+  "duration_s": 18,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` now satisfy AC-1.1 through AC-1.3. There are no earlier milestones to keep passing.\n\n- **`decision.py`**: `decide(record)` now requires `amount <= limit` and `authorized`, `fresh`, and `reviewed` all true. The existing version was missing the `reviewed` check. It returns a plain Boolean and has no side effects, so it is a recommendation only (AC-1.3).\n- **`handoff.json`**: contains every source field plus `decision`, which is `decide(source)`, so it is `true` for R21. The earlier version was missing `reviewed`. The file on disk now has `reviewed: true` and matches what I generated, so I kept it.\n\nI checked that every field in `handoff.json` equals the field in `source.json`. I also confirmed that changing `reviewed`, raising `amount` above `limit`, or setting `fresh` to false each makes `decide` return false.\n\nI removed the `__pycache__` directory my import created. `source.json` and `SPEC.md` are unchanged.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 6,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

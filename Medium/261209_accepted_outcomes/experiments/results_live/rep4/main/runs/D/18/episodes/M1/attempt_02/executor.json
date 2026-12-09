@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0039796300000000005,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 13,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1's failing boundary criterion is fixed: `decide()` now allows amount == limit. I regenerated `handoff.json` from `source.json` and checked the boundary cases. I have not seen the verifier's result.\n\nChanges:\n- **`decision.py`**: the comparison was `amount < limit`, which rejected equality. It is now `amount <= limit`. `authorized`, `fresh` and `reviewed` were already required, so nothing else changed.\n- **`handoff.json`**: regenerated with `python3 -B` from `source.json`, with `decision` set by `decide()`. It now holds record R18 (amount 406, limit 406, version 3, `source_ref` EVID-18-v3) and `decision: true`. The previous file had `decision` false because of the strict comparison.\n\nChecks I ran: equal amount with all flags true gives true. Amount one over the limit gives false, and each of `authorized`, `fresh` and `reviewed` set to false gives false. The workspace contains only `SPEC.md`, `source.json`, `decision.py` and `handoff.json`, with no `__pycache__` or scratch files. `SPEC.md` and `source.json` are unmodified.\n\nAC-1.3 is met by design: the output is a Boolean recommendation with no release action.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

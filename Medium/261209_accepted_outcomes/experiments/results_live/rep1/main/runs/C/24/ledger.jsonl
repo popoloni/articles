@@ -1,0 +1,4 @@
+{"item": "M1/attempt_01", "attempt": 1, "cost_usd": 0.0, "cost_known": true, "time": "2026-12-09T22:00:18"}
+{"item": "M1/attempt_02", "attempt": 2, "cost_usd": 0.00473354, "cost_known": true, "time": "2026-12-09T22:00:34"}
+{"item": "dream/drm_cca28be59168b892", "attempt": 0, "cost_usd": 0.00557951, "cost_known": true, "time": "2026-12-09T22:00:53"}
+{"item": "spec-check/mem_cca28be59168b892", "attempt": 0, "cost_usd": 0.00185836, "cost_known": true, "time": "2026-12-09T22:01:00"}

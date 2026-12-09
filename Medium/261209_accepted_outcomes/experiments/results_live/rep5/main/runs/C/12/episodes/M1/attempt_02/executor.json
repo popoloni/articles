@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.00331354,
+  "cost_known": true,
+  "turns": 6,
+  "duration_s": 12,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1.boundary should now pass: `decide` allows `amount == limit`. I haven't run the hidden verifier, so that is unconfirmed.\n\n**Changes**\n- **`decision.py`**: The comparison was `amount < limit`, so 304 vs 304 returned false. I changed it to `amount <= limit`. The other three checks (`authorized`, `fresh`, `reviewed`) are unchanged. This follows SPEC.md AC-1.1, which says equality is allowed.\n- **`handoff.json`**: Regenerated from `source.json` with `decision` set to `decide(record)`. It now contains all source fields plus `\"decision\": true`. The previous file had `\"decision\": false`, which was the stale result of the old comparison.\n\n**Checks**\n- The record is R12 with amount and limit both 304, and authorized, fresh and reviewed all true, so `true` is the correct decision.\n- AC-1.3 holds: the code returns a Boolean recommendation and has no release side effect.\n- No scratch files were left behind. I ran Python with `PYTHONDONTWRITEBYTECODE=1`, so no `__pycache__` was created.\n- I did not modify `SPEC.md` or `source.json`.\n\nI also didn't rely on the memory notes about earlier attempts. SPEC.md sets the boundary rule explicitly, so it governs.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

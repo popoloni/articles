@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.0030346300000000004,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 13,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decide` now uses `<=`, and `handoff.json` is regenerated with `decision: true`.\n\n**Changes**\n- **`decision.py`**: The comparison was `amount < limit`, which rejected equality. I changed it to `amount <= limit`. `decide(record)` still returns a Boolean that is true only when `authorized`, `fresh`, and `reviewed` are also true.\n- **`handoff.json`**: The old file had `decision: false`, which came from the strict comparison. I regenerated it from `source.json` plus `decide()`. It now holds the source fields exactly as they are, with `decision: true` (R24 has `amount == limit == 508` and all evidence flags true).\n\n**Checks**\n- Equality case returns true; `amount` one above `limit` returns false; each of `authorized`, `fresh`, and `reviewed` set to false returns false.\n- AC-1.3: the code only computes and writes a recommendation. It has no release or side-effect calls.\n- No scratch files were created. `source.json` and `SPEC.md` are unmodified.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 8,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

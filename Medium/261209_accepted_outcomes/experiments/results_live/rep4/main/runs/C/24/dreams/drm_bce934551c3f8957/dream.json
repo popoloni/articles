@@ -1,0 +1,17 @@
+{
+  "id": "drm_bce934551c3f8957",
+  "status": "completed",
+  "input_store": "carry",
+  "output_store": "mem_bce934551c3f8957",
+  "sessions": [
+    "/tmp/claude-0/-home-claude/3a59f177-8bbc-52a8-bf50-66d89fe76f49/scratchpad/work/accepted_outcomes/experiments/results_live/rep4/main/runs/C/24/episodes/M1/attempt_01",
+    "/tmp/claude-0/-home-claude/3a59f177-8bbc-52a8-bf50-66d89fe76f49/scratchpad/work/accepted_outcomes/experiments/results_live/rep4/main/runs/C/24/episodes/M1/attempt_02"
+  ],
+  "usage": {
+    "cost_usd": 0.00722579,
+    "turns": 17,
+    "duration_s": 26
+  },
+  "output_sha": "ce869df934d6546612a2d2c81ae9428358821fcd0e949d9acace406d25737a92",
+  "finished": "2026-12-09T22:13:11"
+}

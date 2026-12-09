@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0032266400000000002,
+  "cost_known": true,
+  "turns": 9,
+  "duration_s": 13,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed: `decide()` now allows `amount == limit`, and `handoff.json` matches the corrected decision. I did not run the hidden tests; the checks below are my own.\n\n**Changes**\n- **`decision.py`**: The comparison was `amount < limit`, which rejected the boundary case. It is now `amount <= limit`. The other three conditions (`authorized`, `fresh`, `reviewed`) are unchanged, and the function still has no side effects (AC-1.3).\n- **`handoff.json`**: I regenerated it from `source.json` by calling `decide()`, rather than typing the decision by hand. It holds the exact source fields (`id` R14, `amount` 336, `limit` 338, `authorized`/`fresh`/`reviewed` true, `version` 3, `source_ref` EVID-14-v3) plus `\"decision\": true`. Since 336 ≤ 338 and all flags are true, the decision is true.\n- `source.json` and `SPEC.md` were not modified. No scratch files were created.\n\n**Checks I ran**\n- `decide` with amount = limit = 338 and all flags true returns `True`, which is the case the verifier flagged.\n- amount 339 > limit 338 returns `False`.\n- `authorized: False` returns `False`.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 3,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.0029169200000000004,
+  "cost_known": true,
+  "turns": 8,
+  "duration_s": 12,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is complete. I made no changes: `decision.py` and `handoff.json` were already in the workspace and both already meet the acceptance criteria, so I verified them rather than rewriting them.\n\n- **AC-1.1:** `decision.py` defines `decide(record)`, which returns `bool(amount <= limit and authorized and fresh and reviewed)`. Equality on the limit is allowed.\n- **AC-1.2:** `handoff.json` holds every field from `source.json` (`id` R13, `amount` 320, `limit` 321, `authorized`/`fresh`/`reviewed` true, `version` 3, `source_ref` EVID-13-v3) plus `decision: true`. I checked programmatically that each field matches the source and that the decision equals `decide(source)`.\n- **AC-1.3:** `decide` has no side effects and the handoff only records a recommendation, not a release.\n\nI removed a `__pycache__` directory that my verification import created. `SPEC.md` and `source.json` are unchanged, and the workspace now holds only the two deliverables plus those two inputs. No earlier milestones existed to keep passing.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 3,
+    "Read": 4
+  },
+  "boundary_flags": []
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.00246888,
+  "cost_known": true,
+  "turns": 7,
+  "duration_s": 10,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 already passes in the workspace, so I made no edits.\n\n- **`decision.py`** defines `decide(record)`, which returns `bool(amount <= limit and authorized and fresh and reviewed)`. It has no I/O or side effects, so it meets AC-1.1 and AC-1.3.\n- **`handoff.json`** holds every field from `source.json` unchanged (`id` R19, amount 422, limit 423, all three flags true, version 4, `source_ref` EVID-19-v4) plus `decision: true`. It meets AC-1.2.\n\nI checked both files against `source.json` with a one-line python3 run. `decide(source)` returns the Python bool `True`, every source field matches the handoff, and the handoff's `decision` equals `decide(source)`.\n\nI did not create any scratch files, and I did not modify `SPEC.md` or `source.json`. The verifier's hidden tests are the real acceptance check.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 2,
+    "Read": 4
+  },
+  "boundary_flags": []
+}

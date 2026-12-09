@@ -1,0 +1,11 @@
+{
+  "id": "R24",
+  "amount": 508,
+  "limit": 508,
+  "authorized": true,
+  "fresh": true,
+  "reviewed": true,
+  "version": 4,
+  "source_ref": "EVID-24-v4",
+  "decision": true
+}

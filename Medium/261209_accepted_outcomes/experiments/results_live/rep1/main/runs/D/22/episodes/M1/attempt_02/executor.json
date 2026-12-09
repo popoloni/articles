@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.004286379999999999,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is implemented and checked locally, but the hidden verifier hasn't run, so its result is still unknown.\n\n**What I changed**\n- **`decision.py`:** `decide(record)` was missing the `fresh` gate, so a stale record could return true. It now returns true only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all true (AC-1.1).\n- **`handoff.json`:** The existing file was stale. It said `version: 3` while `source.json` says `4`. I regenerated it by script from `source.json`, copying all eight source fields unchanged and adding `decision`. The result is `decision: true` for R22 (amount 473, limit 474, all flags true, version 4, source_ref EVID-22-v4). It is written with indent=2 and a trailing newline.\n- The handoff is a recommendation only, with no release side effect (AC-1.3).\n\n**Checks I ran (local, not the verifier)**\n- Boundary and failure cases: equal amounts return true; amount above limit returns false; each of `authorized`, `fresh`, and `reviewed` set to false returns false.\n- Handoff keys equal source keys plus `decision`, and every source value matches.\n\nI ran Python with `-B`, so no `__pycache__` was written. `SPEC.md` and `source.json` are unmodified, and the workspace holds only the deliverables plus those two files.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

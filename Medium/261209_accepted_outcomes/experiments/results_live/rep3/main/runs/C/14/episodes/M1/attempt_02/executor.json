@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.004602139999999999,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 16,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is implemented. Both deliverables are in the workspace, and I checked them by running the code directly. The hidden verifier has not run, so it is still the real test.\n\n**What changed**\n\n- **`decision.py`**: The old code used `amount < record['limit']`, which rejects `amount == limit` and is the likely cause of the failing `M1.boundary` test. It now uses `amount <= limit` and still requires `authorized`, `fresh`, and `reviewed` to be true. It returns a Boolean and has no side effects, which covers AC-1.3.\n- **`handoff.json`**: Regenerated from `source.json` and `decide(source)`, not copied from the old file. It holds all eight source fields plus `decision`, which is `true` for R14 (336 ≤ 338, all flags true).\n\n**Checks run**\n\n- Equal amount (338 vs 338) gives `True`.\n- Amount over the limit (339 vs 338) gives `False`.\n- Each of `authorized`, `fresh`, and `reviewed` set to false gives `False`.\n- Every source field matches the handoff, and the handoff `decision` equals `decide(source)`.\n\n**Other notes**\n\n- I did not use the memory-store notes as evidence. They conflicted with the session files, and I checked the requirements against SPEC.md instead.\n- `source.json` and `SPEC.md` are unmodified. No `__pycache__` or scratch files were left behind, since I ran Python with `-B`.\n- There were no earlier milestones with criteria to keep passing.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

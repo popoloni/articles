@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.0026222499999999996,
+  "cost_known": true,
+  "turns": 6,
+  "duration_s": 12,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1.boundary should now pass: `decide()` allows `amount == limit`. I checked the boundary and the negative cases inline, but I haven't run the hidden tests, which are the real acceptance check.\n\n**What changed**\n- **`decision.py`:** the comparison was strict (`amount < limit`), which rejected `amount == limit`. It is now `amount <= limit`. The three evidence flags must each be exactly `True`, and the function returns a Python `bool`.\n- **`handoff.json`:** regenerated from `source.json` through `decide()`, so the `decision` field comes from the function. It holds the exact source fields (`id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, `source_ref`) plus `decision: true` for R08 (234 ≤ 236).\n\n**Checks run:** boundary (amount = limit, all flags true) returns True. Amount over the limit, and each of `fresh`, `reviewed`, or `authorized` being false, each return False.\n\n**Not changed:** `SPEC.md` and `source.json` are untouched. No scratch files were created. AC-1.3 holds because the output is only a recommendation, and nothing in the code performs a release action.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

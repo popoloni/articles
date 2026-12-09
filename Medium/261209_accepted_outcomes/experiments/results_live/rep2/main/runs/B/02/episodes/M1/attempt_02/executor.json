@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0034632200000000004,
+  "cost_known": true,
+  "turns": 9,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed: the boundary case (`amount == limit`) now returns true when the other conditions hold. I checked that `decide()` returns true at the boundary, false one unit over, and false when `authorized` is false.\n\nChanges:\n- **`decision.py`**: the comparison was `amount < limit`, which rejected equality. It is now `amount <= limit`, and the other three conditions are unchanged. This fixes M1.boundary (AC-1.1).\n- **`handoff.json`**: regenerated from `source.json`. It has the eight source fields unchanged, plus `decision`, computed by calling `decide()` on the source record. For R02 (amount 132, limit 134, all flags true) the decision is `true`. This matches AC-1.2.\n- **AC-1.3**: the module only returns a Boolean and performs no release action. I did not add any side effect.\n\nI left `SPEC.md` and `source.json` untouched. The regeneration used an inline Python command with no scratch files, and I removed the `__pycache__` it created, so the workspace holds only the deliverables and the two input files.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Read": 2,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

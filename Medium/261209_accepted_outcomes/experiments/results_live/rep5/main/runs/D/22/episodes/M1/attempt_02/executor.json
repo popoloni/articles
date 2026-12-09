@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00409198,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is implemented. I changed two files, `decision.py` and `handoff.json`, and left SPEC.md and source.json untouched.\n\n**What was wrong**\n- `decide()` checked `amount <= limit`, `authorized`, and `reviewed`, but ignored `fresh`. That violated AC-1.1.\n- `handoff.json` had `version: 3`, but `source.json` has `version: 4`. That is the stale-evidence failure the verifier flagged.\n\n**What I changed**\n- `decision.py`: `decide(record)` now returns true only when `amount <= limit`, `authorized`, `fresh`, and `reviewed` are all true.\n- `handoff.json`: regenerated from the current `source.json` (R22, amount 473, limit 474, version 4, source_ref EVID-22-v4). It holds the eight source fields exactly plus `decision: true`.\n\n**Local checks I ran** (Python with `-I -B`, so no cache was written)\n- Every source field in the handoff equals `source.json`, and the key set is exactly the nine required keys.\n- The handoff `decision` matches `decide(source)`, which is true.\n- Equality passes: `amount == limit` gives true.\n- Setting `fresh`, `reviewed`, or `authorized` to false gives false.\n- `amount` one above `limit` gives false.\n\n**Not verified**\n- AC-1.3 (no release side effect). The code only returns a Boolean and performs no action, but the spec text I can see is the same, and I did not confirm anything beyond that.\n- The hidden verifier's result. I have not seen it, so the 1-of-7 failure is not confirmed fixed.\n\nThe workspace contains only the four original files, with no scratch or cache files left behind.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 3,
+    "Read": 4,
+    "Write": 2
+  },
+  "boundary_flags": []
+}

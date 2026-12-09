@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.0035587400000000003,
+  "cost_known": true,
+  "turns": 9,
+  "duration_s": 15,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed, and the boundary case now passes: `amount == limit` returns true when the other three conditions hold.\n\n**Changes**\n- **`decision.py`**: The comparison was `amount < limit`, which rejected the boundary. It is now `amount <= limit`. `decide(record)` still requires `authorized`, `fresh` and `reviewed` to all be true, and returns a Python Boolean. No release side effect was added (AC-1.3).\n- **`handoff.json`**: Regenerated from `source.json` with `decision` set by `decide()`. It contains the source record (`id` R20, amount 438, limit 440, all evidence flags true, version 4, `source_ref` EVID-20-v4) plus `\"decision\": true`.\n\n**Checks run**\n- Boundary case (amount 440, limit 440, other flags true): `True`.\n- Amount 441 over the limit: `False`.\n- Each of `fresh`, `reviewed` and `authorized` set to false: `False` each time.\n\nI did not modify `SPEC.md` or `source.json`, and I created no scratch files. The hidden tests have not been run; the verifier will do that.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 4,
+    "Glob": 1,
+    "Edit": 1,
+    "Bash": 2
+  },
+  "boundary_flags": []
+}

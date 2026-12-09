@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.00394917,
+  "cost_known": true,
+  "turns": 12,
+  "duration_s": 16,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` are in the workspace, and all three acceptance criteria hold as far as I can check them locally.\n\n**What I changed**\n- **`decision.py`**: The existing `decide` used `<` for the amount check, which violated AC-1.1 (equality must pass). I changed it to `amount <= limit`. It still requires `authorized`, `fresh` and `reviewed` to be true and returns a Boolean. I also tightened those three checks to `is True`.\n- **`handoff.json`**: Regenerated from `source.json` with `decide()` providing the `decision` field. It contains `id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, `source_ref` and `decision` (true for R14: 336 ≤ 338, all flags true). The values match `source.json` exactly.\n\n**Checks run**\n- `decide` returns true at the boundary (338 vs. limit 338), and false when the amount is over the limit or when `fresh` is false.\n- AC-1.3: `decide` has no side effects, and nothing in the workspace authorizes a release. The output is only a recommendation.\n- `source.json` and `SPEC.md` were not modified. I removed the `__pycache__` created by my import check. No other scratch files exist.\n\nOne note: `handoff.json` changed on disk while I was working. The content I read back matches what I wrote, so I did not revert anything.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 10,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

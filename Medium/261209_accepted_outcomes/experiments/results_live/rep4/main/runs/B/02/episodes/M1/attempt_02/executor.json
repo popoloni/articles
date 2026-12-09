@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.036044129999999994,
+  "cost_known": true,
+  "turns": 9,
+  "duration_s": 189,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: the boundary bug is fixed and `handoff.json` matches the source record.\n\n**What I changed**\n- **`decision.py`**: `decide(record)` used `amount < limit`, which wrongly rejected amount == limit. It now uses `amount <= limit`, with `authorized`, `fresh` and `reviewed` still required to be true. This addresses the failing `M1.boundary` test.\n- **`handoff.json`**: no edit was needed. It already carries the exact `source.json` fields plus `decision`. I checked that every field matches `source.json`, that the key set is exactly the source keys plus `decision`, and that `decision` is `true` (132 ≤ 134, all flags true).\n\n**Checks I ran**\n- The field-by-field comparison and the decision cross-check both returned True.\n- I removed the `__pycache__` created by my import check. The workspace now holds only `SPEC.md`, `source.json`, `decision.py` and `handoff.json`.\n- I did not touch `SPEC.md` or `source.json`.\n\n**Not verified**\n- I did not run the verifier's hidden tests. The boundary fix should satisfy AC-1.1, but that is for the independent verifier to confirm.",
+  "permission_denials": 1,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 2,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

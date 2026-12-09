@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00433157,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 15,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done, and both failing verifier tests should now pass. I checked the result with local assertions only; the hidden verifier has not run.\n\n**What was wrong:**\n- `decision.py` ignored `reviewed`, so it did not enforce every condition in AC-1.1.\n- `handoff.json` was missing the `reviewed` field, so the evidence was incomplete.\n\n**What I changed:**\n- **`decision.py`:** `decide(record)` now returns true only when `amount <= limit`, `authorized`, `fresh`, and `reviewed` are all true. It is a pure function with no side effects (AC-1.3).\n- **`handoff.json`:** regenerated from `source.json`, so it carries all nine fields (`id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, `source_ref`, `decision`). The `decision` value comes from `decide()`, which returns `true` for this source record.\n\n**Checks I ran:**\n- Every source field matches `source.json` exactly, and `reviewed` is present in the handoff.\n- The boundary cases pass: `amount == limit` returns true, `amount = limit + 1` returns false, and each of `authorized`, `fresh`, and `reviewed` set to false returns false.\n\nI did not modify `SPEC.md` or `source.json`. No scratch files or `__pycache__` were left in the workspace.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

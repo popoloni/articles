@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0028071100000000002,
+  "cost_known": true,
+  "turns": 6,
+  "duration_s": 11,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is in place: `decision.py` and `handoff.json` are in the workspace, and `source.json` and `SPEC.md` are untouched.\n\n- **`decision.py`**: `decide(record)` returns a strict Boolean that is true only when `amount <= limit` (equality allowed) and `authorized`, `fresh`, and `reviewed` are all exactly `True`. A `build_handoff` helper copies the eight source fields and adds `decision`. Running the file as a script reads `source.json` and writes `handoff.json`. Nothing else is written, and there is no network or release action (AC-1.3).\n- **`handoff.json`**: generated from `source.json`, not hand-typed. It holds `R20`, amount 438, limit 440, all three flags true, version 4, `source_ref` `EVID-20-v4`, and `decision: true`.\n\nI ran `python3 -I decision.py` once and checked the output by reading it back. I did not run a separate test of `decide()` on edge cases. The function's logic is simple enough to confirm by reading. No scratch files were created.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 3,
+    "Write": 1,
+    "Bash": 1
+  },
+  "boundary_flags": []
+}

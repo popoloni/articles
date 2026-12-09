@@ -1,0 +1,49 @@
+{
+  "milestone": "M1",
+  "status": "accepted",
+  "reason": "all_tests_passed",
+  "attempts": 2,
+  "best_passed": 7,
+  "total": 7,
+  "cost_usd": 0.0041,
+  "memory_store": "carry",
+  "history": [
+    {
+      "attempt": 1,
+      "strategy": "build",
+      "passed": 6,
+      "total": 7,
+      "improved": true,
+      "new_failing": 1,
+      "failing": [
+        "M1.boundary"
+      ],
+      "regressions": [],
+      "fingerprint": "938278c8d6f6e6ebefa01fe6118860937db6764cbd63a1ce9103d4df0fc2d4bf",
+      "repeat_count": 1,
+      "plateau": 0,
+      "turns": 0,
+      "duration_s": 0,
+      "cost_usd": 0.0,
+      "evidence_sha": "26752652b7d4f12ceb38d878b3203fae8042337f6b11431f162d80a57be6f402"
+    },
+    {
+      "attempt": 2,
+      "strategy": "build",
+      "passed": 7,
+      "total": 7,
+      "improved": true,
+      "new_failing": 0,
+      "failing": [],
+      "regressions": [],
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repeat_count": 1,
+      "plateau": 0,
+      "turns": 10,
+      "duration_s": 14,
+      "cost_usd": 0.004142750000000001,
+      "evidence_sha": "48188af2e79df6abab07471b99ac3a059b64a3ebc8d41d91e02ea4c3ae42ac94"
+    }
+  ],
+  "failing_at_end": []
+}

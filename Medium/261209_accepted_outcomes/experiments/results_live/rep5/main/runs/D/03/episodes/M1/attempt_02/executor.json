@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.03678975,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 188,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed: both failing checks should now pass, though I haven't run the hidden verifier.\n\n**Changes**\n\n- **`decision.py`**: `decide(record)` was ignoring `reviewed`. It now returns true only when `amount <= limit`, `authorized`, `fresh`, and `reviewed` are all true.\n- **`handoff.json`**: it was missing `reviewed`. I regenerated it from `source.json` with `decision` set to `decide()` on that record. It now holds the exact source fields (`id` R03, `amount` 151, `limit` 151, all flags true, `version` 1, `source_ref` EVID-03-v1) plus `decision: true`.\n\n**Checks I ran**\n\n- Equal amount and limit with all flags true returns true.\n- Amount above limit returns false.\n- `authorized: false` returns false.\n- `reviewed: false` returns false.\n- Every field in `handoff.json` matches `source.json`, and `decision` matches `decide()`.\n\nI removed the `__pycache__` directory from my check run. `source.json` and `SPEC.md` are unchanged. The decision is a recommendation only, with no release side effect (AC-1.3).",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Read": 3,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

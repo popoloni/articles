@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00408089,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 16,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decide` now requires `reviewed` as well, and `handoff.json` carries the full evidence record with the decision.\n\n**What I changed**\n- **`decision.py`:** the existing `decide` checked only `amount <= limit`, `authorized` and `fresh`, so it ignored `reviewed` (AC-1.1). It now returns `True` only when all four conditions hold, with equality allowed on the limit. It is still a plain Boolean function with no side effects (AC-1.3).\n- **`handoff.json`:** the existing file was missing `reviewed` (AC-1.2). I regenerated it from `source.json` by running `decide` on the source record, so every evidence field matches the source. The `decision` is `true`.\n- **Cleanup:** I removed the `__pycache__` directory my import created. `SPEC.md` and `source.json` are unchanged.\n\n**Checks I ran**\n- Every source field matches the handoff, and the handoff has exactly the source fields plus `decision`.\n- `decide` on the source record returns `True`.\n- Changing the amount to 254, or setting `reviewed` or `fresh` to false, each returns `False`.\n\nThere were no earlier milestones to keep passing. I did not commit anything, since you didn't ask for it.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

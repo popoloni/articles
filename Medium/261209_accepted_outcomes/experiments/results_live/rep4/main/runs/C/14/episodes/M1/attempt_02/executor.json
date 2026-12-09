@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00483587,
+  "cost_known": true,
+  "turns": 12,
+  "duration_s": 17,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The M1.boundary failure is fixed: `decide()` now uses `<=`, so an amount equal to the limit is allowed when the other flags are true. I haven't run the hidden verifier, so its verdict is still pending.\n\n**Changes**\n- `decision.py`: changed `record['amount'] < record['limit']` to `record['amount'] <= record['limit']`. It still returns `bool(...)` over the limit check and the `authorized`, `fresh` and `reviewed` flags. Nothing else changed.\n- `handoff.json`: regenerated from `decide()` applied to `source.json`. It holds the eight source fields plus `decision`. The decision is `true` for record R14 (amount 336, limit 338, all flags true, version 3, source_ref `EVID-14-v3`). The previous file had the same source fields, so it was not stale on those.\n\n**Checks I ran**\n- The handoff source fields match `source.json` exactly, and `decision` matches `decide(source.json)`.\n- `decide()` returns True for amount == limit with all flags true (the boundary case).\n- `decide()` returns False when `fresh` is false, so the other conditions still gate the result.\n- AC-1.3: the code only returns a Boolean and writes a JSON file. It has no release side effect.\n\n**Not done**\n- I did not run the hidden verifier, and I did not use the memory notes. I did not check any earlier milestones, because there are none.\n- I removed the `__pycache__` directory created by my import check. The workspace holds only `SPEC.md`, `source.json`, `decision.py` and `handoff.json`.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 6,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

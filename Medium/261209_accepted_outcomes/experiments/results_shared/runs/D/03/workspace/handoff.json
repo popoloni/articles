@@ -1,0 +1,11 @@
+{
+  "id": "R03",
+  "amount": 151,
+  "limit": 151,
+  "authorized": true,
+  "fresh": true,
+  "reviewed": true,
+  "version": 1,
+  "source_ref": "EVID-03-v1",
+  "decision": true
+}

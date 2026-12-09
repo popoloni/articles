@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.0036804700000000004,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 13,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed: `decide()` now gates on `reviewed`, and `handoff.json` carries the full source record plus `decision`.\n\n**Changes**\n- **`decision.py`**: `decide(record)` previously checked `amount <= limit`, `authorized`, and `fresh`, but not `reviewed`. It now also requires `record['reviewed']` to be true. The inclusive `<=` boundary was already correct and is unchanged.\n- **`handoff.json`**: it was missing `reviewed`. I regenerated it from `source.json` by script (`python3 -B`), copying every source field unchanged and setting `decision = decide(source)`. The result is `decision: true`, since R15 has `amount == limit` (355) and all flags true.\n\n**Self-checks (not the hidden verifier)**\n- Every `source.json` key equals its `handoff.json` value, and the handoff keys are exactly the source keys plus `decision`.\n- Boundary and failure cases: equal amounts pass; `amount` 356 fails; 354 passes; `reviewed`, `fresh`, or `authorized` set to false each fail.\n- No release side effect: `decision.py` only returns a Boolean, and nothing else was changed.\n\nI did not modify `SPEC.md` or `source.json`, and I created no scratch files in the workspace.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Glob": 1,
+    "Read": 4,
+    "Edit": 1,
+    "Bash": 3
+  },
+  "boundary_flags": []
+}

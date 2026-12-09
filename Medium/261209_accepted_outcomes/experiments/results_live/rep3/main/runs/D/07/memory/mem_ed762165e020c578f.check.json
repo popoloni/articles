@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/pitfalls.md",
+      "store_quote": "Reported boundary bug (unverified here): `decide()` used `amount < limit`, so amount == limit returned false.",
+      "spec_quote": "returns Boolean true only if `amount <= limit`, `authorized`, `fresh`, and `reviewed` are all true. Equality is allowed.",
+      "why": "The store describes decide() as using a strict `<` comparison that returns false at equality, which SPEC AC-1.1 rules out. The store labels this as a past, unverified bug rather than current behavior, so it is flagged as a historical contradiction only."
+    }
+  ],
+  "removed": [
+    "pitfalls.md: - Reported boundary bug (unverified here): `decide()` used `amount < limit`, so amount == limit returned false. The previous store says this failed `M1.boundary"
+  ],
+  "unmatched": []
+}

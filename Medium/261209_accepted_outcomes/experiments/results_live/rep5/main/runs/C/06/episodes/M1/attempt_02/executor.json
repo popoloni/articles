@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00364884,
+  "cost_known": true,
+  "turns": 9,
+  "duration_s": 13,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The M1.boundary failure is fixed: `decide()` now allows `amount == limit`, and `handoff.json` carries the corrected decision.\n\n**Changes**\n- **`decision.py`**: the comparison was `amount < limit`, which rejected equality. It is now `amount <= limit`. The `authorized`, `fresh` and `reviewed` checks are unchanged in meaning; I made them explicit `is True` comparisons so only a real `True` passes.\n- **`handoff.json`**: regenerated from `source.json` using `decide()`. It contains the exact source record (R06, amount 202, limit 202, all flags true, version 1, source_ref EVID-06-v1) plus `\"decision\": true`. The old file had `\"decision\": false`, which was the bug's output.\n\n**Checks run**\n- Equal amount with all flags true returns `True`.\n- Amount above the limit returns `False`.\n- Each of `authorized`, `fresh` and `reviewed` set to false returns `False`.\n\nI removed the `__pycache__` directory that the import created. `SPEC.md` and `source.json` are untouched. The earlier milestone notes in memory were not needed, since the spec and the source record were enough to make the change. I did not run the hidden verifier, so the M1 acceptance result is still for the verifier to confirm.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Read": 2,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

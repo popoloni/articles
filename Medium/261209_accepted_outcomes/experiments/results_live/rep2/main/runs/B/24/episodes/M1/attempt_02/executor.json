@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00468523,
+  "cost_known": true,
+  "turns": 12,
+  "duration_s": 19,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed. The failing boundary test was caused by a strict `<` comparison, which I changed to `<=`.\n\n**What changed**\n\n- **`decision.py`**: `decide(record)` now returns `amount <= limit and authorized and fresh and reviewed`, wrapped in `bool()`. Equality at the limit is allowed. The docstring states that the output is a recommendation only.\n- **`handoff.json`**: regenerated from `source.json`. It contains the exact source fields (`id` R24, `amount` 508, `limit` 508, `authorized`/`fresh`/`reviewed` true, `version` 4, `source_ref` EVID-24-v4) plus `\"decision\": true`. The previous file had `decision: false`, which was the stale result of the strict comparison.\n- **`source.json` and `SPEC.md`**: not modified.\n\n**Checks run**\n\n- Boundary case (amount == limit, all flags true): `True`.\n- Amount above limit, or any one flag false: `False` in each case.\n- `handoff.json` matches the source record, with `decision` computed by `decide()`.\n\nI removed the `__pycache__` directory my import created. The workspace now contains only SPEC.md, source.json, decision.py and handoff.json. I did not run the verifier's hidden tests.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 6,
+    "Read": 4,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0035714,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is complete: `decision.py` and `handoff.json` now meet AC-1.1 through AC-1.3. There were no earlier milestones to preserve.\n\n**What I changed**\n- **`decision.py`**: The existing `decide()` used `amount < limit`, which wrongly rejected equal amounts. It now uses `amount <= limit` and returns true only when `authorized`, `fresh`, and `reviewed` are all true. It is a pure function with no release side effect.\n- **`handoff.json`**: Regenerated from `source.json`. It contains every source field unchanged (`id` R20, `amount` 438, `limit` 440, flags all true, `version` 4, `source_ref` EVID-20-v4) plus `decision: true`, which is computed by `decide()` rather than copied from the old file.\n\n**Checks run**\n- `decide()` returns true at the boundary (440 vs 440), false when amount exceeds the limit (441 vs 440), and false when `authorized` is false.\n- The regenerated `handoff.json` matches the source record plus the computed decision.\n\n**Left alone**\n- `SPEC.md` and `source.json` were not modified.\n- I removed the `__pycache__` directory my import created, so the workspace holds only the deliverables and the two inputs.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

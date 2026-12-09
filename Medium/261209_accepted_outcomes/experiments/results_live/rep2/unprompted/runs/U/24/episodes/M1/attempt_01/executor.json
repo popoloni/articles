@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00373768,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` now meet AC-1.1 through AC-1.3. There were no earlier milestones to keep passing.\n\n**What changed**\n- **`decision.py`**: The existing `decide` used `amount < limit`, which broke AC-1.1's \"equality is allowed\" rule. I changed it to `amount <= limit` and kept the `authorized`, `fresh` and `reviewed` checks. The function still returns a plain Boolean and has no side effects.\n- **`handoff.json`**: The old file had `decision: false`, which was wrong for this record. I regenerated it from `source.json` with the fixed function, so it now has `decision: true` (508 ≤ 508). All source fields are copied unchanged.\n\n**Checks I ran**\n- Every field in `handoff.json` matches `source.json`, and `decision` equals `decide(source)`.\n- Equality returns true (1 ≤ 1). Amount over limit returns false, and an unauthorized record returns false.\n- I deleted the `__pycache__` left by the import. `source.json` and `SPEC.md` are untouched.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Read": 4,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

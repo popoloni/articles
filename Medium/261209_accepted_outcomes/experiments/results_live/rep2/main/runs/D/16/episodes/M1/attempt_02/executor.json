@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.0039431299999999996,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 13,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is in place: `decide()` now checks all four conditions, and `handoff.json` is regenerated from the current source record. I did not run the independent verifier, so the hidden tests have not been confirmed.\n\n**What I changed**\n- **`decision.py`**: `decide()` was missing the `fresh` check. It now returns `bool(record['amount'] <= record['limit'] and record['authorized'] and record['fresh'] and record['reviewed'])`.\n- **`handoff.json`**: the old file was stale (`version` 2, no `fresh` field). I regenerated it from `source.json` with `decide()` and `indent=2`, so it now carries every source field exactly, plus `\"decision\": true`.\n\n**Checks run**\n- `handoff.json` matches `source.json` field for field, with `decision` true.\n- Spot-checks: amount equal to limit with all flags true gives True; amount over limit gives False; each of `authorized`, `fresh`, and `reviewed` set to False gives False.\n\n**Left alone**\n- `SPEC.md` and `source.json` are unmodified.\n- No scratch files or `__pycache__` remain in the workspace.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 5,
+    "Write": 1,
+    "Bash": 2,
+    "Glob": 1
+  },
+  "boundary_flags": []
+}

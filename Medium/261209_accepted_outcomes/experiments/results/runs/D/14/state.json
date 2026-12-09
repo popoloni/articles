@@ -1,0 +1,44 @@
+{
+  "frozen": {
+    "spec": "a86435a6b3599237b5cd820f2c12f86638819b9d71e3502e25822c53a9e5a292",
+    "tests": "a10b342216068437747e618ec2053f81c902e62f5432a59a2eeb43117d284afd",
+    "source": "2b4b483439b127152d378c9b6e90a1baca5a4937ad02e2c5078b889a7548a60e",
+    "charter": "b67a4d11ddc5fe731a6b928f01bb62e7f1e3dd2105d860f08d1b8c49fa3ce9e1"
+  },
+  "steps": {
+    "M1": {
+      "milestone": "M1",
+      "status": "accepted",
+      "reason": "all_tests_passed",
+      "attempts": 1,
+      "best_passed": 7,
+      "total": 7,
+      "cost_usd": 1.0,
+      "memory_store": "carry",
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 7,
+          "total": 7,
+          "improved": true,
+          "new_failing": 0,
+          "failing": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "turns": 1,
+          "duration_s": 0,
+          "cost_usd": 1.0,
+          "evidence_sha": "48188af2e79df6abab07471b99ac3a059b64a3ebc8d41d91e02ea4c3ae42ac94"
+        }
+      ],
+      "failing_at_end": []
+    }
+  },
+  "memory": {
+    "store": null,
+    "log": []
+  }
+}

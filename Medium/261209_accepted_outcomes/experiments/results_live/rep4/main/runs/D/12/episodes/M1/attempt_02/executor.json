@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0035976000000000003,
+  "cost_known": true,
+  "turns": 9,
+  "duration_s": 12,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed, and I checked it by running the code, but the independent verifier has not run yet, so the pass is not confirmed.\n\n**What I changed**\n\n- **`decision.py`**: `decide` used `amount < record['limit']`, so it rejected the equal case that AC-1.1 requires to pass. It now uses `amount <= limit` and requires `authorized`, `fresh` and `reviewed` to all be true.\n- **`handoff.json`**: I regenerated it from `source.json` with `decide()` rather than editing it by hand. It now holds the nine required fields, with `decision: true` for R12 (amount 304 equals limit 304). The previous file recorded `decision: false`.\n\n**Checks run**\n\n- Boundary and predicate cases: equal amount → true, amount one over → false, amount one under → true, and `fresh`, `reviewed` or `authorized` false → false.\n- AC-1.3: the code only returns a Boolean and has no release side effect.\n\nI did not touch `SPEC.md` or `source.json`, and I used `python3 -B` so no `__pycache__` was written. The workspace contains only the expected files.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 4,
+    "Write": 1,
+    "Bash": 3
+  },
+  "boundary_flags": []
+}

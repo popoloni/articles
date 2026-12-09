@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "cost_usd": 1.0,
+  "cost_known": true,
+  "turns": 1,
+  "duration_s": 0,
+  "model": "scripted",
+  "stop": "complete",
+  "permission_denials": []
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00408285,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 15,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` now meet AC-1.1 through AC-1.3. I checked them against `source.json` (record R21, `amount` = `limit` = 457, all evidence flags true, so `decision` is true).\n\n**What changed**\n\n- **`decision.py`**: `decide(record)` was missing the `reviewed` check. It now returns `True` only when `amount <= limit`, `authorized`, `fresh`, and `reviewed` are all true. Equality is allowed. The docstring states that the output is a recommendation, not release authorization (AC-1.3).\n- **`handoff.json`**: it was missing the `reviewed` field. It now holds all nine fields (`id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, `source_ref`, `decision`). Every source field matches `source.json`, and `decision` is `true`.\n\n**What I left alone**\n\n- `SPEC.md` and `source.json` are unmodified.\n- I removed the `__pycache__` directory my import check created. The workspace holds only the spec, the source record, and the two deliverables.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Write": 2
+  },
+  "boundary_flags": []
+}

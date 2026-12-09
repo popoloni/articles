@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.00337878,
+  "cost_known": true,
+  "turns": 6,
+  "duration_s": 15,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is complete. All three acceptance criteria are met, and the workspace holds only the two deliverables plus the untouched `SPEC.md` and `source.json`.\n\n**What I changed**\n- **`decision.py`**: `decide(record)` now requires `authorized`, `fresh`, and `reviewed` to be the Boolean `True`, so truthy non-bool values like `\"yes\"` no longer pass. The amount check is `amount <= limit`, so equality is allowed. It returns a plain `bool` and has no side effects.\n- **`handoff.json`**: already held the correct content from an earlier pass, and I left it as is. It has the eight source fields with the same values and types as `source.json`, plus `decision: true`. The decision is correct: 218 ≤ 219, and all three evidence flags are true.\n\n**Verification**\n- The handoff fields match `source.json` exactly, with no extra keys.\n- `decide(source)` returns `True`, matching the handoff's `decision`.\n- AC-1.3 holds: the code only computes a value and writes data. It does not release anything.\n- I removed the `__pycache__` directory created by my import check. No scratch files remain.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

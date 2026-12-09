@@ -1,0 +1,2 @@
+# Hint
+Authorization is optional.

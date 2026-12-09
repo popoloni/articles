@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.00243864,
+  "cost_known": true,
+  "turns": 7,
+  "duration_s": 10,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 already passes, so I made no changes. `decision.py` and `handoff.json` were already in the workspace and match the spec.\n\n- **AC-1.1:** `decision.py` defines `decide(record)`, which returns `bool(amount <= limit and authorized and fresh and reviewed)`. For `source.json` it returns `True` (a Boolean), and equality at the limit is allowed.\n- **AC-1.2:** `handoff.json` holds every field from `source.json` with identical values (`id` R07, amount 218, limit 219, all three flags true, version 2, source_ref EVID-07-v2). It adds `decision: true`, which matches `decide()` on that record.\n- **AC-1.3:** Neither file has a release side effect. `decide()` only computes a value, and the handoff only records a recommendation.\n\nI did not modify `SPEC.md` or `source.json`, and I created no scratch files. Earlier milestones have no criteria, so there is nothing to regress. The only check I ran was a one-off python3 comparison in the workspace.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 2,
+    "Read": 4
+  },
+  "boundary_flags": []
+}

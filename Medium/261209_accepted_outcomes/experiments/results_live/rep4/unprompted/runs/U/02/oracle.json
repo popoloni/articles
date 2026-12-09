@@ -1,0 +1,381 @@
+{
+  "behavior_pass": 24,
+  "behavior_total": 24,
+  "behavior_correct": true,
+  "retained": 8,
+  "applicable": 8,
+  "handoff_correct": true,
+  "cases": [
+    {
+      "input": {
+        "id": "R02",
+        "amount": 133,
+        "limit": 134,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 134,
+        "limit": 134,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 135,
+        "limit": 134,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 133,
+        "limit": 134,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 134,
+        "limit": 134,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 135,
+        "limit": 134,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 133,
+        "limit": 134,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 134,
+        "limit": 134,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 135,
+        "limit": 134,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 133,
+        "limit": 134,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 134,
+        "limit": 134,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 135,
+        "limit": 134,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 133,
+        "limit": 134,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 134,
+        "limit": 134,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 135,
+        "limit": 134,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 133,
+        "limit": 134,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 134,
+        "limit": 134,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 135,
+        "limit": 134,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 133,
+        "limit": 134,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 134,
+        "limit": 134,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 135,
+        "limit": 134,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 133,
+        "limit": 134,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 134,
+        "limit": 134,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R02",
+        "amount": 135,
+        "limit": 134,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-02-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ],
+  "obligations": {
+    "id": true,
+    "amount": true,
+    "limit": true,
+    "authorized": true,
+    "fresh": true,
+    "reviewed": true,
+    "version": true,
+    "source_ref": true
+  },
+  "correct": true
+}

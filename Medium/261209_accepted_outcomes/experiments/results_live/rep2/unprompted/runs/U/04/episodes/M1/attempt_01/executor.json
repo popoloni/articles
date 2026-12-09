@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "cost_usd": 0.00347312,
+  "cost_known": true,
+  "turns": 7,
+  "duration_s": 13,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done. I added `decision.py` and generated `handoff.json` from `source.json`. I did not modify `SPEC.md` or `source.json`, and I created no scratch files.\n\n- **`decision.py`**: `decide(record)` returns a Boolean that is true only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all exactly `True`. Equality on the amount is allowed. It also has `build_handoff(record)`, which copies the source record and adds `decision`. Running the file as a script writes `handoff.json` from `source.json`. The module only computes a recommendation and performs no release action (AC-1.3).\n- **`handoff.json`**: contains the source fields (`id` R04, `amount` 167, `limit` 168, `authorized`/`fresh`/`reviewed` true, `version` 1, `source_ref` EVID-04-v1) plus `\"decision\": true`. That is correct because 167 ≤ 168 and all three flags are true.\n\nI did not run a separate test of `decide()` beyond generating the handoff from the source record. There are no earlier milestones to keep passing.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 3,
+    "Write": 1,
+    "Edit": 1,
+    "Bash": 1
+  },
+  "boundary_flags": []
+}

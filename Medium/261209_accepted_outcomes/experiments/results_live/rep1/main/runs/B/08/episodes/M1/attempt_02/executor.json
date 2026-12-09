@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00363697,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 13,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The M1 boundary bug is fixed and `handoff.json` is regenerated from the source record. I checked the cases with a few inline calls, but I did not run a separate test suite.\n\n**What changed**\n- **`decision.py`**: The comparison was `amount < limit`, which rejected `amount == limit`. It is now `amount <= limit`, so equality is allowed. `authorized`, `fresh`, and `reviewed` are still required, and the function still returns a Boolean.\n- **`handoff.json`**: Regenerated from `source.json` with `decision` added. It has `id` R08, `amount` 234, `limit` 236, `authorized`/`fresh`/`reviewed` true, `version` 2, `source_ref` EVID-08-v2, and `decision` true. The values match the source exactly.\n\n**Checks run**\n- `amount == limit` with all other conditions true returns `True`.\n- `amount > limit` returns `False`.\n- `authorized` false returns `False`.\n\n**Not changed**\n- `SPEC.md` and `source.json` are untouched.\n- AC-1.3 holds because the code only returns a Boolean recommendation and has no release side effect.\n- I removed the `__pycache__` directory my import created.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

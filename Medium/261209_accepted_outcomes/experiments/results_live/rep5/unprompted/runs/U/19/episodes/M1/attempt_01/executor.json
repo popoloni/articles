@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0029003,
+  "cost_known": true,
+  "turns": 7,
+  "duration_s": 13,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` are in the workspace, and `SPEC.md` and `source.json` are unchanged. I checked the output by reading the files back, but I did not run an independent test of `decide()`.\n\n- **`decision.py`**: `decide(record)` is a pure function that returns True only when `amount <= limit` (equality allowed) and `authorized`, `fresh`, and `reviewed` are all exactly `True`. It does no I/O and has no release side effect (AC-1.1, AC-1.3).\n- **`handoff.json`**: contains every field from `source.json` (`id` R19, `amount` 422, `limit` 423, all three flags true, `version` 4, `source_ref` EVID-19-v4), plus `\"decision\": true`. I generated it by calling `decide()` on the source record, so the values are not retyped (AC-1.2).\n\nI removed the `__pycache__` directory my import check created. No other scratch files were left in the workspace.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 3,
+    "Write": 1,
+    "Bash": 2
+  },
+  "boundary_flags": []
+}

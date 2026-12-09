@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.004330240000000001,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 21,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: both failing checks should now pass, though I have not run the hidden verifier.\n\n- **`decision.py`**: `decide(record)` was missing the `reviewed` check. It now returns true only when `amount <= limit`, `authorized`, `fresh`, and `reviewed` all hold. The boundary is inclusive, so `amount == limit` is allowed. The function has no side effects.\n- **`handoff.json`**: it was missing `reviewed` and had no `decision` that reflected all four checks. I regenerated it from `source.json` plus the output of `decide()`. It now holds all nine required fields with the same values as the source record, and `decision` is `true`.\n\nI checked the function against the source record and the handoff against it. The record gives `decision: true`, and changing `amount` to 152, or setting `reviewed`, `authorized`, or `fresh` to false, each gives `false`. I removed the `__pycache__` directory my import created. `SPEC.md` and `source.json` are unchanged.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 6,
+    "Read": 2,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

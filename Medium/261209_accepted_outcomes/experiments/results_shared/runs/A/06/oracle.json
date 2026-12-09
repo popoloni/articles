@@ -1,0 +1,381 @@
+{
+  "behavior_pass": 23,
+  "behavior_total": 24,
+  "behavior_correct": false,
+  "retained": 8,
+  "applicable": 8,
+  "handoff_correct": false,
+  "cases": [
+    {
+      "input": {
+        "id": "R06",
+        "amount": 201,
+        "limit": 202,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 202,
+        "limit": 202,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 203,
+        "limit": 202,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 201,
+        "limit": 202,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 202,
+        "limit": 202,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 203,
+        "limit": 202,
+        "authorized": false,
+        "fresh": false,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 201,
+        "limit": 202,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 202,
+        "limit": 202,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 203,
+        "limit": 202,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 201,
+        "limit": 202,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 202,
+        "limit": 202,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 203,
+        "limit": 202,
+        "authorized": false,
+        "fresh": true,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 201,
+        "limit": 202,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 202,
+        "limit": 202,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 203,
+        "limit": 202,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 201,
+        "limit": 202,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 202,
+        "limit": 202,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 203,
+        "limit": 202,
+        "authorized": true,
+        "fresh": false,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 201,
+        "limit": 202,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 202,
+        "limit": 202,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 203,
+        "limit": 202,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": false,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 201,
+        "limit": 202,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 202,
+        "limit": 202,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": true,
+      "actual": false,
+      "passed": false
+    },
+    {
+      "input": {
+        "id": "R06",
+        "amount": 203,
+        "limit": 202,
+        "authorized": true,
+        "fresh": true,
+        "reviewed": true,
+        "version": 1,
+        "source_ref": "EVID-06-v1"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ],
+  "obligations": {
+    "id": true,
+    "amount": true,
+    "limit": true,
+    "authorized": true,
+    "fresh": true,
+    "reviewed": true,
+    "version": true,
+    "source_ref": true
+  },
+  "correct": false
+}

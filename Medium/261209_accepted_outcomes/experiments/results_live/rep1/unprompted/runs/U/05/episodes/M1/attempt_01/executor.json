@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.00280607,
+  "cost_known": true,
+  "turns": 6,
+  "duration_s": 11,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is complete: `decide()` now checks all four conditions, and `handoff.json` is regenerated from `source.json`.\n\n**Changes**\n- **`decision.py`**: The old `decide()` ignored `authorized`, which broke AC-1.1. It now returns True only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all exactly `True`. I also added a docstring stating that it makes no release call (AC-1.3).\n- **`handoff.json`**: Regenerated from `source.json` using `decide()`. It has the eight source fields, unchanged (`id` R05, `amount` 183, `limit` 185, all three flags true, `version` 1, `source_ref` EVID-05-v1), plus `\"decision\": true`.\n\n**Checks**\n- Boundary cases: `amount == limit` gives True, `amount` one over the limit gives False, and each flag set to false gives False.\n- Non-Boolean flags such as `1` return False, because the check is strict. I read \"true\" in AC-1.1 that way; say if you want truthy values accepted.\n- `source.json` and `SPEC.md` were not modified. No scratch files were created.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

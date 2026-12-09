@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00408078,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 16,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` now meet AC-1.1 through AC-1.3. I didn't run the verifier, so this rests on my own checks.\n\n**What I changed**\n- **`decision.py`:** The existing `decide` ignored `authorized`, which broke AC-1.1. It now returns true only when `amount <= limit` (equality allowed) and `authorized`, `fresh`, and `reviewed` are all `True`. It is a recommendation only and performs no release action (AC-1.3).\n- **`handoff.json`:** I regenerated it from `source.json` with `decide()` computing the `decision` field, so it's no longer hand-copied. It holds the exact source record plus `\"decision\": true` (489 ≤ 491, and all evidence flags are true).\n\n**Checks:** Boundary and failure cases behaved as specified: `amount == limit` gives true, and `amount` over the limit or any false evidence flag gives false.\n\n**Notes**\n- `decide` requires the flags to be the literal `True`, not merely truthy, so values like `1` would be rejected. I read \"true\" in the spec that way; loosen it if you want truthiness.\n- I removed the `__pycache__` created by my import. `source.json` and `SPEC.md` are unmodified.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Read": 4,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

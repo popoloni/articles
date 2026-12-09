@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.004532089999999999,
+  "cost_known": true,
+  "turns": 12,
+  "duration_s": 19,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1's boundary bug is fixed and `handoff.json` now records a true decision for source record R18.\n\n**Changes**\n\n- **`decision.py`**: The comparison used `amount < limit`, which rejected `amount == limit`. It now uses `amount <= limit`. `decide(record)` still returns True only when `authorized`, `fresh`, and `reviewed` are also true. It has no side effects, so AC-1.3 holds.\n- **`handoff.json`**: Regenerated from `source.json` with the fixed `decide()`. It contains the source fields unchanged (`id` R18, `amount` 406, `limit` 406, `authorized`/`fresh`/`reviewed` true, `version` 3, `source_ref` EVID-18-v3) plus `decision: true`. The old file had `decision: false`, which was the bug's output.\n\n**Checks I ran**\n\n- Equal amount and limit with all other conditions true returns True.\n- Amount above limit, or any of `fresh`, `reviewed`, or `authorized` false, returns False.\n- I removed the `__pycache__` directory my check created, so the workspace holds only `SPEC.md`, `decision.py`, `handoff.json`, and `source.json`. I did not modify `SPEC.md` or `source.json`.\n\nI have not run the hidden verifier tests, so the M1.boundary result is unconfirmed until it runs.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 6,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

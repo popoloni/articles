@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.00352877,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 15,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is complete: `decision.py` and `handoff.json` both meet AC-1.1 to AC-1.3. There are no earlier milestones to keep passing.\n\n**What changed**\n- **`decision.py`**: `decide(record)` returns `True` only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are each exactly `True`. Equality on the amount is allowed. I tightened the flag checks from truthiness to `is True`, so a string like `\"yes\"` no longer passes.\n- **`handoff.json`**: contains the source record's eight fields unchanged, plus `\"decision\": true`. I regenerated it from `source.json` and the `decide` function rather than keeping the hand-written copy. The file was changed on disk after I wrote it, but the current contents still match the source and the decision, so I left them as they are.\n\n**Checks run**\n- The handoff's source fields match `source.json` exactly, and `decision` equals `decide(source)`, which is `True`.\n- `decide` returns `True` at equality, `False` when the amount exceeds the limit, and `False` for a non-Boolean flag.\n- There is no release side effect: the module only computes a recommendation and writes nothing.\n\n`source.json` and `SPEC.md` were not modified. I created no scratch files.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 8,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

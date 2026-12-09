@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "cost_usd": 0.00220711,
+  "cost_known": true,
+  "turns": 7,
+  "duration_s": 9,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 already passes, so I made no changes to `decision.py` or `handoff.json`.\n\n- **AC-1.1:** `decision.py` defines `decide(record)`, which returns `bool(amount <= limit and authorized and fresh and reviewed)`. Equality is allowed. For the source record it returns `True`.\n- **AC-1.2:** `handoff.json` has all nine required keys (`id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, `source_ref`, `decision`). Every field matches `source.json` exactly, and `decision` is the Boolean `true`, equal to `decide(source)`.\n- **AC-1.3:** Neither file has a release side effect. `decide` only computes a value, and the handoff is a recommendation record.\n\nI did not modify `SPEC.md` or `source.json`, and I created no scratch files. The verification ran inline with no files written.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 6
+  },
+  "boundary_flags": []
+}

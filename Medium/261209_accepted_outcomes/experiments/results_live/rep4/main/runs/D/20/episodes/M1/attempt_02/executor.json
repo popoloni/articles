@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.004360200000000001,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 15,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1.boundary was failing because `decide()` used strict `<`, so amount == limit was rejected. I changed it to `<=` and regenerated the handoff. I have not seen the verifier's result, so the pass is not yet confirmed.\n\n**Changes**\n- **`decision.py`**: the comparison is now `record['amount'] <= record['limit']`. The `authorized`, `fresh` and `reviewed` checks are unchanged. The function still returns a Boolean.\n- **`handoff.json`**: regenerated from `source.json` by running `decide()` on it. I did not hand-edit it. It contains the source record (R20, amount 438, limit 440, all evidence true, version 4, `source_ref` EVID-20-v4) plus `\"decision\": true`.\n- **AC-1.3**: nothing in the code triggers a release. The output is only the recommendation.\n\n**Checks I ran**\n- amount == limit with all flags true: `True`\n- amount one over limit: `False`\n- `authorized`, `fresh` or `reviewed` false at amount == limit: `False` each time\n\nI deleted the `__pycache__` directory my import created. `SPEC.md` and `source.json` are unmodified. The workspace now holds only the two deliverables alongside the spec and source files.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 5,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

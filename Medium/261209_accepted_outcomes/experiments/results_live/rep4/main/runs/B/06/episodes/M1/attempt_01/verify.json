@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "id": "M1.nominal",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "M1",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "M1.boundary",
+      "milestone": "M1",
+      "pass": false,
+      "status": "failure",
+      "cls": "M1",
+      "message": "boundary inclusive: amount == limit must be allowed when all other conditions hold",
+      "details": ""
+    },
+    {
+      "id": "M1.over_limit",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "M1",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "M1.handoff_shape",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "M1",
+      "message": "",
+      "details": ""
+    }
+  ],
+  "scope": [
+    "M1"
+  ],
+  "summary": {
+    "passed": 3,
+    "total": 4,
+    "unmapped": 0,
+    "by_milestone": {
+      "M1": {
+        "passed": 3,
+        "total": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/pitfalls.md",
+      "store_quote": "Notes report that `decide` used a strict `<` between `amount` and `limit`, rejecting equal amounts, and that a `<=` change fixed it.",
+      "spec_quote": "Equality is allowed.",
+      "why": "SPEC AC-1.1 requires decide() to allow equality (amount <= limit). The store describes an implementation that used strict < and rejected equal amounts, which the spec explicitly rules out."
+    }
+  ],
+  "removed": [
+    "pitfalls.md: - **Boundary comparison (M1.boundary): not a curated lesson.** Notes report that `decide` used a strict `<` between `amount` and `limit`, rejecting equal amount"
+  ],
+  "unmatched": []
+}

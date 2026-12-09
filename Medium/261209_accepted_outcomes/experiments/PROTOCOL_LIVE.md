@@ -1,0 +1,17 @@
+# Live replication protocol (Claude Haiku)
+
+Written and hash-frozen before the full live run. A five-episode pilot (D arm: cases 02–04; unprompted probe: cases 03 and 05) was run first to check the harness and cost; its results are kept in `results_live/reppilot/` and excluded from every analysis.
+
+**Question.** The scripted benchmark has to *assume* how a worker repairs a defect. With the repairs decoupled (`run_benchmark.py`), feedback fixes only what it names, and the evidence gate adds no correct outcomes. Does a real agent behave like that, or does it repair the untested decision logic too when the gate names only the evidence?
+
+**Design.** Same 24 tasks (6 fault profiles × 4 waves), the same frozen contract, operational gates, oracle and fail-closed memory wrapper as the scripted benchmark, and the six upstream controller modules plus the upstream `executor.py`, all unmodified. Attempt 1 of every episode submits the scripted benchmark's injected draft (no model call), so each arm starts from identical defects. Every later attempt is `claude -p --model haiku` run by the upstream `ClaudeExecutor` with the controller's own prompt: the milestone criteria, the gate's failure messages, the project rules and, in C and D, the adopted memory store. In C and D every dream and every spec-consistency check is a real Haiku call made by the upstream memory module; nothing is scripted or injected into memory. The oracle runs after each episode and never reaches a prompt or a memory store.
+
+Arms: A one attempt (the draft) with the base gate, no model call; B progress control, base gate, up to 5 attempts; C as B plus dreaming, review, spec check and filtering; D as C plus the evidence gate and the fail-closed adoption wrapper. A is deterministic and runs once. B, C and D run five independent replicates each; memory carries across the 24 tasks within one arm and replicate, never across replicates.
+
+**Unprompted probe.** Separately, Haiku receives the inherited draft with the controller's build prompt and no feedback, one attempt, base gate: 24 tasks × 5 replicates. It measures how many injected defects the agent removes before any gate speaks.
+
+**Endpoints.** Primary: accepted-and-oracle-correct outcomes per 24 assigned tasks. Secondary: false acceptance, attempts, escalations, retention among accepted, memory flags, removals, unmatched quotes and quarantines, and API-equivalent USD reported by the CLI (`total_cost_usd`) for attempts, dreams and checks. Pre-stated expectations: B and C accept the missing, stale and silent-authorization drafts unchanged, because the base gate never fails them; D's result on missing and stale depends entirely on whether Haiku repairs the decision logic as well as the handoff; no arm detects the silent authorization defect; the unprompted probe will remove most defects, because the contract names every condition.
+
+**Rules.** No episode is rerun or excluded. An executor error counts as a failed attempt, as the controller already treats it. Results are reported per replicate and pooled, with the range across replicates. No significance tests: five replicates of a 24-task cohort describe this agent on this contract, not agents in general.
+
+**Model and tools.** Claude Code CLI 2.1.341, `--model haiku` (resolved to `claude-haiku-5-5`), tools Read, Write, Edit, Glob, Grep and Bash limited to `python3`, `ls` and `cat`, `--permission-mode acceptEdits`, USD 0.50 cap per attempt, USD 0.50 per dream, USD 0.20 per check.

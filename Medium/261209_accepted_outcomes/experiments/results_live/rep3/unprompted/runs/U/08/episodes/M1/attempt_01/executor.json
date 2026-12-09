@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0037936199999999993,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` are in the workspace, and all three acceptance criteria are met. I did not run the verifier's tests; the checks below are mine.\n\n**What changed**\n- **`decision.py`**: the existing `decide` used `<`, which rejects `amount == limit`. AC-1.1 allows equality, so I changed it to `<=`. It now returns `True` only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all `True`. The function returns a Boolean and has no side effects.\n- **`handoff.json`**: I regenerated it from `source.json` with `decision` set by `decide()`. It holds the source record unchanged (`id` R08, `amount` 234, `limit` 236, all three flags true, `version` 2, `source_ref` EVID-08-v2) plus `decision: true`. The previous file already had the right values, but I rebuilt it so it is derived from the source rather than hand-kept.\n- **Checks I ran**: `decide` returns `True` at `amount == limit` (236 vs 236), `False` when the amount exceeds the limit, and `False` when `authorized` is false.\n- **Cleanup**: I removed the `__pycache__` directory my import created. I did not modify `SPEC.md` or `source.json`.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Read": 4,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

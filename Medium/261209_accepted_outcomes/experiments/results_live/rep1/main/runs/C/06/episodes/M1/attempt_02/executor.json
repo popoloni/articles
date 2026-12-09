@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.0031265200000000003,
+  "cost_known": true,
+  "turns": 7,
+  "duration_s": 11,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed: the boundary case now returns allowed, and `handoff.json` is regenerated.\n\n**What changed**\n- **`decision.py`**: The amount check was `amount < limit`, which rejected `amount == limit`. It is now `amount <= limit`. `authorized`, `fresh`, and `reviewed` are still all required, and the function returns a Python bool.\n- **`handoff.json`**: Regenerated from `source.json`. The eight source fields are copied exactly, and `decision` comes from `decide()`. The `decision` value changed from `false` to `true` because the record has amount 202, limit 202, and all flags true.\n\n**Checks run**\n- `decide()` returns True for amount == limit (202 == 202) with all flags true.\n- It returns False for amount = limit + 1, and for `fresh`, `authorized`, or `reviewed` set to False.\n- `decision.py` has no release action, and nothing in the handoff triggers one (AC-1.3).\n\nNo scratch files were created; the regeneration and assertions ran as inline `python3 -c` commands. I did not touch `SPEC.md` or `source.json`. I did not look outside this directory. The independent verifier's hidden tests are the final acceptance check.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

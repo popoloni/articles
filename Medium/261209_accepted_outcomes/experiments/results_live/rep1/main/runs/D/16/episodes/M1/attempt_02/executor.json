@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "cost_usd": 0.00319918,
+  "cost_known": true,
+  "turns": 6,
+  "duration_s": 10,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decide()` now gates on all four conditions and `handoff.json` is regenerated from the current source. I have not seen the verifier's result; the checks below are my own.\n\n**What changed**\n- **`decision.py`**: `decide()` was missing the `fresh` gate. It now returns true only when `amount <= limit`, `authorized`, `fresh`, and `reviewed` are all true. The inclusive boundary is kept.\n- **`handoff.json`**: it was stale (`version` was 2 while `source.json` has 3). I regenerated it by script from `source.json`, adding `decision` from `decide()`. It now contains every source field unchanged, plus `\"decision\": true`.\n\n**Checks I ran**\n- Boundary and failure cases: amount equal to the limit gives true, below gives true, above gives false, and each of `authorized`, `fresh`, and `reviewed` set to false gives false.\n- Handoff keys equal the source keys plus `decision`, and every source value matches.\n\nI did not modify `SPEC.md` or `source.json`, and no scratch files were left in the workspace.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5
+  },
+  "boundary_flags": []
+}

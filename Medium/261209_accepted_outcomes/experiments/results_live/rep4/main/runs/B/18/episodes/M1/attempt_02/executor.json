@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00344854,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed, and the boundary case now passes.\n\n**What was wrong:** `decide()` in `decision.py` used a strict `amount < limit`, so `amount == limit` was refused. The spec requires equality to be allowed.\n\n**What I changed:**\n- **`decision.py`:** changed the comparison to `record['amount'] <= record['limit']`. The rest of the function is unchanged: it returns a Boolean that is true only when `authorized`, `fresh` and `reviewed` are also true.\n- **`handoff.json`:** regenerated from `source.json` with the `decision` field set by `decide()`. The record is R18 with amount 406, limit 406, version 3, source_ref `EVID-18-v3`, and `\"decision\": true` (previously `false`). The evidence fields are copied unchanged from the source record.\n\n**Checks run:** with amount equal to limit and all flags true, `decide()` returns True. Amount one above the limit returns False, and so do `fresh`, `reviewed` and `authorized` set to False. I removed the `__pycache__` the check created.\n\n**Not changed:** `source.json` and `SPEC.md` are untouched. AC-1.3 holds because nothing in the code performs a release action; the output is only a recommendation in `handoff.json`. No earlier milestones existed to keep passing.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

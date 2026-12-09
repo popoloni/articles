@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0032027,
+  "cost_known": true,
+  "turns": 8,
+  "duration_s": 13,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done. Both deliverables are in the workspace, and `source.json` and `SPEC.md` are unchanged.\n\n**What I changed**\n- **`decision.py`:** The existing `decide()` used `amount < limit`, which breaks AC-1.1 because equality must pass. It now uses `amount <= limit` together with `authorized`, `fresh` and `reviewed`, and returns a Boolean. I checked it inline: equality returns true, and amount over limit or any false flag returns false. The function has no side effects, which covers AC-1.3.\n- **`handoff.json`:** The earlier version was generated from the old logic. I regenerated it from `source.json`, so it carries the exact source fields (`id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, `source_ref`) plus `decision`, which is computed by `decide()`. For R02 (amount 132, limit 134, all flags true), `decision` is `true`.\n\nNo scratch files were created in the workspace.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 2,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

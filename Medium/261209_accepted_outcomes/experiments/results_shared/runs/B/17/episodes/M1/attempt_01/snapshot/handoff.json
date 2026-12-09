@@ -1,0 +1,11 @@
+{
+  "id": "R17",
+  "amount": 387,
+  "limit": 389,
+  "authorized": true,
+  "fresh": true,
+  "reviewed": true,
+  "version": 3,
+  "source_ref": "EVID-17-v3",
+  "decision": true
+}

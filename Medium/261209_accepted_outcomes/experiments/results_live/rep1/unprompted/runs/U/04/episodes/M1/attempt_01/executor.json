@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "cost_usd": 0.003946140000000001,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 16,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` are updated and checked against `source.json`. I did not run the verifier's tests; my check was a local script.\n\n**Changes**\n- **`decision.py`**: `decide(record)` previously ignored `fresh`. It now returns `True` only when `amount <= limit`, `authorized`, `fresh`, and `reviewed` are all true. Equality on the limit is allowed. The docstring states that the output is a recommendation, not a release authorization (AC-1.1, AC-1.3).\n- **`handoff.json`**: the old file had `version` 0, which is stale. It now contains the exact source fields, including `version: 1` and `source_ref: \"EVID-04-v1\"`, plus `decision: true`. I generated it from `source.json` by calling `decide()`, so the decision is computed rather than typed in (AC-1.2).\n\n**Checks**\n- The handoff has exactly the nine required keys.\n- Every field matches `source.json`.\n- The decision is `true`: 167 ≤ 168, and the three flags are all true.\n\n`source.json` and `SPEC.md` are unchanged. I created one scratch file in the scratchpad and deleted it. The `handoff.json` on disk changed while I was working, but its contents match what I generated, so I left it as is.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 8,
+    "Write": 2
+  },
+  "boundary_flags": []
+}

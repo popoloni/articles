@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.004024440000000001,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed. The boundary case (`amount == limit`) now returns true, which was the failing hidden test.\n\n**Changes**\n- **`decision.py`:** The comparison was `amount < limit`, so equality was rejected. It is now `amount <= limit`. The `authorized`, `fresh`, and `reviewed` checks are unchanged.\n- **`handoff.json`:** The `decision` field was `false` because of the bug. I regenerated the file from `source.json` with `decision` set to `decide(source)`, which is `true`. All other fields match the source record exactly.\n\n**Checks I ran**\n- `decide(source)` returns `True`, and `handoff.json` matches the source on every source field.\n- Boundary cases: `amount == limit` with all flags true returns `True`. `amount > limit` returns `False`. `authorized=False` at the boundary returns `False`.\n- AC-1.3: the code only returns a Boolean recommendation and has no release side effect.\n\n**Notes**\n- I did not modify `SPEC.md` or `source.json`, and I left no scratch files in the workspace.\n- I ran these checks myself. The independent verifier's hidden tests have not been run, so M1 is not confirmed until its verdict is recorded.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

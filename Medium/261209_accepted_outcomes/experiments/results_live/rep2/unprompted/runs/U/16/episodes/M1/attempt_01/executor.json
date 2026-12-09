@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00387178,
+  "cost_known": true,
+  "turns": 9,
+  "duration_s": 16,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: all three acceptance criteria hold, and I checked them with python3 against `source.json`.\n\n**What I changed**\n- **`decision.py`**: `decide(record)` was missing the `fresh` check, so it could return true for a stale record. It now returns true only when `amount <= limit` and `authorized`, `fresh` and `reviewed` are all true. It has no side effects.\n- **`handoff.json`**: the existing file had `version: 2`, but the source record says 3. I regenerated it from `source.json`, so it now holds the exact source fields plus `decision: true`.\n\n**Verification**\n- Every field in `handoff.json` matches `source.json`.\n- `decide` returns true at `amount` 372 (equality) and false at 373 or when `fresh` is false.\n- The output is a recommendation only (AC-1.3). Nothing releases or authorizes anything.\n\n`SPEC.md` and `source.json` are unmodified, and I removed the `__pycache__` directory the check created. No earlier milestones existed, so there was nothing else to keep passing.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Read": 2,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

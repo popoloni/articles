@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00330815,
+  "cost_known": true,
+  "turns": 8,
+  "duration_s": 11,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 changes are in place and my local checks pass. The independent verifier has not run, so the 7-criterion result is still pending.\n\n**What I changed**\n\n- **`decision.py`**: `decide()` was missing the `fresh` check. It now returns true only when `amount <= limit`, `authorized`, `fresh`, and `reviewed` are all true. The inclusive comparison is kept.\n- **`handoff.json`**: it was stale. It had `version` 2 where `source.json` has 3, so I regenerated it from `source.json`. It now has the eight source fields copied unchanged, plus `decision: true`.\n\n**Checks I ran (not acceptance evidence)**\n\n- Every source field matches the handoff, and the key set is exactly the eight fields plus `decision`.\n- `decision` is the Boolean returned by `decide()`.\n- Flipping `fresh` to false, pushing `amount` above `limit`, or flipping `reviewed` to false each makes `decide()` return false.\n\nI ran Python with `-B` and created no scratch files. `source.json` and `SPEC.md` were not modified.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 4,
+    "Edit": 1,
+    "Bash": 2
+  },
+  "boundary_flags": []
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00232204,
+  "cost_known": true,
+  "turns": 6,
+  "duration_s": 9,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` are in the workspace, and I checked them against `source.json`.\n\n- **`decision.py`**: `decide(record)` returns True only when `amount <= limit` (equality allowed) and `authorized`, `fresh` and `reviewed` are all True. It has no side effects and only returns a recommendation.\n- **`handoff.json`**: contains the source record fields exactly as in `source.json` (`id` R19, `amount` 422, `limit` 423, all three flags true, `version` 4, `source_ref` EVID-19-v4), plus `\"decision\": true`.\n- **Check**: a one-off python3 check confirmed `decide(source)` equals the handoff's `decision`, and every handoff field matches the source. I wrote no scratch files and did not modify `SPEC.md` or `source.json`.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 2,
+    "Write": 2,
+    "Bash": 1
+  },
+  "boundary_flags": []
+}

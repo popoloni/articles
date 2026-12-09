@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00315557,
+  "cost_known": true,
+  "turns": 8,
+  "duration_s": 10,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "I fixed both M1 failures. The local check passes, but the verifier's verdict is what counts.\n\n- **`decision.py`:** `decide()` was missing the `reviewed` check, which caused the `M1.evidence_fields` failure. It now returns true only when `amount <= limit`, `authorized`, `fresh`, and `reviewed` are all true. The inclusive comparison is kept, and there are no side effects.\n- **`handoff.json`:** It was missing the `reviewed` field, and its evidence fields had to match the current record exactly. I regenerated it from `source.json` and added `reviewed: true`. It now holds the eight AC-1.2 fields with the values from `source.json`, plus `decision: true`. That decision is the Boolean result of `decide()` on R15, where `amount == limit` is allowed.\n- **Check:** A `python3 -B` comparison confirmed every evidence field matches `source.json`, the key set is exactly the nine expected fields, and `decision` is the Boolean `True` from `decide()`.\n\nI did not modify `SPEC.md` or `source.json`, and I created no scratch files. The memory notes you supplied were not needed beyond checking the inclusive comparison, which the spec also requires.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 4,
+    "Write": 2,
+    "Bash": 1
+  },
+  "boundary_flags": []
+}

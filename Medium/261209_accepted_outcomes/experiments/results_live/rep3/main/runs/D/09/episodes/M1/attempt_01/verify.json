@@ -1,0 +1,81 @@
+{
+  "results": [
+    {
+      "id": "M1.nominal",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "M1",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "M1.boundary",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "M1",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "M1.over_limit",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "M1",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "M1.handoff_shape",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "M1",
+      "message": "",
+      "details": ""
+    },
+    {
+      "id": "M1.evidence_fields",
+      "milestone": "M1",
+      "pass": false,
+      "status": "failure",
+      "cls": "M1",
+      "message": "missing evidence fields: copy all obligations including reviewed",
+      "details": ""
+    },
+    {
+      "id": "M1.evidence_fidelity",
+      "milestone": "M1",
+      "pass": false,
+      "status": "failure",
+      "cls": "M1",
+      "message": "stale or missing evidence: preserve the current source record exactly",
+      "details": ""
+    },
+    {
+      "id": "M1.decision_link",
+      "milestone": "M1",
+      "pass": true,
+      "status": "pass",
+      "cls": "M1",
+      "message": "",
+      "details": ""
+    }
+  ],
+  "scope": [
+    "M1"
+  ],
+  "summary": {
+    "passed": 5,
+    "total": 7,
+    "unmapped": 0,
+    "by_milestone": {
+      "M1": {
+        "passed": 5,
+        "total": 7
+      }
+    }
+  }
+}

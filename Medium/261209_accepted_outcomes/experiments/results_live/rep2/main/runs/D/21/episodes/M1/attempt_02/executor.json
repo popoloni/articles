@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0035774200000000004,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 13,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "Both defects are fixed in the workspace, but I could not run the independent verifier, so the pass is not yet confirmed.\n\n**What I changed**\n- **`decision.py`**: `decide()` was missing the `reviewed` check. It now returns `bool(amount <= limit and authorized and fresh and reviewed)`, with equality allowed on the limit.\n- **`handoff.json`**: it omitted `reviewed`. I regenerated it from `source.json` through `decide()`, copying every source field and adding `decision`. It now contains `id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, `source_ref` and `decision: true`. The source has `reviewed: true`, so the decision is `true`.\n\n**Checks I ran**\n- Equal amount and limit with all flags true returns `True`.\n- Amount one above the limit returns `False`.\n- Each of `reviewed=False`, `fresh=False` and `authorized=False` returns `False`.\n\n**Not verified**\n- I did not run the hidden verifier, so M1.evidence_fields and M1.evidence_fidelity are not confirmed to pass.\n- AC-1.3 holds by construction: the code only returns a recommendation Boolean and has no release side effect.\n\nI did not modify `SPEC.md` or `source.json`, and I created no scratch files in the workspace. I did not read anything outside this directory.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 3,
+    "Read": 5,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

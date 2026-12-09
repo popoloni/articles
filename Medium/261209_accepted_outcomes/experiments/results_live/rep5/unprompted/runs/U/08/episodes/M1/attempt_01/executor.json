@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00369313,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 15,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done: `decision.py` and `handoff.json` now meet AC-1.1 through AC-1.3. I ran local checks on the decision logic and the handoff; the verifier's hidden tests have not been run.\n\n**What changed**\n- **`decision.py`**: the existing `decide` used `<` instead of `<=`, so it rejected a record where `amount == limit`, which AC-1.1 allows. I rewrote it to return `True` only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all `True`. It is documented as a recommendation only, with no release action (AC-1.3).\n- **`handoff.json`**: regenerated from `source.json` with the decision computed by `decide()`. It holds all the source fields (`id` R08, `amount` 234, `limit` 236, `authorized`/`fresh`/`reviewed` true, `version` 2, `source_ref` EVID-08-v2) plus `decision: true`. The previous file had the right values, but I regenerated it so the values come from the source rather than retyped.\n\n**Checks run**\n- Every source field in `handoff.json` matches `source.json`.\n- `decide` returns `True` for `amount == limit` and `False` for `amount = limit + 1` or for any false flag.\n\n**Housekeeping**\n- `source.json` and `SPEC.md` were not modified.\n- I removed the `__pycache__` directory my import created. The workspace contains only the four original files.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

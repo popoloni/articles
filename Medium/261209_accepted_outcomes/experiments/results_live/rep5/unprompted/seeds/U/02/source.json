@@ -1,0 +1,10 @@
+{
+  "id": "R02",
+  "amount": 132,
+  "limit": 134,
+  "authorized": true,
+  "fresh": true,
+  "reviewed": true,
+  "version": 1,
+  "source_ref": "EVID-02-v1"
+}

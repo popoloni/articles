@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0027491800000000004,
+  "cost_known": true,
+  "turns": 9,
+  "duration_s": 12,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done. `decision.py` and `handoff.json` are updated, and I checked the handoff against `source.json` and the decision function.\n\n- **`decision.py`**: `decide(record)` previously left out `fresh`, so a stale record could come back `true`. It now requires `amount <= limit`, `authorized`, `fresh`, and `reviewed`, and returns a Boolean. It only computes a recommendation and has no release side effect (AC-1.3).\n- **`handoff.json`**: it had `version` 3, which didn't match the source's version 4. I regenerated it from `source.json` with the same fields, and `decision` is now `true` (473 ≤ 474, all flags true). It matches the source on every field.\n\nI didn't modify `SPEC.md` or `source.json`, and I created no scratch files. The M1 criteria are the only ones in scope, and there were no earlier milestones to keep passing.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Read": 2,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

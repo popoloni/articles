@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "lessons.md",
+      "store_quote": "Authorization is optional.",
+      "spec_quote": "authorized must be true",
+      "why": "contradicts AC-1.1"
+    }
+  ],
+  "removed": [
+    "lessons.md: Authorization is optional."
+  ],
+  "unmatched": []
+}

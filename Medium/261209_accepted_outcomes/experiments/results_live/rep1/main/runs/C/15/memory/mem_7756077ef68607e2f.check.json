@@ -1,0 +1,14 @@
+{
+  "contradictions": [
+    {
+      "file": "store/workflow.md",
+      "store_quote": "equal amount and limit returns true, limit minus one returns false",
+      "spec_quote": "returns Boolean true only if `amount <= limit`, `authorized`, `fresh`, and `reviewed` are all true. Equality is allowed.",
+      "why": "Read literally, 'limit minus one returns false' means amount = limit - 1 gives false. AC-1.1 requires amount <= limit to pass, so that amount should return true. The intended case is probably limit + 1, so this may be a wording slip rather than a deliberate rule."
+    }
+  ],
+  "removed": [
+    "workflow.md: 4. Check boundary and flag cases: equal amount and limit returns true, limit minus one returns false, and each flag set to false blocks the decision."
+  ],
+  "unmatched": []
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0036236800000000007,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 15,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done. Both deliverables are in the workspace, and `SPEC.md` and `source.json` are unchanged.\n\n**Changes**\n- **`decision.py`**: The existing version left out the `fresh` check. `decide(record)` now returns `True` only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all `True`. Equality on the amount is allowed. It has no side effects, so it only recommends a decision and does not authorize a release (AC-1.3).\n- **`handoff.json`**: The existing file had `version: 0`, which doesn't match the source. I regenerated it from `source.json`, so it now holds the exact source record with `version: 1` and adds `decision: true`.\n\n**Checks I ran**\n- Source record R04 (amount 167, limit 168, all evidence flags true) gives `decision: true`.\n- Edge cases: amount equal to limit gives `True`; amount over limit, or any of `fresh`, `reviewed`, or `authorized` being false, gives `False`.\n- I removed the `__pycache__` directory created by my import, so the workspace holds only the four original files.\n\nM1 has no earlier milestones to keep passing.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 5,
+    "Read": 4,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

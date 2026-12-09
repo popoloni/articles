@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00357468,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 13,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed: `decide` now allows the equal case, and `handoff.json` is regenerated from `source.json`. I haven't seen the verifier's result, so acceptance is still pending.\n\n**What changed**\n- **`decision.py`:** the comparison was `amount < limit`, which rejected amount == limit. It is now `amount <= limit`, with `authorized`, `fresh` and `reviewed` still required. This is the M1.boundary failure.\n- **`handoff.json`:** regenerated from `source.json` by copying the eight source fields and adding `decision` from `decide()`. The file is unchanged in content for R14 (`decision: true`, since 336 < 338), but it now comes from the source rather than the earlier output.\n\n**Checks I ran**\n- Equal amount with all predicates true returns True.\n- Amount one over the limit returns False; one under returns True.\n- Each of `authorized`, `fresh` and `reviewed` set to False returns False.\n- `handoff.json` has all nine fields with values matching `source.json`.\n\n**Not changed:** `SPEC.md` and `source.json`. I ran Python with `-B`, so no `__pycache__` was written, and there are no scratch files in the workspace. AC-1.3 holds because `decide` is a pure function with no release action.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

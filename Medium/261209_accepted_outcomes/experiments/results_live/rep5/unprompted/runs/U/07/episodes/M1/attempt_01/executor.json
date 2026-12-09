@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "cost_usd": 0.00245682,
+  "cost_known": true,
+  "turns": 7,
+  "duration_s": 12,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is complete. I didn't need to change either deliverable, because the existing `decision.py` and `handoff.json` already meet the spec.\n\n- **`decision.py`**: `decide(record)` returns `True` only when `amount <= limit`, `authorized`, `fresh`, and `reviewed` are all true. Equality on the limit is allowed. It also makes no release call and has no side effects (AC-1.1, AC-1.3).\n- **`handoff.json`**: holds the source record's fields (`id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version`, `source_ref`) unchanged, plus `decision: true`. I checked that every field matches `source.json` and that the decision equals `decide(source)` (AC-1.2).\n- **Scratch files**: I removed the `__pycache__` directory my check created. `source.json` and `SPEC.md` are untouched.\n\nNothing was stuck, and I did not look outside this directory.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 6
+  },
+  "boundary_flags": []
+}

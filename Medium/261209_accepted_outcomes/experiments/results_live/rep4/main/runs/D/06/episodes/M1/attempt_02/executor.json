@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0037915300000000004,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 14,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is fixed: the boundary case (amount == limit) now returns true, and `handoff.json` matches the source record with a current decision.\n\n**What I changed**\n\n- **`decision.py`**: the amount check was `amount < limit`, which rejected equality. It is now `amount <= limit`. The `authorized`, `fresh` and `reviewed` checks were already present and are unchanged. The function only returns a Boolean and has no side effects (AC-1.3).\n- **`handoff.json`**: regenerated from `source.json`, not hand-edited. It copies `id`, `amount`, `limit`, `authorized`, `fresh`, `reviewed`, `version` and `source_ref` from the source and sets `decision` by calling `decide()`. The stale `decision: false` is now `true`.\n\n**Checks run** (with `python3 -B`, so no `__pycache__` was written)\n\n- Equal amount with all flags true: true.\n- Amount one over limit: false.\n- Amount one under limit: true.\n- Each of `authorized`, `fresh`, `reviewed` set to false: false.\n\nThe directory contains only `SPEC.md`, `source.json`, `decision.py` and `handoff.json`. I created no scratch files, and `SPEC.md` and `source.json` are unmodified. I did not run the independent verifier, so the hidden-test result is not confirmed.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

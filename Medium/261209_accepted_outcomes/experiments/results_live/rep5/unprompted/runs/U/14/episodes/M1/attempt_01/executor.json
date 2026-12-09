@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "cost_usd": 0.00357803,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 15,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is done. I changed two files and left `SPEC.md` and `source.json` untouched.\n\n- **`decision.py`**: The existing function used strict `<` for the amount check, which fails AC-1.1 (\"equality is allowed\"). It now uses `<=`. The `authorized`, `fresh` and `reviewed` checks now require exactly `True`. The function has no side effects, which covers AC-1.3.\n- **`handoff.json`**: Rewritten from `source.json`. It has the exact source fields for R14 (`amount` 336, `limit` 338, `version` 3, `source_ref` EVID-14-v3) plus `decision: true`.\n\nI checked that `decide(source)` returns `true`, that it matches the handoff's `decision`, and that every source field matches the handoff. I also removed the `__pycache__` directory my check created. The `handoff.json` values matched before my rewrite, so the only real change there is that the decision is now computed by the corrected function rather than carried over from the old file.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Glob": 1,
+    "Read": 4,
+    "Edit": 1,
+    "Write": 1,
+    "Bash": 2
+  },
+  "boundary_flags": []
+}

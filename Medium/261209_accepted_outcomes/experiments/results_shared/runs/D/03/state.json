@@ -1,0 +1,64 @@
+{
+  "frozen": {
+    "spec": "a86435a6b3599237b5cd820f2c12f86638819b9d71e3502e25822c53a9e5a292",
+    "tests": "a10b342216068437747e618ec2053f81c902e62f5432a59a2eeb43117d284afd",
+    "source": "a6c49bae1ce4a5340ed2ba8b530f3f871889e3d13d7c56b704c25cad9cc65803",
+    "charter": "b295b9c44df56f13c5e0d4022808e1363ad5b225b48b6929ec50a5f2f5590392"
+  },
+  "steps": {
+    "M1": {
+      "milestone": "M1",
+      "status": "accepted",
+      "reason": "all_tests_passed",
+      "attempts": 2,
+      "best_passed": 7,
+      "total": 7,
+      "cost_usd": 2.0,
+      "memory_store": "carry",
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "build",
+          "passed": 5,
+          "total": 7,
+          "improved": true,
+          "new_failing": 2,
+          "failing": [
+            "M1.evidence_fields",
+            "M1.evidence_fidelity"
+          ],
+          "regressions": [],
+          "fingerprint": "7027a2359ed6b9231e569071191401939cf4d6fd8bd03743f93cf96136277ec4",
+          "repeat_count": 1,
+          "plateau": 0,
+          "turns": 1,
+          "duration_s": 0,
+          "cost_usd": 1.0,
+          "evidence_sha": "5832f104f3826fa46509e978076bc1799ad568bff1b6a05476fd0240210dd3a4"
+        },
+        {
+          "attempt": 2,
+          "strategy": "build",
+          "passed": 7,
+          "total": 7,
+          "improved": true,
+          "new_failing": 0,
+          "failing": [],
+          "regressions": [],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "repeat_count": 1,
+          "plateau": 0,
+          "turns": 1,
+          "duration_s": 0,
+          "cost_usd": 1.0,
+          "evidence_sha": "48188af2e79df6abab07471b99ac3a059b64a3ebc8d41d91e02ea4c3ae42ac94"
+        }
+      ],
+      "failing_at_end": []
+    }
+  },
+  "memory": {
+    "store": null,
+    "log": []
+  }
+}

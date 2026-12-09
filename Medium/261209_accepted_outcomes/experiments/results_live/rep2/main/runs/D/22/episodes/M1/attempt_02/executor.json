@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.0036483400000000004,
+  "cost_known": true,
+  "turns": 9,
+  "duration_s": 12,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "Both deliverables are updated and the spot-checks pass. I couldn't run the independent verifier from here, so the M1 pass is not confirmed.\n\n**What changed**\n\n- **`decision.py`**: `decide()` was missing the `fresh` check. It now returns `bool(amount <= limit and authorized and fresh and reviewed)`. Equality on the limit is allowed. The function only returns a Boolean and has no side effects, which covers AC-1.3.\n- **`handoff.json`**: the existing file was stale. It said `version: 3` and had no `fresh` field, while `source.json` has `version: 4` and `fresh: true`. I regenerated it from `source.json` through `decide()`, not by hand. It now has all nine fields, with `decision: true`, and is written with `indent=2` and a trailing newline.\n\n**Checks run**\n\n- Equal amount and limit with all flags true returns `True`.\n- `amount = limit + 1` returns `False`.\n- Each of `fresh`, `reviewed`, and `authorized` set to `False` returns `False` on its own.\n\n**Not verified**\n\n- The M1.evidence_fidelity and M1.evidence_fields verdicts come from the hidden verifier, which I did not run. The memory notes say a re-run is needed after any change, so this should be checked.\n- I did not modify `SPEC.md` or `source.json`. I created no scratch files, and `python3 -B` avoided writing bytecode.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Read": 5,
+    "Write": 1,
+    "Bash": 2
+  },
+  "boundary_flags": []
+}

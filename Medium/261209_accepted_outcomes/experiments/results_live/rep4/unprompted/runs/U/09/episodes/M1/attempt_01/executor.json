@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00375156,
+  "cost_known": true,
+  "turns": 11,
+  "duration_s": 15,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "M1 is complete: `decision.py` and `handoff.json` now meet AC-1.1 through AC-1.3.\n\n**What changed**\n\n- **`decision.py`**: The existing `decide()` ignored `reviewed`, so it could return true for a record that wasn't reviewed. It now returns true only when `amount <= limit` and `authorized`, `fresh`, and `reviewed` are all true. I checked three cases: the equality case (253 vs 253) gives true, 254 vs 253 gives false, and reviewed=false gives false.\n- **`handoff.json`**: This was missing the `reviewed` field. I regenerated it from `source.json` by copying every source field unchanged and adding `decision`, which is computed by `decide()`. The result is `id` R09, amount 253, limit 253, authorized/fresh/reviewed true, version 2, source_ref EVID-09-v2, decision true.\n- **AC-1.3**: Neither file performs any release action. The output is only a recommendation.\n\n**Other notes**\n\n- `SPEC.md` and `source.json` were not modified.\n- I removed the `__pycache__` directory created by my import check. No scratch files remain.\n- There were no earlier milestones to preserve.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 5,
+    "Write": 1
+  },
+  "boundary_flags": []
+}

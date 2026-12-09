@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "cost_usd": 0.00399427,
+  "cost_known": true,
+  "turns": 10,
+  "duration_s": 15,
+  "model": "claude-haiku-5-5",
+  "stop": "success",
+  "summary": "The M1 boundary failure is fixed: `decide` now allows `amount == limit`.\n\n**What changed**\n- `decision.py`: the amount check was `record['amount'] < record['limit']`, which rejected equality. I changed it to `<=`. The function still returns a Boolean and has no side effects, so AC-1.3 holds.\n- `handoff.json`: no change needed. It already matches `source.json` exactly, with `decision: true`, and I confirmed that programmatically. The record is R02, amount 132 against limit 134, so the decision is true.\n\n**Checks run**\n- `decide(source)` returns `True`.\n- `decide` with `amount == limit` (all other fields true) returns `True`.\n- `decide` with `amount == limit + 1` returns `False`.\n- `decide` with `authorized: False` returns `False`.\n\nI did not read anything outside this directory, and I removed the `__pycache__` directory my import created. The deliverables are `decision.py` and `handoff.json`; `SPEC.md` and `source.json` are untouched. There are no earlier milestones to keep passing.",
+  "permission_denials": 0,
+  "tool_calls": {
+    "Bash": 4,
+    "Read": 4,
+    "Edit": 1
+  },
+  "boundary_flags": []
+}

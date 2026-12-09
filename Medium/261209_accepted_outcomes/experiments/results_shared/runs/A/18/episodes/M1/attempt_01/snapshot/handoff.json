@@ -1,0 +1,11 @@
+{
+  "id": "R18",
+  "amount": 406,
+  "limit": 406,
+  "authorized": true,
+  "fresh": true,
+  "reviewed": true,
+  "version": 3,
+  "source_ref": "EVID-18-v3",
+  "decision": false
+}
