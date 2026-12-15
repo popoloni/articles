@@ -1,0 +1,21 @@
+\documentclass[border=5pt]{standalone}
+\input{art/palette.tex}
+\begin{document}
+\begin{tikzpicture}[diagram]
+\useasboundingbox (0,0) rectangle (15.3,5.08);
+\node[tag] at (.1,4.84) {ONE RETRY\quad / \quad REQUEST H0\quad / \quad SCORE 0};
+\node[box,minimum width=4.2cm,minimum height=1.62cm] (old) at (2.27,2.4)
+ {\textbf{Original receipt}\\[4pt]\texttt{H0\quad REFER\quad v1}};
+\node[core,minimum width=3.10cm,minimum height=1.25cm] (retry) at (7.02,2.4)
+ {\textbf{Retry H0}\\[2pt]under v2};
+\draw[flow] (old.east) -- (retry.west);
+\node[yes,minimum width=5.1cm,minimum height=1.66cm] (reply) at (12.52,3.69)
+ {\textbf{What the caller sees}\\[4pt]\texttt{H0\quad REFER\quad \textbf{\textcolor{good}{v1}}}\\[2pt]{\notefont\textcolor{good}{Original receipt returned}}};
+\node[wait,minimum width=5.1cm,minimum height=1.66cm] (db) at (12.52,1.10)
+ {\textbf{What the ledger says}\\[4pt]\texttt{H0\quad REFER\quad \textbf{\textcolor{warn}{v2}}}\\[2pt]{\notefont\textcolor{warn}{Policy version overwritten}}};
+\draw[back,rounded corners=2pt] (retry.east) -- (9.27,2.4) |- (reply.west);
+\draw[flow,draw=orange,rounded corners=2pt] (9.27,2.4) |- (db.west);
+\fill[ink] (9.27,2.4) circle(1.35pt);
+\node[detail,align=left,anchor=west] at (.12,.54) {The stored row now cites a policy that came later.};
+\end{tikzpicture}
+\end{document}

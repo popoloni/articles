@@ -1,0 +1,26 @@
+\documentclass[border=5pt]{standalone}
+\input{art/palette.tex}
+\begin{document}
+\begin{tikzpicture}[diagram]
+\useasboundingbox (0,0) rectangle (15.3,7.36);
+\filldraw[frame,draw=teal!62,fill=teal!3] (.10,.13) rectangle (15.2,7.24);
+\node[tag,text=good] at (.48,6.83) {PRODUCT DEVELOPMENT\quad / \quad CONTINUOUS PRODUCT EVOLUTION};
+\node[yes,fill=white,minimum width=4.03cm] (why) at (2.59,5.69) {\textbf{Reason to act}\\[2pt]{\notefont Opportunity, duty, continuity}};
+\node[core,minimum width=4.26cm] (own) at (7.65,5.69) {\textbf{Product decision}\\[2pt]Outcome and limits};
+\node[yes,fill=white,minimum width=4.03cm] (learn) at (12.71,5.69) {\textbf{Evidence in use}\\[2pt]Benefit and impact};
+\draw[flow] (why) -- (own);
+\draw[back] (learn) -- (own);
+\filldraw[frame,draw=blue!60,fill=pale] (.46,.56) rectangle (14.84,4.36);
+\node[tag] at (4.65,3.94) {TD-SDLC\quad / \quad ENGINEERING THE TRANSITION};
+\node[box,fill=white,minimum width=3.91cm,minimum height=1.34cm] (plan) at (2.84,2.64) {\textbf{Compile the plan}\\[2pt]Find affected duties};
+\node[box,fill=white,minimum width=3.91cm,minimum height=1.34cm] (work) at (7.65,2.64) {\textbf{Build and verify}\\[2pt]Test the candidate};
+\node[yes,fill=white,minimum width=3.91cm,minimum height=1.34cm] (use) at (12.46,2.64) {\textbf{Release and observe}\\[2pt]Check live behavior};
+\draw[flow,rounded corners=3pt] (own.south) -- (7.65,4.73) -- (2.84,4.73) -- (plan.north);
+\draw[flow] (plan.east)--(work.west);
+\draw[flow] (work.east)--(use.west);
+\draw[back] (use.north)--(12.46,5.16);
+\draw[stop,rounded corners=3pt] (work.south)--(7.65,1.23)--(2.84,1.23)--(plan.south);
+\node[detail,text=warn,fill=pale] at (5.245,1.22) {Revisit the plan};
+\node[detail,text=good] at (11.54,1.22) {Retire old paths when obligations permit.};
+\end{tikzpicture}
+\end{document}

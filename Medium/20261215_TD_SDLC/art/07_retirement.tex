@@ -1,0 +1,23 @@
+\documentclass[border=5pt]{standalone}
+\input{art/palette.tex}
+\begin{document}
+\begin{tikzpicture}[diagram]
+\useasboundingbox (0,0) rectangle (15.3,6.43);
+\node[tag] at (.1,6.17) {SERVICE ROUTES AND RECORDS\quad / \quad SYNTHETIC MONTHLY CONSUMER};
+\foreach \x/\lab in {4.08/{Activate v2},6.54/{Day 7},12.58/{Day 30}}{
+\node[detail,font=\bodyfont] at (\x,5.48) {\textbf{\lab}};
+\draw[muted!55,densely dashed] (\x,5.12)--(\x,1.94);}
+\foreach \y/\lbl in {4.61/{v1 route},3.49/{v2 route},2.37/{v1 receipts}}{
+\node[anchor=west,font=\bodyfont,inner sep=0pt] at (.10,\y) {\textbf{\lbl}};}
+\fill[blue,rounded corners=2pt] (2.73,4.35) rectangle (12.58,4.87);
+\node[font=\notefont,text=white] at (8,4.61) {Keep open through migration};
+\draw[ink,line width=1.35pt] (12.58,4.23)--(12.58,4.99);
+\node[detail,text=muted] at (13.94,4.61) {May close};
+\foreach \y/\col/\txt in {3.49/teal/{Serve new requests},2.37/ink/{Preserve the original decisions}}{
+\def\start{2.73}\ifdim\y pt>3pt\def\start{4.08}\fi
+\fill[\col] (\start,\y-.26) --(14.55,\y-.26)--(15.06,\y)--(14.55,\y+.26)--(\start,\y+.26)--cycle;
+\node[font=\notefont,text=white] at (9.42,\y) {\txt};}
+\node[wait,minimum width=6.38cm,minimum height=1.14cm] (hold) at (3.4,.88) {\textbf{Day 7\quad Hold}\\[1.5pt]A quiet week proves too little.};
+\node[yes,minimum width=7.92cm,minimum height=1.14cm] (ok) at (11.11,.88) {\textbf{Day 30\quad Check the evidence}\\[1.5pt]The period alone cannot authorize closure.};
+\end{tikzpicture}
+\end{document}

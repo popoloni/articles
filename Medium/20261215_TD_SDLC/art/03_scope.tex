@@ -1,0 +1,18 @@
+\documentclass[border=5pt]{standalone}
+\input{art/palette.tex}
+\begin{document}
+\begin{minipage}{15.3cm}\tabsetup
+\headrow{One deliverable, two different plans}
+\begin{tabularx}{\linewidth}{L{7.3cm}CC}
+\rowcolor{ink}\hd{What the plan contains} & \hd{First release} & \hd{Upgrade}\\
+Product file to deliver & \texttt{service.py} & \texttt{service.py}\\
+Risk tags in the brief & 0 & 0\\
+Risk categories in the graph & 2 & 3\\
+Applicable obligations & 3 & 4\\
+\textbf{Required controls} & \textbf{4} & \textbf{9}\\
+Software checks at acceptance & 3 & 6\\
+Consumers requiring migration & 0 & 1\\
+\end{tabularx}
+\note{The upgrade adds five controls. Three apply to the software, one to operating records and one to migration.}
+\end{minipage}
+\end{document}

@@ -1,0 +1,43 @@
+% Shared visual vocabulary from The Product Is Already Running, v2.2
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\usepackage[table]{xcolor}
+\usepackage{tikz,tabularx,array,booktabs}
+\usetikzlibrary{positioning,arrows.meta,calc,backgrounds}
+\definecolor{ink}{HTML}{14263D}
+\definecolor{blue}{HTML}{176B8A}
+\definecolor{teal}{HTML}{147D78}
+\definecolor{orange}{HTML}{CE6B35}
+\definecolor{pale}{HTML}{EDF3F7}
+\definecolor{muted}{HTML}{526073}
+\colorlet{good}{teal!81!ink}
+\colorlet{warn}{orange!82!ink}
+\renewcommand{\familydefault}{\sfdefault}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\newcommand{\bodyfont}{\fontsize{10.2}{12.2}\selectfont}
+\newcommand{\notefont}{\fontsize{9.3}{11.4}\selectfont}
+\newcommand{\capfont}{\bfseries\fontsize{8.8}{10.6}\selectfont}
+\newcommand{\titlefont}{\bfseries\fontsize{11.2}{13.5}\selectfont}
+\tikzset{
+ frame/.style={rounded corners=3pt,line width=.72pt},
+ box/.style={frame,draw=blue!70,fill=pale,align=center,inner sep=3pt,minimum height=1.05cm,text=ink},
+ core/.style={box,draw=ink,fill=ink,text=white},
+ yes/.style={box,draw=teal,fill=teal!7},
+ wait/.style={box,draw=orange,fill=orange!8},
+ flow/.style={-{Stealth[length=2.1mm,width=1.6mm]},draw=blue,line width=1pt},
+ back/.style={flow,draw=teal},
+ stop/.style={flow,draw=orange,dashed},
+ tag/.style={font=\capfont,anchor=west,text=blue,inner sep=0pt},
+ detail/.style={font=\notefont,align=center,text=muted,inner sep=2pt},
+ diagram/.style={font=\bodyfont,text=ink}
+}
+\newcommand{\headrow}[1]{{\titlefont\color{blue}#1}\par\vspace{7pt}}
+\newcommand{\note}[1]{\par\vspace{7pt}{\notefont\color{good}#1\par}}
+\newcommand{\hd}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\tabsetup}{\color{ink}\bodyfont\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.34}\rowcolors{2}{pale}{white}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}

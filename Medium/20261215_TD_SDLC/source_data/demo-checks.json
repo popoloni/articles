@@ -1,0 +1,144 @@
+{
+  "execution_mode": "scripted L1 and scripted L3 responses, actual upstream L2/L3 controller",
+  "policy_backend": "python",
+  "native_openspec": false,
+  "checks": [
+    {
+      "name": "create-pilot: compiler resolves graph and test inventory",
+      "passed": true
+    },
+    {
+      "name": "create-pilot: graph discovers risk not declared in brief",
+      "passed": true
+    },
+    {
+      "name": "create-pilot: build denied without scoped approvals",
+      "passed": true
+    },
+    {
+      "name": "create-pilot: wrong identity cannot approve G5",
+      "passed": true
+    },
+    {
+      "name": "create-pilot: native controller completed",
+      "passed": true
+    },
+    {
+      "name": "create-pilot: contradictory memory line removed",
+      "passed": true
+    },
+    {
+      "name": "create-pilot: exact artifact independently passes",
+      "passed": true
+    },
+    {
+      "name": "create-pilot: verified candidate cannot activate without release approval",
+      "passed": true
+    },
+    {
+      "name": "create-pilot: wrong-stage signature rejected",
+      "passed": true
+    },
+    {
+      "name": "create-pilot: candidate changed after approval is held",
+      "passed": true
+    },
+    {
+      "name": "create-pilot: correct candidate activated",
+      "passed": true
+    },
+    {
+      "name": "create-pilot: local operating checks pass",
+      "passed": true
+    },
+    {
+      "name": "create-pilot: authorized closure recorded",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: compiler resolves graph and test inventory",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: graph discovers risk not declared in brief",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: build denied without scoped approvals",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: wrong identity cannot approve G5",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: native controller completed",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: contradictory memory line removed",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: defect rejected then repaired",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: reviewed memory reached subsequent build",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: exact artifact independently passes",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: verified candidate cannot activate without release approval",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: wrong-stage signature rejected",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: candidate changed after approval is held",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: correct candidate activated",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: local operating checks pass",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: seven days cannot discharge a monthly consumer",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: legacy retirement denied before migration",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: legacy route retained",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: authorized closure recorded",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: retired route denied at local gateway",
+      "passed": true
+    },
+    {
+      "name": "raise-cutoff: current route remains usable",
+      "passed": true
+    }
+  ],
+  "summary": {
+    "total": 33,
+    "passed": 33,
+    "events": 46
+  }
+}

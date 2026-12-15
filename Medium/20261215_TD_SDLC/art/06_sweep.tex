@@ -1,0 +1,15 @@
+\documentclass[border=5pt]{standalone}
+\input{art/palette.tex}
+\begin{document}
+\begin{minipage}{15.3cm}\tabsetup
+\headrow{Three versions of the upgrade under the same checks}
+\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.48}
+\begin{tabularx}{\linewidth}{L{3.73cm}CCCC}
+\rowcolor{ink}\hd{Candidate} & \hd{Fixed\newline tests} & \hd{Correct\newline decisions} & \hd{Complete\newline receipts} & \hd{Unchanged\newline rows}\\
+Faulty recalculation & 5/6 & 91/101 & 0/101 & 0/101\\
+Repaired version & 6/6 & 101/101 & 101/101 & 101/101\\
+Planted zero bug & \textbf{6/6} & 101/101 & \textbf{101/101} & \cellcolor{orange!15}\textcolor{warn}{\textbf{100/101}}\\
+\end{tabularx}
+\note{The last three columns measure retries of v1 requests through v2. Each build also answered all 101 fresh v2 requests correctly and stored the expected new rows.}
+\end{minipage}
+\end{document}

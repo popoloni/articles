@@ -1,0 +1,11 @@
+{
+ "01_retry":"On a retry through policy v2, H0 returns the original REFER receipt under v1 while the stored policy version changes to v2.",
+ "02_product_loop":"An opportunity, duty or continuity need leads to a product decision. Engineering compiles a plan, builds, verifies and observes a release. Evidence from use returns to the product owner.",
+ "03_scope":"Both plans deliver service.py and declare zero risk tags. First release versus upgrade finds 2 versus 3 risk categories, 3 versus 4 obligations, 4 versus 9 controls, 3 versus 6 software checks and 0 versus 1 consumer to migrate.",
+ "04_compiler":"The new cutoff adds three acceptance checks, one operating reconciliation and one consumer migration control. Missing migration proof keeps the old route available.",
+ "04b_authority":"Review the approved rule in Git, check dependencies against inventory and observations, inspect independent test records, confirm a scoped release decision and check which deployment is active.",
+ "05_decisions":"The eight decisions cover admission, baseline, agreement, scope of execution, acceptance, release, operation and retirement. Each uses different evidence.",
+ "06_sweep":"The first fault passed five of six tests, matched 91 decision labels and preserved no complete receipts or rows. The repair passed six and preserved all 101. The planted zero bug passed six and returned all 101 receipts while preserving only 100 rows.",
+ "07_retirement":"In a monthly migration, seven quiet days leave the old route open. At day 30 the owner needs migration evidence. The new route and the original receipts continue after the old route closes.",
+ "08_export":"For a request to retrieve an existing export, verify current entitlement. Return identical bytes to an authorized recipient. Withhold the file for withdrawn or unknown permission, distinguish the reasons and retain the issued file."
+}

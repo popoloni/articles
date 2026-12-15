@@ -1,0 +1,259 @@
+{
+  "raise-cutoff": {
+    "path": "brownfield",
+    "archived_plan_sha256": "1e4b6816d2df80ee53b6485bd12cb10223483478e332145cbc7dd3b0a0887833",
+    "deliverables": [
+      "service.py"
+    ],
+    "target_assets": [
+      "AS-SERVICE"
+    ],
+    "declared_risks": [],
+    "change": [
+      "Apply cutoff 70 to fresh v2 requests.",
+      "Keep v1 available during consumer migration."
+    ],
+    "preservation": [
+      "Every original receipt, including its policy version, and its durable row survive retry.",
+      "Request identity and v1 compatibility remain intact during coexistence.",
+      "Use only synthetic data in the local pilot."
+    ],
+    "impact": {
+      "risks": [
+        "historical-integrity",
+        "interface-compatibility",
+        "regulated-data-analogue"
+      ],
+      "obligations": [
+        "OB-DATA",
+        "OB-DECISION",
+        "OB-RECEIPT",
+        "OB-UPGRADE"
+      ],
+      "controls": [
+        "CT-COMPAT",
+        "CT-DURABLE",
+        "CT-HISTORY",
+        "CT-IDENTITY",
+        "CT-MIGRATE",
+        "CT-RECONCILE",
+        "CT-SCOPE",
+        "CT-V1",
+        "CT-V2"
+      ],
+      "consumers": [
+        "CON-MONTHLY"
+      ],
+      "gate_checks": {
+        "G3": [
+          "scope_permitted"
+        ],
+        "G4": [
+          "test_m1_receipts.TestFirstRelease.test_ac_1_1_v1_threshold_and_shape",
+          "test_m1_receipts.TestFirstRelease.test_ac_1_2_retry_survives_restart",
+          "test_m1_receipts.TestFirstRelease.test_ac_1_3_reused_id_with_changed_score",
+          "test_m2_evolution.TestPolicyEvolution.test_ac_2_1_fresh_v2_thresholds",
+          "test_m2_evolution.TestPolicyEvolution.test_ac_2_2_historic_v1_replay_under_v2",
+          "test_m2_evolution.TestPolicyEvolution.test_ac_2_3_compatible_clients_and_conflict"
+        ],
+        "G6": [
+          "history_unchanged",
+          "new_policy",
+          "reconciliation",
+          "v1_coexistence"
+        ],
+        "G7": [
+          "consumer_migration"
+        ]
+      },
+      "edges": [
+        {
+          "from": "AS-CLIENT",
+          "kind": "upstream-dependency",
+          "to": "AS-SERVICE"
+        },
+        {
+          "from": "AS-CLIENT",
+          "kind": "uses",
+          "to": "CON-MONTHLY"
+        },
+        {
+          "from": "AS-LEDGER",
+          "kind": "upstream-dependency",
+          "to": "AS-SERVICE"
+        },
+        {
+          "from": "AS-LEDGER",
+          "kind": "applies-to",
+          "to": "OB-DATA"
+        },
+        {
+          "from": "AS-LEDGER",
+          "kind": "applies-to",
+          "to": "OB-RECEIPT"
+        },
+        {
+          "from": "AS-SERVICE",
+          "kind": "depends-on",
+          "to": "AS-CLIENT"
+        },
+        {
+          "from": "AS-SERVICE",
+          "kind": "depends-on",
+          "to": "AS-LEDGER"
+        },
+        {
+          "from": "AS-SERVICE",
+          "kind": "applies-to",
+          "to": "OB-DECISION"
+        },
+        {
+          "from": "AS-SERVICE",
+          "kind": "applies-to",
+          "to": "OB-UPGRADE"
+        },
+        {
+          "from": "OB-DATA",
+          "kind": "requires",
+          "to": "CT-SCOPE"
+        },
+        {
+          "from": "OB-DECISION",
+          "kind": "requires",
+          "to": "CT-V1"
+        },
+        {
+          "from": "OB-RECEIPT",
+          "kind": "requires",
+          "to": "CT-DURABLE"
+        },
+        {
+          "from": "OB-RECEIPT",
+          "kind": "requires",
+          "to": "CT-IDENTITY"
+        },
+        {
+          "from": "OB-UPGRADE",
+          "kind": "requires",
+          "to": "CT-V2"
+        },
+        {
+          "from": "OB-UPGRADE",
+          "kind": "requires",
+          "to": "CT-HISTORY"
+        },
+        {
+          "from": "OB-UPGRADE",
+          "kind": "requires",
+          "to": "CT-COMPAT"
+        },
+        {
+          "from": "OB-UPGRADE",
+          "kind": "requires",
+          "to": "CT-RECONCILE"
+        },
+        {
+          "from": "OB-UPGRADE",
+          "kind": "requires",
+          "to": "CT-MIGRATE"
+        }
+      ]
+    }
+  },
+  "create-pilot": {
+    "path": "greenfield",
+    "archived_plan_sha256": "11e65bb4a41c3c21b9f1fe2f020963221be2e11a54ff35a14d05dcee855cc416",
+    "deliverables": [
+      "service.py"
+    ],
+    "target_assets": [
+      "AS-SERVICE"
+    ],
+    "declared_risks": [],
+    "change": [
+      "Issue a receipt for each unique synthetic request.",
+      "Accept a new v1 score of at least 60."
+    ],
+    "preservation": [
+      "Inherit the synthetic-only local data boundary.",
+      "A durable receipt and request identity become commitments as soon as issued."
+    ],
+    "impact": {
+      "risks": [
+        "historical-integrity",
+        "regulated-data-analogue"
+      ],
+      "obligations": [
+        "OB-DATA",
+        "OB-DECISION",
+        "OB-RECEIPT"
+      ],
+      "controls": [
+        "CT-DURABLE",
+        "CT-IDENTITY",
+        "CT-SCOPE",
+        "CT-V1"
+      ],
+      "consumers": [],
+      "gate_checks": {
+        "G3": [
+          "scope_permitted"
+        ],
+        "G4": [
+          "test_m1_receipts.TestFirstRelease.test_ac_1_1_v1_threshold_and_shape",
+          "test_m1_receipts.TestFirstRelease.test_ac_1_2_retry_survives_restart",
+          "test_m1_receipts.TestFirstRelease.test_ac_1_3_reused_id_with_changed_score"
+        ],
+        "G6": [],
+        "G7": []
+      },
+      "edges": [
+        {
+          "from": "AS-LEDGER",
+          "kind": "upstream-dependency",
+          "to": "AS-SERVICE"
+        },
+        {
+          "from": "AS-LEDGER",
+          "kind": "applies-to",
+          "to": "OB-DATA"
+        },
+        {
+          "from": "AS-LEDGER",
+          "kind": "applies-to",
+          "to": "OB-RECEIPT"
+        },
+        {
+          "from": "AS-SERVICE",
+          "kind": "depends-on",
+          "to": "AS-LEDGER"
+        },
+        {
+          "from": "AS-SERVICE",
+          "kind": "applies-to",
+          "to": "OB-DECISION"
+        },
+        {
+          "from": "OB-DATA",
+          "kind": "requires",
+          "to": "CT-SCOPE"
+        },
+        {
+          "from": "OB-DECISION",
+          "kind": "requires",
+          "to": "CT-V1"
+        },
+        {
+          "from": "OB-RECEIPT",
+          "kind": "requires",
+          "to": "CT-DURABLE"
+        },
+        {
+          "from": "OB-RECEIPT",
+          "kind": "requires",
+          "to": "CT-IDENTITY"
+        }
+      ]
+    }
+  }
+}

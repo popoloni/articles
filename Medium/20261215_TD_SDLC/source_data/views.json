@@ -1,0 +1,39 @@
+{
+  "tool": "Read-only comparison of archived records. No current gate or signature verification.",
+  "archived": [
+    {
+      "transition": "create-pilot",
+      "g7_closure_sequences": [
+        22
+      ],
+      "g7_allowed": true,
+      "tasks": 12,
+      "pending": 12,
+      "open_boxes": 12,
+      "heading": "## 1. Authorized work",
+      "evidence_role": "verifier",
+      "acceptance_role": "verifier"
+    },
+    {
+      "transition": "raise-cutoff",
+      "g7_closure_sequences": [
+        46
+      ],
+      "g7_allowed": true,
+      "tasks": 17,
+      "pending": 17,
+      "open_boxes": 17,
+      "heading": "## 1. Authorized work",
+      "evidence_role": "verifier",
+      "acceptance_role": "verifier"
+    }
+  ],
+  "schema_experiment": {
+    "validation": "v0.1 transition.json only. No native OpenSpec, Git approval or execution.",
+    "jsonschema": "4.26.0",
+    "unchanged_rule": "Apply cutoff 70 to fresh v2 requests.",
+    "altered_projection_input": "The service SHALL apply cutoff 75 to fresh v2 requests and retain v1 behavior during approved coexistence.",
+    "original_valid": true,
+    "altered_valid": true
+  }
+}

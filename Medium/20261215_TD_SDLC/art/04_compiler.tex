@@ -1,0 +1,21 @@
+\documentclass[border=5pt]{standalone}
+\input{art/palette.tex}
+\begin{document}
+\begin{tikzpicture}[diagram]
+\useasboundingbox (0,0) rectangle (15.3,7.23);
+\node[tag] at (.12,6.96) {ONE RULE CHANGE\quad / \quad FIVE ADDITIONAL CONTROLS};
+\node[core,minimum width=6.9cm] (s) at (3.61,5.85) {\textbf{Eligibility service}\\[2pt]New v2 cutoff of 70};
+\node[box,minimum width=6.9cm] (o) at (11.69,5.85) {\textbf{Upgrade obligation}\\[2pt]Introduce v2 and honor prior receipts};
+\draw[flow] (s.east)--(o.west);
+\node[box,minimum height=2.05cm,minimum width=4.60cm] (a) at (2.50,3.19) {\textbf{G4\quad Acceptance}\\[4pt]New cutoff\\History on retry\\Client compatibility};
+\node[yes,minimum height=2.05cm,minimum width=4.60cm] (b) at (7.65,3.19) {\textbf{G6\quad Operation}\\[5pt]Reconcile issued\\receipts with the\\active ledger};
+\node[yes,minimum height=2.05cm,minimum width=4.60cm] (c) at (12.80,3.19) {\textbf{G7\quad Retirement}\\[5pt]Confirm the monthly\\consumer has\\migrated};
+\draw[blue,line width=.95pt] (o.south)--(11.69,4.77);
+\draw[flow,rounded corners=2pt] (11.69,4.77)-|(a.north);
+\draw[flow] (7.65,4.77)--(b.north);
+\draw[flow,rounded corners=2pt] (11.69,4.77)-|(c.north);
+\foreach \x in {7.65,11.69}{\fill[blue] (\x,4.77) circle(1.27pt);}
+\node[wait,minimum height=.99cm,minimum width=14.9cm] (h) at (7.65,.91) {\textbf{Missing migration proof}\quad Keep v1 available and ask the consumer owner.};
+\draw[stop] (c.south)--(12.8,1.41);
+\end{tikzpicture}
+\end{document}

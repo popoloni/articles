@@ -1,0 +1,12 @@
+{
+  "M1": [
+    "test_m1_receipts.TestFirstRelease.test_ac_1_1_v1_threshold_and_shape",
+    "test_m1_receipts.TestFirstRelease.test_ac_1_2_retry_survives_restart",
+    "test_m1_receipts.TestFirstRelease.test_ac_1_3_reused_id_with_changed_score"
+  ],
+  "M2": [
+    "test_m2_evolution.TestPolicyEvolution.test_ac_2_1_fresh_v2_thresholds",
+    "test_m2_evolution.TestPolicyEvolution.test_ac_2_2_historic_v1_replay_under_v2",
+    "test_m2_evolution.TestPolicyEvolution.test_ac_2_3_compatible_clients_and_conflict"
+  ]
+}

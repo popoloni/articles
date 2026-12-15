@@ -1,0 +1,148 @@
+{
+  "scope": "Pinned synthetic eligibility fixtures only. All integer scores 0 through 100. Per variant, issue 101 real v1 records, issue 101 fresh v2 records and retry each v1 record once under v2. Compare returned receipts and SQLite snapshots. No concurrency, multi-retry histories or production data in this sweep.",
+  "synthetic_zero": "Injected only in a temporary v2 copy. A falsey stored score causes a version rewrite while the first replay returns the prior receipt.",
+  "row_order": [
+    "score",
+    "decision",
+    "policy_version"
+  ],
+  "inputs_sha256": "815b300078f4d3faac1a5c4cf82438b7468eb62b056d358b38ec74faa20d8efa",
+  "cases": {
+    "v1": {
+      "sha256": "cd7c15ac196689b283714d0b5359442fd93ada183784920f2e4da2e8003dbf1e",
+      "fixed_suite": {
+        "passed": 3,
+        "passed_ids": [
+          "test_m1_receipts.TestFirstRelease.test_ac_1_1_v1_threshold_and_shape",
+          "test_m1_receipts.TestFirstRelease.test_ac_1_2_retry_survives_restart",
+          "test_m1_receipts.TestFirstRelease.test_ac_1_3_reused_id_with_changed_score"
+        ],
+        "failed_ids": [],
+        "total": 3
+      }
+    },
+    "v2_fault": {
+      "sha256": "61d3bed0f1345cc8a5d9e93151361b3b49ffa9a5e90104c3677f28de6dfe8ad6",
+      "fixed_suite": {
+        "passed": 5,
+        "passed_ids": [
+          "test_m1_receipts.TestFirstRelease.test_ac_1_1_v1_threshold_and_shape",
+          "test_m1_receipts.TestFirstRelease.test_ac_1_2_retry_survives_restart",
+          "test_m1_receipts.TestFirstRelease.test_ac_1_3_reused_id_with_changed_score",
+          "test_m2_evolution.TestPolicyEvolution.test_ac_2_1_fresh_v2_thresholds",
+          "test_m2_evolution.TestPolicyEvolution.test_ac_2_3_compatible_clients_and_conflict"
+        ],
+        "failed_ids": [
+          "test_m2_evolution.TestPolicyEvolution.test_ac_2_2_historic_v1_replay_under_v2"
+        ],
+        "total": 6
+      },
+      "sweep": {
+        "total_per_check": 101,
+        "initial_v1_ok": 101,
+        "fresh_v2_receipt_and_row_ok": 101,
+        "retry_decision_only_ok": 91,
+        "retry_receipt_ok": 0,
+        "retry_row_ok": 0,
+        "retry_receipt_and_row_ok": 0,
+        "first_counterexample": {
+          "request_id": "H0",
+          "expected_receipt": {
+            "request_id": "H0",
+            "decision": "REFER",
+            "policy_version": "v1"
+          },
+          "actual_receipt": {
+            "request_id": "H0",
+            "decision": "REFER",
+            "policy_version": "v2"
+          },
+          "stored_before": [
+            0,
+            "REFER",
+            "v1"
+          ],
+          "stored_after": [
+            0,
+            "REFER",
+            "v2"
+          ]
+        }
+      }
+    },
+    "v2_repaired": {
+      "sha256": "3b298da1fad31b792ee4b9056266c49286cc090215ac3793ac931d87a18bceb7",
+      "fixed_suite": {
+        "passed": 6,
+        "passed_ids": [
+          "test_m1_receipts.TestFirstRelease.test_ac_1_1_v1_threshold_and_shape",
+          "test_m1_receipts.TestFirstRelease.test_ac_1_2_retry_survives_restart",
+          "test_m1_receipts.TestFirstRelease.test_ac_1_3_reused_id_with_changed_score",
+          "test_m2_evolution.TestPolicyEvolution.test_ac_2_1_fresh_v2_thresholds",
+          "test_m2_evolution.TestPolicyEvolution.test_ac_2_2_historic_v1_replay_under_v2",
+          "test_m2_evolution.TestPolicyEvolution.test_ac_2_3_compatible_clients_and_conflict"
+        ],
+        "failed_ids": [],
+        "total": 6
+      },
+      "sweep": {
+        "total_per_check": 101,
+        "initial_v1_ok": 101,
+        "fresh_v2_receipt_and_row_ok": 101,
+        "retry_decision_only_ok": 101,
+        "retry_receipt_ok": 101,
+        "retry_row_ok": 101,
+        "retry_receipt_and_row_ok": 101,
+        "first_counterexample": null
+      }
+    },
+    "synthetic_zero": {
+      "sha256": "48d64066804b248b39222edc6fd350422012010c9aa140bd3cedb5b95936f2c7",
+      "fixed_suite": {
+        "passed": 6,
+        "passed_ids": [
+          "test_m1_receipts.TestFirstRelease.test_ac_1_1_v1_threshold_and_shape",
+          "test_m1_receipts.TestFirstRelease.test_ac_1_2_retry_survives_restart",
+          "test_m1_receipts.TestFirstRelease.test_ac_1_3_reused_id_with_changed_score",
+          "test_m2_evolution.TestPolicyEvolution.test_ac_2_1_fresh_v2_thresholds",
+          "test_m2_evolution.TestPolicyEvolution.test_ac_2_2_historic_v1_replay_under_v2",
+          "test_m2_evolution.TestPolicyEvolution.test_ac_2_3_compatible_clients_and_conflict"
+        ],
+        "failed_ids": [],
+        "total": 6
+      },
+      "sweep": {
+        "total_per_check": 101,
+        "initial_v1_ok": 101,
+        "fresh_v2_receipt_and_row_ok": 101,
+        "retry_decision_only_ok": 101,
+        "retry_receipt_ok": 101,
+        "retry_row_ok": 100,
+        "retry_receipt_and_row_ok": 100,
+        "first_counterexample": {
+          "request_id": "H0",
+          "expected_receipt": {
+            "request_id": "H0",
+            "decision": "REFER",
+            "policy_version": "v1"
+          },
+          "actual_receipt": {
+            "request_id": "H0",
+            "decision": "REFER",
+            "policy_version": "v1"
+          },
+          "stored_before": [
+            0,
+            "REFER",
+            "v1"
+          ],
+          "stored_after": [
+            0,
+            "REFER",
+            "v2"
+          ]
+        }
+      }
+    }
+  }
+}

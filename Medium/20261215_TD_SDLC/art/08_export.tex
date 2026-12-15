@@ -1,0 +1,22 @@
+\documentclass[border=5pt]{standalone}
+\input{art/palette.tex}
+\begin{document}
+\begin{tikzpicture}[diagram]
+\useasboundingbox (0,0) rectangle (15.3,5.73);
+\node[tag] at (.1,5.47) {A SECOND DOMAIN\quad / \quad REISSUING AN ORDER EXPORT};
+\node[core,minimum width=4.26cm,minimum height=1.23cm] (issued) at (2.34,4.16) {\textbf{Issued CSV}\\[2pt]Preserve original bytes};
+\node[box,minimum width=4.40cm,minimum height=1.23cm] (access) at (7.68,4.16) {\textbf{Request to retrieve}\\[2pt]Check access now};
+\node[box,minimum width=4.20cm,minimum height=1.23cm] (user) at (12.94,4.16) {\textbf{Recipient}\\[2pt]Current entitlement};
+\draw[flow] (issued.east)--(access.west);
+\draw[flow] (user.west)--(access.east);
+\node[yes,minimum width=4.55cm,minimum height=1.45cm] (a) at (2.46,1.81) {\textbf{Permitted}\\[2pt]Return identical bytes.};
+\node[wait,minimum width=4.55cm,minimum height=1.45cm] (b) at (7.68,1.81) {\textbf{Withdrawn}\\[2pt]Deny delivery.};
+\node[wait,minimum width=4.55cm,minimum height=1.45cm] (c) at (12.84,1.81) {\textbf{Unknown}\\[2pt]Withhold the file.};
+\draw[blue,line width=.9pt] (access.south)--(7.68,3.04);
+\draw[back,rounded corners=2pt] (7.68,3.04)-|(a.north);
+\draw[flow,draw=orange] (7.68,3.04)--(b.north);
+\draw[flow,draw=orange,rounded corners=2pt] (7.68,3.04)-|(c.north);
+\fill[ink] (7.68,3.04) circle(1.45pt);
+\node[detail,text=good] at (7.65,.43) {In all three cases, keep the original file and log the reason for the decision.};
+\end{tikzpicture}
+\end{document}
