@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Why inference pricing and growing context change AI economics."><title>The Economics of Generative AI: From Subsidy Crisis to Agentic Workflow
 Sustainability · Enrico Papalini</title><link rel="canonical" href="https://popoloni.github.io/articles/read/economics-of-generative-ai/"><meta property="og:title" content="The Economics of Generative AI: From Subsidy Crisis to Agentic Workflow
 Sustainability"><meta property="og:description" content="Why inference pricing and growing context change AI economics."><link rel="stylesheet" href="../../assets/articles.css"><link rel="alternate" type="application/rss+xml" href="../../feed.xml"><script defer src="../../assets/articles.js"></script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><nav><a class="brand" href="../../"><b>EP<span>.</span></b><span>Enrico Papalini<small>Writing on software &amp; AI</small></span></a><div><a href="../../">Articles</a><a href="https://popoloni.github.io/">Knowledge Atlas</a><a href="https://popoloni.github.io/catalogues/volumes.html">Books</a><a href="https://github.com/popoloni/articles">GitHub</a><a href="https://medium.com/@enrico.papalini">Medium</a></div></nav></header><main id="main"><div class="reader"><a href="../../">← All articles</a><div class="article-head"><p class="eyebrow">AI economics</p><h1>The Economics of Generative AI: From Subsidy Crisis to Agentic Workflow
-Sustainability</h1><p class="meta">Enrico Papalini · 2026-05-25 · 30 min read</p><p class="lede">Why inference pricing and growing context change AI economics.</p><p class="sources"><a href="https://github.com/popoloni/articles/blob/68809db3eba16dc28c2b00535ce838c3e714b13c/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/medium.md">Original Markdown ↗</a> · <a href="https://github.com/popoloni/articles/tree/68809db3eba16dc28c2b00535ce838c3e714b13c/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability">Article files &amp; companion ↗</a></p></div><div class="reading-layout"><aside id="toc" hidden><details open><summary>On this page</summary><nav id="toc-links"></nav></details></aside><article class="prose" id="article-body"><blockquote>
+Sustainability</h1><p class="meta">Enrico Papalini · 2026-05-25 · 30 min read</p><p class="lede">Why inference pricing and growing context change AI economics.</p><p class="sources"><a href="https://github.com/popoloni/articles/blob/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/medium.md">Original Markdown ↗</a> · <a href="https://github.com/popoloni/articles/tree/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability">Article files &amp; companion ↗</a></p></div><div class="reading-layout"><aside id="toc" hidden><details open><summary>On this page</summary><nav id="toc-links"></nav></details></aside><article class="prose" id="article-body"><blockquote>
 <p><strong>From the book.</strong> This article is written by Enrico
 Papalini, the author of <em>Non-Deterministic Spec-Driven Development:
 Enterprise Edition</em> — available on Amazon.com and all local
@@ -164,7 +164,7 @@ a typical agentic refactoring session reaches the profit boundary in
 well under an hour of autonomous work.</p>
 <figure>
 <img
-src="https://raw.githubusercontent.com/popoloni/articles/68809db3eba16dc28c2b00535ce838c3e714b13c/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/fig_001.jpg"
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/fig_001.jpg"
 alt="Cumulative agentic compute cost C_comp(N) for the best-in-class model in the dataset (Claude Opus 4.7) versus a flat-rate seat S=\$39. The intersection marks the Inflection Point; beyond it, every additional turn destroys per-seat margin. Source: data_n_figures/cost_model.py function plot_inflection_point()." />
 <figcaption aria-hidden="true">Cumulative agentic compute cost <span
 class="math inline">\(C_comp(N)\)</span> for the best-in-class model in
@@ -202,18 +202,23 @@ developers access to <em>Claude Code</em>, Anthropic’s advanced
 CLI-based agentic programming tool . The internal adoption metrics
 behaved exponentially:</p>
 <ul>
-<li><strong>December 2025:</strong> $32%$ active monthly users.</li>
-<li><strong>February 2026:</strong> $63%$ active monthly users.</li>
-<li><strong>March 2026:</strong> $84%$ active monthly users,
-representing over four thousand active agentic coding developers.</li>
+<li><strong>December 2025:</strong> <span
+class="math inline">\(32%\)</span> active monthly users.</li>
+<li><strong>February 2026:</strong> <span
+class="math inline">\(63%\)</span> active monthly users.</li>
+<li><strong>March 2026:</strong> <span
+class="math inline">\(84%\)</span> active monthly users, representing
+over four thousand active agentic coding developers.</li>
 </ul>
 <p>From a pure productivity standpoint, the deployment was a historic
 success. The tool successfully executed complex tasks, including
 large-scale database refactoring, automated unit test generation, and
-deep codebase traversals. Approximately $70%$ of all committed code at
-Uber was generated or modified by AI, and roughly $11%$ of live backend
-service updates were executed entirely autonomously by AI agents without
-a human-in-the-loop.</p>
+deep codebase traversals. Approximately <span
+class="math inline">\(70%\)</span> of all committed code at Uber was
+generated or modified by AI, and roughly <span
+class="math inline">\(11%\)</span> of live backend service updates were
+executed entirely autonomously by AI agents without a
+human-in-the-loop.</p>
 <p>However, because Claude Code bills strictly on usage (token
 consumption) rather than per-seat licensing, this intense productivity
 created a massive billing loop. Running an autonomous agent across a
@@ -343,14 +348,14 @@ than expected. This was accelerated by the rise of corporate
 “tokenmaxxing”—an employee behavior where developers inflate internal AI
 usage metrics to hit management-mandated adoption targets.</p>
 <p>At companies like Amazon, managers set aggressive internal key
-performance indicators (KPIs) requiring over $80%$ weekly developer
-adoption of AI tools. To meet these targets, developers began routing
-trivial tasks, unnecessary formatting loops, and boilerplate expansions
-through heavy LLM chains. This artificial inflation of usage metrics did
-not drive proportional productivity gains, but it did result in an
-explosion of redundant, auto-generated code, adding significantly to
-technical debt while driving up the enterprise’s monthly API
-billing.</p>
+performance indicators (KPIs) requiring over <span
+class="math inline">\(80%\)</span> weekly developer adoption of AI
+tools. To meet these targets, developers began routing trivial tasks,
+unnecessary formatting loops, and boilerplate expansions through heavy
+LLM chains. This artificial inflation of usage metrics did not drive
+proportional productivity gains, but it did result in an explosion of
+redundant, auto-generated code, adding significantly to technical debt
+while driving up the enterprise’s monthly API billing.</p>
 <h2 id="commercial-restructuring-the-ai-credit-era">Commercial
 Restructuring: The AI Credit Era</h2>
 <p>To stop absorbing the massive infrastructure costs of agentic
@@ -395,7 +400,7 @@ from ‘curated_dataset_swebench.csv’ and rendered by
 ‘cost_model.py’).</p>
 <figure>
 <img
-src="https://raw.githubusercontent.com/popoloni/articles/68809db3eba16dc28c2b00535ce838c3e714b13c/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/tab_002.jpg"
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/tab_002.jpg"
 alt="Wholesale pricing per million tokens for the article’s 23-model dataset, sorted by input price (decreasing). Sources: provider list prices snapshotted in May 2026, curated in data_n_figures/curated_dataset_swebench.csv." />
 <figcaption aria-hidden="true">Wholesale pricing per million tokens for
 the article’s 23-model dataset, sorted by input price (decreasing).
@@ -425,7 +430,7 @@ Re-running ‘python3 data_n_figures/cost_model.py’ regenerates Table
 verbatim.</p>
 <figure>
 <img
-src="https://raw.githubusercontent.com/popoloni/articles/68809db3eba16dc28c2b00535ce838c3e714b13c/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/tab_003.jpg"
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/tab_003.jpg"
 alt="Agentic-code capability anchored to SWE-bench Verified (mini-SWE-agent harness). The right-most column normalizes each score against Claude Opus 4.7 = 100%." />
 <figcaption aria-hidden="true">Agentic-code capability anchored to
 SWE-bench Verified (mini-SWE-agent harness). The right-most column
@@ -438,11 +443,12 @@ against Claude Opus 4.7 = 100%.</em></p>
 <ul>
 <li><strong>The frontier is very tightly packed.</strong> Sixteen models
 sit within <span class="math inline">\(10\)</span> percentage points of
-Claude Opus 4.7 (from $100%$ down to roughly $90%$). Routing the easy
+Claude Opus 4.7 (from <span class="math inline">\(100%\)</span> down to
+roughly <span class="math inline">\(90%\)</span>). Routing the easy
 70–80% of turns to a mid-tier model that retains $ 90%$ effectiveness
-costs less than a $10%$ haircut on workload quality—and Section 7 will
-show that the corresponding dollar gap is <span
-class="math inline">\(10\)</span> to <span
+costs less than a <span class="math inline">\(10%\)</span> haircut on
+workload quality—and Section 7 will show that the corresponding dollar
+gap is <span class="math inline">\(10\)</span> to <span
 class="math inline">\(50\)</span>.</li>
 <li><strong>Deflation does not mean incompetence.</strong>
 Step-3.5-Flash (StepFun) retains 74.4,% of Claude Opus 4.7’s
@@ -482,7 +488,7 @@ roughly equal-cost. Computed on the 100-developer reference workload
 ‘cost_model.py’ function ‘eac_table()’.</p>
 <figure>
 <img
-src="https://raw.githubusercontent.com/popoloni/articles/68809db3eba16dc28c2b00535ce838c3e714b13c/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/tab_004.jpg"
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/tab_004.jpg"
 alt="Effectiveness-Adjusted Cost on the 100-developer reference workload (list prices, no caching, 99.3,% input mix). EAC is sorted ascending. Step-3.5-Flash is the lowest-cost route to a resolved task at $2.38K/mo, while Claude Opus 4.7 pays $101.88K/mo for its capability premium." />
 <figcaption aria-hidden="true">Effectiveness-Adjusted Cost on the
 100-developer reference workload (list prices, no caching, 99.3,% input
@@ -505,7 +511,7 @@ becomes the literal lower-envelope staircase: for any capability target
 you read off the cheapest available model.</p>
 <figure>
 <img
-src="https://raw.githubusercontent.com/popoloni/articles/68809db3eba16dc28c2b00535ce838c3e714b13c/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/fig_005.jpg"
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/fig_005.jpg"
 alt="Cost-quality Pareto frontier on the 100-developer reference workload. Dashed lines are iso-EAC curves; the scatter is colored by \log_10(EAC). The green dashed staircase is the Pareto frontier (lower envelope on EAC); the blue dash-dotted line is its dual. Same source as Figure." />
 <figcaption aria-hidden="true">Cost-quality Pareto frontier on the
 100-developer reference workload. Dashed lines are iso-EAC curves; the
@@ -521,7 +527,7 @@ staircase is the Pareto frontier (lower envelope on EAC); the blue
 dash-dotted line is its dual. Same source as Figure.</em></p>
 <figure>
 <img
-src="https://raw.githubusercontent.com/popoloni/articles/68809db3eba16dc28c2b00535ce838c3e714b13c/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/fig_006.jpg"
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/fig_006.jpg"
 alt="Effectiveness-Adjusted Cost staircase: the black/green frontier is the lower envelope (for any capability target on the x-axis, its height is the cheapest EAC achievable); the blue dual frontier expands instead along the SWE axis. Any dot above the staircase is dominated." />
 <figcaption aria-hidden="true">Effectiveness-Adjusted Cost staircase:
 the black/green frontier is the lower envelope (for any capability
@@ -624,7 +630,7 @@ resulting monthly bill on the 100-developer reference workload
 (bottom).</p>
 <figure>
 <img
-src="https://raw.githubusercontent.com/popoloni/articles/68809db3eba16dc28c2b00535ce838c3e714b13c/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/fig_007.jpg"
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/fig_007.jpg"
 alt="Deflation curve on the 100-developer reference workload (U=100, 40 sessions/dev/month, N=75, 17.37,B tokens/month). Top: per-million-token wholesale prices on a log scale. Bottom: projected monthly bill per model; the dotted line marks the equivalent flat-rate seat plan (100 seats × $39 = $3.90K)." />
 <figcaption aria-hidden="true">Deflation curve on the 100-developer
 reference workload (<span class="math inline">\(U=100\)</span>, 40
@@ -658,8 +664,9 @@ teams, agents, or feature rollouts.</p>
 <p>By employing AI FinOps observability, enterprise software architects
 are deploying <strong>five critical optimization levers</strong> at the
 application layer to mitigate the quadratic cost curve of agentic loops,
-achieving cumulative cost reductions of up to $91%$ without sacrificing
-model accuracy .</p>
+achieving cumulative cost reductions of up to <span
+class="math inline">\(91%\)</span> without sacrificing model accuracy
+.</p>
 <h3 id="lever-1-model-routing-40-to-70-savings">Lever 1: Model Routing
 (40% to 70% Savings)</h3>
 <p>Model routing inserts an intelligent middleware layer between the
@@ -667,11 +674,12 @@ developer application and the LLM API. The router analyzes the
 linguistic and logical complexity of each incoming prompt in real time,
 dynamically sending the request to the cheapest model tier capable of
 executing it.</p>
-<p>In a standard agentic development cycle, approximately $70%$ of all
-agent calls represent routine, low-complexity operations (such as
-formatting output strings, generating basic boilerplate templates, or
-executing syntax fixes). Sending these requests to frontier models like
-Claude Opus 4.7 is highly inefficient.</p>
+<p>In a standard agentic development cycle, approximately <span
+class="math inline">\(70%\)</span> of all agent calls represent routine,
+low-complexity operations (such as formatting output strings, generating
+basic boilerplate templates, or executing syntax fixes). Sending these
+requests to frontier models like Claude Opus 4.7 is highly
+inefficient.</p>
 <p>By deploying a router (such as the <em>Morph Router</em>, which adds
 a minor $0.001 per classification cost and a negligible $ 430$,ms
 latency), requests are automatically classified and routed to a
@@ -681,8 +689,10 @@ frontier reasoning model for hard tasks only.</p>
 <p>Let <span class="math inline">\(p_base\)</span> denote the input
 price when every request is sent to Claude Opus 4.7, i.e. <span
 class="math inline">\(p_base=\$5.00\)</span> per million tokens. With
-routing (assuming a distribution of $70%$ easy, $20%$ medium, and $10%$
-hard tasks):</p>
+routing (assuming a distribution of <span
+class="math inline">\(70%\)</span> easy, <span
+class="math inline">\(20%\)</span> medium, and <span
+class="math inline">\(10%\)</span> hard tasks):</p>
 <p><span class="math display">\[p_{i,\text{eff}} = 0.70 \cdot \$1.00 +
 0.20 \cdot \$3.00 + 0.10 \cdot \$5.00 = \$1.80\text{/M}\]</span></p>
 <p>This simple routing architecture drops the effective input token cost
@@ -737,10 +747,12 @@ complete cache invalidation on almost every single turn.</p>
 pioneered the <strong>“Relocation Trick”</strong> when engineering their
 autonomous agent platform, <em>Neo</em>: by moving all dynamic system
 variables out of the static system-prompt prefix and into a compact
-tail-block, they boosted the cache hit rate from $7%$ to 74,%, yielding
-a $59%$–$70%$ reduction in total LLM costs. This article adopts <span
-class="math inline">\(h=0.74\)</span> as the reference cache hit
-rate.</p>
+tail-block, they boosted the cache hit rate from <span
+class="math inline">\(7%\)</span> to 74,%, yielding a <span
+class="math inline">\(59%\)</span>–<span
+class="math inline">\(70%\)</span> reduction in total LLM costs. This
+article adopts <span class="math inline">\(h=0.74\)</span> as the
+reference cache hit rate.</p>
 <h3 id="levers-4-5-prompt-hygiene-and-batching-apis">Levers 4 &amp; 5:
 Prompt Hygiene and Batching APIs</h3>
 <ul>
@@ -768,7 +780,7 @@ cheapest model collapses the entire curve below the flat-seat
 reference.</p>
 <figure>
 <img
-src="https://raw.githubusercontent.com/popoloni/articles/68809db3eba16dc28c2b00535ce838c3e714b13c/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/fig_008.jpg"
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/fig_008.jpg"
 alt="Stacked optimization levers vs. baseline, evaluated on the 100-developer reference workload (U=100, 40 sessions/dev/month, N=75). Left: per-session cost vs. N on a log axis, with the Seat,S=\$39 horizontal line and the N=75 vertical reference. Right: projected monthly bill at N=75 for each lever, contrasted with the $3.90K flat seat plan. Parameters: h=0.74 cache hit rate, r=0.40 compaction ratio." />
 <figcaption aria-hidden="true">Stacked optimization levers vs. baseline,
 evaluated on the 100-developer reference workload (<span
@@ -907,7 +919,7 @@ bill for each scenario, contrasted with the $3.90K flat-rate seat
 reference.</p>
 <figure>
 <img
-src="https://raw.githubusercontent.com/popoloni/articles/68809db3eba16dc28c2b00535ce838c3e714b13c/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/fig_009.jpg"
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/fig_009.jpg"
 alt="Per-session cost (log scale) for the three future scenarios across N[1,200]. S1 pays raw Claude Opus 4.7 prices (steepest), S2 flattens the quadratic via compaction (r=0.40) and absorbs most of the input cost via caching (h=0.74), S3 pays raw Step-3.5-Flash prices with no optimization. Vertical dashed lines mark N_^S1=20 and the article’s reference horizon N_ref=75." />
 <figcaption aria-hidden="true">Per-session cost (log scale) for the
 three future scenarios across <span
@@ -931,7 +943,7 @@ article’s reference horizon <span
 class="math inline">\(N_ref=75\)</span>.</em></p>
 <figure>
 <img
-src="https://raw.githubusercontent.com/popoloni/articles/68809db3eba16dc28c2b00535ce838c3e714b13c/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/fig_010.jpg"
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/20260525_TheEconomicsofGenerativeAIFromSubsidyCrisistoAgenticWorkflowSustainability/assets/fig_010.jpg"
 alt="End-of-simulation monthly bill on the 100-developer reference workload (4, sessions/month). S1 and S2 land within a few dollars of each other ($7.30K vs. $7.36K), but S1 buys that budget by amputating the agentic horizon to N\le20. S3 ($1.77K) is the cheapest of the three and sits below the $3.90K flat-rate seat reference—demonstrating that on this dataset the deflationary haven dominates both FinOps and cap-driven retrenchment in pure dollar terms. figure" />
 <figcaption aria-hidden="true">End-of-simulation monthly bill on the
 100-developer reference workload (4, sessions/month). S1 and S2 land

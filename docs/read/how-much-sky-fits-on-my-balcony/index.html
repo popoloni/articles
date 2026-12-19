@@ -1,0 +1,300 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A pocket calculator, the Pleiades and ten centimetres of balcony. How I built AstroScope for my iPad with help from Claude and GPT-6.3 Astra."><title>How Much Sky Fits on My Balcony? · Enrico Papalini</title><link rel="canonical" href="https://popoloni.github.io/articles/read/how-much-sky-fits-on-my-balcony/"><meta property="og:title" content="How Much Sky Fits on My Balcony?"><meta property="og:description" content="A pocket calculator, the Pleiades and ten centimetres of balcony. How I built AstroScope for my iPad with help from Claude and GPT-6.3 Astra."><link rel="stylesheet" href="../../assets/articles.css"><link rel="alternate" type="application/rss+xml" href="../../feed.xml"><script defer src="../../assets/articles.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><nav><a class="brand" href="../../"><b>EP<span>.</span></b><span>Enrico Papalini<small>Writing on software &amp; AI</small></span></a><div><a href="../../">Articles</a><a href="https://popoloni.github.io/">Knowledge Atlas</a><a href="https://popoloni.github.io/catalogues/volumes.html">Books</a><a href="https://github.com/popoloni/articles">GitHub</a><a href="https://medium.com/@enrico.papalini">Medium</a></div></nav></header><main id="main"><div class="reader"><a href="../../">← All articles</a><div class="article-head"><p class="eyebrow">AI beyond coding</p><h1>How Much Sky Fits on My Balcony?</h1><p class="meta">Enrico Papalini · 2026-12-19 · 10 min read</p><p class="lede">A pocket calculator, the Pleiades and ten centimetres of balcony. How I built AstroScope for my iPad with help from Claude and GPT-6.3 Astra.</p><p class="sources"><a href="https://github.com/popoloni/articles/blob/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/261219_AstroScope_Balcony/article.md">Original Markdown ↗</a> · <a href="https://github.com/popoloni/articles/tree/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/261219_AstroScope_Balcony">Article files &amp; companion ↗</a></p></div><div class="reading-layout"><aside id="toc" hidden><details open><summary>On this page</summary><nav id="toc-links"></nav></details></aside><article class="prose" id="article-body"><p>On the back of a book I bought when I was a boy, there is a question
+I still love.</p>
+<p><em>“Chissà se potrò osservare Mercurio questo mese?”</em></p>
+<p>I wonder if I’ll be able to see Mercury this month.</p>
+<p>The Italian is worth keeping. There is a little hesitation in
+<em>chissà</em>, the sound of somebody who would quite like the answer
+to be yes.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/261219_AstroScope_Balcony/figures/01-balcony.jpg"
+alt="The Italian edition of Peter Duffett-Smith’s book beside AstroScope showing the Pleiades over Milan at 19:45." />
+<figcaption aria-hidden="true">The Italian edition of Peter
+Duffett-Smith’s book beside AstroScope showing the Pleiades over Milan
+at 19:45.</figcaption>
+</figure>
+<p>The book was Peter Duffett-Smith’s <em>Astronomia pratica con l’uso
+del calcolatore tascabile</em>, published in Italian by Sansoni. Jupiter
+takes up half the cover. The other half went to a green pocket
+calculator. I can’t think of a better picture of what fascinated me
+then.</p>
+<p>What fascinated me was the order of the instructions. You could start
+with a date, follow a sequence of perfectly ordinary operations and end
+up knowing where to look for something in the sky. You could then go
+outside and check.</p>
+<p>Years later, with a telescope on my balcony in Milan, I found myself
+wanting to add two words to the question on the back.</p>
+<p><strong>Dal balcone?</strong> From the balcony?</p>
+<p>That small addition took me through a set of Excel spreadsheets,
+several AI assistants and more than two years of Git history. It also
+taught me that moving a telescope ten centimetres can matter more to a
+photograph than improving an astronomical calculation by a second.</p>
+<h2 id="six-lines-of-python">Six lines of Python</h2>
+<p>A few years ago I came across a website with the algorithms laid out
+in Excel. I asked Claude to translate them into Python. I had a very
+specific ambition. I wanted to take just my iPad out onto the balcony
+and plan a whole night of deep-sky photography.</p>
+<p>In retracing those steps I found the <a
+href="https://www.cambridge.org/practicalastronomy">Cambridge companion
+site</a> for the <a href="https://doi.org/10.1017/CBO9780511861161">2011
+fourth edition</a>, which Duffett-Smith wrote with Jonathan Zwart. By
+then the words <em>or Spreadsheet</em> had made it into the English
+title. I can’t tell from my Git history which page I originally visited.
+I can tell you what happened when I opened the authors’ <a
+href="https://drupal-s3fs-prod.s3.eu-west-1.amazonaws.com/resources/academic/2615/2593/8599/pawycos.zip">Excel
+archive</a>.</p>
+<p>Inside <code>Time_-_Excel.zip</code> is a workbook called
+<code>HMSDH.xls</code>. Cells C3 to C5 contain 18 hours, 31 minutes and
+27 seconds. The task is to express that time as decimal hours.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/261219_AstroScope_Balcony/figures/02-spreadsheet.jpg"
+alt="The Sansoni title page and the HMSDH worksheet example. Divide 27 by 60, add 31, divide by 60 again and add 18 to obtain 18.5241667 hours." />
+<figcaption aria-hidden="true">The Sansoni title page and the HMSDH
+worksheet example. Divide 27 by 60, add 31, divide by 60 again and add
+18 to obtain 18.5241667 hours.</figcaption>
+</figure>
+<p>The spreadsheet stores <strong>18.524166666666666</strong>. I fed the
+same three numbers to AstroScope 1.4.2 and got the same string of
+digits.</p>
+<p>Then I went looking for the function. There it was in <a
+href="https://github.com/popoloni/astropy/blob/867e9bbff7cae709078b01aad4d11db44f3d4dc4/astropy.py#L511-L516">my
+first commit</a>, called <code>hms_dh</code>. I put it next to <a
+href="https://github.com/popoloni/astropy/blob/47c23cff7dbeed5e2bd6671f9bea352dfefdf022/astronomy/coordinates.py#L27-L32">the
+function in today’s app</a>. All six lines had survived, right down to
+the intermediate variables A, B and C.</p>
+<p>I normally have fairly strong views about calling variables A, B and
+C. On this occasion I was very glad nobody had improved them.</p>
+<h2 id="my-first-balcony-was-four-numbers">My first balcony was four
+numbers</h2>
+<p>There is a small naming problem I should own up to. I called my
+repository <a
+href="https://github.com/popoloni/astropy">popoloni/astropy</a>. <a
+href="https://www.astropy.org/">Astropy</a> is also the name of the
+scientific Python library I would have loved to use. The two projects
+are independent.</p>
+<p>My iPad could run Python and some useful packages. The first script
+imported NumPy, Matplotlib and pytz. What I couldn’t do in that setup
+was install the full astronomy stack I wanted. The arithmetic would have
+to travel with me. The early version ran, but I didn’t trust its
+predictions enough to give a clear night over to them. And I wanted an
+app.</p>
+<p>The <a
+href="https://github.com/popoloni/astropy/blob/867e9bbff7cae709078b01aad4d11db44f3d4dc4/astropy.py#L18-L36">first
+commit, dated 16 November 2024</a>, already had three ways of deciding
+what made a good night. I could favour long observing windows, fit in
+more objects or aim for better signal. For all that sophistication, my
+entire balcony consisted of four numbers.</p>
+<p><strong>20° to 75° above the horizon. 75° to 160° clockwise from
+north.</strong></p>
+<p>If an object was inside that rectangle, I could see it. Or so I
+hoped.</p>
+<p>In May 2025 I was fixing <a
+href="https://github.com/popoloni/astropy/commit/e8e30ce58b3188c6d6a5455397125bf0f7940d06">reports
+generated after midnight</a>. Which night is “tonight” at one in the
+morning? A week later came <a
+href="https://github.com/popoloni/astropy/commit/b6ff5b74f83bc3f861a677d003f80e37ec1223f0">mosaics
+for the Vespera</a> and <a
+href="https://github.com/popoloni/astropy/commit/6a8d867f3602045313a30cd64d6b8bac66781ed6">Pythonista
+fixes</a>. By June I had tried a <a
+href="https://github.com/popoloni/astropy/commit/7b321877c25655b88ca0076de11dc4f32bc6c783">mobile
+interface in Kivy</a> and <a
+href="https://github.com/popoloni/astropy/commit/00ae3625c912be0673aa3f8f03660b32124b45ac">renamed
+the original script</a>.</p>
+<p>My favourite commit message came in April 2026. It reads <a
+href="https://github.com/popoloni/astropy/commit/da3a4fb63660e29fedc1d79b2759856e40dede40">“fix
+O -&gt; N -&gt; E window”</a>. O is for <em>ovest</em>, west. Today the
+Cavriglia preset runs from 315° through north to 90°. A star can move
+from 359° to 1° without disappearing behind a wall. It takes a
+surprising amount of software to persuade a computer of this.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/261219_AstroScope_Balcony/figures/03-north.jpg"
+alt="Azimuth measured clockwise from north. The Milan limits in 2024 span 85 degrees. The current Cavriglia example spans 135 degrees across north." />
+<figcaption aria-hidden="true">Azimuth measured clockwise from north.
+The Milan limits in 2024 span 85 degrees. The current Cavriglia example
+spans 135 degrees across north.</figcaption>
+</figure>
+<h2 id="a-model-called-astra">A model called Astra</h2>
+<p>When <a
+href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3
+Astra</a> came along in ChatGPT, I thought, what better way to test a
+model called Astra than to ask it to help me finish the astronomy
+project I’d dreamed of as a boy?</p>
+<p>I asked it to fix the night calculation, handle summer time and bring
+the iPad app up to the level of my multi-night script. We could use a
+scientific library to check the maths on a computer. The iPad still had
+to manage without it.</p>
+<p>Then I wrote the sentence that, looking back, I should probably have
+put first.</p>
+<p><em>“I approximate them as a rectangle using alt/az coordinate. But
+this is inaccurate.”</em></p>
+<p>I use a Vaonis Vespera Passenger in altitude-azimuth mode and a DWARF
+Mini in either that mode or equatorial mode. The Mini’s wide lens lets
+me see the neighbourhood around a target. I wanted a way to look ahead
+through the night with either instrument, including the hours when I’d
+be asleep.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/261219_AstroScope_Balcony/figures/04-sky.jpg"
+alt="AstroScope 1.4.2 in three independent test views. The opening is outlined on the sky, the charts plot a target against time and direction, and night mode uses red." />
+<figcaption aria-hidden="true">AstroScope 1.4.2 in three independent
+test views. The opening is outlined on the sky, the charts plot a target
+against time and direction, and night mode uses red.</figcaption>
+</figure>
+<p>I tried the results in Pythonista and Juno and sent back screenshots.
+One showed the menu drifting across the sky. Only the stars were
+supposed to move. Another showed a time ruler floating over an altitude
+chart. Changing telescope and balcony left me staring at <em>Load
+failed.</em></p>
+<p>My favourite small fix is <strong>Restore</strong>. I can zoom in to
+see exactly what the camera will capture, then go back to the patch of
+sky I’d been exploring. I’d had to explain why showing me the entire
+universe again was of very little help.</p>
+<h2 id="ten-centimetres-and-the-pleiades">Ten centimetres and the
+Pleiades</h2>
+<p>Take the Pleiades, M45, at <strong>19:45 CET on 17 December
+2026</strong>, the instant on the screen at the start of this story. For
+the Milan preset, AstroScope puts the centre 51.38° above the horizon at
+an azimuth of 109.38°.</p>
+<p>Here is an experiment you can repeat. I invented a simple opening so
+that the measurements are explicit. It faces 110° from true north. The
+ceiling is 120 cm above the lens, the lower edge is 10 cm below it and
+the sides are 120 cm away on either side. Move the lens straight back
+from the plane of the opening.</p>
+<p>At 80 cm back, the angle up to the ceiling straight ahead is the
+arctangent of 120 divided by 80, about 56.3°. Look diagonally and the
+light has further to travel to reach the edge. The ceiling cuts into the
+sky at a lower angle. That is why a perfectly straight slab produced a
+curve on my chart.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/261219_AstroScope_Balcony/figures/05-setback.jpg"
+alt="Simulation of a single Passenger frame. At 80, 90 and 100 cm back, the last fully clear samples are 19:59, 19:41 and 19:22 CET." />
+<figcaption aria-hidden="true">Simulation of a single Passenger frame.
+At 80, 90 and 100 cm back, the last fully clear samples are 19:59, 19:41
+and 19:22 CET.</figcaption>
+</figure>
+<p>The middle row is the one I care about. At 90 cm, the centre is still
+below the 53.13° limit. Once the planner checks the 2.4° × 1.8° camera
+field, the 50 mm objective and a half-degree safety margin, it can no
+longer promise a clear frame. <em>Partial</em> is a warning. A real
+photograph might still be fine.</p>
+<p>This <a
+href="https://github.com/popoloni/articles/blob/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/261219_AstroScope_Balcony/check_balcony.py">simulation</a>
+assumes zero camera roll and no lens movement during tracking. It
+samples once a minute from 17:15 to 22:44. The first ten centimetres
+cost <strong>18 minutes</strong> of usable time in this model. I now
+have a very good reason to mark where the tripod goes.</p>
+<h2 id="the-hour-that-happens-twice">The hour that happens twice</h2>
+<p>The library I couldn’t use on the balcony turned out to be especially
+useful back at my desk.</p>
+<p>I took four cases from the <a
+href="https://github.com/popoloni/astropy/blob/47c23cff7dbeed5e2bd6671f9bea352dfefdf022/tests/test_astronomy_accuracy.py#L203-L244">accuracy
+tests</a> and ran a separate calculation with <a
+href="https://docs.astropy.org/en/stable/api/astropy.coordinates.AltAz.html">Astropy’s
+AltAz</a>. For each object I wanted to know when its centre rose past
+35° inside the north-facing opening at Cavriglia. To isolate the clock
+and coordinate calculations I left out the camera margins.</p>
+<p>The <a
+href="https://github.com/popoloni/articles/blob/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/261219_AstroScope_Balcony/check_clock.py">comparison
+script</a> samples the apparent altitude every minute and interpolates
+between the samples on either side of the crossing. It also checks that
+the Sun crosses 6° below the horizon within 15 seconds of each predicted
+civil twilight boundary.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/261219_AstroScope_Balcony/figures/06-clock.jpg"
+alt="AstroScope versus Astropy 8.0.3. Absolute entry differences for M39, M31, M81 and M51 were 0.224, 0.223, 0.885 and 0.501 seconds respectively." />
+<figcaption aria-hidden="true">AstroScope versus Astropy 8.0.3. Absolute
+entry differences for M39, M31, M81 and M51 were 0.224, 0.223, 0.885 and
+0.501 seconds respectively.</figcaption>
+</figure>
+<p>The four differences were all under a second. I would happily trade a
+few of those decimal places for a more accurate measurement of the
+ceiling.</p>
+<p>But look at M81. On 25 October the planner admitted the galaxy at
+<strong>01:56:27 CEST</strong>. Civil dawn came at <strong>06:11:02
+CET</strong>. Subtract the numbers on the clock and you get 4 hours, 14
+minutes and 35 seconds.</p>
+<p>In Italy that morning, three o’clock became two o’clock again. Both
+occurrences of 02:30 were perfectly good opportunities to collect light.
+Convert the two endpoints to UTC and you get <strong>5 hours, 14 minutes
+and 35 seconds</strong>. I had asked the model to deal with daylight
+saving time. This was the test that made the requirement mean something
+to me.</p>
+<h2 id="what-fits-in-the-frame">What fits in the frame?</h2>
+<p>There’s a catch in my Pleiades example. I deliberately checked a
+single field. The catalogue gives the cluster a diameter of 110
+arcminutes. My camera’s short side spans 108. I can have an excellent
+view of the centre and still be two arcminutes short of the composition
+I asked for.</p>
+<p>For a square 110-arcminute request, AstroScope’s simple grid estimate
+needs one column and two rows. With 10% overlap, those rows span 3.42°.
+The planner has to check that larger patch of sky all over again. The
+rows are <a
+href="https://github.com/popoloni/astropy/blob/47c23cff7dbeed5e2bd6671f9bea352dfefdf022/documentation/INSTRUMENTS.md">planning
+equivalents</a>. Vaonis controls the actual sweep.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/261219_AstroScope_Balcony/figures/07-planning.jpg"
+alt="Three steps in AstroScope 1.4.2. Choose a saved tripod position, inspect the shape of the opening and review the sequence of exposures for the night." />
+<figcaption aria-hidden="true">Three steps in AstroScope 1.4.2. Choose a
+saved tripod position, inspect the shape of the opening and review the
+sequence of exposures for the night.</figcaption>
+</figure>
+<p>Then there is the light of Milan. I keep the Bortle estimate of sky
+brightness with the site. I can choose a filter, including a narrowband
+one, and leave the gain at its default unless the camera lets me adjust
+it. The <a
+href="https://github.com/popoloni/astropy/blob/47c23cff7dbeed5e2bd6671f9bea352dfefdf022/documentation/EXPOSURE.md">exposure
+calculation</a> follows the Moon through each available interval. A
+calculation that agrees with <a
+href="https://docs.astropy.org/en/stable/api/astropy.stats.signal_to_noise_oir_ccd.html">Astropy’s
+CCD equation</a> can still be optimistic about the brightness of my sky.
+I can refine it with actual exposures.</p>
+<p>I also wanted a test I could do simply by looking at the screen. On
+the <a
+href="https://github.com/popoloni/astropy/blob/47c23cff7dbeed5e2bd6671f9bea352dfefdf022/documentation/TESTING_VERIFICATION_SUMMARY.md">same
+December night</a>, the Milan example gives me 57 rows of targets and
+groups with the Passenger. Switch to the Mini in Alt/Az and I get
+83.</p>
+<p>In <a href="https://github.com/popoloni/astropy/pull/17">version
+1.4.2</a> I can save two tripod positions on the same balcony, or two
+balconies at the same address. Each can have its own obstructions for a
+particular telescope and mount. I can finally give a name to those ten
+centimetres.</p>
+<h2 id="the-first-screen-i-asked-for">The first screen I asked for</h2>
+<p>Of all the specifications I sent to ChatGPT, one sounds almost
+perverse after all that work on choosing targets.</p>
+<p><em>“Open default on sky showing tonight sky, no object
+selected.”</em></p>
+<p>I wanted to open the app in Milan, with my Vespera selected, and look
+around. There would be time to sort objects by when they first became
+visible, pick one, inspect its altitude curve and put together a
+schedule. I wanted a moment first to see what was up there.</p>
+<figure>
+<img
+src="https://raw.githubusercontent.com/popoloni/articles/abad57a9dd2955a01ac1a0c0fc5187ab51ccb8ba/Medium/261219_AstroScope_Balcony/figures/08-question.jpg"
+alt="The back of the Sansoni edition, with the original question about Mercury and the two words I would add today." />
+<figcaption aria-hidden="true">The back of the Sansoni edition, with the
+original question about Mercury and the two words I would add
+today.</figcaption>
+</figure>
+<p><a href="https://popoloni.github.io/astropy/">AstroScope, Balcony
+Edition</a> is free to download. On an iPhone or iPad its Python code
+serves the interface locally inside Pythonista 3.4 or Juno 5. There are
+no extra packages to install. The <a
+href="https://popoloni.github.io/astropy/downloads/AstroScope-Guide-1.4.2.pdf">illustrated
+guide</a> walks through the setup. The telescope’s own app still does
+the pointing and photography. I’ve also put the <a
+href="https://github.com/popoloni/articles/tree/main/Medium/261219_AstroScope_Balcony">article
+files and both experiments</a> online.</p>
+<p>Looking again at the front and back of that book, I realise the word
+that stayed with me all these years was <em>pratica</em>. Practical. You
+do the arithmetic. Then you go outside and see.</p>
+<p>I’m writing this with a lump in my throat. I wish I could show that
+boy the iPad. I think he’d spend a minute or two working out how on
+earth we’d managed to get all those stars onto a piece of glass.</p>
+<p>Then we’d take it straight out onto the balcony.</p>
+</article></div><section class="related"><h2>Keep reading</h2><a href="../ai-summer-assignment/">My Summer Assignment: Use AI Beyond Software Development</a><a href="../../">Browse all articles →</a></section></div></main><footer>Independent writing by Enrico Papalini · <a href="../../feed.xml">RSS</a> · <a href="https://popoloni.github.io/about.html">About</a></footer></body></html>
