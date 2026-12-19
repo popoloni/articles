@@ -130,6 +130,14 @@ I wanted to open the app in Milan, with my Vespera selected, and look around. Th
 
 Looking again at the front and back of that book, I realise the word that stayed with me all these years was *pratica*. Practical. You do the arithmetic. Then you go outside and see.
 
+## The blue between the stars
+
+On the map at the beginning of this story, I can cover the little circle marked M45 with the tip of my finger. Here are the Pleiades as I photographed them.
+
+![The Pleiades (M45), surrounded by wisps of blue light. Photograph by Enrico Papalini.](figures/09-pleiades.jpg)
+
+I’ve spent a great deal of time working out exactly where the centre of M45 is. And yet, when I look at my photograph, what holds my eye is the blue between the stars.
+
 I’m writing this with a lump in my throat. I wish I could show that boy the iPad. I think he’d spend a minute or two working out how on earth we’d managed to get all those stars onto a piece of glass.
 
 Then we’d take it straight out onto the balcony.

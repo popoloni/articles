@@ -6,7 +6,7 @@ Enrico Papalini · 19 December 2026
 
 ## Reading and publishing
 
-Keep `figures/` alongside the article. Its eight JPEGs include the three tables, so the same files work in Markdown and a Medium draft. Use each image once at its reference in the text. The Markdown contains alternative text. Use the captions in the PDF if desired. The PDF uses Lora and Inter. The source falls back to Latin Modern if those fonts are unavailable.
+Keep `figures/` alongside the article. Its nine JPEGs include the three tables, so the same files work in Markdown and a Medium draft. Use each image once at its reference in the text. The Markdown contains alternative text. Use the captions in the PDF if desired. The PDF uses Lora and Inter. The source falls back to Latin Modern if those fonts are unavailable.
 
 From this directory, compile with XeLaTeX in a current TeX Live installation.
 
@@ -45,4 +45,4 @@ python3 -m venv .venv
 
 ## Illustrations
 
-The cover, title page and back of the Sansoni edition of Peter Duffett-Smith’s book appear in figures 1, 2 and 8. The app website is shown in figure 1. Figures 4 and 7 combine separate screens captured while testing AstroScope 1.4.2. Figures 3, 5 and 6 illustrate the Cavriglia preset and the two experiments. The Cambridge spreadsheets and third-party software are linked separately.
+The cover, title page and back of the Sansoni edition of Peter Duffett-Smith’s book appear in figures 1, 2 and 8. The app website is shown in figure 1. Figures 4 and 7 combine separate screens captured while testing AstroScope 1.4.2. Figures 3, 5 and 6 illustrate the Cavriglia preset and the two experiments. Figure 9 is Enrico Papalini’s photograph of the Pleiades (M45), reproduced in full at 1896 × 1060 pixels. The measurements and date of the simulation in figure 5 apply only to that example. The Cambridge spreadsheets and third-party software are linked separately.

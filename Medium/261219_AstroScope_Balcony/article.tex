@@ -18,7 +18,7 @@
 \fancyhead[L]{\smallcapsline{ENRICO PAPALINI}}
 \fancyhead[R]{\smallcapsline{ASTROSCOPE\hspace{1.7mm}/\hspace{1.7mm}BALCONY EDITION}}
 \fancyfoot[L]{{\sffamily\fontsize{8.5}{10}\selectfont\color{slate}19 December 2026\hspace{3mm}·\hspace{3mm}\href{https://popoloni.github.io/astropy/}{popoloni.github.io/astropy}}}
-\fancyfoot[R]{\smallcapsline{\thepage\quad/\quad 8}}
+\fancyfoot[R]{\smallcapsline{\thepage\quad/\quad 9}}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height .55pt\hfill}}
 \renewcommand{\footrulewidth}{0pt}
 \setlength{\parindent}{0pt}
@@ -27,7 +27,7 @@
 \setlength{\RaggedRightParindent}{0pt}
 \newcommand{\storytitle}[1]{\pdfbookmark[1]{#1}{section.\thepage}\noindent{\sffamily\bfseries\fontsize{21}{25}\selectfont\color{ink}#1\par}\vspace{2.3mm}}
 \newcommand{\illustration}[2]{\par\vspace{1mm}\noindent\begin{minipage}{\linewidth}\centering
-\includegraphics[width=.973\linewidth]{#1}\par\vspace{1.8mm}
+\ifnum\value{page}=9\relax\includegraphics[width=\linewidth]{#1}\else\includegraphics[width=.973\linewidth]{#1}\fi\par\vspace{1.8mm}
 {\sffamily\fontsize{8.6}{11.4}\selectfont\color{slate}\RaggedRight #2\par}
 \end{minipage}\par\vspace{.3mm}}
 \begin{document}
@@ -154,6 +154,14 @@ I wanted to open the app in Milan, with my Vespera selected, and look around. Th
 \href{https://popoloni.github.io/astropy/}{AstroScope, Balcony Edition} is free to download. On an iPhone or iPad its Python code serves the interface locally inside Pythonista 3.4 or Juno 5. There are no extra packages to install. The \href{https://popoloni.github.io/astropy/downloads/AstroScope-Guide-1.4.2.pdf}{illustrated guide} walks through the setup. The telescope’s own app still does the pointing and photography. I’ve also put the \href{https://github.com/popoloni/articles/tree/main/Medium/261219\_AstroScope\_Balcony}{article files and both experiments} online.
 
 Looking again at the front and back of that book, I realise the word that stayed with me all these years was \emph{pratica}. Practical. You do the arithmetic. Then you go outside and see.
+
+\clearpage
+\fontsize{12}{17.5}\selectfont\setlength{\parskip}{9pt}
+\storytitle{The blue between the stars}
+On the map at the beginning of this story, I can cover the little circle marked M45 with the tip of my finger. Here are the Pleiades as I photographed them.
+
+\illustration{figures/09-pleiades.jpg}{The Pleiades (M45). Photograph by Enrico Papalini.}
+I’ve spent a great deal of time working out exactly where the centre of M45 is. And yet, when I look at my photograph, what holds my eye is the blue between the stars.
 
 I’m writing this with a lump in my throat. I wish I could show that boy the iPad. I think he’d spend a minute or two working out how on earth we’d managed to get all those stars onto a piece of glass.
 
