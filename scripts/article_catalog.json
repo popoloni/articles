@@ -156,5 +156,12 @@
   "topic": "Agentic engineering",
   "source": "Medium/261209_accepted_outcomes/article.md",
   "description": "Accepted outcomes in AI-assisted software engineering."
+  },
+  {
+    "date": "2026-12-19",
+    "slug": "how-much-sky-fits-on-my-balcony",
+    "topic": "AI beyond coding",
+    "source": "Medium/261219_AstroScope_Balcony/article.md",
+    "description": "A pocket calculator, the Pleiades and ten centimetres of balcony. How I built AstroScope for my iPad with help from Claude and GPT-6.3 Astra."
   }
 ]
